@@ -256,11 +256,32 @@ class ParticipantTable implements DataRetrieval
                 Participant $b
             ) => $a->getAttemptOverviewInformation()?->getReachedPointsInPercent()
                 <=> $b->getAttemptOverviewInformation()?->getReachedPointsInPercent(),
-            'test_passed' => static fn(
+            // Mantis #46955 always move not yet attempted passes to the end of the list.
+            'test_passed' => static function (
                 Participant $a,
-                Participant $b
-            ) => $a->getAttemptOverviewInformation()?->hasPassingMark()
-                <=> $b->getAttemptOverviewInformation()?->hasPassingMark(),
+                Participant $b,
+                string $direction
+            ) {
+                $a_attempt = $a->getAttemptOverviewInformation();
+                $b_attempt = $b->getAttemptOverviewInformation();
+
+                $a_passed = $a_attempt?->getStatusOfAttempt()->isFinished() ? $a_attempt?->hasPassingMark() : null;
+                $b_passed = $b_attempt?->getStatusOfAttempt()->isFinished() ? $b_attempt?->hasPassingMark() : null;
+
+                if ($a_passed === null && $b_passed === null) {
+                    return 0;
+                }
+
+                if ($a_passed === null) {
+                    return $direction === 'DESC' ? -1 : 1;
+                }
+
+                if ($b_passed === null) {
+                    return $direction === 'DESC' ? 1 : -1;
+                }
+
+                return $a_passed <=> $b_passed;
+            },
             'mark' => static fn(
                 Participant $a,
                 Participant $b
@@ -601,7 +622,7 @@ class ParticipantTable implements DataRetrieval
         uasort($records, static function (Participant $a, Participant $b) use ($order, $post_load_order_fields) {
             foreach ($order->get() as $subject => $direction) {
                 $post_load_order_field = $post_load_order_fields[$subject] ?? fn() => 0;
-                $index = $post_load_order_field($a, $b);
+                $index = $post_load_order_field($a, $b, $direction);
 
                 if ($index !== 0) {
                     return $direction === 'DESC' ? $index * -1 : $index;
