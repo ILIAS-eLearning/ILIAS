@@ -98,6 +98,9 @@ class Glyph implements C\Symbol\Glyph\Glyph
         self::COPY,
         self::QR_CODE,
         self::SHARE,
+        self::SELECT,
+        self::UNSELECT,
+        self::CLEAR,
     ];
 
     private string $type;
