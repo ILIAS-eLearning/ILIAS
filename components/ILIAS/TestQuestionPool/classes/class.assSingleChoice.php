@@ -545,24 +545,43 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
         );
 
         // Recreate answers one by one
-        foreach ($this->answers as $key => $value) {
-            /** @var ASS_AnswerMultipleResponseImage $answer_obj */
-            $answer_obj = $this->answers[$key];
-            $next_id = $this->db->nextId('qpl_a_sc');
-            $this->db->manipulateF(
-                "INSERT INTO qpl_a_sc (answer_id, question_fi, answertext, points, aorder, imagefile, tstamp) VALUES (%s, %s, %s, %s, %s, %s, %s)",
-                ['integer', 'integer', 'text', 'float', 'integer', 'text', 'integer'],
-                [
-                    $next_id,
-                    $this->getId(),
-                    ilRTE::_replaceMediaObjectImageSrc($answer_obj->getAnswertext(), 0),
-                    $answer_obj->getPoints(),
-                    $answer_obj->getOrder(),
-                    $answer_obj->getImage(),
-                    time()
-                ]
-            );
+        foreach ($this->answers as $answer_obj) {
+            $this->saveAnswerToDB($answer_obj);
         }
+    }
+
+    private function saveAnswerToDB(
+        ASS_AnswerBinaryStateImage $answer_obj
+    ): void {
+        $answer_obj->setId($this->db->nextId('qpl_a_sc'));
+        $this->db->manipulateF(
+            "INSERT INTO qpl_a_sc (answer_id, question_fi, answertext, points, aorder, imagefile, tstamp) VALUES (%s, %s, %s, %s, %s, %s, %s)",
+            ['integer', 'integer', 'text', 'float', 'integer', 'text', 'integer'],
+            [
+                $answer_obj->getId(),
+                $this->getId(),
+                ilRTE::_replaceMediaObjectImageSrc($answer_obj->getAnswertext(), 0),
+                $answer_obj->getPoints(),
+                $answer_obj->getOrder(),
+                $answer_obj->getImage(),
+                time()
+            ]
+        );
+    }
+
+    private function updateAnswerImageInDb(
+        int $answer_id,
+        ?string $imagename
+    ): void {
+        $this->db->manipulateF(
+            'UPDATE qpl_a_sc SET imagefile = %s WHERE answer_id = %s AND question_fi = %s',
+            [ilDBConstants::T_TEXT, ilDBConstants::T_INTEGER, ilDBConstants::T_INTEGER],
+            [
+                $imagename,
+                $answer_id,
+                $this->getId()
+            ]
+        );
     }
 
     /**
@@ -606,7 +625,8 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
     * @return integer An errorcode if the image upload fails, 0 otherwise
     * @access public
     */
-    public function setImageFile(
+    public function updateImageFile(
+        int $answer_index,
         string $image_filename,
         string $image_tempfilename = ''
     ): int {
@@ -628,6 +648,18 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
         if (!preg_match("/^image/", $mimetype)) {
             unlink($imagepath . $cleaned_image_filename);
             return 1;
+        }
+
+        $this->answers[$answer_index]->setImage($cleaned_image_filename);
+        if ($this->answers[$answer_index]->getId() == -1) {
+            $this->saveAnswerToDB(
+                $this->answers[$answer_index]
+            );
+        } else {
+            $this->updateAnswerImageInDb(
+                $this->answers[$answer_index]->getId(),
+                $cleaned_image_filename
+            );
         }
 
         if ($this->is_singleline && $this->getThumbSize()) {
@@ -739,6 +771,7 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
         if (is_object($answer)) {
             $this->deleteImage($answer->getImage());
             $answer->setImage(null);
+            $this->updateAnswerImageInDb($answer->getId(), null);
         }
     }
 

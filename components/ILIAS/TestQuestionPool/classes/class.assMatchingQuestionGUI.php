@@ -64,6 +64,24 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
 
     public function writeAnswerSpecificPostData(ilPropertyFormGUI $form): void
     {
+        $terms_image_names = array_reduce(
+            $this->object->getTerms(),
+            function (array $c, assAnswerMatchingTerm $v): array {
+                $c[$v->getIdentifier()] = $v->getPicture();
+                return $c;
+            },
+            []
+        );
+
+        $definitions_image_names = array_reduce(
+            $this->object->getDefinitions(),
+            function (array $c, assAnswerMatchingDefinition $v): array {
+                $c[$v->getIdentifier()] = $v->getPicture();
+                return $c;
+            },
+            []
+        );
+
         // Delete all existing answers and create new answers from the form data
         $this->object->flushMatchingPairs();
         $this->object->flushTerms();
@@ -77,67 +95,64 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
         if ($this->request_data_collector->isset('terms')) {
             $terms = $this->request_data_collector->raw('terms');
             $answers = $this->forms_helper->transformArray($terms, 'answer', $kindlyTo->string());
-            $terms_image_names = $this->forms_helper->transformArray($terms, 'imagename', $kindlyTo->string());
             $terms_identifiers = $this->forms_helper->transformArray($terms, 'identifier', $kindlyTo->int());
 
             foreach ($answers as $index => $answer) {
-                $filename = $terms_image_names[$index] ?? '';
+                $identifier = $terms_identifiers[$index] ?? 0;
+                $filename = $terms_image_names[$identifier] ?? '';
 
                 $upload_tmp_name = $this->request_data_collector->getUploadFilename(['terms', 'image'], $index);
 
+                $term = new assAnswerMatchingTerm(
+                    ilUtil::stripSlashes(htmlentities($answer)),
+                    $filename,
+                    $identifier
+                );
+
                 if (isset($uploads[$upload_tmp_name]) && $uploads[$upload_tmp_name]->isOk() &&
                     in_array($uploads[$upload_tmp_name]->getMimeType(), $allowed_mime_types)) {
-                    $filename = '';
-                    $name = $uploads[$upload_tmp_name]->getName();
-                    if ($this->object->setImageFile(
+                    $term = $this->object->updateImageFile(
+                        $term,
                         $uploads[$upload_tmp_name]->getPath(),
-                        $this->object->getEncryptedFilename($name)
-                    )) {
-                        $filename = $this->object->getEncryptedFilename($name);
-                    }
+                        $this->object->getEncryptedFilename(
+                            $uploads[$upload_tmp_name]->getName()
+                        )
+                    );
                 }
-                // @PHP8-CR: There seems to be a bigger issue lingering here and won't suppress / "quickfix" this but
-                // postpone further analysis, eventually involving T&A TechSquad (see also remark in assMatchingQuestionGUI
-                $this->object->addTerm(
-                    new assAnswerMatchingTerm(
-                        ilUtil::stripSlashes(htmlentities($answer)),
-                        $filename,
-                        $terms_identifiers[$index] ?? 0
-                    )
-                );
+
+                $this->object->addTerm($term);
             }
         }
 
         if ($this->request_data_collector->isset('definitions')) {
             $definitions = $this->request_data_collector->raw('definitions');
             $answers = $this->forms_helper->transformArray($definitions, 'answer', $kindlyTo->string());
-            $definitions_image_names = $this->forms_helper->transformArray($definitions, 'imagename', $kindlyTo->string());
             $definitions_identifiers = $this->forms_helper->transformArray($definitions, 'identifier', $kindlyTo->int());
 
             foreach ($answers as $index => $answer) {
-                $filename = $definitions_image_names[$index] ?? '';
+                $identifier = $definitions_identifiers[$index] ?? 0;
+                $filename = $definitions_image_names[$identifier] ?? '';
 
                 $upload_tmp_name = $this->request_data_collector->getUploadFilename(['definitions', 'image'], $index);
 
+                $definition = new assAnswerMatchingDefinition(
+                    ilUtil::stripSlashes(htmlentities($answer)),
+                    $filename,
+                    $identifier
+                );
+
                 if (isset($uploads[$upload_tmp_name]) && $uploads[$upload_tmp_name]->isOk() &&
                     in_array($uploads[$upload_tmp_name]->getMimeType(), $allowed_mime_types)) {
-                    $filename = '';
-                    $name = $uploads[$upload_tmp_name]->getName();
-                    if ($this->object->setImageFile(
+                    $definition = $this->object->updateImageFile(
+                        $definition,
                         $uploads[$upload_tmp_name]->getPath(),
-                        $this->object->getEncryptedFilename($name)
-                    )) {
-                        $filename = $this->object->getEncryptedFilename($name);
-                    }
+                        $this->object->getEncryptedFilename(
+                            $uploads[$upload_tmp_name]->getName()
+                        )
+                    );
                 }
 
-                $this->object->addDefinition(
-                    new assAnswerMatchingDefinition(
-                        ilUtil::stripSlashes(htmlentities($answer)),
-                        $filename,
-                        $definitions_identifiers[$index] ?? 0
-                    )
-                );
+                $this->object->addDefinition($definition);
             }
         }
 
@@ -331,7 +346,10 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
 
     public function populateAnswerSpecificFormPart(\ilPropertyFormGUI $form): ilPropertyFormGUI
     {
-        $definitions = new ilMatchingWizardInputGUI($this->lng->txt("definitions"), "definitions");
+        $definitions = new ilMatchingWizardInputGUI(
+            ilMatchingWizardInputGUI::TYPE_DEFINITIONS,
+            "definitions"
+        );
         if ($this->object->getSelfAssessmentEditingMode()) {
             $definitions->setHideImages(true);
         }
@@ -355,10 +373,14 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
         $definitions->setInfo($this->lng->txt('latex_edit_info'));
         $form->addItem($definitions);
 
-        $terms = new ilMatchingWizardInputGUI($this->lng->txt("terms"), "terms");
+        $terms = new ilMatchingWizardInputGUI(
+            ilMatchingWizardInputGUI::TYPE_TERMS,
+            "terms"
+        );
         if ($this->object->getSelfAssessmentEditingMode()) {
             $terms->setHideImages(true);
         }
+
         $terms->setRequired(true);
         $terms->setQuestionObject($this->object);
         $terms->setTextName($this->lng->txt('term_text'));

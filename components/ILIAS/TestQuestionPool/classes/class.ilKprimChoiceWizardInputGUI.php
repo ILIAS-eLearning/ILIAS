@@ -93,6 +93,13 @@ class ilKprimChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
 
             $answer->setPosition($index);
             $answer->setAnswertext($value);
+            if (isset($a_value['imagenamehash'][$index])) {
+                $answer->setImageFile(
+                    $this->retrieveImageFileNameByHash(
+                        $a_value['imagenamehash'][$index]
+                    )
+                );
+            }
             $answer->setThumbPrefix($this->qstObject->getThumbPrefix());
             $answer->setImageFsDir($this->qstObject->getImagePath());
             $answer->setImageWebDir($this->qstObject->getImagePathWeb());
@@ -142,6 +149,30 @@ class ilKprimChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
     }
 
     /**
+     * Checks the input of the answers and returns the answers as an array if the input is valid or a string with the
+     * error message if the input is invalid. The input is invalid if an answer is empty and no imagename was provided.
+     *
+     * @return string[]|string
+     */
+    protected function checkAnswersInput(array $data): array|string
+    {
+        $to_string = $this->refinery->kindlyTo()->string();
+        $answers = $this->forms_helper->transformArray($data, 'answer', $to_string);
+        $image_names = $this->forms_helper->transformArray($data, 'imagenamehash', $to_string);
+        foreach ($answers as $index => $value) {
+            if ($value === '' && !$this->forms_helper->inArray($image_names, $index)) {
+                return 'msg_input_is_required';
+            }
+
+            if (mb_strlen($value) > $this->getMaxLength()) {
+                return 'msg_input_char_limit_max';
+            }
+        }
+
+        return $answers;
+    }
+
+    /**
      * @param $a_tpl ilTemplate
      */
     public function insert(ilTemplate $a_tpl): void
@@ -163,7 +194,10 @@ class ilKprimChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
 
                         $tpl->setCurrentBlock('image');
                         $tpl->setVariable('SRC_IMAGE', $imagename);
-                        $tpl->setVariable('IMAGE_NAME', $value->getImageFile());
+                        $tpl->setVariable(
+                            'IMAGE_NAME_HASH',
+                            md5($value->getImageFile())
+                        );
                         $tpl->setVariable(
                             'ALT_IMAGE',
                             ilLegacyFormElementsUtil::prepareFormOutput($value->getAnswertext())
@@ -332,7 +366,7 @@ class ilKprimChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
 
                                 case UPLOAD_ERR_NO_FILE:
                                     if ($this->getRequired() && !$this->isIgnoreMissingUploadsEnabled()) {
-                                        $has_image = isset($foundvalues['imagename'][$index]) ? true : false;
+                                        $has_image = isset($foundvalues['imagenamehash'][$index]) ? true : false;
                                         if (!$has_image && (!strlen($foundvalues['answer'][$index]))) {
                                             $this->setAlert($this->lng->txt("form_msg_file_no_upload"));
                                             return false;
