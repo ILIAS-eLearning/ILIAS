@@ -353,19 +353,25 @@ class assKprimChoice extends assQuestion implements ilObjQuestionScoringAdjustab
     public function saveAnswerSpecificDataToDb()
     {
         foreach ($this->getAnswers() as $answer) {
-            $this->db->replace(
-                $this->getAnswerTableName(),
-                [
+            $this->saveAnwerToDb($answer);
+        }
+    }
+
+    private function saveAnwerToDb(
+        ilAssKprimChoiceAnswer $answer
+    ): void {
+        $this->db->replace(
+            $this->getAnswerTableName(),
+            [
                     'question_fi' => ['integer', $this->getId()],
                     'position' => ['integer', (int) $answer->getPosition()]
                 ],
-                [
+            [
                     'answertext' => ['text', $answer->getAnswertext()],
                     'imagefile' => ['text', $answer->getImageFile()],
                     'correctness' => ['integer', (int) $answer->getCorrectness()]
                 ]
-            );
-        }
+        );
     }
 
     public function isComplete(): bool
@@ -627,6 +633,8 @@ class assKprimChoice extends assQuestion implements ilObjQuestionScoringAdjustab
         if (!ilFileUtils::moveUploadedFile($fileData['tmp_name'], $filename, $answer->getImageFsPath())) {
             return 2;
         }
+
+        $this->saveAnwerToDb($answer);
 
         $this->generateThumbForFile($filename, $this->getImagePath(), $this->getThumbSize());
 

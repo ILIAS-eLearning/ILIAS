@@ -35,8 +35,10 @@ class ilMultipleChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
                 $answer = new ASS_AnswerMultipleResponseImage($value, (float) ($a_value['points'][$index] ?? 0), $index);
                 $answer->setPointsChecked((float) ($a_value['points'][$index] ?? 0));
                 $answer->setPointsUnchecked((float) ($a_value['points_unchecked'][$index] ?? 0));
-                if (isset($a_value['imagename'][$index])) {
-                    $answer->setImage($a_value['imagename'][$index]);
+                if (isset($a_value['imagenamehash'][$index])) {
+                    $answer->setImage(
+                        $this->retrieveImageFileNameByHash($a_value['imagenamehash'][$index])
+                    );
                 }
                 $this->values[] = $answer;
             }
@@ -71,7 +73,7 @@ class ilMultipleChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
             // check answers
             if (is_array($foundvalues['answer'])) {
                 foreach ($foundvalues['answer'] as $aidx => $answervalue) {
-                    if (((strlen($answervalue)) == 0) && (!isset($foundvalues['imagename']) || !isset($foundvalues['imagename'][$aidx]) || strlen($foundvalues['imagename'][$aidx]) == 0)) {
+                    if (((mb_strlen($answervalue)) == 0) && !isset($foundvalues['imagenamehash'][$aidx])) {
                         $this->setAlert($lng->txt("msg_input_is_required"));
                         return false;
                     }
@@ -128,7 +130,7 @@ class ilMultipleChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
 
                                     case UPLOAD_ERR_NO_FILE:
                                         if ($this->getRequired()) {
-                                            if (isset($a_value['imagename']) && (!strlen($foundvalues['imagename'][$index])) && (!strlen($foundvalues['answer'][$index]))) {
+                                            if (!isset($foundvalues['imagenamehash'][$index]) && (!strlen($foundvalues['answer'][$index]))) {
                                                 $this->setAlert($lng->txt("form_msg_file_no_upload"));
                                                 return false;
                                             }
@@ -230,10 +232,13 @@ class ilMultipleChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
                         }
                         $tpl->setCurrentBlock('image');
                         $tpl->setVariable('SRC_IMAGE', $imagename);
-                        $tpl->setVariable('IMAGE_NAME', $value->getImage());
                         $tpl->setVariable(
                             'ALT_IMAGE',
                             ilLegacyFormElementsUtil::prepareFormOutput($value->getAnswertext())
+                        );
+                        $tpl->setVariable(
+                            'IMAGE_NAME_HASH',
+                            md5($value->getImage())
                         );
                         $tpl->setVariable("TXT_DELETE_EXISTING", $lng->txt("delete_existing_file"));
                         $tpl->setVariable("IMAGE_ROW_NUMBER", $i);

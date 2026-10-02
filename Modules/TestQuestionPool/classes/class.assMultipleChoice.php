@@ -162,6 +162,21 @@ class assMultipleChoice extends assQuestion implements ilObjQuestionScoringAdjus
         parent::saveToDb($original_id);
     }
 
+    private function updateAnswerImageInDb(
+        $answer_id,
+        ?string $imagename
+    ): void {
+        $this->db->manipulateF(
+            'UPDATE qpl_a_mc SET imagefile = %s WHERE answer_id = %s AND question_fi = %s',
+            [ilDBConstants::T_TEXT, ilDBConstants::T_INTEGER, ilDBConstants::T_INTEGER],
+            [
+                $imagename,
+                $answer_id,
+                $this->getId()
+            ]
+        );
+    }
+
     /**
     * Loads a assMultipleChoice object from a database
     *
@@ -761,15 +776,21 @@ class assMultipleChoice extends assQuestion implements ilObjQuestionScoringAdjus
         );
 
         // Recreate answers one by one
-        foreach ($this->answers as $key => $value) {
-            $answer_obj = $this->answers[$key];
-            $next_id = $ilDB->nextId('qpl_a_mc');
-            $ilDB->manipulateF(
-                "INSERT INTO qpl_a_mc (answer_id, question_fi, answertext, points, points_unchecked, aorder, imagefile, tstamp)
+        foreach ($this->answers as $answer_obj) {
+            $this->saveAnswerToDB($answer_obj);
+
+        }
+    }
+
+    private function saveAnswerToDB(
+        ASS_AnswerMultipleResponseImage $answer_obj
+    ): void {
+        $this->db->manipulateF(
+            "INSERT INTO qpl_a_mc (answer_id, question_fi, answertext, points, points_unchecked, aorder, imagefile, tstamp)
                         VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
-                ['integer', 'integer', 'text', 'float', 'float', 'integer', 'text', 'integer'],
-                [
-                    $next_id,
+            ['integer', 'integer', 'text', 'float', 'float', 'integer', 'text', 'integer'],
+            [
+                    $this->db->nextId('qpl_a_mc'),
                     $this->getId(),
                     ilRTE::_replaceMediaObjectImageSrc($answer_obj->getAnswertext(), 0),
                     $answer_obj->getPoints(),
@@ -778,8 +799,7 @@ class assMultipleChoice extends assQuestion implements ilObjQuestionScoringAdjus
                     $answer_obj->getImage(),
                     time()
                 ]
-            );
-        }
+        );
     }
 
     public function syncWithOriginal(): void
@@ -820,34 +840,39 @@ class assMultipleChoice extends assQuestion implements ilObjQuestionScoringAdjus
         return "qpl_a_mc";
     }
 
-    /**
-     * Sets the image file and uploads the image to the object's image directory.
-     *
-     * @param string $image_filename Name of the original image file
-     * @param string $image_tempfilename Name of the temporary uploaded image file
-     * @return integer An errorcode if the image upload fails, 0 otherwise
-     */
-    public function setImageFile($image_filename, $image_tempfilename = ""): int
+    public function updateImageFile($answer_index, $image_filename, $image_tempfilename = ""): int
     {
         $result = 0;
         if (!empty($image_tempfilename)) {
-            $image_filename = str_replace(" ", "_", $image_filename);
+            $cleaned_image_filename = str_replace(" ", "_", $image_filename);
             $imagepath = $this->getImagePath();
             if (!file_exists($imagepath)) {
                 ilFileUtils::makeDirParents($imagepath);
             }
-            if (!ilFileUtils::moveUploadedFile($image_tempfilename, $image_filename, $imagepath . $image_filename)) {
+            if (!ilFileUtils::moveUploadedFile($image_tempfilename, $cleaned_image_filename, $imagepath . $cleaned_image_filename)) {
                 $result = 2;
             } else {
-                $mimetype = ilObjMediaObject::getMimeType($imagepath . $image_filename);
+                $mimetype = ilObjMediaObject::getMimeType($imagepath . $cleaned_image_filename);
                 if (!preg_match("/^image/", $mimetype)) {
-                    unlink($imagepath . $image_filename);
+                    unlink($imagepath . $cleaned_image_filename);
                     $result = 1;
                 } else {
+                    $this->answers[$answer_index]->setImage($cleaned_image_filename);
+                    if ($this->answers[$answer_index]->getId() == -1) {
+                        $this->saveAnswerToDB(
+                            $this->answers[$answer_index]
+                        );
+                    } else {
+                        $this->updateAnswerImageInDb(
+                            $this->answers[$answer_index]->getId(),
+                            $cleaned_image_filename
+                        );
+                    }
+
                     // create thumbnail file
                     if ($this->isSingleline && ($this->getThumbSize())) {
                         $this->generateThumbForFile(
-                            $image_filename,
+                            $cleaned_image_filename,
                             $this->getImagePath(),
                             $this->getThumbSize()
                         );
@@ -1110,6 +1135,7 @@ class assMultipleChoice extends assQuestion implements ilObjQuestionScoringAdjus
         if (is_object($answer)) {
             $this->deleteImage($answer->getImage());
             $answer->setImage(null);
+            $this->updateAnswerImageInDb($answer->getId(), null);
         }
     }
 

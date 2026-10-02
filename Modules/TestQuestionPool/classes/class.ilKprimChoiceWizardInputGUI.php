@@ -89,8 +89,12 @@ class ilKprimChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
 
                 $answer->setPosition($index);
                 $answer->setAnswertext($value);
-                if (isset($a_value['imagename'])) {
-                    $answer->setImageFile($a_value['imagename'][$index] ?? '');
+                if (isset($a_value['imagenamehash'][$index])) {
+                    $answer->setImageFile(
+                        $this->retrieveImageFileNameByHash(
+                            $a_value['imagenamehash'][$index]
+                        )
+                    );
                 }
 
                 if (isset($a_value['correctness']) && isset($a_value['correctness'][$index]) && strlen($a_value['correctness'][$index])) {
@@ -127,7 +131,7 @@ class ilKprimChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
             // check answers
             if (is_array($foundvalues['answer'])) {
                 foreach ($foundvalues['answer'] as $aidx => $answervalue) {
-                    $hasImage = isset($foundvalues['imagename']) ? true : false;
+                    $hasImage = isset($foundvalues['imagenamehash'][$aidx]) ? true : false;
                     if (((strlen($answervalue)) == 0) && !$hasImage) {
                         $this->setAlert($lng->txt("msg_input_is_required"));
                         return false;
@@ -183,7 +187,10 @@ class ilKprimChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
 
                         $tpl->setCurrentBlock('image');
                         $tpl->setVariable('SRC_IMAGE', $imagename);
-                        $tpl->setVariable('IMAGE_NAME', $value->getImageFile());
+                        $tpl->setVariable(
+                            'IMAGE_NAME_HASH',
+                            md5($value->getImageFile())
+                        );
                         $tpl->setVariable(
                             'ALT_IMAGE',
                             ilLegacyFormElementsUtil::prepareFormOutput($value->getAnswertext())

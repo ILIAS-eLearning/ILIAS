@@ -76,12 +76,11 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
                         $points,
                         (int) $index,
                         true,
-                        null,
+                        isset($a_value['imagenamehash'][$index])
+                            ? $this->retrieveImageFileNameByHash($a_value['imagenamehash'][$index])
+                            : null,
                         (int) $a_value['answer_id'][$index]
                     );
-                    if (isset($a_value['imagename'][$index])) {
-                        $answer->setImage($a_value['imagename'][$index]);
-                    }
                     $this->values[] = $answer;
                 }
             }
@@ -226,6 +225,21 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
          */
     }
 
+    protected function retrieveImageFileNameByHash(
+        string $hash
+    ): ?string {
+        if ($hash === '') {
+            return null;
+        }
+
+        foreach ($this->qstObject->getAnswers() as $answer) {
+            if ($answer->getImage() !== null
+                && md5($answer->getImage()) === $hash) {
+                return $answer->getImage();
+            }
+        }
+    }
+
     /**
     * Check input, strip slashes etc. set alert, if input is not ok.
     * @return	boolean		Input ok, true/false
@@ -247,7 +261,7 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
             // check answers
             if (is_array($foundvalues['answer'])) {
                 foreach ($foundvalues['answer'] as $aidx => $answervalue) {
-                    if (((strlen($answervalue)) == 0) && (!isset($foundvalues['imagename'][$aidx]) || strlen($foundvalues['imagename'][$aidx]) == 0)) {
+                    if (((mb_strlen($answervalue)) == 0) && !isset($foundvalues['imagenamehash'][$aidx])) {
                         $this->setAlert($lng->txt("msg_input_is_required"));
                         return false;
                     }
@@ -296,7 +310,7 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
 
                                 case UPLOAD_ERR_NO_FILE:
                                     if ($this->getRequired()) {
-                                        if ((!isset($foundvalues['imagename'][$index])) && (!strlen($foundvalues['answer'][$index]))) {
+                                        if (!isset($foundvalues['imagenamehash'][$index]) && (!strlen($foundvalues['answer'][$index]))) {
                                             $this->setAlert($lng->txt("form_msg_file_no_upload"));
                                             return false;
                                         }
@@ -396,10 +410,13 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
                         }
                         $tpl->setCurrentBlock('image');
                         $tpl->setVariable('SRC_IMAGE', $imagename);
-                        $tpl->setVariable('IMAGE_NAME', $value->getImage());
                         $tpl->setVariable(
                             'ALT_IMAGE',
                             ilLegacyFormElementsUtil::prepareFormOutput($value->getAnswertext())
+                        );
+                        $tpl->setVariable(
+                            'IMAGE_NAME_HASH',
+                            md5($value->getImage())
                         );
                         $tpl->setVariable("TXT_DELETE_EXISTING", $lng->txt("delete_existing_file"));
                         $tpl->setVariable("IMAGE_ROW_NUMBER", $i);

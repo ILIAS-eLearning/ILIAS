@@ -32,7 +32,11 @@ use ILIAS\UI\Implementation\Component\Input\UploadLimitResolver;
  */
 class ilMatchingWizardInputGUI extends ilTextInputGUI
 {
+    public const TYPE_DEFINITIONS = 'definitions';
+    public const TYPE_TERMS = 'terms';
+
     private string $pending;
+    private $content_type;
     protected $text_name = '';
     protected $image_name = '';
     protected $values = array();
@@ -44,9 +48,11 @@ class ilMatchingWizardInputGUI extends ilTextInputGUI
     protected Renderer $renderer;
     protected UploadLimitResolver $upload_limit;
 
-    public function __construct($a_title = "", $a_postvar = "")
-    {
-        parent::__construct($a_title, $a_postvar);
+    public function __construct(
+        $content_type,
+        $a_postvar = ""
+    ) {
+        $this->content_type = $content_type;
 
         global $DIC;
         $this->glyph_factory = $DIC->ui()->factory()->symbol()->glyph();
@@ -58,8 +64,11 @@ class ilMatchingWizardInputGUI extends ilTextInputGUI
         $this->setMaxLength(800);
 
         $lng = $DIC['lng'];
+
         $this->text_name = $lng->txt('answer_text');
         $this->image_name = $lng->txt('answer_image');
+
+        parent::__construct($lng->txt($content_type), $a_postvar);
     }
 
     /**
@@ -150,13 +159,27 @@ class ilMatchingWizardInputGUI extends ilTextInputGUI
                 foreach ($a_value['answer'] as $index => $value) {
                     $answer = new assAnswerMatchingTerm(
                         $value,
-                        $a_value['imagename'][$index] ?? 0,
+                        $this->getImageName($a_value['identifier'][$index]),
                         $a_value['identifier'][$index] ?? 0
                     );
                     array_push($this->values, $answer);
                 }
             }
         }
+    }
+
+    private function getImageName(
+        $identifier
+    ): string {
+        if ($this->content_type === self::TYPE_DEFINITIONS) {
+            return $this->qstObject->getDefinitionWithIdentifier($identifier)?->getPicture() ?? '';
+        }
+
+        if ($this->content_type === self::TYPE_TERMS) {
+            return $this->qstObject->getTermWithIdentifier($identifier)?->getPicture() ?? '';
+        }
+
+        return '';
     }
 
     /**
@@ -182,8 +205,8 @@ class ilMatchingWizardInputGUI extends ilTextInputGUI
             if (is_array($foundvalues['answer'])) {
                 foreach ($foundvalues['answer'] as $aidx => $answervalue) {
                     if ($answervalue === '' && (
-                        (!isset($foundvalues['imagename'][$aidx]) || $foundvalues['imagename'][$aidx] === '') &&
-                        !isset($_FILES[$this->getPostVar()]['tmp_name']['image'][$aidx])
+                        $this->getImageName($foundvalues['identifier'][$aidx]) === '' &&
+                        empty($_FILES[$this->getPostVar()]['tmp_name']['image'][$aidx])
                     )) {
                         // If there is to text answer, no already staged image, and no uploaded image ...
                         $this->setAlert($lng->txt("msg_input_is_required"));
@@ -211,7 +234,7 @@ class ilMatchingWizardInputGUI extends ilTextInputGUI
 
                                 case UPLOAD_ERR_NO_FILE:
                                     if ($this->getRequired()) {
-                                        if ((!isset($foundvalues['imagename'][$index]) || $foundvalues['imagename'][$index] === '') &&
+                                        if ($this->getImageName($foundvalues['identifier'][$index]) === '' &&
                                             (!isset($foundvalues['answer'][$index]) && $foundvalues['answer'][$index] === '')) {
                                             $this->setAlert($lng->txt("form_msg_file_no_upload"));
                                             return false;
@@ -295,7 +318,6 @@ class ilMatchingWizardInputGUI extends ilTextInputGUI
 
                     $tpl->setCurrentBlock('image');
                     $tpl->setVariable('SRC_IMAGE', $imagename);
-                    $tpl->setVariable('IMAGE_NAME', $value->getPicture());
                     $tpl->setVariable('ALT_IMAGE', ilLegacyFormElementsUtil::prepareFormOutput($value->getText()));
                     $tpl->setVariable("TXT_DELETE_EXISTING", $lng->txt("delete_existing_file"));
                     $tpl->setVariable("IMAGE_ROW_NUMBER", $i);

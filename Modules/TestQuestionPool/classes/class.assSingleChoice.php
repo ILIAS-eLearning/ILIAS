@@ -159,6 +159,21 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
         parent::saveToDb($original_id);
     }
 
+    private function updateAnswerImageInDb(
+        $answer_id,
+        ?string $imagename
+    ): void {
+        $this->db->manipulateF(
+            'UPDATE qpl_a_sc SET imagefile = %s WHERE answer_id = %s AND question_fi = %s',
+            [ilDBConstants::T_TEXT, ilDBConstants::T_INTEGER, ilDBConstants::T_INTEGER],
+            [
+                $imagename,
+                $answer_id,
+                $this->getId()
+            ]
+        );
+    }
+
     /**
     * Loads a assSingleChoice object from a database
     *
@@ -774,24 +789,27 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
         );
 
         // Recreate answers one by one
-        foreach ($this->answers as $key => $value) {
-            /** @var ASS_AnswerMultipleResponseImage $answer_obj */
-            $answer_obj = $this->answers[$key];
-            $next_id = $ilDB->nextId('qpl_a_sc');
-            $ilDB->manipulateF(
-                "INSERT INTO qpl_a_sc (answer_id, question_fi, answertext, points, aorder, imagefile, tstamp) VALUES (%s, %s, %s, %s, %s, %s, %s)",
-                ['integer', 'integer', 'text', 'float', 'integer', 'text', 'integer'],
-                [
-                    $next_id,
-                    $this->getId(),
-                    ilRTE::_replaceMediaObjectImageSrc($answer_obj->getAnswertext(), 0),
-                    $answer_obj->getPoints(),
-                    $answer_obj->getOrder(),
-                    $answer_obj->getImage(),
-                    time()
-                ]
-            );
+        foreach ($this->answers as $answer_obj) {
+            $this->saveAnswerToDB($answer_obj);
         }
+    }
+
+    private function saveAnswerToDB(
+        ASS_AnswerBinaryStateImage $answer_obj
+    ): void {
+        $this->db->manipulateF(
+            "INSERT INTO qpl_a_sc (answer_id, question_fi, answertext, points, aorder, imagefile, tstamp) VALUES (%s, %s, %s, %s, %s, %s, %s)",
+            ['integer', 'integer', 'text', 'float', 'integer', 'text', 'integer'],
+            [
+                $this->db->nextId('qpl_a_sc'),
+                $this->getId(),
+                ilRTE::_replaceMediaObjectImageSrc($answer_obj->getAnswertext(), 0),
+                $answer_obj->getPoints(),
+                $answer_obj->getOrder(),
+                $answer_obj->getImage(),
+                time()
+            ]
+        );
     }
 
     /**
@@ -827,15 +845,7 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
         return "qpl_a_sc";
     }
 
-    /**
-    * Sets the image file and uploads the image to the object's image directory.
-    *
-    * @param string $image_filename Name of the original image file
-    * @param string $image_tempfilename Name of the temporary uploaded image file
-    * @return integer An errorcode if the image upload fails, 0 otherwise
-    * @access public
-    */
-    public function setImageFile($image_filename, $image_tempfilename = ""): int
+    public function updateImageFile($answer_index, $image_filename, $image_tempfilename = ""): int
     {
         if (empty($image_tempfilename)) {
             return 0;
@@ -855,6 +865,18 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
         if (!preg_match("/^image/", $mimetype)) {
             unlink($imagepath . $cleaned_image_filename);
             return 1;
+        }
+
+        $this->answers[$answer_index]->setImage($cleaned_image_filename);
+        if ($this->answers[$answer_index]->getId() == -1) {
+            $this->saveAnswerToDB(
+                $this->answers[$answer_index]
+            );
+        } else {
+            $this->updateAnswerImageInDb(
+                $this->answers[$answer_index]->getId(),
+                $cleaned_image_filename
+            );
         }
 
         if ($this->isSingleline && $this->getThumbSize()) {
@@ -1117,6 +1139,7 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
         if (is_object($answer)) {
             $this->deleteImage($answer->getImage());
             $answer->setImage(null);
+            $this->updateAnswerImageInDb($answer->getId(), null);
         }
     }
 

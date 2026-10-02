@@ -61,6 +61,8 @@ class ilAssOrderingFormValuesObjectsConverter implements ilFormValuesManipulator
      */
     protected $thumbnailPrefix;
 
+    protected array $existing_image_files = [];
+
     /**
      * @return string
      */
@@ -146,6 +148,12 @@ class ilAssOrderingFormValuesObjectsConverter implements ilFormValuesManipulator
     public function setThumbnailPrefix($thumbnailPrefix): void
     {
         $this->thumbnailPrefix = $thumbnailPrefix;
+    }
+
+    public function setExistingImageFiles(
+        array $existing_image_files
+    ): void {
+        $this->existing_image_files = $existing_image_files;
     }
 
     public function getIndentationsPostVar(): string
@@ -267,9 +275,11 @@ class ilAssOrderingFormValuesObjectsConverter implements ilFormValuesManipulator
             $element->setPosition($position++);
 
             if ($this->getContext() == self::CONTEXT_MAINTAIN_HIERARCHY) {
-                $element->setIndentation((int)$value);
-            } else {
-                $element->setContent($value);
+                $element->setIndentation((int) $value);
+            } elseif ($this->getContext() === self::CONTEXT_MAINTAIN_ELEMENT_IMAGE) {
+                $element->setContent(
+                    $this->existing_image_files[$identifier] ?? ''
+                );
             }
 
             if ($this->getContext() == self::CONTEXT_MAINTAIN_ELEMENT_IMAGE) {
