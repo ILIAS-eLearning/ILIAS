@@ -626,6 +626,18 @@ class assSingleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringA
 
     public function writeAnswerSpecificPostData(ilPropertyFormGUI $form): void
     {
+        $picturefiles = array_reduce(
+            $this->object->getAnswers(),
+            function (array $c, ASS_AnswerBinaryStateImage $v): array {
+                if (!empty($v->getImage())) {
+                    $c[md5($v->getImage())] = $v->getImage();
+                }
+
+                return $c;
+            },
+            []
+        );
+
         // Delete all existing answers and create new answers from the form data
         $this->object->flushAnswers();
         $choice = $this->cleanupAnswerText(
@@ -654,9 +666,19 @@ class assSingleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringA
 
         foreach ($choice['answer'] as $index => $answertext) {
             $answertext = htmlentities($answertext);
-            $picturefile = $choice['imagename'][$index] ?? null;
+            $picturefile = isset($choice['imagenamehash'][$index])
+                ? $picturefiles[$choice['imagenamehash'][$index]]
+                : null;
             $file_org_name = $_FILES['choice']['name']['image'][$index] ?? '';
             $file_temp_name = $_FILES['choice']['tmp_name']['image'][$index] ?? '';
+
+            $this->object->addAnswer(
+                $answertext,
+                (float) str_replace(',', '.', $choice['points'][$index]),
+                $index,
+                $picturefile,
+                $choice['answer_id'][$index]
+            );
 
             if ($file_temp_name !== '') {
                 // check suffix
@@ -664,21 +686,13 @@ class assSingleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringA
                 $suffix = strtolower(array_pop($file_name_parts));
                 if (in_array($suffix, ['jpg', 'jpeg', 'png', 'gif'])) {
                     // upload image
-                    $filename = $this->object->buildHashedImageFilename($file_org_name);
-                    if ($this->object->setImageFile($filename, $file_temp_name) == 0) {
-                        $picturefile = $filename;
-                    }
+                    $this->object->updateImageFile(
+                        $index,
+                        $this->object->buildHashedImageFilename($file_org_name),
+                        $file_temp_name
+                    );
                 }
             }
-
-            $points = (float) str_replace(',', '.', $choice['points'][$index]);
-            $this->object->addAnswer(
-                $answertext,
-                $points,
-                $index,
-                $picturefile,
-                $choice['answer_id'][$index]
-            );
         }
 
         if ($this->rebuild_thumbnails) {

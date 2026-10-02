@@ -39,7 +39,9 @@ class ilMatchingWizardInputGUITest extends assBaseTestCase
         $this->addGlobal_uiRenderer();
         $this->addGlobal_uiUploadLimitResolver();
 
-        $this->object = new ilMatchingWizardInputGUI();
+        $this->object = new ilMatchingWizardInputGUI(
+            ilMatchingWizardInputGUI::TYPE_DEFINITIONS
+        );
     }
 
     public function testConstruct(): void
