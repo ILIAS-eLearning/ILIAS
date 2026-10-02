@@ -15,6 +15,7 @@ var ilMultipleChoiceWizardInputTemplate = {
 	cleanRow: function(row) {
 		$(row).find('input:text').val('');
 		$(row).find('textarea').val('');
+    $(row).find('input:hidden[name*="[answer_id]"]').val('-1');
 		$(row).find('div.imagepresentation').remove();
 	},
 
@@ -61,6 +62,11 @@ var ilMultipleChoiceWizardInputTemplate = {
 			// fileupload
 			$(this).find('input:file[id*="[image]"]').each(function() {
 				that.handleId(this, 'id', rowindex);
+				that.handleId(this, 'name', rowindex);
+			});
+
+			// hidden file
+			$(this).find('input:hidden[name*="[imagenamehash]"]').each(function() {
 				that.handleId(this, 'name', rowindex);
 			});
 

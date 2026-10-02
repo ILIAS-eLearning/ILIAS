@@ -325,6 +325,18 @@ class ilAssOrderingElementList implements Iterator
         return ($this->getElementBySolutionIdentifier($solutionIdentifier) !== null);
     }
 
+    public function getImageFilesArray(): array
+    {
+        return array_reduce(
+            $this->elements,
+            function (array $c, ilAssOrderingElement $v): array {
+                $c[$v->getRandomIdentifier()] = $v->getContent();
+                return $c;
+            },
+            []
+        );
+    }
+
     /**
      * @return array
      */

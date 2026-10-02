@@ -69,6 +69,7 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
         $this->values = [];
 
         $answers = $this->forms_helper->transformArray($a_value, 'answer', $this->refinery->kindlyTo()->string());
+        $imagenamehashes = $this->forms_helper->transformArray($a_value, 'imagenamehash', $this->refinery->kindlyTo()->string());
         $points = $this->forms_helper->transformPoints($a_value);
 
         foreach ($answers as $index => $value) {
@@ -77,12 +78,11 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
                 $points[$index] ?? 0.0,
                 (int) $index,
                 true,
-                null,
+                isset($imagenamehashes[$index])
+                    ? $this->retrieveImageFileNameByHash($imagenamehashes[$index])
+                    : null,
                 (int) $a_value['answer_id'][$index] ?? 0
             );
-            if (isset($a_value['imagename'][$index])) {
-                $answer->setImage($a_value['imagename'][$index]);
-            }
             $this->values[] = $answer;
         }
     }
@@ -234,9 +234,9 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
     {
         $to_string = $this->refinery->kindlyTo()->string();
         $answers = $this->forms_helper->transformArray($data, 'answer', $to_string);
-        $image_names = $this->forms_helper->transformArray($data, 'imagename', $to_string);
+        $imagenamehashes = $this->forms_helper->transformArray($data, 'imagenamehash', $to_string);
         foreach ($answers as $index => $value) {
-            if ($value === '' && !$this->forms_helper->inArray($image_names, $index)) {
+            if ($value === '' && !isset($imagenamehashes[$index])) {
                 return 'msg_input_is_required';
             }
 
@@ -246,6 +246,21 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
         }
 
         return $answers;
+    }
+
+    protected function retrieveImageFileNameByHash(
+        string $hash
+    ): ?string {
+        if ($hash === '') {
+            return null;
+        }
+
+        foreach ($this->qstObject->getAnswers() as $answer) {
+            if ($answer->getImage() !== null
+                && md5($answer->getImage()) === $hash) {
+                return $answer->getImage();
+            }
+        }
     }
 
     public function checkInput(): bool
@@ -270,8 +285,8 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
             $this->setAlert($this->lng->txt($answers));
             return false;
         }
-        $image_names = $this->forms_helper->transformArray($data, 'imagename', $this->refinery->kindlyTo()->string());
 
+        $imagenamehashes = $this->forms_helper->transformArray($data, 'imagenamehash', $this->refinery->kindlyTo()->string());
         if (is_array($_FILES) && count($_FILES) && $this->getSingleline() && (!$this->hideImages)) {
             if (is_array($_FILES[$this->getPostVar()]['error']['image'])) {
                 foreach ($_FILES[$this->getPostVar()]['error']['image'] as $index => $error) {
@@ -291,7 +306,7 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
 
                             case UPLOAD_ERR_NO_FILE:
                                 if (
-                                    !$this->forms_helper->inArray($image_names, $index)
+                                    !isset($imagenamehashes[$index])
                                     && !$this->forms_helper->inArray($answers, $index)
                                     && $this->getRequired()
                                 ) {
@@ -383,10 +398,13 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
                         }
                         $tpl->setCurrentBlock('image');
                         $tpl->setVariable('SRC_IMAGE', $imagename);
-                        $tpl->setVariable('IMAGE_NAME', $value->getImage());
                         $tpl->setVariable(
                             'ALT_IMAGE',
                             ilLegacyFormElementsUtil::prepareFormOutput($value->getAnswertext())
+                        );
+                        $tpl->setVariable(
+                            'IMAGE_NAME_HASH',
+                            md5($value->getImage())
                         );
                         $tpl->setVariable('TXT_DELETE_EXISTING', $this->lng->txt('delete_existing_file'));
                         $tpl->setVariable('IMAGE_ROW_NUMBER', $i);

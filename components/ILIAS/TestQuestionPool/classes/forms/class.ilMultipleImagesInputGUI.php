@@ -317,8 +317,6 @@ abstract class ilMultipleImagesInputGUI extends ilIdentifiedMultiValuesInputGUI
                     'STORED_IMAGE_ALT',
                     ilLegacyFormElementsUtil::prepareFormOutput($this->fetchContentImageTitleFromValue($value))
                 );
-                $tpl->setVariable('STORED_IMAGE_FILENAME', $this->fetchContentImageTitleFromValue($value));
-                $tpl->setVariable('STORED_IMAGE_POST_VAR', $this->getMultiValuePostVarSubFieldPosIndexed($identifier, self::STORED_IMAGE_SUBFIELD_NAME, $i));
 
                 $tpl->setVariable('TXT_DELETE_EXISTING', $lng->txt('delete_existing_file'));
                 $tpl->setVariable('IMAGE_CMD_REMOVE', $this->buildMultiValueSubmitVar($identifier, $i, $this->getImageRemovalCommand()));
@@ -402,7 +400,6 @@ $.extend({}, AnswerWizardInput, IdentifiedWizardInput).init(
             'button'
         ],
         'handleRowCleanUpCallback': function(rowElem) {
-            $(rowElem).find('div.imagepresentation').remove();
             $(rowElem).find('input[type=text]').val('');
         }
     }
