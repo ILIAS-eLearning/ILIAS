@@ -219,6 +219,72 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         }
     }
 
+    private function updateTermImageInDB(
+        assAnswerMatchingTerm $term
+    ): void {
+        $existing_terms = $this->db->fetchAll(
+            $this->db->query(
+                "SELECT term_id FROM qpl_a_mterm WHERE ident = {$term->getIdentifier()}"
+            )
+        );
+        if (count($existing_terms) === 1) {
+            $this->db->update(
+                'qpl_a_mterm',
+                [
+                    'picture' => [ilDBConstants::T_TEXT, $term->getPicture()]
+                ],
+                [
+                    'term_id' => [ilDBConstants::T_INTEGER, $existing_terms[0]['term_id']]
+                ]
+            );
+            return;
+        }
+
+        $this->db->insert(
+            'qpl_a_mterm',
+            [
+                'term_id' => [ilDBConstants::T_INTEGER, $this->db->nextId('qpl_a_mterm')],
+                'question_fi' => [ilDBConstants::T_INTEGER, $this->getId()],
+                'picture' => [ilDBConstants::T_TEXT, $term->getPicture()],
+                'term' => [ilDBConstants::T_TEXT, $term->getText()],
+                'ident' => [ilDBConstants::T_INTEGER, $term->getIdentifier()]
+            ]
+        );
+    }
+
+    private function updateDefinitionImageInDB(
+        assAnswerMatchingDefinition $definition
+    ): void {
+        $existing_definitions = $this->db->fetchAll(
+            $this->db->query(
+                "SELECT def_id FROM qpl_a_mdef WHERE ident = {$definition->getIdentifier()}"
+            )
+        );
+        if (count($existing_definitions) === 1) {
+            $this->db->update(
+                'qpl_a_mdef',
+                [
+                    'picture' => [ilDBConstants::T_TEXT, $definition->getPicture()]
+                ],
+                [
+                    'def_id' => [ilDBConstants::T_INTEGER, $existing_definitions[0]['def_id']]
+                ]
+            );
+            return;
+        }
+
+        $this->db->insert(
+            'qpl_a_mdef',
+            [
+                'def_id' => [ilDBConstants::T_INTEGER, $this->db->nextId('qpl_a_mterm')],
+                'question_fi' => [ilDBConstants::T_INTEGER, $this->getId()],
+                'picture' => [ilDBConstants::T_TEXT, $definition->getPicture()],
+                'definition' => [ilDBConstants::T_TEXT, $definition->getText()],
+                'ident' => [ilDBConstants::T_INTEGER, $definition->getIdentifier()]
+            ]
+        );
+    }
+
     public function saveAdditionalQuestionDataToDb()
     {
         $this->db->manipulateF(
@@ -827,7 +893,8 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         $term = $this->terms[$index] ?? null;
         if (is_object($term)) {
             $this->deleteImagefile($term->getPicture());
-            $term = $term->withPicture('');
+            $this->terms[$index] = $term->withPicture('');
+            $this->updateTermImageInDB($this->terms[$index]);
         }
     }
 
@@ -836,7 +903,8 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         $definition = $this->definitions[$index] ?? null;
         if (is_object($definition)) {
             $this->deleteImagefile($definition->getPicture());
-            $definition = $definition->withPicture('');
+            $this->definitions[$index] = $definition->withPicture('');
+            $this->updateDefinitionImageInDB($this->definitions[$index]);
         }
     }
 
@@ -859,18 +927,19 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         return $result;
     }
 
-    public function setImageFile(
-        string $image_tempfilename,
-        string $image_filename,
-        string $previous_filename = ''
-    ): bool {
-        $result = true;
+    public function updateImageFile(
+        assAnswerMatchingTerm $term_or_definition,
+        $image_tempfilename,
+        $image_filename
+    ): assAnswerMatchingTerm {
         if ($image_tempfilename === '') {
             return true;
         }
 
         $image_filename = str_replace(' ', '_', $image_filename);
         $imagepath = $this->getImagePath();
+        $previous_filename = $term_or_definition->getPicture();
+
         if (!file_exists($imagepath)) {
             ilFileUtils::makeDirParents($imagepath);
         }
@@ -893,13 +962,17 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
             (string) $this->getThumbGeometry()
         );
 
-        if ($result
-            && $image_filename !== $previous_filename
+        $term_or_definition_with_picture = $term_or_definition->withPicture($image_filename);
+        $term_or_definition_with_picture instanceof assAnswerMatchingDefinition
+            ? $this->updateDefinitionImageInDB($term_or_definition_with_picture)
+            : $this->updateTermImageInDB($term_or_definition_with_picture);
+
+        if ($image_filename !== $previous_filename
             && $previous_filename !== ''
         ) {
             $this->deleteImagefile($previous_filename);
         }
-        return $result;
+        return $term_or_definition_with_picture;
     }
 
     private function checkSubmittedMatchings(array $submitted_matchings): bool
@@ -1073,6 +1146,7 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
                 rename($current_file_path, $new_file_path);
                 $term = $term->withPicture($new_file_name);
                 $this->generateThumbForFile($this->getImagePath(), $term->getPicture());
+                $this->updateTermImageInDB($term);
             }
             $new_terms[] = $term;
         }
@@ -1091,6 +1165,7 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
                 rename($current_file_path, $new_file_path);
                 $definition = $definition->withPicture($new_file_name);
                 $this->generateThumbForFile($this->getImagePath(), $definition->getPicture());
+                $this->updateDefinitionImageInDB($definition);
             }
             $new_definitions[] = $definition;
         }
