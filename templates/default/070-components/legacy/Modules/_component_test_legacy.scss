@@ -154,6 +154,19 @@ img.ilc_solution_image {
 	border-width: 1px;
 }
 
+span.ilc_qinput_TextInput {
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	color: black;
+	background-color: white;
+	padding-left: 5px;
+	padding-right: 5px;
+	border-style: inset;
+	border-width: 1px;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
 td.middle {
 	color: #000000;
 	background-color: inherit;
