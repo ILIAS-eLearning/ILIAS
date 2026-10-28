@@ -147,6 +147,11 @@ class ilTestPassesSelector
         return (bool) count($this->getReportablePasses());
     }
 
+    public function canViewPassResults(int $pass): bool
+    {
+        return $pass >= 0 && in_array($pass, $this->getReportablePasses(), true);
+    }
+
     private function fetchReportablePasses(array $existing_passes): array
     {
         $last_pass = $this->fetchLastPass($existing_passes);

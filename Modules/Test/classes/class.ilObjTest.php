@@ -5529,6 +5529,16 @@ class ilObjTest extends ilObject implements ilMarkSchemaAware
         return $passSelector->hasReportablePasses();
     }
 
+    public function canViewPassResults(ilTestSession $test_session, int $pass): bool
+    {
+        $passSelector = new ilTestPassesSelector($this->db, $this);
+
+        $passSelector->setActiveId($test_session->getActiveId());
+        $passSelector->setLastFinishedPass($test_session->getLastFinishedPass());
+
+        return $passSelector->canViewPassResults($pass);
+    }
+
     public function hasAnyTestResult(ilTestSession $test_session): bool
     {
         $passSelector = new ilTestPassesSelector($this->db, $this);
