@@ -1544,20 +1544,34 @@ class ilTestEvaluationGUI extends ilTestServiceGUI
         $pdfAction->downloadPdf($this->user->getId(), $this->object->getId());
     }
 
+    private function canDeletePassForActiveId(int $active_id): bool
+    {
+        $test_session = $this->testSessionFactory->getSession();
+        return
+            $active_id >= 1
+            && $active_id === $test_session->getActiveId()
+            && $test_session->getTestId() === $this->object->getTestId();
+    }
+
     public function confirmDeletePass()
     {
-        if ($this->testrequest->isset('context') && strlen($this->testrequest->raw('context'))) {
-            $context = $this->testrequest->raw('context');
-        } else {
-            $context = ilTestPassDeletionConfirmationGUI::CONTEXT_PASS_OVERVIEW;
-        }
+        $context = $this->testrequest->isset('context') && $this->testrequest->raw('context') !== ''
+            ? (string) $this->testrequest->raw('context')
+            : ilTestPassDeletionConfirmationGUI::CONTEXT_PASS_OVERVIEW;
 
         if (!$this->object->isPassDeletionAllowed()) {
             $this->redirectToPassDeletionContext($context);
+            return;
+        }
+
+        $active_id = (int) $this->testrequest->raw('active_id');
+        if (!$this->canDeletePassForActiveId($active_id)) {
+            ilObjTestGUI::accessViolationRedirect();
+            return;
         }
 
         $confirm = new ilTestPassDeletionConfirmationGUI($this->ctrl, $this->lng, $this);
-        $confirm->build((int) $this->testrequest->raw("active_id"), (int) $this->testrequest->raw("pass"), $context);
+        $confirm->build($active_id, (int) $this->testrequest->raw('pass'), $context);
 
         $this->tpl->setContent($this->ctrl->getHTML($confirm));
     }
@@ -1583,36 +1597,50 @@ class ilTestEvaluationGUI extends ilTestServiceGUI
 
     public function performDeletePass()
     {
-        if (isset($_POST['context']) && strlen($_POST['context'])) {
-            $context = $_POST['context'];
-        } else {
-            $context = ilTestPassDeletionConfirmationGUI::CONTEXT_PASS_OVERVIEW;
-        }
+        $context = $this->post_wrapper->retrieve(
+            'context',
+            $this->refinery->byTrying([
+                $this->refinery->kindlyTo()->string(),
+                $this->refinery->always(ilTestPassDeletionConfirmationGUI::CONTEXT_PASS_OVERVIEW)
+            ])
+        );
 
         if (!$this->object->isPassDeletionAllowed()) {
             $this->redirectToPassDeletionContext($context);
+            return;
+        }
+
+        $active_fi = (int) $this->post_wrapper->retrieve(
+            'active_id',
+            $this->refinery->byTrying([
+                $this->refinery->kindlyTo()->int(),
+                $this->refinery->always(0)
+            ])
+        );
+        $pass = $this->post_wrapper->retrieve(
+            'pass',
+            $this->refinery->byTrying([
+                $this->refinery->kindlyTo()->int(),
+                $this->refinery->always(-1)
+            ])
+        );
+
+        if ($active_fi < 1 || $pass < 0) {
+            $this->ctrl->redirect($this, 'outUserResultsOverview');
+            return;
+        }
+
+        if (!$this->canDeletePassForActiveId($active_fi)) {
+            ilObjTestGUI::accessViolationRedirect();
+            return;
+        }
+
+        if ($pass === $this->object->_getResultPass($active_fi)) {
+            $this->ctrl->redirect($this, 'outUserResultsOverview');
+            return;
         }
 
         $ilDB = $this->db;
-
-        $active_fi = null;
-        $pass = null;
-
-        if (isset($_POST['active_id']) && (int) $_POST['active_id']) {
-            $active_fi = $_POST['active_id'];
-        }
-
-        if (isset($_POST['pass']) && is_numeric($_POST['pass'])) {
-            $pass = $_POST['pass'];
-        }
-
-        if (is_null($active_fi) || is_null($pass)) {
-            $this->ctrl->redirect($this, 'outUserResultsOverview');
-        }
-
-        if ($pass == $this->object->_getResultPass($active_fi)) {
-            $this->ctrl->redirect($this, 'outUserResultsOverview');
-        }
 
         // Get information
         $result = $ilDB->query("
