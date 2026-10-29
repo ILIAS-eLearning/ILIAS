@@ -587,20 +587,35 @@ class ilTestEvaluationGUI extends ilTestServiceGUI
         $pdfAction->downloadPdf($this->user->getId(), $this->object->getId());
     }
 
+    private function canDeletePassForActiveId(int $active_id): bool
+    {
+        $test_session = $this->test_session_factory->getSession();
+        return
+            $active_id >= 1
+            && $active_id === $test_session->getActiveId()
+            && $test_session->getTestId() === $this->object->getTestId();
+    }
+
     public function confirmDeletePass()
     {
-        if ($this->testrequest->isset('context') && strlen($this->testrequest->raw('context'))) {
-            $context = $this->testrequest->raw('context');
-        } else {
+        $context = $this->testrequest->strVal('context');
+        if ($context === '') {
             $context = ilTestPassDeletionConfirmationGUI::CONTEXT_PASS_OVERVIEW;
         }
 
         if (!$this->object->isPassDeletionAllowed()) {
             $this->redirectToPassDeletionContext($context);
+            return;
+        }
+
+        $active_id = $this->testrequest->int('active_id');
+        if (!$this->canDeletePassForActiveId($active_id)) {
+            ilObjTestGUI::accessViolationRedirect();
+            return;
         }
 
         $confirm = new ilTestPassDeletionConfirmationGUI($this->ctrl, $this->lng, $this);
-        $confirm->build($this->testrequest->getActiveId('active_id'), $this->testrequest->int('pass'), $context);
+        $confirm->build($active_id, $this->testrequest->int('pass'), $context);
 
         $this->tpl->setContent($this->ctrl->getHTML($confirm));
     }
@@ -625,23 +640,34 @@ class ilTestEvaluationGUI extends ilTestServiceGUI
 
     public function performDeletePass(): void
     {
-        $context = $this->testrequest->strVal('context') ?? ilTestPassDeletionConfirmationGUI::CONTEXT_PASS_OVERVIEW;
+        $context = $this->testrequest->strVal('context');
+        if ($context === '') {
+            $context = ilTestPassDeletionConfirmationGUI::CONTEXT_PASS_OVERVIEW;
+        }
         $active_fi = $this->testrequest->int('active_id');
         $pass = $this->testrequest->int('pass');
 
         if (!$this->object->isPassDeletionAllowed()) {
             $this->redirectToPassDeletionContext($context);
+            return;
         }
 
-        $ilDB = $this->db;
-
-        if ($active_fi === 0 || !$this->testrequest->isset('pass')) {
+        if ($active_fi < 1 || !$this->testrequest->isset('pass') || $pass < 0) {
             $this->ctrl->redirect($this, 'outUserResultsOverview');
+            return;
+        }
+
+        if (!$this->canDeletePassForActiveId($active_fi)) {
+            ilObjTestGUI::accessViolationRedirect();
+            return;
         }
 
         if ($pass === ilObjTest::_getResultPass($active_fi)) {
             $this->ctrl->redirect($this, 'outUserResultsOverview');
+            return;
         }
+
+        $ilDB = $this->db;
 
         // Get information
         $result = $ilDB->query("
