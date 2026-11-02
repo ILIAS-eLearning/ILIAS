@@ -231,20 +231,26 @@ class ilTestEvaluationGUI extends ilTestServiceGUI
 
     public function outUserPassDetails(): void
     {
-        $this->tabs->clearSubTabs();
-        $this->tabs->setBackTarget($this->lng->txt('tst_results_back_overview'), $this->ctrl->getLinkTarget($this));
+        if (!$this->object->getShowPassDetails()) {
+            $this->ctrl->redirect($this);
+            return;
+        }
 
         $test_session = $this->test_session_factory->getSession();
 
-        if (!$this->object->getShowPassDetails()) {
-            $this->ctrl->redirectByClass([ilRepositoryGUI::class, ilObjTestGUI::class, ilInfoScreenGUI::class]);
+        $this->ctrl->saveParameter($this, 'pass');
+        $pass = $this->testrequest->int('pass');
+
+        if (!$this->object->canViewPassResults($test_session, $pass)) {
+            $this->ctrl->redirect($this);
+            return;
         }
+
+        $this->tabs->clearSubTabs();
+        $this->tabs->setBackTarget($this->lng->txt('tst_results_back_overview'), $this->ctrl->getLinkTarget($this));
 
         $active_id = $test_session->getActiveId();
         $user_id = $test_session->getUserId();
-
-        $this->ctrl->saveParameter($this, 'pass');
-        $pass = $this->testrequest->int('pass');
 
         $test_result_header_label_builder = new ResultsTitlesBuilder($this->lng, $this->obj_cache);
 
