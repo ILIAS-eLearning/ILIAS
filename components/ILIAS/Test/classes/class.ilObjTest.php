@@ -5142,6 +5142,16 @@ class ilObjTest extends ilObject
         return $pass_selector->hasReportablePasses();
     }
 
+    public function canViewPassResults(ilTestSession $test_session, int $pass): bool
+    {
+        $pass_selector = new ilTestPassesSelector($this->db, $this);
+
+        $pass_selector->setActiveId($test_session->getActiveId());
+        $pass_selector->setLastFinishedPass($test_session->getLastFinishedPass());
+
+        return $pass_selector->canViewPassResults($pass);
+    }
+
     public function hasAnyTestResult(ilTestSession $test_session): bool
     {
         $pass_selector = new ilTestPassesSelector($this->db, $this);
