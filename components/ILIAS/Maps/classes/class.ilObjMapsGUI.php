@@ -140,6 +140,13 @@ class ilObjMapsGUI extends ilObjectGUI
 
     private function save(): void
     {
+        if (!$this->rbacsystem->checkAccess('write', $this->object->getRefId())) {
+            $this->ilias->raiseError(
+                $this->lng->txt('permission_denied'),
+                $this->ilias->error_obj->MESSAGE
+            );
+        }
+
         $form = $this->buildForm();
         if ($form->checkInput()) {
             $type = self::normalizeMapType($form->getInput('type'), ilMapUtil::getAvailableMapTypes());
