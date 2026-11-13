@@ -154,16 +154,16 @@ class ilOpenLayersMapGUI extends ilMapGUI
             : "false";
         $js_tpl->setVariable("REPLACE_MARKER", $replace_marker);
 
-        $tile_servers = $this->getTileServers();
-        $tile_servers = explode(" ", $tile_servers);
-        array_walk($tile_servers, function (&$string) {
-            $string = '"' . $string . '"';
-        });
-        $tile_servers = '[' . implode(', ', $tile_servers) . ']';
+        $json_flags = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT;
 
-        $js_tpl->setVariable("TILES", $tile_servers);
-        $js_tpl->setVariable("GEOLOCATION", $this->getGeolocationServer());
-        $js_tpl->setVariable("INVALID_ADDRESS_STRING", $this->lng->txt("invalid_address"));
+        $tile_servers = array_values(array_filter(
+            explode(" ", trim($this->getTileServers())),
+            static fn($server): bool => $server !== ''
+        ));
+
+        $js_tpl->setVariable("TILES", json_encode($tile_servers, $json_flags));
+        $js_tpl->setVariable("GEOLOCATION", json_encode((string) $this->getGeolocationServer(), $json_flags));
+        $js_tpl->setVariable("INVALID_ADDRESS_STRING", json_encode($this->lng->txt("invalid_address"), $json_flags));
 
         $this->tpl->addOnLoadCode($js_tpl->get());
 
