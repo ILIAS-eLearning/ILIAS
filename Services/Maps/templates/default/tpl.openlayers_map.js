@@ -15,7 +15,7 @@
  ******************************************************************** */
 
 /* eslint-disable */
-il.OLMaps.confInvalidAddress('{MAP_ID}', '{INVALID_ADDRESS_STRING}');
+il.OLMaps.confInvalidAddress('{MAP_ID}', {INVALID_ADDRESS_STRING});
 il.OLMaps.confMapData(
   '{MAP_ID}',
   [
@@ -26,7 +26,7 @@ il.OLMaps.confMapData(
     {NAV_CONTROL},
     {REPLACE_MARKER},
     {TILES},
-    '{GEOLOCATION}',
+    {GEOLOCATION},
   ]
 );
 
