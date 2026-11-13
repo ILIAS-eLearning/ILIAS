@@ -1,4 +1,4 @@
-let ilOLInvalidAddress = "{INVALID_ADDRESS_STRING}";
+let ilOLInvalidAddress = {INVALID_ADDRESS_STRING};
 let ilOLUserMarkers = {"{MAP_ID}" : []};
 let ilOLMapData = {
     "{MAP_ID}" : [
@@ -9,7 +9,7 @@ let ilOLMapData = {
         {NAV_CONTROL},
         {REPLACE_MARKER},
         {TILES},
-        "{GEOLOCATION}"
+        {GEOLOCATION}
     ]
 };
 
