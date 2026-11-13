@@ -165,6 +165,10 @@ class ilObjExternalToolsSettingsGUI extends ilObjectGUI
      */
     public function saveMapsObject(): void
     {
+        if (!$this->rbacsystem->checkAccess("write", $this->object->getRefId())) {
+            $this->ilias->raiseError($this->lng->txt("permission_denied"), $this->ilias->error_obj->MESSAGE);
+        }
+
         $ilCtrl = $this->ctrl;
 
         $form = $this->getMapsForm();
