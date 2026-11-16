@@ -321,10 +321,7 @@ class ilBookingGatewayGUI
                     return (int) $i;
                 }, $b_ids)
                 : [];
-            $b_ids = array_values(array_filter(
-                $b_ids,
-                static fn(int $ref_id): bool => $ref_id > 0 && ilObject::_lookupType($ref_id, true) === "book"
-            ));
+            $b_ids = $this->filterAssignablePoolRefIds($b_ids);
 
             if (!$this->checkBookingPoolsForSchedules($b_ids)) {
                 $this->main_tpl->setOnScreenMessage('failure', $lng->txt("book_all_pools_need_schedules"));
@@ -367,6 +364,28 @@ class ilBookingGatewayGUI
             $this->main_tpl->setOnScreenMessage('failure', $this->lng->txt('permission_denied'), true);
             $this->ctrl->redirect($this, 'show');
         }
+    }
+
+    /**
+     * @param int[] $ref_ids
+     * @return int[]
+     */
+    protected function filterAssignablePoolRefIds(array $ref_ids): array
+    {
+        $assigned_ref_ids = array_map(
+            static fn($ref_id): int => (int) $ref_id,
+            $this->current_settings->getUsedBookingObjectIds()
+        );
+
+        return array_values(array_filter(
+            $ref_ids,
+            fn(int $ref_id): bool => $ref_id > 0
+                && ilObject::_lookupType($ref_id, true) === "book"
+                && (
+                    in_array($ref_id, $assigned_ref_ids, true)
+                    || $this->access->canRead($ref_id)
+                )
+        ));
     }
 
     /**
