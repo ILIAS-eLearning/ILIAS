@@ -40,10 +40,13 @@ class PersonalSettingsDatabaseRepository implements PersonalSettingsRepository
     {
         $query = "SELECT * FROM tst_test_defaults WHERE user_fi = %s ";
 
-        if ($order === null) {
-            $order = new Order('name', Order::ASC);
+        $order ??= new Order('name', Order::ASC);
+        $order_direction = [];
+        foreach ($order->get() as $column => $direction) {
+            $order_direction[] = "{$this->db->quoteIdentifier($column)} {$direction}";
         }
-        $query .= $order->join('ORDER BY', fn(...$o) => implode(' ', $o));
+
+        $query .= 'ORDER BY ' . implode(', ', $order_direction);
 
         if ($range !== null) {
             $query .= " LIMIT {$range->getLength()} OFFSET {$range->getStart()}";
