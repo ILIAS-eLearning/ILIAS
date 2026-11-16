@@ -34,6 +34,9 @@ class ilModulesBookingManagerSuite extends TestSuite
         require_once("./Modules/BookingManager/test/BookManStandardGUIRequestTest.php");
         $suite->addTestSuite("BookManStandardGUIRequestTest");
 
+        require_once("./Modules/BookingManager/test/ilBookingGatewayGUITest.php");
+        $suite->addTestSuite(ilBookingGatewayGUITest::class);
+
         return $suite;
     }
 }
