@@ -105,24 +105,42 @@ class ilBookingProcessWithoutScheduleGUI implements \ILIAS\BookingManager\Bookin
 
     public function executeCommand(): void
     {
-        $ctrl = $this->ctrl;
+        $cmd = $this->ctrl->getCmd("show");
 
-        $next_class = $ctrl->getNextClass($this);
-        $cmd = $ctrl->getCmd("show");
-        switch ($next_class) {
+        if (
+            !$this->access->checkAccess("write", "", $this->pool->getRefId())
+            && (
+                $this->user_id_to_book !== $this->user_id_assigner
+                || in_array($cmd, ["assignParticipants", "bookMultipleParticipants", "saveMultipleBookings"], true)
+            )
+        ) {
+            $this->tpl->setOnScreenMessage(
+                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                $this->lng->txt("permission_denied"),
+                true
+            );
+            $this->ctrl->redirectByClass(ilObjBookingPoolGUI::class, "render");
+            return;
+        }
+
+        switch ($this->ctrl->getNextClass($this)) {
             default:
-                if (in_array($cmd, array(
-                    "book",
-                    "back",
-                    "assignParticipants",
-                    "bookMultipleParticipants",
-                    "saveMultipleBookings",
-                    "confirmedBooking",
-                    "displayPostInfo",
-                    "deliverPostFile",
-                    "redirectToParticipantsList",
-                    "saveMessage"
-            ))) {
+                if (in_array(
+                    $cmd,
+                    [
+                        "book",
+                        "back",
+                        "assignParticipants",
+                        "bookMultipleParticipants",
+                        "saveMultipleBookings",
+                        "confirmedBooking",
+                        "displayPostInfo",
+                        "deliverPostFile",
+                        "redirectToParticipantsList",
+                        "saveMessage"
+                    ],
+                    true
+                )) {
                     $this->$cmd();
                 }
         }
