@@ -47,6 +47,7 @@ class ilBookingGatewayGUI
     protected ilObjUseBookDBRepository $use_book_repo;
     protected string $return_to = "";
     protected ilBookingHelpAdapter $help;
+    protected ilAccessHandler $access;
 
     public function __construct(
         ilObjectGUI $parent_gui,
@@ -54,6 +55,7 @@ class ilBookingGatewayGUI
     ) {
         global $DIC;
 
+        $this->access = $DIC->access();
         $this->ctrl = $DIC->ctrl();
         $this->lng = $DIC->language();
         $this->main_tpl = $DIC->ui()->mainTemplate();
@@ -152,6 +154,7 @@ class ilBookingGatewayGUI
 
         switch ($next_class) {
             case "ilpropertyformgui":
+                $this->checkManageSettings();
                 $form = $this->initSettingsForm();
                 $ctrl->setReturn($this, 'settings');
                 $ctrl->forwardCommand($form);
@@ -265,6 +268,7 @@ class ilBookingGatewayGUI
 
     protected function settings(): void
     {
+        $this->checkManageSettings();
         $this->setSubTabs("settings");
         $main_tpl = $this->main_tpl;
         $form = $this->initSettingsForm();
@@ -297,6 +301,8 @@ class ilBookingGatewayGUI
 
     public function saveSettings(): void
     {
+        $this->checkManageSettings();
+
         $ctrl = $this->ctrl;
         $lng = $this->lng;
         $main_tpl = $this->main_tpl;
@@ -309,6 +315,7 @@ class ilBookingGatewayGUI
                     return (int) $i;
                 }, $b_ids)
                 : [];
+            $b_ids = $this->filterAssignablePoolRefIds($b_ids);
 
             if (!$this->checkBookingPoolsForSchedules($b_ids)) {
                 $this->main_tpl->setOnScreenMessage('failure', $lng->txt("book_all_pools_need_schedules"));
@@ -332,6 +339,45 @@ class ilBookingGatewayGUI
             $form->setValuesByPost();
             $main_tpl->setContent($form->getHTML());
         }
+    }
+
+    protected function checkManageSettings(): void
+    {
+        if (
+            $this->ref_id === $this->main_host_ref_id
+            && $this->access->checkAccess("write", "", $this->main_host_ref_id)
+        ) {
+            return;
+        }
+
+        $this->main_tpl->setOnScreenMessage(
+            ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+            $this->lng->txt("permission_denied"),
+            true
+        );
+        $this->ctrl->redirect($this->parent_gui);
+    }
+
+    /**
+     * @param int[] $ref_ids
+     * @return int[]
+     */
+    protected function filterAssignablePoolRefIds(array $ref_ids): array
+    {
+        $assigned_ref_ids = array_map(
+            static fn($ref_id): int => (int) $ref_id,
+            $this->current_settings->getUsedBookingObjectIds()
+        );
+
+        return array_values(array_filter(
+            $ref_ids,
+            fn(int $ref_id): bool => $ref_id > 0
+                && ilObject::_lookupType($ref_id, true) === "book"
+                && (
+                    in_array($ref_id, $assigned_ref_ids, true)
+                    || $this->access->checkAccess("read", "", $ref_id)
+                )
+        ));
     }
 
     /**
