@@ -103,24 +103,44 @@ class ilBookingProcessWithoutScheduleGUI implements \ILIAS\BookingManager\Bookin
 
     public function executeCommand(): void
     {
-        $ctrl = $this->ctrl;
+        $cmd = $this->ctrl->getCmd("show");
 
-        $next_class = $ctrl->getNextClass($this);
-        $cmd = $ctrl->getCmd("show");
-        switch ($next_class) {
+        $pool_ref_id = $this->pool->getRefId();
+        $is_assign_command = in_array($cmd, ["assignParticipants", "bookMultipleParticipants", "saveMultipleBookings"], true);
+        if (
+            ($is_assign_command && !$this->access->canManageAllReservations($pool_ref_id))
+            || (
+                $this->user_id_to_book !== $this->user_id_assigner
+                && !$this->access->canManageReservationForUser($pool_ref_id, $this->user_id_to_book)
+            )
+        ) {
+            $this->tpl->setOnScreenMessage(
+                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                $this->lng->txt("permission_denied"),
+                true
+            );
+            $this->ctrl->redirectByClass(ilObjBookingPoolGUI::class, "render");
+            return;
+        }
+
+        switch ($this->ctrl->getNextClass($this)) {
             default:
-                if (in_array($cmd, array(
-                    "book",
-                    "back",
-                    "assignParticipants",
-                    "bookMultipleParticipants",
-                    "saveMultipleBookings",
-                    "confirmedBooking",
-                    "displayPostInfo",
-                    "deliverPostFile",
-                    "redirectToParticipantsList",
-                    "saveMessage"
-            ))) {
+                if (in_array(
+                    $cmd,
+                    [
+                        "book",
+                        "back",
+                        "assignParticipants",
+                        "bookMultipleParticipants",
+                        "saveMultipleBookings",
+                        "confirmedBooking",
+                        "displayPostInfo",
+                        "deliverPostFile",
+                        "redirectToParticipantsList",
+                        "saveMessage"
+                    ],
+                    true
+                )) {
                     $this->$cmd();
                 }
         }
