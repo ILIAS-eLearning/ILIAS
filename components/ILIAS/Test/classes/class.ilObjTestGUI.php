@@ -1427,11 +1427,22 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
         ilSession::set('path_to_import_file', $file_to_import);
         ilSession::set('path_to_uploaded_file_in_temp_dir', $path_to_uploaded_file_in_temp_dir);
 
-        if ($qtiParser->getQuestionSetType() !== ilObjTest::QUESTION_SET_TYPE_FIXED
+        if (
+            $qtiParser->getQuestionSetType() !== ilObjTest::QUESTION_SET_TYPE_FIXED
             || file_exists($this->buildResultsFilePath($importdir, $subdir))
-            || $founditems === []) {
-            $this->importVerifiedFileObject(true);
-            return;
+            || $founditems === []
+        ) {
+            try {
+                $this->importVerifiedFileObject(true);
+            } catch (ilTestException) {
+                $this->tpl->setOnScreenMessage(
+                    ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                    $this->lng->txt('import_file_not_valid_here'),
+                    true
+                );
+                $this->ctrl->returnToParent($this);
+                return;
+            }
         }
 
         $form = $this->buildImportQuestionsSelectionForm(
