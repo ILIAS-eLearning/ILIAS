@@ -39,12 +39,12 @@ class ilTestRandomQuestionSetSourcePoolDefinition implements ToNormalized, FromN
     private ?int $pool_question_count = null;
 
     /**
-     * @var array taxId => [nodeId, ...]
+     * @var array<int, list<int>>
      */
     private array $original_taxonomy_filter = [];
 
     /**
-     * @var array taxId => [nodeId, ...]
+     * @var array<int, list<int>>
      */
     private array $mapped_taxonomy_filter = [];
 
@@ -173,7 +173,7 @@ class ilTestRandomQuestionSetSourcePoolDefinition implements ToNormalized, FromN
     private function setMappedTaxonomyFilterFromDbValue(?string $value): void
     {
         $this->mapped_taxonomy_filter = [];
-        if ($value === null || $value === '') {
+        if ($value === null || trim($value) === '') {
             return;
         }
 
@@ -193,6 +193,7 @@ class ilTestRandomQuestionSetSourcePoolDefinition implements ToNormalized, FromN
     public function mapTaxonomyFilter(ilQuestionPoolDuplicatedTaxonomiesKeysMap $taxonomies_keys_map): void
     {
         $this->mapped_taxonomy_filter = [];
+
         foreach ($this->original_taxonomy_filter as $tax_id => $node_ids) {
             $mapped_node_ids = [];
 
@@ -202,10 +203,12 @@ class ilTestRandomQuestionSetSourcePoolDefinition implements ToNormalized, FromN
             }
 
             foreach ($node_ids as $node_id) {
-                $mapped_node_id = $taxonomies_keys_map->getMappedTaxNodeId($node_id);
-                if ($mapped_node_id !== null) {
-                    $mapped_node_ids[] = $mapped_node_id;
+                $mapped_node_id = $taxonomies_keys_map->getMappedTaxNodeId((int) $node_id);
+                if ($mapped_node_id === null) {
+                    continue;
                 }
+
+                $mapped_node_ids[] = $mapped_node_id;
             }
             $this->mapped_taxonomy_filter[$mapped_taxonomy_id] = $mapped_node_ids;
         }

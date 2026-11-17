@@ -1409,7 +1409,17 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
             return;
         }
 
-        $result = $this->buildImportWizard()->run();
+        try {
+            $result = $this->buildImportWizard()->run();
+        } catch (ilTestException) {
+            $this->tpl->setOnScreenMessage(
+                GlobalTemplate::MESSAGE_TYPE_FAILURE,
+                $this->lng->txt('import_file_not_valid_here'),
+                true
+            );
+            $this->ctrl->returnToParent($this);
+            return;
+        }
 
         switch ($result->type) {
             case StageResultType::RequiresUserInteraction:
