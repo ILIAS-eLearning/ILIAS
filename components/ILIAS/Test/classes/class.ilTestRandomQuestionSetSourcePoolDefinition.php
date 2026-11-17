@@ -34,12 +34,12 @@ class ilTestRandomQuestionSetSourcePoolDefinition
     private ?int $pool_question_count = null;
 
     /**
-     * @var array<int tax_id, int node_id>
+     * @var array<int, list<int>>
      */
     private array $original_taxonomy_filter = [];
 
     /**
-     * @var array<int tax_id, int node_id>
+     * @var array<int, list<int>>
      */
     private array $mapped_taxonomy_filter = [];
 
@@ -159,12 +159,15 @@ class ilTestRandomQuestionSetSourcePoolDefinition
 
     private function setMappedTaxonomyFilterFromDbValue(?string $value): void
     {
-        $this->mapped_taxonomy_filter = empty($value) ? [] : unserialize($value);
+        $this->mapped_taxonomy_filter = ($value === null || trim($value) === '')
+            ? []
+            : unserialize($value, ['allowed_classes' => false]);
     }
 
     public function mapTaxonomyFilter(ilQuestionPoolDuplicatedTaxonomiesKeysMap $taxonomies_keys_map): void
     {
         $this->mapped_taxonomy_filter = [];
+
         foreach ($this->original_taxonomy_filter as $tax_id => $node_ids) {
             $mapped_taxonomy_id = $taxonomies_keys_map->getMappedTaxonomyId($tax_id);
             if ($mapped_taxonomy_id === null) {
@@ -173,9 +176,11 @@ class ilTestRandomQuestionSetSourcePoolDefinition
 
             foreach ($node_ids as $node_id) {
                 $mapped_node_id = $taxonomies_keys_map->getMappedTaxNodeId((int) $node_id);
-                if ($mapped_node_id !== null) {
-                    $this->mapped_taxonomy_filter[$mapped_taxonomy_id][] = $mapped_node_id;
+                if ($mapped_node_id === null) {
+                    continue;
                 }
+
+                $this->mapped_taxonomy_filter[$mapped_taxonomy_id][] = $mapped_node_id;
             }
         }
     }
