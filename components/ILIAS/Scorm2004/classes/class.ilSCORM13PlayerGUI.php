@@ -1606,7 +1606,7 @@ class ilSCORM13PlayerGUI
         global $DIC;
         $this->ensureDebugWriteEnabled();
         $filename = ilUtil::stripSlashes($DIC->http()->wrapper()->query()->retrieve('logFile', $DIC->refinery()->kindlyTo()->string()));
-        $filename = str_replace('/', '', $filename);
+        $filename = basename(str_replace('\\', '/', $filename));
         //Header
         header('Content-Type: text/html; charset=UTF-8');
         echo file_get_contents($this->logDirectory() . "/" . $filename);
@@ -1618,7 +1618,7 @@ class ilSCORM13PlayerGUI
         global $DIC;
         $this->ensureDebugWriteEnabled();
         $filename = ilUtil::stripSlashes($DIC->http()->wrapper()->query()->retrieve('logFile', $DIC->refinery()->kindlyTo()->string()));
-        $filename = str_replace('/', '', $filename);
+        $filename = basename(str_replace('\\', '/', $filename));
         //Header
         header("Expires: 0");
         header("Cache-Control: private");
@@ -1897,8 +1897,8 @@ class ilSCORM13PlayerGUI
 
         //delete files
         if ($logdata->action === "DELETE") {
-            $filename = $logdata->value;
-            $filename = str_replace('/', '', $filename);
+            $filename = (string) $logdata->value;
+            $filename = basename(str_replace('\\', '/', $filename));
             $path = $this->logDirectory() . "/" . $filename;
             unlink($path);
             return;
