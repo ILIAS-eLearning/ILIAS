@@ -794,10 +794,11 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
                 $target->getId(),
                 $this->gap_combinations,
             );
-
-            // Mantis 46713: The maximum points may have changed due to the combinations,
-            // so the question must be saved again
-            $target->saveToDb();
+            $this->db->update(
+                'qpl_questions',
+                ['points' => [ilDBConstants::T_FLOAT, $target->getMaximumPoints()]],
+                ['question_id' => [ilDBConstants::T_INTEGER, $target->getId()]]
+            );
         }
 
         return $target;
@@ -1295,7 +1296,7 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
         $this->gap_combinations_exist = $value;
     }
 
-    public function setGapCombinations($value): void
+    public function setGapCombinations(array $value): void
     {
         $this->gap_combinations = $value;
     }
@@ -1775,8 +1776,7 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'feedback_mode' => $this->feedbackMode,
@@ -1794,8 +1794,7 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->feedbackMode = $transformations->string($normalized['feedback_mode']);
         $clone->cloze_text = $transformations->string($normalized['cloze_text']);

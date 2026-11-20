@@ -312,8 +312,7 @@ class assClozeTestImport extends assQuestionImport
             $gap_combinations = new assClozeGapCombination($this->db);
             $gap_combinations->clearGapCombinationsFromDb($this->object->getId());
             $gap_combinations->importGapCombinationToDb($this->object->getId(), $combinations);
-            $gap_combinations->loadFromDb($this->object->getId());
-            $this->object->setGapCombinations($gap_combinations);
+            $this->object->setGapCombinations($gap_combinations->loadFromDb($this->object->getId()));
             $this->object->setGapCombinationsExists(true);
         }
 
