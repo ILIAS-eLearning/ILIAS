@@ -203,7 +203,6 @@ final class Delivery
         }
         $finfo = finfo_open(FILEINFO_MIME_TYPE);
         $info = finfo_file($finfo, $this->getPathToFile());
-        finfo_close($finfo);
         if ($info) {
             $this->setMimeType($info);
 
