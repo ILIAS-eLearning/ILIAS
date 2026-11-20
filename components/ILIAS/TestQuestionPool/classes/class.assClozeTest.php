@@ -791,6 +791,11 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
                 $target->getId(),
                 $this->gap_combinations,
             );
+            $this->db->update(
+                'qpl_questions',
+                ['points' => [ilDBConstants::T_FLOAT, $target->getMaximumPoints()]],
+                ['question_id' => [ilDBConstants::T_INTEGER, $target->getId()]]
+            );
         }
         return $target;
     }
@@ -1291,7 +1296,7 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
         $this->gap_combinations_exist = $value;
     }
 
-    public function setGapCombinations($value): void
+    public function setGapCombinations(array $value): void
     {
         $this->gap_combinations = $value;
     }
