@@ -115,8 +115,8 @@ class SettingsScoringGUI extends TestSettingsGUI
                             ->getData();
                         $this->storeScoreSettings($settings);
                         (new TestScoring(
-                            $this,
-                            $this->user,
+                            $this->test_object,
+                            $this->active_user,
                             $this->db
                         ))->recalculateSolutions();
                         $this->tpl->setOnScreenMessage('success', $this->lng->txt("msg_score_settings_modified_and_recalc"), true);
