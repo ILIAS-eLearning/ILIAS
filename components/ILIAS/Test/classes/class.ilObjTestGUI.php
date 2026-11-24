@@ -715,7 +715,8 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
                     $this->ui_renderer,
                     $this->refinery,
                     $this->request,
-                    $this->user
+                    $this->user,
+                    $this->test_pass_result_repository
                 );
 
                 $this->ctrl->forwardCommand($gui);
