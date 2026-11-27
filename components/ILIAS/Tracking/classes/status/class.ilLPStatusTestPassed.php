@@ -20,6 +20,7 @@ declare(strict_types=1);
 
 use ILIAS\DI\Container;
 use ILIAS\Test\Results\Data\Repository;
+use ILIAS\Test\Participants\Participant;
 use ILIAS\Test\Participants\ParticipantRepository;
 use ILIAS\Test\TestDIC;
 
@@ -77,8 +78,9 @@ class ilLPStatusTestPassed extends ilLPStatus
         $lp_status = new self($a_obj_id);
         $results = [];
 
+        /** @var Participant $participant */
         foreach ($participant_repository->getParticipants($test_id) as $participant) {
-            $user_id = $participant->getUserId();
+            $user_id = $participant->getUser()->getUserId();
             $status = $lp_status->determineStatus($a_obj_id, $user_id);
 
             $results[] = [
