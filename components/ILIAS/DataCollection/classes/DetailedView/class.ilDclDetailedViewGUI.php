@@ -181,7 +181,7 @@ class ilDclDetailedViewGUI
         $this->main_tpl->setPermanentLink(
             'dcl',
             filter_input(INPUT_GET, 'ref_id', FILTER_VALIDATE_INT),
-            $this->table->getId() . '_' . $this->tableview_id . '_' . $this->record_obj->getId()
+            $this->table->getId() . '/' . $this->tableview_id . '/' . $this->record_obj->getId()
         );
 
         if ($this->is_enabled_paging) {

@@ -479,12 +479,6 @@ msgstr "No modules have been found for"
 msgid "dcl_no_such_reference"
 msgstr "The following value is not available in the reference table:"
 
-msgid "dcl_no_table_found"
-msgstr "No table found."
-
-msgid "dcl_no_tableview_found"
-msgstr "No table view found."
-
 msgid "dcl_not_checked"
 msgstr "Not Checked"
 
