@@ -73,8 +73,8 @@ database. ILIAS serves them through native gettext, so the PHP extension `gettex
 available to the PHP of the web server (see [the installation guide](../configuration/install.md)). When a module is
 converted or synchronised, an entry a language does not translate gets the English text, marked `#, fuzzy`. A key only
 added to the `.pot`/English `.po` shows `-identifier-` in the other languages until they are synchronised; `txt()`
-with a `LanguageIdentifier` serves the default language's text then. `php cli/setup.php install`/`update` build the
-language files themselves and therefore also need the PHP extension `gettext` and a writable `artifacts/language/`.
+with a `LanguageIdentifier` serves the default language's text then. `php cli/setup.php install`/`update` never build
+the language files, they only check that `php cli/setup.php build` built them and never write into `artifacts/language/`.
 The developer mode action that merges local changes into the global language files writes the local changes into the
 shipped `.po` files. Each installation keeps its local changes in the client data directory, which is why the ILIAS
 setup MUST be run as the web server user. Plural forms are available through `txt($a_topic, $n)`, and a component can
