@@ -75,7 +75,7 @@ class ilTestQuestionPoolLegacyImporter extends ilXmlImporter
             $session->legacyQtiFile(),
             ilQTIParser::IL_MO_PARSE_QTI,
             $this->pool_obj->getId(),
-            $session->selectedQuestionIds()
+            $session->selectedQuestionIdsLegacy()
         );
         $qti_parser->startParsing();
 

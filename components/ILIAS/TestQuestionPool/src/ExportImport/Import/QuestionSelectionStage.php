@@ -89,9 +89,19 @@ class QuestionSelectionStage implements ImportStage
                 ->getData();
 
             if (is_array($data) && is_array($data['selected_questions'])) {
-                $selected_questions = array_map('intval', $data['selected_questions']);
+                if ($session->isLegacyImport()) {
+                    return StageResult::completedSuccessfully(
+                        $session->withSelectedQuestionIdsLegacy($data['selected_questions'])
+                    );
+                }
+
                 return StageResult::completedSuccessfully(
-                    $session->withSelectedQuestionIds($selected_questions)
+                    $session->withSelectedQuestionIds(
+                        array_map(
+                            'intval',
+                            $data['selected_questions']
+                        )
+                    )
                 );
             }
         }
