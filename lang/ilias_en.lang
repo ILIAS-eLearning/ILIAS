@@ -8815,8 +8815,6 @@ dcl#:#dcl_no_export_data_available#:#No data or fields available for export.
 dcl#:#dcl_no_fields_yet#:#You cannot add any entries to this table as it does not yet have any fields. To create a field, click on a table in the ‘Tables’ tab and and then on the ‘Add New Field’ button.
 dcl#:#dcl_no_search_results_found_for#:#No modules have been found for
 dcl#:#dcl_no_such_reference#:#The following value is not available in the reference table:
-dcl#:#dcl_no_table_found#:#No table found.
-dcl#:#dcl_no_tableview_found#:#No table view found.
 dcl#:#dcl_not_checked#:#Not Checked
 dcl#:#dcl_not_supported_in_import#:#This type of field is not supported in the import.
 dcl#:#dcl_notification_activate#:#Activate Notifications
