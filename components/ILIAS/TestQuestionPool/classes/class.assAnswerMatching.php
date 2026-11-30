@@ -245,8 +245,7 @@ class ASS_AnswerMatching implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'points' => $this->points,
             'picture_or_definition' => $this->picture_or_definition,
@@ -259,8 +258,7 @@ class ASS_AnswerMatching implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = clone $this;
         $clone->setPoints($transformations->float($normalized['points']));
         $clone->setPicture($transformations->string($normalized['picture_or_definition']));

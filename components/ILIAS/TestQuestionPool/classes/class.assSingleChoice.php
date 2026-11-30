@@ -952,8 +952,7 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         $normalized = $transformations->normalize(parent::toNormalized($transformations, $context));
         $normalized['is_singleline'] = $this->is_singleline;
         $normalized['feedback_setting'] = $this->feedback_setting;
@@ -965,8 +964,7 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->is_singleline = $transformations->bool($normalized['is_singleline']);
         $clone->feedback_setting = $transformations->int($normalized['feedback_setting']);

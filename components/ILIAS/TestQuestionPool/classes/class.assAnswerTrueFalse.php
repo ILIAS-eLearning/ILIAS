@@ -154,8 +154,7 @@ class ASS_AnswerTrueFalse extends ASS_AnswerSimple
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'correctness' => $this->correctness,
@@ -166,8 +165,7 @@ class ASS_AnswerTrueFalse extends ASS_AnswerSimple
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->setCorrectness($transformations->string($normalized['correctness']));
         return $clone;

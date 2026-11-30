@@ -84,8 +84,7 @@ class ASS_AnswerBinaryStateImage extends ASS_AnswerBinaryState
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'image' => $this->image ?
@@ -98,8 +97,7 @@ class ASS_AnswerBinaryStateImage extends ASS_AnswerBinaryState
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->setImage($transformations->denormalize($normalized['image'], QuestionImage::class)?->getFilename());
         return $clone;

@@ -137,7 +137,7 @@ class QuestionSetConfigNormalizer implements Normalizer
 
     private function denormalizeQuestionSetConfig(array $normalized, \ilObjTest $test_obj): \ilTestQuestionSetConfig
     {
-        if($normalized['type'] === \ilObjTest::QUESTION_SET_TYPE_FIXED) {
+        if ($normalized['type'] === \ilObjTest::QUESTION_SET_TYPE_FIXED) {
             return new \ilTestFixedQuestionSetConfig(
                 $this->tree,
                 $this->db,

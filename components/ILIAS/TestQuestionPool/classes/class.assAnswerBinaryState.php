@@ -187,8 +187,7 @@ class ASS_AnswerBinaryState extends ASS_AnswerSimple
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'checked' => $this->checked,
@@ -199,8 +198,7 @@ class ASS_AnswerBinaryState extends ASS_AnswerSimple
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->setState($transformations->bool($normalized['checked']));
         return $clone;

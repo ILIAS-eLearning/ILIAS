@@ -59,8 +59,8 @@ final class DenormalizeCarry
     {
         if ($this->has_result === false) {
             throw new NormalizingException(sprintf(
-                'Unsupported value, expected: %s, got: %s', 
-                get_debug_type($this->expected), 
+                'Unsupported value, expected: %s, got: %s',
+                get_debug_type($this->expected),
                 get_debug_type($this->normalized)
             ));
         }

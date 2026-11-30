@@ -763,8 +763,7 @@ class assTextSubset extends assQuestion implements ilObjQuestionScoringAdjustabl
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'text_rating' => $this->text_rating,
@@ -777,8 +776,7 @@ class assTextSubset extends assQuestion implements ilObjQuestionScoringAdjustabl
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->text_rating = $transformations->string($normalized['text_rating']);
         $clone->correctanswers = $transformations->int($normalized['correct_answers']);

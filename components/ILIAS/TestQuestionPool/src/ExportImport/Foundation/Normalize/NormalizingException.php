@@ -20,7 +20,6 @@ declare(strict_types=1);
 
 namespace ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize;
 
-
 /**
  * Exception thrown when a value cannot be normalized or denormalized.
  */

@@ -590,8 +590,7 @@ class assOrderingHorizontal extends assQuestion implements ilObjQuestionScoringA
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'ordertext' => $this->ordertext,
@@ -605,8 +604,7 @@ class assOrderingHorizontal extends assQuestion implements ilObjQuestionScoringA
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->ordertext = $transformations->string($normalized['ordertext']);
         $clone->textsize = $transformations->float($normalized['textsize']);

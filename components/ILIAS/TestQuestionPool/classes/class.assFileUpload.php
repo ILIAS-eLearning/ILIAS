@@ -958,8 +958,7 @@ class assFileUpload extends assQuestion implements ilObjQuestionScoringAdjustabl
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'maxsize' => $this->maxsize,
@@ -972,8 +971,7 @@ class assFileUpload extends assQuestion implements ilObjQuestionScoringAdjustabl
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->maxsize = $transformations->nullableInt($normalized['maxsize']);
         $clone->allowedextensions = $transformations->string($normalized['allowedextensions']);

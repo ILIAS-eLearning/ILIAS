@@ -28,9 +28,9 @@ use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Transformations;
  */
 interface FromNormalized
 {
-    /** 
+    /**
      * Restore the object from its normalized representation.
-     * 
+     *
      * @param array<array-key, mixed> $normalized
      */
     public function fromNormalized(

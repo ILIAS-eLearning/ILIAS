@@ -30,7 +30,8 @@ use ILIAS\TestQuestionPool\Questions\SuggestedSolution\SuggestedSolution;
 
 final class QuestionPoolNormalizerRegistration
 {
-    public function __construct(private readonly Container $dic) {
+    public function __construct(private readonly Container $dic)
+    {
     }
 
     public function register(Registry $registry, Transformations $transformations): void

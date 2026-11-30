@@ -81,8 +81,7 @@ class assAnswerMatchingPair implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'points' => $this->points,
             'term' => $transformations->normalize($this->term, $context),
@@ -94,8 +93,7 @@ class assAnswerMatchingPair implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): self
-    {
+    ): self {
         return $this->withPoints($transformations->float($normalized['points']))
             ->withTerm($transformations->denormalize($normalized['term'], $this->term))
             ->withDefinition($transformations->denormalize($normalized['definition'], $this->definition));

@@ -156,8 +156,7 @@ class ilAssKprimChoiceAnswer implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'position' => $this->position,
             'answertext' => $this->answertext,
@@ -171,8 +170,7 @@ class ilAssKprimChoiceAnswer implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = clone $this;
         $clone->position = $transformations->int($normalized['position']);
         $clone->answertext = $transformations->nullableString($normalized['answertext']);
