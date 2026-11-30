@@ -26,6 +26,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use ILIAS\Data\Order;
 use ilUserSearchOptions;
+
 class MailBoxQuery
 {
     private const MailBoxOrderColumn DEFAULT_ORDER_COLUMN = MailBoxOrderColumn::SEND_TIME;
@@ -57,7 +58,7 @@ class MailBoxQuery
         $this->db = $DIC->database();
     }
 
-    public function withFolderId(?int $folder_id): MailBoxQuery
+    public function withFolderId(?int $folder_id): self
     {
         $clone = clone $this;
         $clone->folder_id = $folder_id;
@@ -65,7 +66,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withSender(?string $sender): MailBoxQuery
+    public function withSender(?string $sender): self
     {
         $clone = clone $this;
         $clone->sender = $sender;
@@ -73,7 +74,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withRecipients(?string $recipients): MailBoxQuery
+    public function withRecipients(?string $recipients): self
     {
         $clone = clone $this;
         $clone->recipients = $recipients;
@@ -81,7 +82,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withSubject(?string $subject): MailBoxQuery
+    public function withSubject(?string $subject): self
     {
         $clone = clone $this;
         $clone->subject = $subject;
@@ -89,7 +90,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withBody(?string $body): MailBoxQuery
+    public function withBody(?string $body): self
     {
         $clone = clone $this;
         $clone->body = $body;
@@ -97,7 +98,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withIsUnread(?bool $is_unread): MailBoxQuery
+    public function withIsUnread(?bool $is_unread): self
     {
         $clone = clone $this;
         $clone->is_unread = $is_unread;
@@ -105,7 +106,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withIsSystem(?bool $is_system): MailBoxQuery
+    public function withIsSystem(?bool $is_system): self
     {
         $clone = clone $this;
         $clone->is_system = $is_system;
@@ -113,7 +114,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withHasAttachment(?bool $has_attachment): MailBoxQuery
+    public function withHasAttachment(?bool $has_attachment): self
     {
         $clone = clone $this;
         $clone->has_attachment = $has_attachment;
@@ -121,7 +122,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withPeriodStart(?DateTimeImmutable $period_start): MailBoxQuery
+    public function withPeriodStart(?DateTimeImmutable $period_start): self
     {
         $clone = clone $this;
         $clone->period_start = $period_start;
@@ -129,7 +130,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withPeriodEnd(?DateTimeImmutable $period_end): MailBoxQuery
+    public function withPeriodEnd(?DateTimeImmutable $period_end): self
     {
         $clone = clone $this;
         $clone->period_end = $period_end;
@@ -140,7 +141,7 @@ class MailBoxQuery
     /**
      * @param int[]|null $filtered_ids
      */
-    public function withFilteredIds(?array $filtered_ids): MailBoxQuery
+    public function withFilteredIds(?array $filtered_ids): self
     {
         $clone = clone $this;
         $clone->filtered_ids = $filtered_ids;
@@ -148,7 +149,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withLimit(int $limit): MailBoxQuery
+    public function withLimit(int $limit): self
     {
         $clone = clone $this;
         $clone->limit = $limit;
@@ -156,7 +157,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withOffset(int $offset): MailBoxQuery
+    public function withOffset(int $offset): self
     {
         $clone = clone $this;
         $clone->offset = $offset;
@@ -164,7 +165,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withOrderColumn(?MailBoxOrderColumn $order_column): MailBoxQuery
+    public function withOrderColumn(?MailBoxOrderColumn $order_column): self
     {
         $clone = clone $this;
         if ($order_column !== null) {
@@ -176,7 +177,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withOrderDirection(?string $order_direction): MailBoxQuery
+    public function withOrderDirection(?string $order_direction): self
     {
         $clone = clone $this;
         if (\in_array($order_direction, [Order::ASC, Order::DESC], true)) {
@@ -188,7 +189,7 @@ class MailBoxQuery
         return $clone;
     }
 
-    public function withScheduledOnly(?bool $scheduled_only): MailBoxQuery
+    public function withScheduledOnly(?bool $scheduled_only): self
     {
         $clone = clone $this;
         $clone->scheduled_only = $scheduled_only;
