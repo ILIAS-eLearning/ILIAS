@@ -470,7 +470,7 @@ class ilDclTable
         foreach ($this->getTableViews() as $tableView) {
             if (ilObjDataCollectionAccess::hasAccessToTableView($tableView, $user_id)) {
                 if (!$with_active_detailedview || ilDclDetailedViewDefinition::isActive($tableView->getId())) {
-                    $visible_views[] = $tableView;
+                    $visible_views[$tableView->getId()] = $tableView;
                 }
             }
         }
