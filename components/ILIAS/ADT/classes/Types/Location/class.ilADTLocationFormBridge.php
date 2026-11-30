@@ -56,6 +56,7 @@ class ilADTLocationFormBridge extends ilADTFormBridge
         if (!$this->isRequired()) {
             $optional = new ilCheckboxInputGUI($this->getTitle(), $this->getElementId() . "_tgl");
             $optional->addSubItem($loc);
+            $this->addBasicFieldProperties($optional, $adt->getCopyOfDefinition());
             $this->addToParentElement($optional);
 
             if (!$default && !$adt->isNull()) {
