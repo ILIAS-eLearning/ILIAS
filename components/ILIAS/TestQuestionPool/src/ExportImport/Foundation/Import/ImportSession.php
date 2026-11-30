@@ -38,6 +38,12 @@ final class ImportSession
     private array $selectable_question_ids = [];
     /** @var list<int> */
     private array $selected_question_ids = [];
+    /**
+     * @var list<string>
+     *
+     * @deprecated This property is only used for legacy imports and will be removed with further ILIAS versions.
+     */
+    private array $selected_question_ids_legacy = [];
     private ?int $pool_obj_id = null;
     private ?int $test_obj_id = null;
     private ?int $test_ref_id = null;
@@ -192,6 +198,28 @@ final class ImportSession
         return $this->selected_question_ids;
     }
 
+    /**
+     * @param list<string> $ids
+     *
+     * @deprecated This method is only used for legacy imports and will be removed with further ILIAS versions.
+     */
+    public function withSelectedQuestionIdsLegacy(array $ids): self
+    {
+        $clone = clone $this;
+        $clone->selected_question_ids_legacy = $ids;
+        return $clone;
+    }
+
+    /**
+     * @return list<string>
+     *
+     * @deprecated This method is only used for legacy imports and will be removed with further ILIAS versions.
+     */
+    public function selectedQuestionIdsLegacy(): array
+    {
+        return $this->selected_question_ids_legacy;
+    }
+
     public function withPoolObjId(int $pool_obj_id): self
     {
         $clone = clone $this;
@@ -342,6 +370,7 @@ final class ImportSession
         $session->legacy_xml_file = $data['legacy_xml_file'] ?? null;
         $session->selectable_question_ids = $data['selectable_question_ids'] ?? [];
         $session->selected_question_ids = $data['selected_question_ids'] ?? [];
+        $session->selected_question_ids_legacy = $data['selected_question_ids_legacy'] ?? [];
         $session->pool_obj_id = $data['pool_obj_id'] ?? null;
         $session->test_obj_id = $data['test_obj_id'] ?? null;
         $session->test_ref_id = $data['test_ref_id'] ?? null;
@@ -363,6 +392,7 @@ final class ImportSession
             'legacy_xml_file' => $this->legacy_xml_file,
             'selectable_question_ids' => $this->selectable_question_ids,
             'selected_question_ids' => $this->selected_question_ids,
+            'selected_question_ids_legacy' => $this->selected_question_ids_legacy,
             'pool_obj_id' => $this->pool_obj_id,
             'test_obj_id' => $this->test_obj_id,
             'test_ref_id' => $this->test_ref_id,
