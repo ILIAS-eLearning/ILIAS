@@ -86,8 +86,7 @@ class assAnswerMatchingTerm implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'text' => $this->text,
             'picture' => $this->picture
@@ -101,8 +100,7 @@ class assAnswerMatchingTerm implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): self
-    {
+    ): self {
         return $this->withText($transformations->string($normalized['text']))
             ->withPicture($transformations->denormalize($normalized['picture'], QuestionImage::class)?->getFilename() ?? '')
             ->withIdentifier($transformations->int($normalized['identifier']));

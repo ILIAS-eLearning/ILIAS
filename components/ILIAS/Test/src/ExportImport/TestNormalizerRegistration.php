@@ -51,8 +51,8 @@ final class TestNormalizerRegistration
         $registry->register(
             \ilTestSequence::class,
             new ilTestSequenceNormalizer(
-                $transformations, 
-                $this->dic->database(), 
+                $transformations,
+                $this->dic->database(),
                 $this->test_dic['question.general_properties.repository']
             )
         );
@@ -66,10 +66,10 @@ final class TestNormalizerRegistration
         $registry->register(
             QuestionSetConfig::class,
             new QuestionSetConfigNormalizer(
-                $transformations, 
-                $this->dic->database(), 
-                $this->dic->language(), 
-                $this->dic->repositoryTree(), 
+                $transformations,
+                $this->dic->database(),
+                $this->dic->language(),
+                $this->dic->repositoryTree(),
                 $this->dic['component.repository'],
                 $this->test_dic['logging.logger'],
                 $this->test_dic['question.general_properties.repository']

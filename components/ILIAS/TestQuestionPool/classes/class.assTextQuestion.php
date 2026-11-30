@@ -863,8 +863,7 @@ class assTextQuestion extends assQuestion implements ilObjQuestionScoringAdjusta
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'word_counter_enabled' => $this->word_counter_enabled,
@@ -880,8 +879,7 @@ class assTextQuestion extends assQuestion implements ilObjQuestionScoringAdjusta
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->word_counter_enabled = $transformations->bool($normalized['word_counter_enabled']);
         $clone->max_num_of_chars = $transformations->int($normalized['max_num_of_chars']);

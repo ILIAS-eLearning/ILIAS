@@ -1775,8 +1775,7 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'feedback_mode' => $this->feedbackMode,
@@ -1794,8 +1793,7 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->feedbackMode = $transformations->string($normalized['feedback_mode']);
         $clone->cloze_text = $transformations->string($normalized['cloze_text']);

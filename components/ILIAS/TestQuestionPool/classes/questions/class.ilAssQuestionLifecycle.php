@@ -141,8 +141,7 @@ class ilAssQuestionLifecycle implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'identifier' => $this->getIdentifier(),
         ];
@@ -152,8 +151,7 @@ class ilAssQuestionLifecycle implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): self
-    {
+    ): self {
         return new self($normalized['identifier']);
     }
 }

@@ -30,7 +30,8 @@ use ILIAS\Refinery\Transformation;
  */
 class TransformationNormalizer implements Normalizer
 {
-    public function __construct(private readonly Refinery $refinery) {
+    public function __construct(private readonly Refinery $refinery)
+    {
     }
 
     #[\Override]

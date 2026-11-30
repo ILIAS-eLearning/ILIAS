@@ -27,8 +27,8 @@ interface ToNormalized
     /**
      * Convert the internal state of the implementing object into a language-neutral array structure. The resulting
      * array must contain only null, scalar values (string, int, float, bool) and nested arrays following the same
-     * rules. 
-     * 
+     * rules.
+     *
      * @param array<string, mixed> $context
      * @return array<array-key, mixed>|float|bool|int|string|null
      */

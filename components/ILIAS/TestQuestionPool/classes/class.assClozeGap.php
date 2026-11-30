@@ -461,8 +461,7 @@ class assClozeGap implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'type' => $this->type,
             'shuffle' => $this->shuffle,
@@ -475,8 +474,7 @@ class assClozeGap implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): self
-    {
+    ): self {
         $clone = new self($normalized['type']);
         $clone->setShuffle($normalized['shuffle']);
         $clone->setGapSize($normalized['gap_size']);

@@ -103,8 +103,7 @@ class assAnswerErrorText implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'text_wrong' => $this->text_wrong,
             'text_correct' => $this->text_correct,
@@ -117,8 +116,7 @@ class assAnswerErrorText implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): self
-    {
+    ): self {
         return new self(
             $transformations->string($normalized['text_wrong']),
             $transformations->string($normalized['text_correct']),

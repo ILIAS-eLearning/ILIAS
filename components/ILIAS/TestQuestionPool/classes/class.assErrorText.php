@@ -1008,8 +1008,7 @@ class assErrorText extends assQuestion implements ilObjQuestionScoringAdjustable
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'errortext' => $this->errortext,
@@ -1023,8 +1022,7 @@ class assErrorText extends assQuestion implements ilObjQuestionScoringAdjustable
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->errortext = $transformations->string($normalized['errortext']);
         $clone->parsed_errortext = $normalized['errortext_parsed'];

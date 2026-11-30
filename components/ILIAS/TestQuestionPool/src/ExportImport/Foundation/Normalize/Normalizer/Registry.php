@@ -35,8 +35,7 @@ final class Registry
         string $type,
         Normalizer $normalizer,
         ?string $legacy_version = null
-    ): void
-    {
+    ): void {
         $version = $legacy_version ?? '';
         if (isset($this->type_map[$type][$version])) {
             $label = $legacy_version === null ? 'current' : $legacy_version;

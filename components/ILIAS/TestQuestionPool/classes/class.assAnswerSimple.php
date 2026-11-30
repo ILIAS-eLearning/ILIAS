@@ -221,8 +221,7 @@ class ASS_AnswerSimple implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'id' => $transformations->normalize(new Id($this->id, 'answer')),
             'answertext' => $this->answertext,
@@ -235,8 +234,7 @@ class ASS_AnswerSimple implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         return new static(
             $transformations->string($normalized['answertext']),
             $transformations->float($normalized['points']),

@@ -936,8 +936,7 @@ class assImagemapQuestion extends assQuestion implements ilObjAnswerScoringAdjus
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'image' => $transformations->normalize(new QuestionImage($this->image_filename, $this->getId())),
@@ -950,8 +949,7 @@ class assImagemapQuestion extends assQuestion implements ilObjAnswerScoringAdjus
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->image_filename = $transformations->denormalize($normalized['image'], QuestionImage::class)->getFilename();
         $clone->is_multiple_choice = $transformations->bool($normalized['multiple_choice']);

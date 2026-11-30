@@ -1374,8 +1374,7 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'ordering_type' => $this->ordering_type,
@@ -1390,8 +1389,7 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->ordering_type = $transformations->int($normalized['ordering_type']);
         $denormalized_elements = array_map(
