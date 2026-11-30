@@ -479,11 +479,6 @@ msgstr "Es wurden keine Module gefunden mit:"
 msgid "dcl_no_such_reference"
 msgstr "Der folgende Wert ist in der Referenztabelle nicht vorhanden:"
 
-msgid "dcl_no_table_found"
-msgstr "Keine Tabelle verfügbar."
-
-msgid "dcl_no_tableview_found"
-msgstr "Keine Tabellenansicht verfügbar."
 
 msgid "dcl_not_checked"
 msgstr "Nicht ausgewählt"
