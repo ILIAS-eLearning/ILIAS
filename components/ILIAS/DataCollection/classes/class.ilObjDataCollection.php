@@ -254,6 +254,10 @@ class ilObjDataCollection extends ilObject2
      */
     public function getVisibleTables(): array
     {
+        if (ilObjDataCollectionAccess::hasWriteAccess($this->ref_id)) {
+            return $this->getTables();
+        }
+
         $tables = [];
         foreach ($this->getTables() as $table) {
             if ($table->getIsVisible() && $table->getVisibleTableViews()) {

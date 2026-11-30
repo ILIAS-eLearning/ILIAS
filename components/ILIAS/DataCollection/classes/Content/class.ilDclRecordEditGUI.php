@@ -18,6 +18,9 @@
 
 declare(strict_types=1);
 
+use ILIAS\HTTP\Services;
+use ILIAS\Refinery\Factory;
+
 class ilDclRecordEditGUI
 {
     /**
@@ -38,23 +41,20 @@ class ilDclRecordEditGUI
     protected ilObjUser $user;
     protected ilDclPropertyFormGUI $form;
     protected ilDclTableView $tableview;
-    protected ILIAS\HTTP\Services $http;
-    protected ILIAS\Refinery\Factory $refinery;
+    protected Services $http;
+    protected Factory $refinery;
 
     public function __construct(ilObjDataCollectionGUI $parent_obj, int $table_id, int $tableview_id)
     {
         global $DIC;
 
         $this->http = $DIC->http();
+        $this->ctrl = $DIC->ctrl();
+        $this->tpl = $DIC->ui()->mainTemplate();
+        $this->lng = $DIC->language();
+        $this->user = $DIC->user();
         $this->refinery = $DIC->refinery();
-
-        $this->ctrl = $DIC['ilCtrl'];
-        $this->tpl = $DIC['tpl'];
-        $this->lng = $DIC['lng'];
-        $this->user = $DIC['ilUser'];
         $this->parent_obj = $parent_obj;
-        $this->http = $DIC->http();
-        $this->refinery = $DIC->refinery();
         $this->tableview_id = $tableview_id;
         $this->table_id = $table_id;
 
