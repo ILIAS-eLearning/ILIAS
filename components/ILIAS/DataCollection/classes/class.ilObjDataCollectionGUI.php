@@ -95,13 +95,13 @@ class ilObjDataCollectionGUI extends ilObject2GUI
                     $this->refinery->kindlyTo()->int()
                 );
             } else {
-                $tables = ilObjDataCollectionAccess::hasWriteAccess($this->ref_id) ? $this->object->getTables() : $this->object->getVisibleTables();
+                $tables = $this->object->getVisibleTables();
                 if ($tables !== []) {
                     $this->table_id = array_shift($tables)->getId();
                 }
             }
 
-            if (!isset($this->table_id) || !in_array($this->table_id, array_keys($this->object->getTables()))) {
+            if (!isset($this->table_id) || !in_array($this->table_id, array_keys($this->object->getVisibleTables()))) {
                 $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_FAILURE, $this->lng->txt('table_not_found'), true);
                 unset($this->table_id);
                 return;
@@ -124,7 +124,7 @@ class ilObjDataCollectionGUI extends ilObject2GUI
                 }
             }
 
-            if (!isset($this->tableview_id) || !in_array($this->tableview_id, array_keys($this->object->getTableById($this->table_id)->getTableViews()))) {
+            if (!isset($this->tableview_id) || !in_array($this->tableview_id, array_keys($this->object->getTableById($this->table_id)->getVisibleTableViews()))) {
                 $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_FAILURE, $this->lng->txt('tableview_not_found'), true);
                 unset($this->tableview_id);
             }
