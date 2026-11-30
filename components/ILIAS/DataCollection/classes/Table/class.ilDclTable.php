@@ -471,7 +471,7 @@ class ilDclTable
             if (ilObjDataCollectionAccess::hasAccessToTableView($tableView, $user_id)) {
                 $page = new ilDclDetailedViewDefinitionGUI($tableView->getId());
                 if (!$with_active_detailedview || $page->getPageObject()->isActive()) {
-                    $visible_views[] = $tableView;
+                    $visible_views[$tableView->getId()] = $tableView;
                 }
             }
         }
