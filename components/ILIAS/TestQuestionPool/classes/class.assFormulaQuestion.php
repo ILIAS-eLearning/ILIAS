@@ -910,7 +910,7 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
             function () use ($answer, $active_id, $pass, $authorized) {
                 foreach ($answer as $key => $value) {
                     $matches = null;
-                    if (preg_match('/^result_(\$r\d+)$/', $key, $matches) !== false && $matches !== []) {
+                    if (preg_match('/^result_(\$r\d+)$/', $key, $matches) === 1) {
                         $queryResult = "SELECT solution_id FROM tst_solutions WHERE active_fi = %s AND pass = %s AND question_fi = %s AND authorized = %s  AND " . $this->db->like('value1', 'clob', $matches[1]);
 
                         if ($this->getStep() !== null) {
@@ -936,7 +936,7 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
                         continue;
                     }
 
-                    if (preg_match('/^result_(\$r\d+)_unit$/', $key, $matches) !== false) {
+                    if (preg_match('/^result_(\$r\d+)_unit$/', $key, $matches) === 1) {
                         $queryResultUnit = "SELECT solution_id FROM tst_solutions WHERE active_fi = %s AND pass = %s AND question_fi = %s AND authorized = %s AND " . $this->db->like('value1', 'clob', $matches[1] . "_unit");
 
                         if ($this->getStep() !== null) {
@@ -1377,8 +1377,10 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
                 }
 
                 if (strpos($v['value1'], '_unit')) {
-                    $unit = $this->getUnitrepository()->getUnit($v['value2']);
-                    $c[$v['value1']] = $unit->getUnit() ?? $additional_info->getNoneTag();
+                    $c[$v['value1']] = is_numeric($v['value2'])
+                        ? $this->getUnitrepository()->getUnit((int) $v['value2'])?->getUnit()
+                        : null;
+                    $c[$v['value1']] ??= $additional_info->getNoneTag();
                     return $c;
                 }
 
