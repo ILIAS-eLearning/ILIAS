@@ -34,12 +34,12 @@ class ilTestRandomQuestionSetSourcePoolDefinition
     private ?int $pool_question_count = null;
 
     /**
-     * @var array taxId => [nodeId, ...]
+     * @var array<int, list<int>>
      */
     private array $original_taxonomy_filter = [];
 
     /**
-     * @var array taxId => [nodeId, ...]
+     * @var array<int, list<int>>
      */
     private array $mapped_taxonomy_filter = [];
 
@@ -163,7 +163,9 @@ class ilTestRandomQuestionSetSourcePoolDefinition
 
     private function setMappedTaxonomyFilterFromDbValue(?string $value): void
     {
-        $this->mapped_taxonomy_filter = empty($value) ? [] : unserialize($value);
+        $this->mapped_taxonomy_filter = ($value === null || trim($value) === '')
+            ? []
+            : unserialize($value, ['allowed_classes' => false]);
     }
 
     public function mapTaxonomyFilter(ilQuestionPoolDuplicatedTaxonomiesKeysMap $taxonomies_keys_map): void

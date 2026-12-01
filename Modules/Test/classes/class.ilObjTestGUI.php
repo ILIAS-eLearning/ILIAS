@@ -1338,7 +1338,17 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
 
         if ($qtiParser->getQuestionSetType() != ilObjTest::QUESTION_SET_TYPE_FIXED
             || file_exists($results_file)) {
-            $this->importVerifiedFileObject();
+            try {
+                $this->importVerifiedFileObject();
+            } catch (ilTestException) {
+                $this->tpl->setOnScreenMessage(
+                    'failure',
+                    $this->lng->txt('import_file_not_valid'),
+                    true
+                );
+                $this->ctrl->returnToParent($this);
+                return;
+            }
             return;
         }
 
