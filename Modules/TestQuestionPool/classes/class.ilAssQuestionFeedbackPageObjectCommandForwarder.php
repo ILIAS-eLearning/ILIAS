@@ -50,6 +50,20 @@ class ilAssQuestionFeedbackPageObjectCommandForwarder extends ilAssQuestionAbstr
             $main_tpl->setOnScreenMessage('failure', 'invalid feedback type given: ' . $this->request->raw('feedback_type'), true);
             $this->ctrl->redirectByClass('ilAssQuestionFeedbackEditingGUI', ilAssQuestionFeedbackEditingGUI::CMD_SHOW);
         }
+
+        if (
+            ilPageObject::lookupParentId(
+                (int) $this->request->raw('feedback_id'),
+                (string) $this->request->raw('feedback_type')
+            ) !== $questionOBJ->getId()
+        ) {
+            $main_tpl->setOnScreenMessage(
+                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                $this->lng->txt('obj_not_found'),
+                true
+            );
+            $this->ctrl->redirectByClass(ilAssQuestionFeedbackEditingGUI::class, ilAssQuestionFeedbackEditingGUI::CMD_SHOW);
+        }
     }
 
     /**

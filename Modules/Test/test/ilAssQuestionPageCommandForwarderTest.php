@@ -30,6 +30,9 @@ class ilAssQuestionPageCommandForwarderTest extends ilTestBaseTestCase
     {
         parent::setUp();
 
+        $this->addGlobal_ilCtrl();
+        $this->addGlobal_ilAccess();
+
         $this->testObj = new ilAssQuestionPageCommandForwarder();
     }
 

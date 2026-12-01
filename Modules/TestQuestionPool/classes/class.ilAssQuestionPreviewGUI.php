@@ -56,6 +56,7 @@ class ilAssQuestionPreviewGUI
     private ?ilAssQuestionPreviewSettings $previewSettings = null;
     private ?ilAssQuestionPreviewSession $previewSession = null;
     private ?ilAssQuestionPreviewHintTracking $hintTracking = null;
+    private AccessQuestionPageResource $access_question_page_resource;
 
     public function __construct(
         private ilCtrl $ctrl,
@@ -70,6 +71,7 @@ class ilAssQuestionPreviewGUI
         private HTTPServices $http,
         private Refinery $refinery
     ) {
+        $this->access_question_page_resource = new AccessQuestionPageResource($this->db);
         $this->tpl->addCss(ilObjStyleSheet::getContentStylePath(0));
         $this->tpl->addCss(ilObjStyleSheet::getSyntaxStylePath());
     }
@@ -207,13 +209,48 @@ class ilAssQuestionPreviewGUI
                     ])
                 );
 
-                if ($this->ctrl->getCmd() === 'displayMediaFullscreen'
-                    && $page_id !== null) {
+                if ($this->ctrl->getCmd() === 'displayMediaFullscreen' && $page_id !== null) {
+                    $feedback_id = (int) $page_id;
+                    if (!$this->questionOBJ->feedbackOBJ->checkFeedbackParent($feedback_id)) {
+                        $this->tpl->setOnScreenMessage(
+                            ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                            $this->lng->txt('obj_not_found'),
+                            true
+                        );
+                        $this->ctrl->redirect($this, self::CMD_SHOW);
+                        return;
+                    }
 
-                    (new ilPageObjectGUI(
-                        $nextClass === 'ilassgenfeedbackpagegui' ? 'qfbg' : 'qfbs',
-                        $page_id
-                    ))->displayMediaFullscreen();
+                    $mob_id = $this->http->wrapper()->query()->retrieve(
+                        'mob_id',
+                        $this->refinery->byTrying([
+                            $this->refinery->kindlyTo()->int(),
+                            $this->refinery->always(0)
+                        ])
+                    );
+
+                    $page_parent_type = strtolower($nextClass) === strtolower(ilAssGenFeedbackPageGUI::class)
+                        ? ilAssQuestionFeedback::PAGE_OBJECT_TYPE_GENERIC_FEEDBACK
+                        : ilAssQuestionFeedback::PAGE_OBJECT_TYPE_SPECIFIC_FEEDBACK;
+
+                    if (
+                        ilPageObject::lookupParentId($feedback_id, $page_parent_type) !== $this->questionOBJ->getId()
+                        || !$this->access_question_page_resource->isMediaObjectUsedByPage(
+                            $page_parent_type,
+                            $feedback_id,
+                            (int) $mob_id
+                        )
+                    ) {
+                        $this->tpl->setOnScreenMessage(
+                            ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                            $this->lng->txt('obj_not_found'),
+                            true
+                        );
+                        $this->ctrl->redirect($this, self::CMD_SHOW);
+                        return;
+                    }
+
+                    (new ilPageObjectGUI($page_parent_type, $feedback_id))->displayMediaFullscreen();
                     break;
                 }
 
