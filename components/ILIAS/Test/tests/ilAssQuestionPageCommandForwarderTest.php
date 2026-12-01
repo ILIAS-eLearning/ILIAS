@@ -36,7 +36,8 @@ class ilAssQuestionPageCommandForwarderTest extends ilTestBaseTestCase
             $this->createMock(ilCtrlInterface::class),
             $this->createMock(ilGlobalTemplateInterface::class),
             $this->createMock(ILIAS\Style\Content\Service::class),
-            $this->createMock(\ILIAS\Test\RequestDataCollector::class)
+            $this->createMock(\ILIAS\Test\RequestDataCollector::class),
+            $this->createMock(ilAccess::class)
         );
     }
 

@@ -177,6 +177,7 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
     protected ilComponentRepository $component_repository;
     protected ilComponentFactory $component_factory;
     protected ilDBInterface $db;
+    protected AccessQuestionPageResource $access_question_page_resource;
     protected ilUIService $ui_service;
     private ContentStyle $content_style;
     protected ilHelpGUI $help;
@@ -225,6 +226,7 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
         $this->ui_service = $DIC->uiService();
         $this->error = $DIC['ilErr'];
         $this->db = $DIC['ilDB'];
+        $this->access_question_page_resource = new AccessQuestionPageResource($this->db);
         $this->help = $DIC['ilHelp'];
         $this->global_screen = $DIC['global_screen'];
         $this->obj_data_cache = $DIC['ilObjDataCache'];
@@ -856,7 +858,8 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
                     $this->ctrl,
                     $this->tpl,
                     $this->content_style,
-                    $this->testrequest
+                    $this->testrequest,
+                    $this->access
                 );
                 $forwarder->forward();
                 break;
@@ -865,16 +868,14 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
                 if ((!$this->access->checkAccess("write", "", $this->testrequest->getRefId()))) {
                     $this->redirectAfterMissingWrite();
                 }
-                $pg_gui = new ilAssSpecFeedbackPageGUI((int) $this->testrequest->raw("feedback_id"));
-                $this->ctrl->forwardCommand($pg_gui);
+                $this->forwardAuthoringFeedbackPageGUI(ilAssQuestionFeedback::PAGE_OBJECT_TYPE_SPECIFIC_FEEDBACK);
                 break;
 
             case 'ilassgenfeedbackpagegui':
                 if ((!$this->access->checkAccess("write", "", $this->testrequest->getRefId()))) {
                     $this->redirectAfterMissingWrite();
                 }
-                $pg_gui = new ilAssGenFeedbackPageGUI($this->testrequest->int("feedback_id"));
-                $this->ctrl->forwardCommand($pg_gui);
+                $this->forwardAuthoringFeedbackPageGUI(ilAssQuestionFeedback::PAGE_OBJECT_TYPE_GENERIC_FEEDBACK);
                 break;
 
             case 'illocalunitconfigurationgui':
@@ -1043,6 +1044,21 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
         ), true);
         $this->ctrl->setParameterByClass('ilrepositorygui', 'ref_id', ROOT_FOLDER_ID);
         $this->ctrl->redirectByClass('ilrepositorygui');
+    }
+
+    protected function redirectAfterAuthoringQuestionNotFound(): void
+    {
+        $this->tpl->setOnScreenMessage(
+            ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+            $this->lng->txt('obj_not_found'),
+            true
+        );
+        $this->ctrl->redirectByClass(
+            $this,
+            $this->access->checkAccess('write', '', $this->testrequest->getRefId())
+                ? self::SHOW_QUESTIONS_CMD
+                : 'infoScreen'
+        );
     }
 
     protected function forwardCommandToQuestionPreview(
@@ -1313,6 +1329,33 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
         throw new ilTestException('question id does not relate to parent object!');
     }
 
+    private function forwardAuthoringFeedbackPageGUI(string $feedback_type): void
+    {
+        try {
+            $question_id = $this->fetchAuthoringQuestionIdParameter();
+        } catch (ilTestException) {
+            $this->redirectAfterAuthoringQuestionNotFound();
+            return;
+        }
+
+        $feedback_id = (int) $this->testrequest->raw('feedback_id');
+        $question_gui = assQuestion::instantiateQuestionGUI($question_id);
+
+        if (
+            $question_gui === null
+            || !$question_gui->getObject()->feedbackOBJ->checkFeedbackParent($feedback_id)
+            || ilPageObject::lookupParentId($feedback_id, $feedback_type) !== $question_id
+        ) {
+            $this->redirectAfterAuthoringQuestionNotFound();
+            return;
+        }
+
+        $pg_gui = $feedback_type === ilAssQuestionFeedback::PAGE_OBJECT_TYPE_GENERIC_FEEDBACK
+            ? new ilAssGenFeedbackPageGUI($feedback_id)
+            : new ilAssSpecFeedbackPageGUI($feedback_id);
+        $this->ctrl->forwardCommand($pg_gui);
+    }
+
     private function questionsTabGatewayObject()
     {
         if ($this->getTestObject()->isRandomTest()) {
@@ -1552,11 +1595,43 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
     }
 
     /**
+    * download file
+    */
+    public function downloadFileObject(): void
+    {
+        $file = explode('_', $this->testrequest->raw('file_id'));
+        $file_id = (int) $file[array_key_last($file)];
+        if (!$this->access_question_page_resource->isFileLinkedToQuestionOfParent($file_id, $this->getTestObject()->getId())) {
+            $this->redirectAfterAuthoringQuestionNotFound();
+            return;
+        }
+
+        (new ilObjFile($file_id, false))->sendFile();
+        exit;
+    }
+
+    /**
     * show fullscreen view
     */
     public function fullscreenObject()
     {
-        $page_gui = new ilAssQuestionPageGUI($this->testrequest->raw('pg_id'));
+        $question_id = (int) $this->testrequest->raw('pg_id');
+        if (!$this->access_question_page_resource->questionBelongsToParent($question_id, $this->getTestObject()->getId())) {
+            $this->redirectAfterAuthoringQuestionNotFound();
+            return;
+        }
+
+        if (
+            !$this->access_question_page_resource->isMediaObjectUsedByQuestion(
+                (int) $this->testrequest->raw('mob_id'),
+                $question_id
+            )
+        ) {
+            $this->redirectAfterAuthoringQuestionNotFound();
+            return;
+        }
+
+        $page_gui = new ilAssQuestionPageGUI($question_id);
         $page_gui->setFileDownloadLink(
             $this->ctrl->getLinkTargetByClass(ilObjTestGUI::class, 'downloadFile')
         );
@@ -1568,8 +1643,16 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
     */
     public function download_paragraphObject()
     {
-        $pg_obj = new ilAssQuestionPage($this->testrequest->raw("pg_id"));
-        $pg_obj->sendParagraph($this->testrequest->raw("par_id"), $this->testrequest->raw("downloadtitle"));
+        $question_id = (int) $this->testrequest->raw('pg_id');
+        if (!$this->access_question_page_resource->questionBelongsToParent($question_id, $this->getTestObject()->getId())) {
+            $this->redirectAfterAuthoringQuestionNotFound();
+            return;
+        }
+
+        (new ilAssQuestionPage($question_id))->sendParagraph(
+            $this->testrequest->raw('par_id'),
+            $this->testrequest->raw('downloadtitle')
+        );
         exit;
     }
 

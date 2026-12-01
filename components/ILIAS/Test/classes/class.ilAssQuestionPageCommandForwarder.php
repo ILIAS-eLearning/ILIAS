@@ -27,7 +27,7 @@ use ILIAS\Style\Content\Service as ContentStyle;
  * @author    Björn Heyser <info@bjoernheyser.de>
  * @version    $Id$
  *
- * @package components\ILIAS/Test
+ * @package components\ILIAS\Test
  */
 class ilAssQuestionPageCommandForwarder
 {
@@ -39,7 +39,8 @@ class ilAssQuestionPageCommandForwarder
         private readonly ilCtrlInterface $ctrl,
         private readonly ilGlobalTemplateInterface $tpl,
         private readonly ContentStyle $content_style,
-        private readonly RequestDataCollector $testrequest
+        private readonly RequestDataCollector $testrequest,
+        private readonly ilAccess $access
     ) {
         $this->question_id = $this->testrequest->getQuestionId();
     }
@@ -62,7 +63,13 @@ class ilAssQuestionPageCommandForwarder
             ilObjStyleSheet::getSyntaxStylePath()
         );
         $this->tpl->parseCurrentBlock();
-        $q_gui = assQuestionGUI::_getQuestionGUI("", $this->question_id);
+
+        if (!$this->test_obj->checkQuestionParent($this->question_id)) {
+            $this->redirectAfterQuestionNotFound();
+            return;
+        }
+
+        $q_gui = assQuestion::instantiateQuestionGUI($this->question_id);
 
         $q_gui->setRenderPurpose(assQuestionGUI::RENDER_PURPOSE_PREVIEW);
         $q_gui->setQuestionTabs();
@@ -80,11 +87,22 @@ class ilAssQuestionPageCommandForwarder
         $this->lng->loadLanguageModule('content');
         $this->ctrl->setReturnByClass(ilAssQuestionPageGUI::class, 'view');
         $this->ctrl->setReturnByClass(ilObjTestGUI::class, ilObjTestGUI::SHOW_QUESTIONS_CMD);
-        $page_gui = new ilAssQuestionPageGUI($this->testrequest->getQuestionId());
+        $page_gui = new ilAssQuestionPageGUI($this->question_id);
         $page_gui->setFileDownloadLink(
             $this->ctrl->getLinkTargetByClass(ilObjTestGUI::class, 'downloadFile')
         );
         $page_gui->setEditPreview(true);
+        $cmd = $this->ctrl->getCmd();
+        if ($cmd === '') {
+            $this->ctrl->setCmdClass(get_class($page_gui));
+            $cmd = 'preview';
+            $this->ctrl->setCmd($cmd);
+        }
+
+        if (in_array($cmd, ['preview', 'view'], true)) {
+            $page_gui->setEnableEditing(false);
+        }
+
         $page_gui->setQuestionHTML([$q_gui->getObject()->getId() => $q_gui->getPreview(true)]);
         $page_gui->setTemplateTargetVar("ADM_CONTENT");
         $page_gui->setOutputMode($this->test_obj->evalTotalPersons() == 0 ? "edit" : 'preview');
@@ -103,5 +121,20 @@ class ilAssQuestionPageCommandForwarder
 
         $html = $this->ctrl->forwardCommand($page_gui);
         $this->tpl->setContent($html);
+    }
+
+    private function redirectAfterQuestionNotFound(): void
+    {
+        $this->tpl->setOnScreenMessage(
+            ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+            $this->lng->txt('obj_not_found'),
+            true
+        );
+        $this->ctrl->redirectByClass(
+            ilObjTestGUI::class,
+            $this->access->checkAccess('write', '', $this->testrequest->getRefId())
+                ? ilObjTestGUI::SHOW_QUESTIONS_CMD
+                : 'infoScreen'
+        );
     }
 }
