@@ -168,7 +168,7 @@ msgid "wiki_link_md_values"
 msgstr "Automatic Linking"
 
 msgid "wiki_link_md_values_info"
-msgstr "Autmatically links properties presented in the side block to wiki pages with the same name."
+msgstr "Automatically links properties presented in the side block to wiki pages with the same name."
 
 msgid "wiki_link_text"
 msgstr "Link Text"
