@@ -152,9 +152,9 @@ class ilDataCollectionDBUpdateSteps11 implements ilDatabaseUpdateSteps
             }
 
             $this->db->manipulateF(
-                'UPDATE page_object SET content = %s, rendered_content = %s WHERE page_id = %s',
-                [ilDBConstants::T_TEXT, ilDBConstants::T_TEXT, ilDBConstants::T_INTEGER],
-                [$content, $rendered_content, (int) $row['page_id']]
+                'UPDATE page_object SET content = %s, rendered_content = %s WHERE page_id = %s AND parent_type = %s AND lang = %s',
+                [ilDBConstants::T_TEXT, ilDBConstants::T_TEXT, ilDBConstants::T_INTEGER, ilDBConstants::T_TEXT, ilDBConstants::T_TEXT],
+                [$content, $rendered_content, (int) $row['page_id'], ilDclDetailedViewDefinition::PARENT_TYPE, $row['lang']]
             );
         }
     }
