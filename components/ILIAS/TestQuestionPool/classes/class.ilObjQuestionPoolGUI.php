@@ -87,6 +87,7 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
 
     protected Service $taxonomy;
     protected ilDBInterface $db;
+    protected AccessQuestionPageResource $access_question_page_resource;
     protected ilComponentLogger $log;
     protected ilHelpGUI $help;
     protected GlobalScreen $global_screen;
@@ -115,6 +116,7 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
         $this->type = 'qpl';
 
         $this->db = $DIC['ilDB'];
+        $this->access_question_page_resource = new AccessQuestionPageResource($this->db);
         $this->log = $DIC['ilLog'];
         $this->help = $DIC['ilHelp'];
         $this->global_screen = $DIC['global_screen'];
@@ -236,7 +238,14 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
                     $this->ref_id
                 );
 
-                $question_gui = assQuestion::instantiateQuestionGUI($this->request_data_collector->int('q_id'));
+                try {
+                    $question_id = $this->fetchAuthoringQuestionIdParamater();
+                } catch (ilTestQuestionPoolException) {
+                    $this->redirectAfterQuestionNotFound();
+                    return;
+                }
+
+                $question_gui = assQuestion::instantiateQuestionGUI($question_id);
                 $gui->setPrimaryCmd(
                     $this->lng->txt('edit_question'),
                     $this->ctrl->getLinkTargetByClass(
@@ -257,7 +266,7 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
                     $this->object->getId()
                 );
                 $gui->initPreviewSettings($this->object->getRefId());
-                $gui->initPreviewSession($this->user->getId(), $this->fetchAuthoringQuestionIdParamater());
+                $gui->initPreviewSession($this->user->getId(), $question_id);
                 $this->ctrl->clearParameterByClass(self::class, 'q_id');
                 $this->tabs_gui->setBackTarget(
                     $this->lng->txt('backtocallingpool'),
@@ -284,7 +293,14 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
                 $this->tpl->setCurrentBlock('SyntaxStyle');
                 $this->tpl->setVariable('LOCATION_SYNTAX_STYLESHEET', ilObjStyleSheet::getSyntaxStylePath());
                 $this->tpl->parseCurrentBlock();
-                $question_gui = assQuestionGUI::_getQuestionGUI('', $this->fetchAuthoringQuestionIdParamater());
+                try {
+                    $question_id = $this->fetchAuthoringQuestionIdParamater();
+                } catch (ilTestQuestionPoolException) {
+                    $this->redirectAfterQuestionNotFound();
+                    return;
+                }
+
+                $question_gui = assQuestion::instantiateQuestionGUI($question_id);
                 $question_gui->setRenderPurpose(assQuestionGUI::RENDER_PURPOSE_PREVIEW);
                 $question_gui->setQuestionTabs();
                 $question_gui->getObject()->setObjId($this->object->getId());
@@ -700,6 +716,16 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
         $this->ctrl->redirectByClass($target_class);
     }
 
+    protected function redirectAfterQuestionNotFound(): void
+    {
+        $this->tpl->setOnScreenMessage(
+            ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+            $this->lng->txt('obj_not_found'),
+            true
+        );
+        $this->ctrl->redirect($this, self::DEFAULT_CMD);
+    }
+
     /**
      * Gateway for exports initiated from workspace, as there is a generic
      * forward to {objTypeMainGUI}::export()
@@ -712,8 +738,13 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
     public function downloadFileObject(): void
     {
         $file = explode('_', $this->request_data_collector->raw('file_id'));
-        $fileObj = new ilObjFile((int) $file[count($file) - 1], false);
-        $fileObj->sendFile();
+        $file_id = (int) $file[array_key_last($file)];
+        if (!$this->access_question_page_resource->isFileLinkedToQuestionOfParent($file_id, $this->object->getId())) {
+            $this->redirectAfterQuestionNotFound();
+            return;
+        }
+
+        (new ilObjFile($file_id, false))->sendFile();
         exit;
     }
 
@@ -722,11 +753,19 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
      */
     public function fullscreenObject(): void
     {
-        $page_gui = new ilAssQuestionPageGUI($this->request_data_collector->raw('pg_id'));
-        $page_gui->setFileDownloadLink(
-            $this->ctrl->getLinkTargetByClass(ilObjQuestionPoolGUI::class, 'downloadFile')
-        );
-        $page_gui->showMediaFullscreen();
+        $question_id = (int) $this->request_data_collector->raw('pg_id');
+        if (!$this->access_question_page_resource->questionBelongsToParent($question_id, $this->object->getId())) {
+            $this->redirectAfterQuestionNotFound();
+            return;
+        }
+
+        $mob_id = (int) $this->request_data_collector->raw('mob_id');
+        if (!$this->access_question_page_resource->isMediaObjectUsedByQuestion($mob_id, $question_id)) {
+            $this->redirectAfterQuestionNotFound();
+            return;
+        }
+
+        (new ilAssQuestionPageGUI($question_id))->showMediaFullscreen();
     }
 
     /**
@@ -734,8 +773,16 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
      */
     public function download_paragraphObject(): void
     {
-        $pg_obj = new ilAssQuestionPage($this->request_data_collector->raw('pg_id'));
-        $pg_obj->sendParagraph($this->request_data_collector->raw('par_id'), $this->request_data_collector->raw('downloadtitle'));
+        $question_id = (int) $this->request_data_collector->raw('pg_id');
+        if (!$this->access_question_page_resource->questionBelongsToParent($question_id, $this->object->getId())) {
+            $this->redirectAfterQuestionNotFound();
+            return;
+        }
+
+        (new ilAssQuestionPage($question_id))->sendParagraph(
+            $this->request_data_collector->raw('par_id'),
+            $this->request_data_collector->raw('downloadtitle')
+        );
         exit;
     }
 
