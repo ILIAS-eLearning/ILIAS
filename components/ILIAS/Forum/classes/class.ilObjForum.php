@@ -309,11 +309,11 @@ class ilObjForum extends ilObject
                 'top_num_posts' => ['integer', 0],
                 'top_num_threads' => ['integer', 0],
                 'top_last_post' => ['text', ''],
-                'top_date' => ['timestamp', $topData->getTopDate()],
+                'top_date' => ['timestamp', date('Y-m-d H:i:s')],
                 'visits' => ['integer', 0],
-                'top_update' => ['timestamp', $topData->getTopUpdate()],
-                'update_user' => ['integer', $topData->getUpdateUser()],
-                'top_usr_id' => ['integer', $topData->getTopUsrId()]
+                'top_update' => ['timestamp', null],
+                'update_user' => ['integer', 0],
+                'top_usr_id' => ['integer', $this->user->getId()]
             ], [
                 'top_frm_fk' => ['integer', $new_obj->getId()]
             ]);
@@ -348,10 +348,12 @@ class ilObjForum extends ilObject
                 $newThread->setUserAlias($old_thread->getUserAlias());
                 $newThread->setCreateDate($old_thread->getCreateDate());
 
+                $has_first_visible_post = true;
                 try {
                     $top_pos = $old_thread->getFirstVisiblePostNode();
                 } catch (OutOfBoundsException) {
                     $top_pos = new ilForumPost($old_post_id);
+                    $has_first_visible_post = false;
                 }
 
                 $newPostId = $new_frm->generateThread(
@@ -360,7 +362,7 @@ class ilObjForum extends ilObject
                     $top_pos->isNotificationEnabled(),
                     false,
                     true,
-                    (bool) ($old_thread->getNumPosts() - 1)
+                    $has_first_visible_post
                 );
 
                 $old_forum_files = new ilFileDataForum($this->getId(), $top_pos->getId());
