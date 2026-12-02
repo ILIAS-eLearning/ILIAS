@@ -196,20 +196,14 @@ class ilForumSettingsGUI implements ilForumObjectConstants
         if ($this->settings->get('forum_notification') > 0 &&
             $this->forum->isParentMembershipEnabledContainer() &&
             $this->access->checkAccess('write', '', $this->parent_obj->getRefId())) {
-            $cmd = $this->dic->http()->wrapper()->query()->retrieve(
-                'cmd',
-                $this->dic->refinery()->byTrying([
-                    $this->dic->refinery()->kindlyTo()->string(),
-                    $this->dic->refinery()->always('showMembers')
-                ])
-            );
+            $activate_notifications_subtab = strtolower((string) $this->ctrl->getCmdClass()) === strtolower(self::class);
             $this->tabs->addSubTabTarget(
                 self::UI_SUB_TAB_ID_NOTIFICATIONS,
                 $this->ctrl->getLinkTarget($this, 'showMembers'),
                 '',
                 [strtolower(self::class)],
                 '',
-                in_array($cmd, ['showMembers', 'forums_notification_settings'], true)
+                $activate_notifications_subtab
             );
         }
 
