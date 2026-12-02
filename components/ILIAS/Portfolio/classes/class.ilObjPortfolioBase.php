@@ -207,6 +207,7 @@ abstract class ilObjPortfolioBase extends ilObject2
         $a_target->setProfilePicture($a_source->hasProfilePicture());
         $a_target->setFontColor($a_source->getFontColor());
         $a_target->setBackgroundColor($a_source->getBackgroundColor());
+        $a_target->setOfflineStatus(false);
         $a_target->update();
 
         // container settings
