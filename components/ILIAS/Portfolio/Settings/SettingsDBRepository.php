@@ -75,7 +75,7 @@ class SettingsDBRepository
     {
         return $this->data->settings(
             (int) $rec['id'],
-            (bool) $rec['ppic']
+            (bool) ((int) $rec['ppic'])
         );
     }
 }
