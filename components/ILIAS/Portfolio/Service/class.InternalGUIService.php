@@ -80,7 +80,8 @@ class InternalGUIService
         int $portfolio_id,
         object $parent_gui,
         string $parent_cmd,
-        PortfolioCmdPermission $cmd_permission
+        PortfolioCmdPermission $cmd_permission,
+        string $permission_entity
     ): PortfolioPageTableBuilder {
         return new PortfolioPageTableBuilder(
             $this->domain_service,
@@ -88,7 +89,8 @@ class InternalGUIService
             $portfolio_id,
             $parent_gui,
             $parent_cmd,
-            $cmd_permission
+            $cmd_permission,
+            $permission_entity
         );
     }
 

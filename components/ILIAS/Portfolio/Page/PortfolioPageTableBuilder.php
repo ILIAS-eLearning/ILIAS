@@ -36,9 +36,10 @@ class PortfolioPageTableBuilder extends CommonTableBuilder
         protected int $portfolio_id,
         object $parent_gui,
         string $parent_cmd,
-        PortfolioCmdPermission $cmd_permission
+        PortfolioCmdPermission $cmd_permission,
+        string $permission_entity
     ) {
-        parent::__construct($parent_gui, $parent_cmd, true, $cmd_permission, PortfolioCmdPermission::PORTFOLIO_PAGE);
+        parent::__construct($parent_gui, $parent_cmd, true, $cmd_permission, $permission_entity);
     }
 
     protected function getId(): string

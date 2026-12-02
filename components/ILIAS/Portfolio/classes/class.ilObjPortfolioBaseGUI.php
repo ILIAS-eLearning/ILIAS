@@ -21,6 +21,7 @@ use ILIAS\Portfolio\PortfolioPrintViewProviderGUI;
 use ILIAS\User\Profile\PublicProfileGUI;
 use ILIAS\Repository\Form\FormAdapterGUI;
 use ILIAS\Repository\Table\TableAdapterGUI;
+use ILIAS\Portfolio\Permission\PortfolioCmdPermission;
 
 /**
  * Portfolio view gui base class
@@ -286,7 +287,10 @@ abstract class ilObjPortfolioBaseGUI extends ilObject2GUI
             $this->getObject()->getId(),
             $this,
             "view",
-            $this->cmd_perm
+            $this->cmd_perm,
+            $this->getType() === "prtt"
+                ? PortfolioCmdPermission::PORTFOLIO_TEMPLATE_PAGE
+                : PortfolioCmdPermission::PORTFOLIO_PAGE
         )->getTable();
     }
 
