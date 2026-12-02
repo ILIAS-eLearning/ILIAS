@@ -41,6 +41,7 @@ class ilObjDataCollectionGUI extends ilObject2GUI
     public const GET_TABLE_ID = 'table_id';
     public const GET_VIEW_ID = 'tableview_id';
     public const GET_RECORD_ID = 'record_id';
+    public const GET_COMMAND = 'command';
 
     public const TAB_EDIT_DCL = 'settings';
     public const TAB_LIST_TABLES = 'dcl_tables';
@@ -369,7 +370,7 @@ class ilObjDataCollectionGUI extends ilObject2GUI
     {
         global $DIC;
 
-        $values = [self::GET_REF_ID, self::GET_TABLE_ID, self::GET_VIEW_ID, self::GET_RECORD_ID];
+        $values = [self::GET_REF_ID, self::GET_TABLE_ID, self::GET_VIEW_ID, self::GET_RECORD_ID, self::GET_COMMAND];
         $values = array_combine($values, array_pad(explode('_', $a_target), count($values), 0));
 
         $ref_id = (int) $values[self::GET_REF_ID];
@@ -381,6 +382,12 @@ class ilObjDataCollectionGUI extends ilObject2GUI
                 $view_id = (int) $values[self::GET_VIEW_ID];
                 if ($view_id !== 0) {
                     $DIC->ctrl()->setParameterByClass(ilObjDataCollectionGUI::class, self::GET_VIEW_ID, $view_id);
+                    $command = $values[self::GET_COMMAND];
+                    if ($command === 'create') {
+                        $DIC->ctrl()->setParameterByClass(ilDclRecordEditGUI::class, self::GET_TABLE_ID, $table_id);
+                        $DIC->ctrl()->setParameterByClass(ilDclRecordEditGUI::class, self::GET_VIEW_ID, $view_id);
+                        $DIC->ctrl()->redirectByClass([ilRepositoryGUI::class, self::class, ilDclRecordEditGUI::class], 'create');
+                    }
                 }
                 $record_id = (int) $values[self::GET_RECORD_ID];
                 if ($record_id !== 0) {
