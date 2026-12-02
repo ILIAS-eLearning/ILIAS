@@ -521,6 +521,13 @@ class ilPersonalSkillsGUI
         $lng = $this->lng;
 
         $sub_panels = [];
+        if ($a_edit) {
+            try {
+                $this->ctrl->getLinkTargetByClass(self::class);
+            } catch (ilCtrlException) {
+                $a_edit = false;
+            }
+        }
 
         if ($a_user_id == 0) {
             $user = $ilUser;
