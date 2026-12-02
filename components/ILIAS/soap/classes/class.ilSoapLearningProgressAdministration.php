@@ -90,7 +90,7 @@ class ilSoapLearningProgressAdministration extends ilSoapAdministration
                     $sub_objs = $GLOBALS['DIC']['tree']->getSubTree(
                         $GLOBALS['DIC']['tree']->getNodeData($ref_id),
                         false,
-                        $type_filter_item
+                        [$type_filter_item]
                     );
                     $all_sub_objs = array_merge($all_sub_objs, $sub_objs);
                 }
