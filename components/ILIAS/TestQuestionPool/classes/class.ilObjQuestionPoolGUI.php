@@ -849,7 +849,8 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
                 $this->importQuestionPoolWithValidManifest(
                     $this->getObject(),
                     $selected_questions,
-                    $file_to_import
+                    $file_to_import,
+                    true
                 );
             } else {
                 $this->importQuestionsFromQtiFile(
@@ -913,12 +914,17 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
     private function importQuestionPoolWithValidManifest(
         ilObjQuestionPool $obj,
         array $selected_questions,
-        string $file_to_import
+        string $file_to_import,
+        bool $questions_only = false
     ): void {
         ilSession::set('qpl_import_selected_questions', $selected_questions);
         $imp = new ilImport($this->request_data_collector->getRefId());
         $map = $imp->getMapping();
         $map->addMapping('components/ILIAS/TestQuestionPool', 'qpl', 'new_id', (string) $obj->getId());
+        if ($questions_only) {
+            $map->addMapping('components/ILIAS/TestQuestionPool', 'qpl', 'questions_only', '1');
+            $imp->addSkipEntity('components/ILIAS/MetaData', 'md');
+        }
         $imp->importObject($obj, $file_to_import, basename($file_to_import), 'qpl', 'components/ILIAS/TestQuestionPool', true);
     }
 
