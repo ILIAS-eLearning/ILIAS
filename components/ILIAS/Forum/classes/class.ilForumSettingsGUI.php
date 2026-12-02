@@ -202,12 +202,14 @@ class ilForumSettingsGUI implements ilForumObjectConstants, ilCtrlSecurityInterf
         if ($this->settings->get('forum_notification') > 0 &&
             $this->forum->isParentMembershipEnabledContainer() &&
             $this->access->checkAccess('write', '', $this->parent_obj->getRefId())) {
-
+            $activate_notifications_subtab = strtolower((string) $this->ctrl->getCmdClass()) === strtolower(self::class);
             $this->tabs->addSubTabTarget(
                 self::UI_SUB_TAB_ID_NOTIFICATIONS,
                 $this->ctrl->getLinkTarget($this, 'showMembers'),
                 '',
-                [strtolower(self::class)]
+                [strtolower(self::class)],
+                '',
+                $activate_notifications_subtab
             );
         }
 
