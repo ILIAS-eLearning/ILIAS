@@ -20,6 +20,7 @@ declare(strict_types=1);
 
 use ILIAS\Style\Content\Access;
 use ILIAS\Style\Content;
+use ILIAS\Repository\Form\FormAdapterGUI;
 
 /**
  * Class ilObjStyleSheetGUI
@@ -199,7 +200,7 @@ class ilObjStyleSheetGUI extends ilObjectGUI
     {
         // #13168- sanity check
         foreach ($forms as $id => $form) {
-            if (!$form instanceof ilPropertyFormGUI) {
+            if (!$form instanceof ilPropertyFormGUI && !$form instanceof FormAdapterGUI) {
                 unset($forms[$id]);
             }
         }
@@ -215,17 +216,25 @@ class ilObjStyleSheetGUI extends ilObjectGUI
             if (method_exists($this, "getCreationFormTitle")) {
                 //$form_title = $this->getCreationFormTitle($form_type);
             }
-            if (!$form_title) {
+            if (!$form_title && $cf instanceof ilPropertyFormGUI) {
                 $form_title = $cf->getTitle();
+            }
+            if (!$form_title && $cf instanceof FormAdapterGUI) {
+                $form_title = $this->lng->txt("sty_import_stylesheet");
             }
 
             // move title from form to accordion
             $htpl->setVariable("TITLE", $this->lng->txt("option") . " " . $cnt . ": " . $form_title);
-            $cf->setTitle('');
-            $cf->setTitleIcon('');
-            $cf->setTableWidth("100%");
+            if ($cf instanceof ilPropertyFormGUI) {
+                $cf->setTitle('');
+                $cf->setTitleIcon('');
+                $cf->setTableWidth("100%");
+                $form_html = $cf->getHTML();
+            } else {
+                $form_html = $cf->render();
+            }
 
-            $acc->addItem($htpl->get(), $cf->getHTML());
+            $acc->addItem($htpl->get(), $form_html);
 
             $cnt++;
         }
@@ -265,21 +274,18 @@ class ilObjStyleSheetGUI extends ilObjectGUI
         return $form;
     }
 
-    protected function getImportForm(): ilPropertyFormGUI
+    protected function getImportForm(): FormAdapterGUI
     {
-        $ctrl = $this->ctrl;
-        $form = new ilPropertyFormGUI();
-        $form->setFormAction($ctrl->getFormAction($this));
-        $form->setTitle($this->lng->txt("sty_import_stylesheet"));
-
-        // title
-        $ti = new ilFileInputGUI($this->lng->txt("import_file"), "importfile");
-        $ti->setRequired(true);
-        $form->addItem($ti);
-
-        $form->addCommandButton("importStyle", $this->lng->txt("import"));
-        $form->addCommandButton("cancel", $this->lng->txt("cancel"));
-        return $form;
+        return $this->gui_service->form([self::class], "importStyle", $this->lng->txt("import"))
+            ->file(
+                "importfile",
+                $this->lng->txt("import_file"),
+                $this->handleImport(...),
+                "obj_id",
+                "",
+                1,
+                ["application/zip", "text/xml"]
+            );
     }
 
     protected function getCloneForm(): ilPropertyFormGUI
@@ -543,36 +549,12 @@ class ilObjStyleSheetGUI extends ilObjectGUI
      */
     public function importStyleObject(): int
     {
-        $newObj = null;
-        // check file
-        $source = $_FILES["importfile"]["tmp_name"];
-        if (($source == 'none') || (!$source)) {
-            $this->ilias->raiseError("No file selected!", $this->ilias->error_obj->MESSAGE);
+        $form = $this->getImportForm();
+        if (!$form->isValid()) {
+            return 0;
         }
 
-        // check correct file type
-        $info = pathinfo($_FILES["importfile"]["name"]);
-        if (strtolower($info["extension"]) != "zip" && strtolower($info["extension"]) != "xml") {
-            $this->ilias->raiseError("File must be a zip or xml file!", $this->ilias->error_obj->MESSAGE);
-        }
-
-        // new import
-        $fname = explode("_", $_FILES["importfile"]["name"]);
-        if (strtolower($info["extension"]) == "zip" && $fname[4] == "sty") {
-            $imp = new ilImport();
-            $new_id = $imp->importObject(
-                null,
-                $_FILES["importfile"]["tmp_name"],
-                $_FILES["importfile"]["name"],
-                "sty"
-            );
-            if ($new_id > 0) {
-                $newObj = ilObjectFactory::getInstanceByObjId($new_id);
-            }
-        } else {	// old import
-            $newObj = new ilObjStyleSheet();
-            $newObj->import($_FILES["importfile"]);
-        }
+        $newObj = ilObjectFactory::getInstanceByObjId((int) $form->getData("importfile"));
 
         // assign style to style sheet folder,
         // if parent is style sheet folder

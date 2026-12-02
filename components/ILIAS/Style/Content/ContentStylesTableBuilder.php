@@ -142,7 +142,7 @@ class ContentStylesTableBuilder extends CommonTableBuilder
                 ->singleAction("setScope", $lng->txt("sty_set_scope"))
                 ->singleAction("activateStyle", $lng->txt("activate"))
                 ->singleAction("deactivateStyle", $lng->txt("deactivate"))
-                ->singleAction("deleteStyle", $lng->txt("delete"), true);
+                ->singleAction("deleteStyle", $lng->txt("delete"));
         }
 
         return $table;
