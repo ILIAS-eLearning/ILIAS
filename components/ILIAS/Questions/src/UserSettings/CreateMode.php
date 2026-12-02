@@ -36,6 +36,7 @@ class CreateMode implements SettingDefinition
     {
         $this->settings = new \ilSetting('questions');
     }
+
     #[\Override]
     public function getIdentifier(): string
     {
@@ -51,6 +52,7 @@ class CreateMode implements SettingDefinition
     #[\Override]
     public function getLabel(Language $lng): string
     {
+        $lng->loadLanguageModule('qsts');
         return $lng->txt('question_create_mode');
     }
 
@@ -74,7 +76,7 @@ class CreateMode implements SettingDefinition
         \ilSetting $settings,
         ?\ilObjUser $user = null
     ): Input {
-        $lng->loadLanguageModule('questions');
+        $lng->loadLanguageModule('qsts');
         return array_reduce(
             CreateModes::cases(),
             fn(Radio $c, CreateModes $v): Radio => $c->withOption(
