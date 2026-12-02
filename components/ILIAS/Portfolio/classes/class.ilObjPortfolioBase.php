@@ -120,7 +120,7 @@ abstract class ilObjPortfolioBase extends ilObject2
                 " WHERE id = " . $ilDB->quote($this->id, "integer"));
         $row = $ilDB->fetchAssoc($set);
 
-        $this->setProfilePicture((bool) $row["ppic"]);
+        $this->setProfilePicture((bool) ((int) $row["ppic"]));
         $this->setBackgroundColor((string) $row["bg_color"]);
         $this->setFontColor((string) $row["font_color"]);
 
