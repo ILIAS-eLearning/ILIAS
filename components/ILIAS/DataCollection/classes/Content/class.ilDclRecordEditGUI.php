@@ -173,6 +173,11 @@ class ilDclRecordEditGUI
     {
         global $DIC;
         $DIC->help()->setSubScreenId('create');
+        $this->tpl->setPermanentLink(
+            'dcl',
+            $this->parent_obj->getRefId(),
+            $this->table_id . '/' . $this->tableview_id . '/0/create'
+        );
         $this->initForm();
         $this->tpl->setContent($this->form->getHTML());
     }
