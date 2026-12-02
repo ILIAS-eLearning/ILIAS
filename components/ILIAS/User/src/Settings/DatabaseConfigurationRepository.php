@@ -87,7 +87,6 @@ class DatabaseConfigurationRepository implements ConfigurationRepository
     private function buildSettingFromDefinition(
         SettingDefinition $definition
     ): Setting {
-        $this->updateLegacyValues($definition);
         return new Setting(
             $definition,
             $this->retrieveConfigurationValue(
@@ -102,26 +101,6 @@ class DatabaseConfigurationRepository implements ConfigurationRepository
                 PropertyAttributes::Export->getSettingsAccessPrefix(),
                 $definition->getIdentifier()
             ),
-        );
-    }
-
-    /**
-     * @todo: Remove with ILIAS 12
-     */
-    private function updateLegacyValues(SettingDefinition $definition): void
-    {
-        if ($this->settings->get(
-            PropertyAttributes::ChangeableByUser->getSettingsAccessPrefix() . "_{$definition->getIdentifier()}"
-        ) !== null) {
-            return;
-        }
-
-        $legacy_disabled_value = $this->settings->get("usr_settings_disable_{$definition->getIdentifier()}", '0');
-        $this->settings->delete("usr_settings_disable_{$definition->getIdentifier()}");
-        $this->storeConfigurationValue(
-            PropertyAttributes::ChangeableByUser->getSettingsAccessPrefix(),
-            $definition->getIdentifier(),
-            $legacy_disabled_value !== '1'
         );
     }
 
