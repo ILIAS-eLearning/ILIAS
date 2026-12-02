@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * This file is part of ILIAS, a powerful learning management system
  * published by ILIAS open source e-Learning e.V.
@@ -18,6 +16,8 @@ declare(strict_types=1);
  *
  *********************************************************************/
 
+declare(strict_types=1);
+
 namespace ILIAS\UI\Component\Modal\InterruptiveItem;
 
 use ILIAS\UI\Component\Component;
@@ -29,6 +29,11 @@ use ILIAS\UI\Component\Component;
  */
 interface InterruptiveItem extends Component
 {
+    /**
+     * Use this as the default parameter name when submitting the interruptive modal
+     */
+    public const DEFAULT_PARAMETER_NAME = 'interruptive_items';
+
     /**
      * Return an ID of the item
      */
