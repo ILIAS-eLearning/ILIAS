@@ -69,7 +69,7 @@ msgid "no_objects_selected"
 msgstr "Es muss mindestens ein Objekt ausgewählt werden."
 
 msgid "obj_activate_content_lang"
-msgstr "Mehrsprachigkeit für die Bearbeitung aktivieren"
+msgstr "Mehrsprachigkeit im Seiteneditor aktivieren"
 
 msgid "obj_activate_multilang"
 msgstr "Mehrsprachigkeit aktivieren"
