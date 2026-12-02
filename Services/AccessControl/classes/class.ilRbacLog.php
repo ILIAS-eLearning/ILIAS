@@ -221,7 +221,7 @@ class ilRbacLog
             implode('', $where) . " ORDER BY created DESC");
         $result = [];
         while ($row = $ilDB->fetchAssoc($set)) {
-            $row["data"] = unserialize($row["data"]);
+            $row["data"] = unserialize($row["data"], ['allowed_classes' => false]);
             $result[] = $row;
         }
         return ["cnt" => $count, "set" => $result];
