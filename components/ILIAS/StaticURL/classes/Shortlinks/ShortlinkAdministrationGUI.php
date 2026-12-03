@@ -34,6 +34,7 @@ use ILIAS\GlobalScreen\GUI\Hasher;
 use ILIAS\StaticURL\Shortlinks\Shortlink\RepositoryDB;
 use ILIAS\StaticURL\Shortlinks\Shortlink\Target\ILIASTypeDataResolver;
 use ILIAS\StaticURL\Configuration;
+use ILIAS\StaticURL\StaticURLConfig;
 
 /**
  * @author            Fabian Schmid <fabian@sr.solutions>
@@ -76,7 +77,7 @@ class ShortlinkAdministrationGUI extends AbstractPonsGUI
             $this->ui_factory,
         );
         $this->token = $this->pons->in()->buildToken('alias', 'id');
-        $this->configuration = $DIC['static_url.config'];
+        $this->configuration = new StaticURLConfig();
     }
 
     private function getForm(): Form
