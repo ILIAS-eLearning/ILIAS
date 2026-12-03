@@ -68,6 +68,9 @@ msgstr "Anzeige bis"
 msgid "msg_display_date_start"
 msgstr "Anzeige ab"
 
+msgid "msg_error_event_duration"
+msgstr "Das Ereignis muss mindestens eine Minute nach seinem Beginn enden."
+
 msgid "msg_error_false_date_configuration"
 msgstr "Mit dieser Konfiguration von Daten kann keine Benachrichtigung erstellt werden. Das Ereignis muss innerhalb der Anzeigezeit liegen."
 

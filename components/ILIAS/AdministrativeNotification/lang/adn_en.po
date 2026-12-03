@@ -68,6 +68,9 @@ msgstr "Displayed Until"
 msgid "msg_display_date_start"
 msgstr "Displayed From"
 
+msgid "msg_error_event_duration"
+msgstr "The event must end at least one minute after it starts."
+
 msgid "msg_error_false_date_configuration"
 msgstr "Can't create a notification with this configuration of dates. The event must be within the display time."
 

@@ -164,6 +164,28 @@ class ilServicesAdministrativeNotificationTest extends TestCase
     }
 
     /**
+     * An event ending before or in the same minute as it starts gets its own message,
+     * see https://mantis.ilias.de/view.php?id=48881
+     */
+    public function testEventDuration(): void
+    {
+        $now = new DateTimeImmutable('2026-12-03 09:00');
+        $dates = static fn(?string $event_start, ?string $event_end): array => [
+            ilADNNotificationUIFormGUI::F_EVENT_DATE_START => $event_start === null ? null : $now->modify($event_start),
+            ilADNNotificationUIFormGUI::F_EVENT_DATE_END => $event_end === null ? null : $now->modify($event_end),
+        ];
+
+        $this->assertTrue(ilADNNotificationUIFormGUI::isValidEventDuration(null));
+        $this->assertTrue(ilADNNotificationUIFormGUI::isValidEventDuration($dates(null, null)));
+        $this->assertTrue(ilADNNotificationUIFormGUI::isValidEventDuration($dates('+1 hour', null)));
+        $this->assertTrue(ilADNNotificationUIFormGUI::isValidEventDuration($dates('+1 minute', '+2 minutes')));
+        // same minute
+        $this->assertFalse(ilADNNotificationUIFormGUI::isValidEventDuration($dates('+2 minutes', '+2 minutes')));
+        // end before start
+        $this->assertFalse(ilADNNotificationUIFormGUI::isValidEventDuration($dates('+2 minutes', '+1 minute')));
+    }
+
+    /**
      * Without event dates, the form stores an event without duration, which must never be active.
      */
     public function testEventWithoutDurationIsNeverActive(): void
