@@ -28,15 +28,8 @@ trait PHPMemoryLimit
 {
     public function getSizeLimitInBytes(): int
     {
-        $memory_limit = ini_get('memory_limit');
-        if (preg_match('/^(\d+)(.)$/', $memory_limit, $matches)) {
-            $memory_limit = match ($matches[2]) {
-                'K' => $matches[1] * 1024,
-                'M' => $matches[1] * 1024 * 1024,
-                'G' => $matches[1] * 1024 * 1024 * 1024,
-                default => $memory_limit,
-            };
-        }
-        return (int) $memory_limit;
+        // ini_parse_quantity() also understands lower case units ("512m"), "-1" stands for no limit
+        $memory_limit = ini_parse_quantity((string) ini_get('memory_limit'));
+        return $memory_limit < 0 ? PHP_INT_MAX : $memory_limit;
     }
 }
