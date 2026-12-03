@@ -419,6 +419,7 @@ class ConsecutiveScoringGUI implements SegmentRetrieval
         $usr_avatar = (new \ilUserAvatarResolver((int) $this->scoring->getUserId($usr_active_id, (string) $attempt_id)))->getAvatar();
         $scored_participant_entity =
             $this->ui_factory->entity()->standard(
+                $usr_active_id,
                 $usr_fullname,
                 $usr_avatar
             )->withDetails(
