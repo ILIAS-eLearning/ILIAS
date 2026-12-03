@@ -75,10 +75,12 @@ class AssignmentsTableBuilder extends CommonTableBuilder
 
             if ($assignment->afterDeadlineStrict()) {
                 $ctrl->setParameter($this->parent_gui, 'ass_id', $data_row['id']);
-                $peer .= '<br>' . $this->gui->ui()->factory()->link()->standard(
-                    $lng->txt('exc_peer_review_overview'),
-                    $ctrl->getLinkTargetByClass('ilexpeerreviewgui', 'showPeerReviewOverview')
-                )->render();
+                $peer .= '<br>' . $this->gui->ui()->renderer()->render(
+                    $this->gui->ui()->factory()->link()->standard(
+                        $lng->txt('exc_peer_review_overview'),
+                        $ctrl->getLinkTargetByClass('ilexpeerreviewgui', 'showPeerReviewOverview')
+                    )
+                );
                 $ctrl->setParameter($this->parent_gui, 'ass_id', '');
             }
         }
