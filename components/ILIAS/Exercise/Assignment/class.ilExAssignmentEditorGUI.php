@@ -651,12 +651,7 @@ class ilExAssignmentEditorGUI
         $protected_peer_review_groups = false;
 
         if ($this->assignment) {
-            if ($this->assignment->getPeerReview()) {
-                $peer_review = new ilExPeerReview($this->assignment);
-                if ($peer_review->hasPeerReviewGroups()) {
-                    $protected_peer_review_groups = true;
-                }
-            }
+            $protected_peer_review_groups = $this->handleDisabledFields($a_form);
 
             if ($this->assignment->getFeedbackFile()) {
                 $a_form->getItemByPostVar("fb_file")->setRequired(false); // #15467
@@ -664,11 +659,6 @@ class ilExAssignmentEditorGUI
         }
 
         $valid = $a_form->checkInput();
-        if ($protected_peer_review_groups) {
-            // checkInput() will add alert to disabled fields
-            $a_form->getItemByPostVar("deadline")->setAlert("");
-            $a_form->getItemByPostVar("deadline2")->setAlert("");
-        }
 
         if ($valid) {
             $type = $a_form->getInput("type");
@@ -699,27 +689,20 @@ class ilExAssignmentEditorGUI
             $time_deadline = null;
             $time_deadline_ext = null;
 
-            $deadline_mode = (int) $a_form->getInput("deadline_mode");
-            if ($deadline_mode === -1) {
-                $deadline_mode = 0;
-            }
-
-            if ($deadline_mode === ilExAssignment::DEADLINE_ABSOLUTE) {
-                $time_deadline = $a_form->getItemByPostVar("deadline")->getDate();
-                $time_deadline = $time_deadline
-                    ? $time_deadline->get(IL_CAL_UNIX)
-                    : null;
-                $time_deadline_ext = $a_form->getItemByPostVar("deadline2")->getDate();
-                $time_deadline_ext = $time_deadline_ext
-                    ? $time_deadline_ext->get(IL_CAL_UNIX)
-                    : null;
-            }
-
-
-            // handle disabled elements
             if ($protected_peer_review_groups) {
+                $deadline_mode = $this->assignment->getDeadlineMode();
                 $time_deadline = $this->assignment->getDeadline();
                 $time_deadline_ext = $this->assignment->getExtendedDeadline();
+            } else {
+                $deadline_mode = (int) $a_form->getInput("deadline_mode");
+                if ($deadline_mode === -1) {
+                    $deadline_mode = ilExAssignment::DEADLINE_ABSOLUTE;
+                }
+
+                if ($deadline_mode === ilExAssignment::DEADLINE_ABSOLUTE) {
+                    $time_deadline = $a_form->getItemByPostVar("deadline")->getDate()?->get(IL_CAL_UNIX);
+                    $time_deadline_ext = $a_form->getItemByPostVar("deadline2")->getDate()?->get(IL_CAL_UNIX);
+                }
             }
 
             // no deadline?
@@ -1166,32 +1149,25 @@ class ilExAssignmentEditorGUI
     protected function handleDisabledFields(
         ilPropertyFormGUI $a_form,
         bool $a_force_set_values = false
-    ): void {
-        // potentially disabled elements are initialized here to re-use this
-        // method after setValuesByPost() - see updateAssignmentObject()
+    ): bool {
+        $protected_peer_review_groups = !$this->assignment->getAssignmentType()->usesTeams()
+            && $this->assignment->getPeerReview()
+            && (new ilExPeerReview($this->assignment))->hasPeerReviewGroups();
 
-        // team assignments do not support peer review
-        // with no active peer review there is nothing to protect
-        $peer_review = null;
-        if (!$this->assignment->getAssignmentType()->usesTeams() &&
-            $this->assignment->getPeerReview()) {
-            // #14450
-            $peer_review = new ilExPeerReview($this->assignment);
-            if ($peer_review->hasPeerReviewGroups()) {
-                // deadline(s) are past and must not change
-                $a_form->getItemByPostVar("deadline")->setDisabled(true);
-                $a_form->getItemByPostVar("deadline2")->setDisabled(true);
-
-                $a_form->getItemByPostVar("peer")->setDisabled(true);
-
-                $a_form->getItemByPostVar("deadline_mode")->setDisabled(true);
-            }
+        if ($protected_peer_review_groups) {
+            $a_form->getItemByPostVar("deadline")->setDisabled(true);
+            $a_form->getItemByPostVar("deadline2")->setDisabled(true);
+            $a_form->getItemByPostVar("peer")->setDisabled(true);
+            $deadline_mode = $a_form->getItemByPostVar("deadline_mode");
+            $deadline_mode->setDisabled(true);
+            $deadline_mode->setValue($this->assignment->getDeadlineMode());
         }
 
-        if ($a_force_set_values ||
-            ($peer_review && $peer_review->hasPeerReviewGroups())) {
+        if ($a_force_set_values || $protected_peer_review_groups) {
             $this->setDisabledFieldValues($a_form);
         }
+
+        return $protected_peer_review_groups;
     }
 
     /**
