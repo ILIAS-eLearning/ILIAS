@@ -153,6 +153,8 @@ class ilADNNotificationGUI extends ilADNAbstractGUI
     protected function update(): string
     {
         $notification = $this->getNotificationFromRequest();
+        // keep the identifier in the form action, the form is shown again if the input is invalid
+        $this->ctrl->setParameter($this, ilADNAbstractGUI::IDENTIFIER, $notification->getId());
         $form = new ilADNNotificationUIFormGUI($notification, $this->ctrl->getLinkTarget($this, self::CMD_UPDATE));
         $form->setValuesByPost();
         if ($form->saveObject()) {
