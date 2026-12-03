@@ -91,7 +91,7 @@ class AssignmentsTableBuilder extends CommonTableBuilder
             'type' => $data_row['type'],
             'order_val' => $data_row['order_val'],
             'start_time' => $data_row['start_time'] > 0
-                ? ilDatePresentation::formatDate(new \ilDateTime($data_row['start_time'], IL_CAL_UNIX))
+                ? \ilDatePresentation::formatDate(new \ilDateTime($data_row['start_time'], IL_CAL_UNIX))
                 : '',
             'deadline' => $this->getDeadline($assignment, $data_row),
             'mandatory' => $data_row['random']
@@ -155,7 +155,7 @@ class AssignmentsTableBuilder extends CommonTableBuilder
             if ($deadline !== '') {
                 $deadline .= ' / ';
             }
-            $deadline .= ilDatePresentation::formatDate(
+            $deadline .= \ilDatePresentation::formatDate(
                 new \ilDateTime($assignment->getRelDeadlineLastSubmission(), IL_CAL_UNIX)
             );
         }
