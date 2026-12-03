@@ -20,4 +20,9 @@ declare(strict_types=1);
 
 class ilDashboardPageConfig extends ilPageConfig
 {
+    public function init(): void
+    {
+        $this->setEnableInternalLinks(true);
+        $this->setEnablePCType('Profile', true);
+    }
 }
