@@ -1278,7 +1278,7 @@ class ilExAssignmentEditorGUI
 
         ilExAssignment::saveAssOrderOfExercise(
             $this->exercise_id,
-            $this->getAssignmentTable()->getData() ?? []
+            array_flip($this->getAssignmentTable()->getData() ?? [])
         );
 
         $this->tpl->setOnScreenMessage('success', $lng->txt("exc_saved_order"), true);
