@@ -163,7 +163,9 @@ class ilRpcClient
     protected function encodeString(string $parameter): DOMDocument
     {
         $xml = new DOMDocument('1.0', 'UTF-8');
-        $xml->appendChild($xml->createElement('string', $parameter));
+        $element = $xml->createElement('string');
+        $element->appendChild($xml->createTextNode($parameter));
+        $xml->appendChild($element);
         return $xml;
     }
 
