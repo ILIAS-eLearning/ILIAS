@@ -136,14 +136,9 @@ class ilPCAMDFormGUI extends ilPageContentGUI
         if ($edit) {
             $form_action = $ctrl->getLinkTarget($this, "update");
         } else {
-            $form_action = $ctrl->getLinkTarget($this, "create_amdfrm");
+            $form_action = $ctrl->getLinkTarget($this, "create");
         }
         return $f->input()->container()->form()->standard($form_action, ["sec" => $section1]);
-    }
-
-    public function create_amdfrm(): void
-    {
-        $this->create();
     }
 
     public function create(): void

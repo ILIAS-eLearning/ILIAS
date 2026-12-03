@@ -101,7 +101,7 @@ class ilPCMyCoursesGUI extends ilPageContentGUI
         if ($a_insert) {
             $sort->setValue("alpha");
 
-            $form->addCommandButton("create_my_courses", $this->lng->txt("save"));
+            $form->addCommandButton("create", $this->lng->txt("save"));
             $form->addCommandButton("cancelCreate", $this->lng->txt("cancel"));
         } else {
             $sort->setValue($this->content_obj->getSorting());
@@ -111,11 +111,6 @@ class ilPCMyCoursesGUI extends ilPageContentGUI
         }
 
         return $form;
-    }
-
-    public function create_my_courses(): void
-    {
-        $this->create();
     }
 
     public function create(): void

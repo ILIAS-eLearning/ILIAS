@@ -140,7 +140,7 @@ class ilPCLearningHistoryGUI extends ilPageContentGUI
         $op2->addSubItem($si);
 
         if ($a_insert) {
-            $form->addCommandButton("create_lhist", $this->lng->txt("insert"));
+            $form->addCommandButton("create", $this->lng->txt("insert"));
             $form->addCommandButton("cancelCreate", $this->lng->txt("cancel"));
         } else {
             $form->addCommandButton("update", $this->lng->txt("save"));
@@ -148,11 +148,6 @@ class ilPCLearningHistoryGUI extends ilPageContentGUI
         }
 
         return $form;
-    }
-
-    public function create_lhist(): void
-    {
-        $this->create();
     }
 
     public function create(): void

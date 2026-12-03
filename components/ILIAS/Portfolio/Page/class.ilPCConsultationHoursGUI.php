@@ -141,7 +141,7 @@ class ilPCConsultationHoursGUI extends ilPageContentGUI
         if ($a_insert) {
             $mode->setValue("auto");
 
-            $form->addCommandButton("create_consultation_hours", $this->lng->txt("select"));
+            $form->addCommandButton("create", $this->lng->txt("select"));
             $form->addCommandButton("cancelCreate", $this->lng->txt("cancel"));
         } else {
             // begin-abandon ch_groups
@@ -162,11 +162,6 @@ class ilPCConsultationHoursGUI extends ilPageContentGUI
         }
 
         return $form;
-    }
-
-    public function create_consultation_hours(): void
-    {
-        $this->create();
     }
 
     public function create(): void
