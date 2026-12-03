@@ -104,9 +104,6 @@ class CropRectangle extends AbstractMachine implements FlavourMachine
             $cutout_height
         );
 
-
-        imagedestroy($image);
-
         $target_stream = $this->to($thumb, $for_definition->getQuality());
 
         yield new Result(
