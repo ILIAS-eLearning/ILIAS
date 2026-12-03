@@ -225,7 +225,12 @@ abstract class ilMMBaseGUI implements SupportsTranslationGUI
     protected function saveOrder(): void
     {
         foreach ($this->pons->in()->request()->getParsedBody() as $hashed_id => $position) {
-            $item = $this->repository->getItemFacadeForIdentificationString($this->unhash($hashed_id));
+            $identification = $this->unhash((string) $hashed_id);
+            // the "lost items" row is a placeholder without an item behind it
+            if ($identification === 'lost_items') {
+                continue;
+            }
+            $item = $this->repository->getItemFacadeForIdentificationString($identification);
             $item->setPosition((int) $position);
             $this->repository->updateItem($item);
         }
