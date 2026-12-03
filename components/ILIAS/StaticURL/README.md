@@ -89,11 +89,15 @@ A `Handler::handle()` must always return a `Response`. Pick the type that matche
 
 # Architecture Notes
 
-The service is wired in `ILIAS\StaticURL\Init`. Relevant keys on the DIC:
+The service is wired in the component bootstrap `ILIAS\StaticURL` (`components/ILIAS/StaticURL/StaticURL.php`). The legacy container only offers two keys, set in `ILIAS\Init\AllModernComponents`:
 
-- `static_url.context` — `Context`, a thin wrapper around the ILIAS `Container` exposing only what Handlers need (http, ctrl, access, repositoryTree, ...). Handlers receive it as a parameter and should use it instead of `global $DIC`.
-- `static_url.session_store` — `ILIAS\StaticURL\Session\SessionStore`, an abstraction over `\ilSession` used internally by the `HandlerService` (e.g. to set `pending_goto`). Default implementation: `ILIASSessionStore`. Injected into `HandlerService` via constructor so tests can swap it.
-- `static_url.handler` — the `HandlerService` that resolves a `Request` via the registered `Handler`s and turns the resulting `Response` into an HTTP redirect or a 404.
-- `static_url.uri_builder` / `static_url.config` — URI building for outbound links (see `builder()->build()` above).
+- `static_url` — `ILIAS\StaticURL\Services`, the public service (`builder()`, `handler()`).
+- `static_url.uri_builder` — the `URIBuilder` for outbound links (see `builder()->build()` above), the same as `$DIC['static_url']->builder()`.
+
+Everything else is internal to the component and not reachable through the DIC:
+
+- `StaticURLConfig` — the `Configuration` behind URI building (base URL, rewrite support, shortlink namespace). It is stateless, code inside the component that needs it outside the bootstrap instantiates it directly.
+- `Context` — gets its dependencies (http, refinery, access, URI builder and the proxies in `src/Legacy/` for user, repository tree, language, main template, ctrl and settings) by name instead of the whole container. Handlers receive it as a parameter and should use it instead of `global $DIC`.
+- `HandlerService` — resolves a `Request` via the contributed `Handler`s and turns the resulting `Response` into an HTTP redirect or a 404. It uses an `ILIAS\StaticURL\Session\SessionStore` (default `ILIASSessionStore`, an abstraction over `\ilSession`, e.g. to set `pending_goto`), injected via constructor so tests can swap it.
 
 The `Context` exposes, among other things, `findFirstAccessibleParentRefId(int $ref_id, string $permission = 'read')`, which is used by the `CannotReach` fallback to locate the nearest parent the current user can read.
