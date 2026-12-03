@@ -97,6 +97,13 @@ final class ShippedTranslationsBuild
     private const string LOCK_FILE = 'build.lock';
 
     /**
+     * States of check().
+     */
+    public const string CHECK_CURRENT = 'current';
+    public const string CHECK_OUTDATED = 'outdated';
+    public const string CHECK_MISSING = 'missing';
+
+    /**
      * Per build directory: a build never changes once written.
      *
      * @var array<string, Manifest>
@@ -158,6 +165,65 @@ final class ShippedTranslationsBuild
             flock($lock, LOCK_UN);
             fclose($lock);
         }
+    }
+
+    /**
+     * Checks the served build of this PHP's locale kind without writing anything (no lock, no pointer, no
+     * cleanup), e.g. for `setup install`/`update`: they may run as another user than `setup build`, which
+     * owns `artifacts/language/` then.
+     *
+     * @return array{0: self::CHECK_*, 1: ?string} the state and, unless it is current, why
+     *         CHECK_CURRENT: the build `run()` would serve now is served and intact;
+     *         CHECK_OUTDATED: an intact build is served, but `run()` would build or point to another one
+     *         (e.g. a changed `.po`, other code or locale);
+     *         CHECK_MISSING: no intact build is served although modules ship `.po` files
+     */
+    public function check(): array
+    {
+        $artifact_directory = MigratedLanguageFilePaths::shippedArtifactDirectory($this->ilias_absolute_path);
+        $pointer = self::readPointer($artifact_directory);
+        [$modules, $shipped] = $this->findShippedFiles(static function (string $message): void {
+            // reported by the build
+        });
+
+        if ($modules === []) {
+            if ($shipped === [] || ($pointer !== null && $pointer['build'] === null && $pointer['shipped'] === $shipped)) {
+                return [self::CHECK_CURRENT, null];
+            }
+            return [self::CHECK_OUTDATED, 'The shipped modules changed since the last build.'];
+        }
+
+        if ($pointer === null || $pointer['build'] === null) {
+            return [self::CHECK_MISSING, sprintf(
+                'No build of the shipped language files is served from "%s".',
+                $this->relativePath($artifact_directory)
+            )];
+        }
+        $build_directory = MigratedLanguageFilePaths::buildDirectory($artifact_directory, $pointer['build']);
+        $manifest = self::readManifest($build_directory);
+        if ($manifest === null || !$this->isIntact($build_directory, $manifest)) {
+            return [self::CHECK_MISSING, sprintf(
+                'The served build "%s" of the shipped language files is damaged.',
+                $this->relativePath($build_directory)
+            )];
+        }
+
+        try {
+            $locale_source = NativeGettext::usesSystemLocale() ? null : $this->findLocaleSource();
+        } catch (RuntimeException $e) {
+            return [self::CHECK_OUTDATED, $e->getMessage()];
+        }
+        if (
+            $this->buildId($this->sourceParts($modules), $locale_source) !== $pointer['build']
+            || $pointer['shipped'] !== $shipped
+        ) {
+            return [self::CHECK_OUTDATED, sprintf(
+                'The served build "%s" of the shipped language files is outdated (changed .po files, code or locale).',
+                $this->relativePath($build_directory)
+            )];
+        }
+
+        return [self::CHECK_CURRENT, null];
     }
 
     /**

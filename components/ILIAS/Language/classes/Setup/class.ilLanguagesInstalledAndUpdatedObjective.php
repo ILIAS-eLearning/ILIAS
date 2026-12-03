@@ -24,7 +24,7 @@ use ILIAS\Language\ComponentTranslation\PlainLogText;
 use ILIAS\Language\ComponentTranslation\TranslationMarkupPolicy;
 use ILIAS\Language\Activities\InstallLanguage;
 use ILIAS\Language\Activities\UpdateLanguage;
-use ILIAS\Language\Setup\ShippedLanguageFilesCompiledObjective;
+use ILIAS\Language\Setup\ShippedLanguageFilesBuiltObjective;
 
 class ilLanguagesInstalledAndUpdatedObjective extends ilLanguageObjective
 {
@@ -106,9 +106,10 @@ class ilLanguagesInstalledAndUpdatedObjective extends ilLanguageObjective
     public function getPreconditions(Setup\Environment $environment): array
     {
         $preconditions = [new ilDatabaseInitializedObjective()];
-        // with the default directories the build would serve no module at all
+        // with the default directories the build would serve no module at all; only checked, the build is
+        // made by "setup build", possibly as another user than this Setup
         if (!$this->il_setup_language->usesDefaultLanguageFileDirectories()) {
-            $preconditions[] = new ShippedLanguageFilesCompiledObjective(
+            $preconditions[] = new ShippedLanguageFilesBuiltObjective(
                 $this->il_setup_language->getLanguageFileDirectoryManager(),
                 dirname(__DIR__, 5)
             );

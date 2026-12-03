@@ -1092,7 +1092,7 @@ class ilLanguagesInstalledAndUpdatedObjectiveTest extends TestCase
         ];
     }
 
-    public function testTheBuildIsAPreconditionOnlyWithDirectoriesOfTheComponentGraph(): void
+    public function testTheBuildIsCheckedOnlyWithDirectoriesOfTheComponentGraph(): void
     {
         $environment = $this->createStub(Setup\Environment::class);
 
@@ -1106,15 +1106,19 @@ class ilLanguagesInstalledAndUpdatedObjectiveTest extends TestCase
 
         $this->assertCount(2, $preconditions);
         $this->assertInstanceOf(ilDatabaseInitializedObjective::class, $preconditions[0]);
-        $this->assertSame(
+        $this->assertInstanceOf(
+            \ILIAS\Language\Setup\ShippedLanguageFilesBuiltObjective::class,
+            $preconditions[1],
+            'install/update only check the build, they never write into artifacts/'
+        );
+        $this->assertNotSame(
             (new ilLanguageSetupAgent(
                 $this->createStub(\ILIAS\Refinery\Factory::class),
                 $setup_language,
                 $this->createStub(\ILIAS\Language\Activities\InstallLanguage::class),
                 $this->createStub(\ILIAS\Language\Activities\UpdateLanguage::class)
             ))->getBuildObjective()->getHash(),
-            $preconditions[1]->getHash(),
-            'the same objective as the build of the agent, so Setup achieves it once'
+            $preconditions[1]->getHash()
         );
     }
 }

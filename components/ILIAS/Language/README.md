@@ -393,11 +393,14 @@ are read from `lng_data` as before.
 Values from the customizing file always stay local. A key removed from the
 shipped `.po` is removed unless it carries a real local change.
 
-* `setup install`/`update` first run the build (`ShippedLanguageFilesCompiledObjective`
-  is a precondition of installing and updating the languages), so the Setup
-  serves the shipped modules from a current build. They therefore need the PHP
-  extension `gettext` and a writable `artifacts/language/` (including
-  `build.lock`), like `setup build`.
+* `setup install`/`update` never build and never write into
+  `artifacts/language/`: they may run as another user (the web server user)
+  than `setup build`. They only check the served build
+  (`ShippedLanguageFilesBuiltObjective` is a precondition of installing and
+  updating the languages): without an intact build they abort and ask for
+  `php cli/setup.php build`, an outdated build (changed `.po` files, code or
+  locale) is reported as a warning and served until the next build.
+  Like the build, they require the PHP extension `gettext`.
 * A language with an invalid language file (e.g. a shipped `.po` that cannot be
   parsed) is skipped and reported; the run goes on.
 * **`setup update` aborts with `LanguageDataNotSavedException`** if a module
