@@ -80,7 +80,7 @@ class ilLPStatusTestPassed extends ilLPStatus
         $results = [];
 
         foreach ($participant_repository->getParticipants($test_id) as $participant) {
-            $user_id = $participant->getUserId();
+            $user_id = $participant->getUser()->getUserId();
             $status = $lp_status->determineStatus($a_obj_id, $user_id);
 
             $results[] = [
