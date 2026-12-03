@@ -40,7 +40,6 @@ trait GdImageToStreamTrait
         ob_start();
         imagejpeg($image, null, $quality ?? 75);
         $stringdata = ob_get_contents();
-        imagedestroy($image);
         ob_end_clean();
 
         return Streams::ofString($stringdata);

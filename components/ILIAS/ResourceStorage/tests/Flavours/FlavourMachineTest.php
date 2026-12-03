@@ -18,10 +18,12 @@
 
 namespace ILIAS\ResourceStorage\Flavours;
 
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ILIAS\Filesystem\Stream\FileStream;
 use ILIAS\Filesystem\Stream\Streams;
 use ILIAS\ResourceStorage\AbstractTestBase;
+use ILIAS\ResourceStorage\Flavour\Definition\CropToRectangle;
 use ILIAS\ResourceStorage\Flavour\Definition\CropToSquare;
 use ILIAS\ResourceStorage\Flavour\Definition\FitToSquare;
 use ILIAS\ResourceStorage\Flavour\Definition\FlavourDefinition;
@@ -31,6 +33,7 @@ use ILIAS\ResourceStorage\Flavour\Engine\Engine;
 use ILIAS\ResourceStorage\Flavour\Engine\GDEngine;
 use ILIAS\ResourceStorage\Flavour\Engine\ImagickEngine;
 use ILIAS\ResourceStorage\Flavour\Engine\NoEngine;
+use ILIAS\ResourceStorage\Flavour\Machine\DefaultMachines\CropRectangle;
 use ILIAS\ResourceStorage\Flavour\Machine\DefaultMachines\CropSquare;
 use ILIAS\ResourceStorage\Flavour\Machine\DefaultMachines\ExtractPages;
 use ILIAS\ResourceStorage\Flavour\Machine\DefaultMachines\FitSquare;
@@ -180,6 +183,43 @@ class FlavourMachineTest extends AbstractTestBase
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155 155"><defs><style>.cls-1{fill:blue;}</style></defs><g><g><rect class="cls-1" x="3" y="3" width="150" height="150"/><path d="M151.14,6V151.14H6V6H151.14m6-6H0V157.14H157.14V0h0Z"/></g></g></svg>',
             (string) $result_one->getStream()
         );
+    }
+
+    public static function gdMachinesProvider(): array
+    {
+        return [
+            'crop rectangle' => [CropRectangle::class, new CropToRectangle(false, 300, 16 / 9, 75)],
+            'crop square' => [CropSquare::class, new CropToSquare(false, 200)],
+            'fit square' => [FitSquare::class, new FitToSquare(false, 200)],
+        ];
+    }
+
+    /**
+     * The GD machines must process an image without triggering deprecations,
+     * e.g. imagedestroy() is deprecated since PHP 8.5, see https://mantis.ilias.de/view.php?id=48831
+     */
+    #[DataProvider('gdMachinesProvider')]
+    #[AllowMockObjectsWithoutExpectations]
+    public function testGdMachinesProcessImage(string $machine_class, FlavourDefinition $definition): void
+    {
+        if (!extension_loaded('gd')) {
+            $this->markTestSkipped('gd is not available');
+        }
+        $image = imagecreatetruecolor(640, 480);
+        $file = tempnam(sys_get_temp_dir(), 'irss_gd_');
+        imagejpeg($image, $file);
+
+        try {
+            $machine = new $machine_class();
+            $result = iterator_to_array(
+                $machine->processStream(new FileInformation(), Streams::ofResource(fopen($file, 'rb')), $definition)
+            );
+        } finally {
+            unlink($file);
+        }
+
+        $this->assertCount(1, $result);
+        $this->assertNotSame('', (string) $result[0]->getStream());
     }
 
     private function createSVGColorChangeDefinition(string $color, string $to_color): FlavourDefinition

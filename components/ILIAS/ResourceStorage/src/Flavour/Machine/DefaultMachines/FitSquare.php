@@ -89,7 +89,6 @@ class FitSquare extends AbstractMachine implements FlavourMachine
             $new_height,
             IMG_BICUBIC
         );
-        imagedestroy($image);
 
         $stream = $this->to(
             $resized,

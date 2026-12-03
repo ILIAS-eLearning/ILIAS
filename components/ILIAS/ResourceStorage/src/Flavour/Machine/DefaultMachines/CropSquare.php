@@ -112,8 +112,6 @@ class CropSquare extends AbstractMachine implements FlavourMachine
             $smallest_side
         );
 
-        imagedestroy($image);
-
         $stream = $this->to($thumb, $for_definition->getQuality());
 
         yield new Result(
