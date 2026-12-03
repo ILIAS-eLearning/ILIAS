@@ -65,6 +65,9 @@ msgstr ""
 msgid "msg_display_date_start"
 msgstr ""
 
+msgid "msg_error_event_duration"
+msgstr ""
+
 msgid "msg_error_false_date_configuration"
 msgstr ""
 

@@ -243,6 +243,12 @@ class ilADNNotificationUIFormGUI
                            )
                            ->withAdditionalTransformation(
                                $custom_constraint(
+                                   static fn($v): bool => self::isValidEventDuration($v),
+                                   $this->txt('error_event_duration')
+                               )
+                           )
+                           ->withAdditionalTransformation(
+                               $custom_constraint(
                                    static fn($v): bool => self::isValidDateConfiguration($v),
                                    $this->txt('error_false_date_configuration')
                                )
@@ -383,6 +389,22 @@ class ilADNNotificationUIFormGUI
         }
 
         return $opt;
+    }
+
+    /**
+     * If both event dates are given, the event must end after it starts. Checked before
+     * isValidDateConfiguration() to show a dedicated message, see https://mantis.ilias.de/view.php?id=48881
+     *
+     * @param DateTimeImmutable[]|null $v
+     */
+    public static function isValidEventDuration(?array $v): bool
+    {
+        $event_start = $v[self::F_EVENT_DATE_START] ?? null;
+        $event_end = $v[self::F_EVENT_DATE_END] ?? null;
+        if ($event_start === null || $event_end === null) {
+            return true;
+        }
+        return $event_start < $event_end;
     }
 
     /**
