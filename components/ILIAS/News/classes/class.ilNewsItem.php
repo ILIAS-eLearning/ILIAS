@@ -42,6 +42,8 @@ const NEWS_PUBLIC = "public";
  */
 class ilNewsItem
 {
+    public const TITLE_MAX_LENGTH = 255;
+
     private int $mob_cnt_download = 0;
     protected MediaObjectManager $media_manager;
     protected int $mob_cnt_play = 0;
@@ -110,7 +112,7 @@ class ilNewsItem
 
     public function setTitle(string $a_title): void
     {
-        $this->title = $a_title;
+        $this->title = mb_substr($a_title, 0, self::TITLE_MAX_LENGTH);
     }
 
     public function getTitle(): string
