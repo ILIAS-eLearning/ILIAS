@@ -80,7 +80,7 @@ class ilTestLegacyImporter extends ilXmlImporter
             $session->legacyQtiFile(),
             ilQTIParser::IL_MO_PARSE_QTI,
             $new_obj->getId(),
-            $session->selectedQuestionIds(),
+            $session->selectedQuestionIdsLegacy(),
             $a_mapping->getAllMappings()
         );
         $qti_parser->setTestObject($new_obj);
