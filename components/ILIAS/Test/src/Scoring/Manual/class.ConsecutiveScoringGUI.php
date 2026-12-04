@@ -431,7 +431,7 @@ class ConsecutiveScoringGUI implements SegmentRetrieval
                     $this->scoring->isScoringComplete($usr_active_id) ?
                         $this->lng->txt('yes') : $this->lng->txt('no')
                 )->withProperty(
-                    $this->lng->txt('exam_id'),
+                    $this->lng->txt('exam_id_label'),
                     \ilObjTest::buildExamId($usr_active_id, $attempt_id, $this->object->getId())
                 )
             );
@@ -488,7 +488,7 @@ class ConsecutiveScoringGUI implements SegmentRetrieval
             $info =
                 $this->ui_factory->listing()->property()
                     ->withProperty(
-                        $this->lng->txt('tst_highscore_score'),
+                        $this->lng->txt('points'),
                         implode(' ', [
                             (string) $usr_question->getReachedPoints($usr_active_id, $attempt_id),
                             $this->lng->txt('tst_manscoring_input_of_max'),
