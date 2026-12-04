@@ -1083,6 +1083,80 @@ interface Factory
      * ---
      * description:
      *   purpose: >
+     *     A Captcha input collects an attestation that a submission was produced
+     *     by a person operating a client, so a public form can reject fully
+     *     automated submissions.
+     *   composition: >
+     *     The input shows a text label that states why the check is there, and a
+     *     status the user can perceive. The attestation is the field value and is
+     *     not presented as text the user edits.
+     *   effect: >
+     *     While the form is shown, the client produces an opaque attestation and
+     *     stores it as the value of this input. Submitting the form sends that
+     *     value. This input does not decide whether the attestation is valid.
+     *   rivals:
+     *     Hidden Input: >
+     *       Transmits a value the developer sets. It does not ask the client to
+     *       produce an attestation.
+     *     Text Input: >
+     *       Collects text the user types, including a code read from an image.
+     *     Checkbox Input: >
+     *       Records a confirmation. It does not produce an attestation that a
+     *       check took place.
+     *
+     * background: >
+     *   Image and audio CAPTCHAs were removed from ILIAS in 2022 because they
+     *   exclude users. This input restores a form-level check. The Kitchen Sink
+     *   contract is the attestation value and the duties of the consumer. It does
+     *   not prescribe how the attestation is produced.
+     *
+     * context:
+     *   - Public forms that accept submissions from users who are not signed in, such as login, self-registration, or password assistance.
+     *
+     * rules:
+     *   usage:
+     *     1: >
+     *       Use a Captcha input on a public form when submissions from automated
+     *       clients must be rejected.
+     *     2: >
+     *       The consumer MUST verify the submitted value on the server. This input
+     *       does not verify it.
+     *     3: >
+     *       The consumer MUST keep another way to complete the process for users
+     *       who cannot operate this input.
+     *     4: >
+     *       A Captcha input MUST NOT collect a secret, a password, or a code the
+     *       user has to read and type.
+     *   interaction:
+     *     1: >
+     *       The user MUST be able to tell whether the check is pending, completed,
+     *       or failed.
+     *     2: >
+     *       The user MUST NOT be asked to transcribe an image or an audio clip.
+     *   wording:
+     *     1: >
+     *       The label MUST describe the purpose of the check in plain language.
+     *   accessibility:
+     *     1: >
+     *       The purpose of the check MUST be available as text.
+     *     2: >
+     *       The input MUST be operable by keyboard and exposed to assistive
+     *       technologies.
+     *     3: >
+     *       If the check cannot be completed in the user's environment, the
+     *       consumer MUST NOT make this input the only way to finish an essential
+     *       process.
+     * ---
+     * @param string      $label
+     * @param string|null $byline
+     * @return \ILIAS\UI\Component\Input\Field\Captcha
+     */
+    public function captcha(string $label, ?string $byline = null): Captcha;
+
+    /**
+     * ---
+     * description:
+     *   purpose: >
      *     A Node is used by the Tree (Multi) Select Field to visualise different types of nodes
      *     inside the tree. A Node consists of a unique identifier, name and optional Icon and can
      *     represent any kind of data.
