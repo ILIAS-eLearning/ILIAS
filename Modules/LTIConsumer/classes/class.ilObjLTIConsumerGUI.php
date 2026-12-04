@@ -1061,6 +1061,16 @@ class ilObjLTIConsumerGUI extends ilObject2GUI
 
     protected function launch(): void
     {
+        global $DIC;
+        /* @var \ILIAS\DI\Container $DIC */
+
+        $ilErr = $DIC['ilErr'];
+
+        if (!$DIC->access()->checkAccess('read', '', $this->object->getRefId())) {
+            $ilErr->raiseError($DIC->language()->txt("msg_no_perm_read"), $ilErr->WARNING);
+            return;
+        }
+
         /** @var ilObjLTIConsumer $obj */
         $obj = $this->object;
         $this->tabs_gui->activateTab(self::TAB_ID_CONTENT);
