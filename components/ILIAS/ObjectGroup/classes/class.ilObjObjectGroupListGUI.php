@@ -27,7 +27,7 @@ class ilObjObjectGroupListGUI extends ilObjectListGUI
 {
     protected bool $subitems_enabled;
 
-    private ?RoundTrip $add_new_object_modal;
+    private ?RoundTrip $add_new_object_modal = null;
 
     public function __construct()
     {
@@ -96,6 +96,10 @@ class ilObjObjectGroupListGUI extends ilObjectListGUI
         string $onclick = ''
     ): void {
         if ($cmd === 'addOrAssignObject') {
+            if ($this->add_new_object_modal === null) {
+                return;
+            }
+
             $this->current_actions[] = $this->ui->factory()->button()->shy(
                 $this->lng->txt('obgr_create_and_assign_object'),
                 '#'
