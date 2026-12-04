@@ -775,7 +775,7 @@ class ilObjLTIConsumerGUI extends ilObject2GUI
         global $DIC;
         /* @var \ILIAS\DI\Container $DIC */
 
-        // TODO: general access checks (!)
+        $ilErr = $DIC['ilErr'];
 
         if (!ilLTIConsumerContentGUI::isEmbeddedLaunchRequest()) {
             $this->prepareOutput();
@@ -817,23 +817,30 @@ class ilObjLTIConsumerGUI extends ilObject2GUI
 
             case strtolower(ilLearningProgressGUI::class):
 
-                $DIC->tabs()->activateTab(self::TAB_ID_LEARNING_PROGRESS);
+                if (!$DIC->access()->checkAccess('read', '', $this->object->getRefId())) {
+                    $ilErr->raiseError($DIC->language()->txt("msg_no_perm_read"), $ilErr->WARNING);
+                } else {
+                    $DIC->tabs()->activateTab(self::TAB_ID_LEARNING_PROGRESS);
 
-                $gui = new ilLearningProgressGUI(
-                    ilLearningProgressGUI::LP_CONTEXT_REPOSITORY,
-                    $this->object->getRefId()
-                );
+                    $gui = new ilLearningProgressGUI(
+                        ilLearningProgressGUI::LP_CONTEXT_REPOSITORY,
+                        $this->object->getRefId()
+                    );
 
-                $DIC->ctrl()->forwardCommand($gui);
-
+                    $DIC->ctrl()->forwardCommand($gui);
+                }
                 break;
 
             case strtolower(ilObjectMetaDataGUI::class):
 
-                $DIC->tabs()->activateTab(self::TAB_ID_METADATA);
+                if (!$DIC->access()->checkAccess('write', '', $this->object->getRefId())) {
+                    $ilErr->raiseError($DIC->language()->txt("msg_no_perm_write"), $ilErr->WARNING);
+                } else {
+                    $DIC->tabs()->activateTab(self::TAB_ID_METADATA);
 
-                $gui = new ilObjectMetaDataGUI($obj);
-                $DIC->ctrl()->forwardCommand($gui);
+                    $gui = new ilObjectMetaDataGUI($obj);
+                    $DIC->ctrl()->forwardCommand($gui);
+                }
                 break;
 
             case strtolower(ilPermissionGUI::class):
@@ -846,46 +853,62 @@ class ilObjLTIConsumerGUI extends ilObject2GUI
 
             case strtolower(ilLTIConsumerSettingsGUI::class):
 
-                $DIC->tabs()->activateTab(self::TAB_ID_SETTINGS);
+                if (!$DIC->access()->checkAccess('write', '', $this->object->getRefId())) {
+                    $ilErr->raiseError($DIC->language()->txt("msg_no_perm_write"), $ilErr->WARNING);
+                } else {
+                    $DIC->tabs()->activateTab(self::TAB_ID_SETTINGS);
 
-                $gui = new ilLTIConsumerSettingsGUI($obj, $this->ltiAccess);
-                $DIC->ctrl()->forwardCommand($gui);
+                    $gui = new ilLTIConsumerSettingsGUI($obj, $this->ltiAccess);
+                    $DIC->ctrl()->forwardCommand($gui);
+                }
                 break;
 
             case strtolower(ilLTIConsumerXapiStatementsGUI::class):
 
-                $DIC->tabs()->activateTab(self::TAB_ID_STATEMENTS);
+                if (!$DIC->access()->checkAccess('read', '', $this->object->getRefId())) {
+                    $ilErr->raiseError($DIC->language()->txt("msg_no_perm_read"), $ilErr->WARNING);
+                } else {
+                    $DIC->tabs()->activateTab(self::TAB_ID_STATEMENTS);
 
-                $gui = new ilLTIConsumerXapiStatementsGUI($obj);
-                $DIC->ctrl()->forwardCommand($gui);
-
+                    $gui = new ilLTIConsumerXapiStatementsGUI($obj);
+                    $DIC->ctrl()->forwardCommand($gui);
+                }
                 break;
 
             case strtolower(ilLTIConsumerScoringGUI::class):
 
-                $DIC->tabs()->activateTab(self::TAB_ID_SCORING);
+                if (!$DIC->access()->checkAccess('read', '', $this->object->getRefId())) {
+                    $ilErr->raiseError($DIC->language()->txt("msg_no_perm_read"), $ilErr->WARNING);
+                } else {
+                    $DIC->tabs()->activateTab(self::TAB_ID_SCORING);
 
-                $gui = new ilLTIConsumerScoringGUI($obj);
-                $DIC->ctrl()->forwardCommand($gui);
-
+                    $gui = new ilLTIConsumerScoringGUI($obj);
+                    $DIC->ctrl()->forwardCommand($gui);
+                }
                 break;
 
             case strtolower(ilLTIConsumerGradeSynchronizationGUI::class):
 
-                $DIC->tabs()->activateTab(self::TAB_ID_GRADE_SYNCHRONIZATION);
+                if (!$DIC->access()->checkAccess('read', '', $this->object->getRefId())) {
+                    $ilErr->raiseError($DIC->language()->txt("msg_no_perm_read"), $ilErr->WARNING);
+                } else {
+                    $DIC->tabs()->activateTab(self::TAB_ID_GRADE_SYNCHRONIZATION);
 
-                $gui = new ilLTIConsumerGradeSynchronizationGUI($obj);
-                $DIC->ctrl()->forwardCommand($gui);
-
+                    $gui = new ilLTIConsumerGradeSynchronizationGUI($obj);
+                    $DIC->ctrl()->forwardCommand($gui);
+                }
                 break;
 
             case strtolower(ilLTIConsumerContentGUI::class):
 
-                $DIC->tabs()->activateTab(self::TAB_ID_CONTENT);
+                if (!$DIC->access()->checkAccess('read', '', $this->object->getRefId())) {
+                    $ilErr->raiseError($DIC->language()->txt("msg_no_perm_read"), $ilErr->WARNING);
+                } else {
+                    $DIC->tabs()->activateTab(self::TAB_ID_CONTENT);
 
-                $gui = new ilLTIConsumerContentGUI($obj);
-                $DIC->ctrl()->forwardCommand($gui);
-
+                    $gui = new ilLTIConsumerContentGUI($obj);
+                    $DIC->ctrl()->forwardCommand($gui);
+                }
                 break;
 
             case strtolower(ilInfoScreenGUI::class):
@@ -1112,6 +1135,16 @@ class ilObjLTIConsumerGUI extends ilObject2GUI
 
     protected function launch(): void
     {
+        global $DIC;
+        /* @var \ILIAS\DI\Container $DIC */
+
+        $ilErr = $DIC['ilErr'];
+
+        if (!$DIC->access()->checkAccess('read', '', $this->object->getRefId())) {
+            $ilErr->raiseError($DIC->language()->txt("msg_no_perm_read"), $ilErr->WARNING);
+            return;
+        }
+
         /** @var ilObjLTIConsumer $obj */
         $obj = $this->object;
         $this->tabs_gui->activateTab(self::TAB_ID_CONTENT);
