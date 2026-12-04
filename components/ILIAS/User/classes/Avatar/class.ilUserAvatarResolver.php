@@ -48,8 +48,17 @@ class ilUserAvatarResolver
         private int $user_id
     ) {
         global $DIC;
-        $this->is_current_user = $DIC->user()->getId() === $this->user_id;
-        $this->for_user = $this->is_current_user ? $DIC->user() : new ilObjUser($this->user_id);
+        $current_user = $DIC->user();
+        $this->is_current_user = $current_user->getId() === $this->user_id;
+        $this->for_user = $current_user;
+        if (!$this->is_current_user) {
+            try {
+                $this->for_user = new ilObjUser($this->user_id);
+            } catch (\ilObjectNotFoundException | \InvalidArgumentException) {
+                $this->user_id = ANONYMOUS_USER_ID;
+                $this->for_user = new ilObjUser(ANONYMOUS_USER_ID);
+            }
+        }
 
         $this->db = $DIC->database();
         $this->irss = $DIC->resourceStorage();
