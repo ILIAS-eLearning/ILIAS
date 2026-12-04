@@ -34,6 +34,11 @@ interface DataRow extends Component
     public function withDisabledAction(string $action_id, bool $disable = true): static;
 
     /**
+     * Emphasize a row (visually) by marking it as 'highlighted'.
+     */
+    public function withHighlighted(bool $highlighted, bool $force = false): static;
+
+    /**
      * @return array<string, Column>
      */
     public function getColumns(): array;
