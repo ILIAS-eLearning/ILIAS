@@ -44,7 +44,7 @@ class RecalculateThreadAndPostCountersHotfix implements ilDatabaseUpdateSteps
             SET d.top_num_threads = COALESCE(t.c, 0),
                 d.top_num_posts = COALESCE(p.c, 0)
             WHERE d.top_num_threads != COALESCE(t.c, 0)
-               OR d.top_num_posts != COALESCE(p.c, 0);
+               OR d.top_num_posts != COALESCE(p.c, 0)
             SQL,
         );
     }
