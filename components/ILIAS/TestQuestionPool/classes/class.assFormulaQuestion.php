@@ -1494,8 +1494,7 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'variables' => $transformations->normalize($this->variables),
@@ -1507,8 +1506,7 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
 
         foreach ($normalized['variables'] as $key => $data) {

@@ -1,10 +1,5 @@
 <?php
 
-use ILIAS\TestQuestionPool\ExportImport\Normalize\Envelopes\QuestionImage;
-use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\FromNormalized;
-use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\ToNormalized;
-use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Transformations;
-
 /**
  * This file is part of ILIAS, a powerful learning management system
  * published by ILIAS open source e-Learning e.V.
@@ -20,6 +15,11 @@ use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Transformations;
  * https://github.com/ILIAS-eLearning
  *
  *********************************************************************/
+
+use ILIAS\TestQuestionPool\ExportImport\Normalize\Envelopes\QuestionImage;
+use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\FromNormalized;
+use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\ToNormalized;
+use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Transformations;
 
 /**
  * @author		Björn Heyser <bheyser@databay.de>
@@ -156,8 +156,7 @@ class ilAssKprimChoiceAnswer implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'position' => $this->position,
             'answertext' => $this->answertext,
@@ -171,8 +170,7 @@ class ilAssKprimChoiceAnswer implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = clone $this;
         $clone->position = $transformations->int($normalized['position']);
         $clone->answertext = $transformations->nullableString($normalized['answertext']);

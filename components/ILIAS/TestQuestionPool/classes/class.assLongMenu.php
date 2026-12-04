@@ -841,8 +841,7 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'long_menu_text' => $this->long_menu_text,
@@ -858,8 +857,7 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->long_menu_text = $transformations->string($normalized['long_menu_text']);
         $clone->json_structure = $transformations->string($normalized['json_structure']);

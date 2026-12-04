@@ -1432,8 +1432,7 @@ class assMatchingQuestion extends assQuestion implements ilObjAnswerScoringAdjus
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'shuffle_mode' => $this->shufflemode,
@@ -1448,8 +1447,7 @@ class assMatchingQuestion extends assQuestion implements ilObjAnswerScoringAdjus
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->shufflemode = $transformations->int($normalized['shuffle_mode']);
         $clone->matching_mode = $transformations->string($normalized['matching_mode']);

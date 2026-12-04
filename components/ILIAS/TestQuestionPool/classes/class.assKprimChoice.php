@@ -929,8 +929,7 @@ class assKprimChoice extends assQuestion implements ilObjQuestionScoringAdjustab
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'shuffle_answers' => $this->shuffle_answers_enabled,
@@ -948,8 +947,7 @@ class assKprimChoice extends assQuestion implements ilObjQuestionScoringAdjustab
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->shuffle_answers_enabled = $transformations->bool($normalized['shuffle_answers']);
         $clone->answerType = $transformations->string($normalized['answer_type']);

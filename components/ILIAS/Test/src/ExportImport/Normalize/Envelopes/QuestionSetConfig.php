@@ -20,7 +20,6 @@ declare(strict_types=1);
 
 namespace ILIAS\Test\ExportImport\Normalize\Envelopes;
 
-
 class QuestionSetConfig
 {
     public function __construct(

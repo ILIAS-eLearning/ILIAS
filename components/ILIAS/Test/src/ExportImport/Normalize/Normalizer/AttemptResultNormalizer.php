@@ -31,7 +31,8 @@ use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\NormalizingExceptio
  */
 class AttemptResultNormalizer implements Normalizer
 {
-    public function __construct(private readonly Transformations $transformations) {
+    public function __construct(private readonly Transformations $transformations)
+    {
     }
 
     #[\Override]

@@ -870,8 +870,7 @@ class assFormulaQuestionResult implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'available_units' => $transformations->normalize($this->available_units),
             'range_min' => $this->range_min,
@@ -896,8 +895,7 @@ class assFormulaQuestionResult implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = clone $this;
         $clone->available_units = array_map(
             static fn(array $unit): assFormulaQuestionUnit => $transformations->denormalize($unit, new assFormulaQuestionUnit()),

@@ -149,8 +149,7 @@ class ASS_AnswerImagemap extends ASS_AnswerBinaryState
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'coords' => $this->coords,
@@ -163,8 +162,7 @@ class ASS_AnswerImagemap extends ASS_AnswerBinaryState
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->setCoords($transformations->string($normalized['coords']));
         $clone->setArea($transformations->string($normalized['area']));

@@ -964,8 +964,7 @@ class assMultipleChoice extends assQuestion implements ilObjAnswerScoringAdjusta
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             ...$transformations->normalize(parent::toNormalized($transformations, $context)),
             'selection_limit' => $this->selection_limit,
@@ -978,8 +977,7 @@ class assMultipleChoice extends assQuestion implements ilObjAnswerScoringAdjusta
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = parent::fromNormalized($normalized, $transformations);
         $clone->selection_limit = $transformations->nullableInt($normalized['selection_limit']);
         $clone->is_singleline = $transformations->bool($normalized['single_line']);

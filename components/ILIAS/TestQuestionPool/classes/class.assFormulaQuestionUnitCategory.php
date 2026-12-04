@@ -96,8 +96,7 @@ class assFormulaQuestionUnitCategory implements ToNormalized, FromNormalized
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'id' => $transformations->normalize(new Id($this->id, 'unit_category')),
             'name' => $this->category,
@@ -109,8 +108,7 @@ class assFormulaQuestionUnitCategory implements ToNormalized, FromNormalized
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = clone $this;
         $clone->id = $transformations->denormalize($normalized['id'], Id::class)->getId();
         $clone->category = $transformations->string($normalized['name']);

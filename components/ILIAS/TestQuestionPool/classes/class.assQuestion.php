@@ -2971,8 +2971,7 @@ abstract class assQuestion implements Question
     public function toNormalized(
         Transformations $transformations,
         array $context = []
-    ): array|float|bool|int|string|null
-    {
+    ): array|float|bool|int|string|null {
         return [
             'id' => $transformations->normalize(new Id($this->id, 'question')),
             'parent_id' => $transformations->normalize(new Id($this->obj_id, 'object')),
@@ -2999,8 +2998,7 @@ abstract class assQuestion implements Question
     public function fromNormalized(
         array $normalized,
         Transformations $transformations
-    ): static
-    {
+    ): static {
         $clone = clone $this;
         $clone->id = $transformations->denormalize($normalized['id'], Id::class)->getId();
         $clone->obj_id = $transformations->denormalize($normalized['parent_id'], Id::class)->getId();
