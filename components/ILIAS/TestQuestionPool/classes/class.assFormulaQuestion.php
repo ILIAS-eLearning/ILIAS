@@ -906,7 +906,7 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
             function () use ($answer, $active_id, $pass, $authorized) {
                 foreach ($answer as $key => $value) {
                     $matches = null;
-                    if (preg_match('/^result_(\$r\d+)$/', $key, $matches) !== false) {
+                    if (preg_match('/^result_(\$r\d+)$/', $key, $matches) !== false && $matches !== []) {
                         $queryResult = "SELECT solution_id FROM tst_solutions WHERE active_fi = %s AND pass = %s AND question_fi = %s AND authorized = %s  AND " . $this->db->like('value1', 'clob', $matches[1]);
 
                         if ($this->getStep() !== null) {
