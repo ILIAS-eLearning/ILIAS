@@ -325,6 +325,31 @@ ilias.questions.assOrderingQuestion = function(a_id) {
 };
 
 
+ilias.questions.handleMatchingImages = function(a_id) {
+	var question = questions[a_id];
+	var insertHtml = function(selector, html) {
+		if (!html) {
+			return;
+		}
+
+		document.querySelector(selector)?.insertAdjacentHTML('afterbegin', html);
+	};
+
+	question.terms.forEach(term => {
+		insertHtml(
+			`#term_${term.id} .ilc_qanswer_Answer`,
+			term.html
+		);
+	});
+
+	question.definitions.forEach(definition => {
+		insertHtml(
+			`#definition_${definition.id} .ilMatchingQuestionDefinition .ilc_qanswer_Answer`,
+			definition.html
+		);
+	});
+};
+
 ilias.questions.handleOrderingImages = function(a_id) {
 
 	if(questions[a_id].path === undefined)

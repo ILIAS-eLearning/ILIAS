@@ -16,6 +16,7 @@
  *
  *********************************************************************/
 
+use ILIAS\Filesystem\Util\LegacyPathHelper;
 use ILIAS\TestQuestionPool\Questions\QuestionLMExportable;
 
 /**
@@ -337,6 +338,22 @@ class ilQuestionExporter
         if ($this->preview_mode) {
             $this->tpl->setVariable("VAL_NO_DISPLAY", "style=\"display:none\"");
         }
+        $question = $this->q_gui->getObject();
+        foreach (array_merge($question->getTerms(), $question->getDefinitions()) as $item) {
+            $filename = $item->getPicture();
+            if ($filename === '') {
+                continue;
+            }
+
+            self::$media_files[] = "{$question->getImagePath()}{$filename}";
+            $thumb = "{$question->getImagePath()}{$question->getThumbPrefix()}{$filename}";
+            if (!LegacyPathHelper::deriveFilesystemFrom($thumb)->has(LegacyPathHelper::createRelativePath($thumb))) {
+                continue;
+            }
+
+            self::$media_files[] = $thumb;
+        }
+
         $this->tpl->parseCurrentBlock();
         //		$this->setHeaderFooter();
         return $this->tpl->get();
