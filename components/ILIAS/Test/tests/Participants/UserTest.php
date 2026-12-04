@@ -52,6 +52,12 @@ class UserTest extends \ilTestBaseTestCase
         $this->assertSame('M123', $user->getMatriculation());
     }
 
+    public function testIsAnonymous(): void
+    {
+        $this->assertTrue((new User(ANONYMOUS_USER_ID))->isAnonymous());
+        $this->assertFalse((new User(99, 'jdoe', 'John', 'Doe'))->isAnonymous());
+    }
+
     public function testGetDisplayNameForImportedAnonymousUser(): void
     {
         // Arrange

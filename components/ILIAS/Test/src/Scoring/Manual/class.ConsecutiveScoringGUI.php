@@ -416,9 +416,12 @@ class ConsecutiveScoringGUI implements SegmentRetrieval
     protected function getUserRepresentation(int $usr_active_id, int $attempt_id): Entity
     {
         $usr_fullname = $this->scoring->getUserFullName($usr_active_id, (string) $attempt_id);
-        $usr_avatar = (new \ilUserAvatarResolver((int) $this->scoring->getUserId($usr_active_id, (string) $attempt_id)))->getAvatar();
+        $raw_user_id = $this->scoring->getUserId($usr_active_id, (string) $attempt_id);
+        $usr_id = ctype_digit($raw_user_id) ? (int) $raw_user_id : 0;
+        $usr_avatar = (new \ilUserAvatarResolver($usr_id))->getAvatar();
         $scored_participant_entity =
             $this->ui_factory->entity()->standard(
+                $usr_active_id,
                 $usr_fullname,
                 $usr_avatar
             )->withDetails(

@@ -39,6 +39,11 @@ class User
         return $this->user_id;
     }
 
+    public function isAnonymous(): bool
+    {
+        return $this->user_id === ANONYMOUS_USER_ID;
+    }
+
     public function getImportname(): ?string
     {
         return $this->importname;
@@ -66,7 +71,7 @@ class User
 
     public function getDisplayName(Language $language, bool $anonymous_test = false): string
     {
-        if ($this->user_id === ANONYMOUS_USER_ID && $this->importname !== null && $this->importname !== '') {
+        if ($this->isAnonymous() && $this->importname !== null && $this->importname !== '') {
             return "{$this->importname} ({$language->txt('imported')})";
         }
 
