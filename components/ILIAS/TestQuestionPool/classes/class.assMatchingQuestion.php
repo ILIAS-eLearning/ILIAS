@@ -18,6 +18,7 @@
 
 declare(strict_types=1);
 
+use ILIAS\Filesystem\Util\LegacyPathHelper;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\FromNormalized;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\ToNormalized;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Transformations;
@@ -1109,6 +1110,43 @@ class assMatchingQuestion extends assQuestion implements ilObjAnswerScoringAdjus
         }
     }
 
+    private function renderImageHtml(string $filename): string
+    {
+        if ($filename === '') {
+            return '';
+        }
+
+        $web_path = $this->getImagePathWeb();
+        $thumb_suffix = "{$this->getThumbPrefix()}{$filename}";
+        $thumb_path = "{$this->getImagePath()}{$thumb_suffix}";
+        $thumb_href = LegacyPathHelper::deriveFilesystemFrom($thumb_path)->has(
+            LegacyPathHelper::createRelativePath($thumb_path)
+        )
+            ? "{$web_path}{$thumb_suffix}"
+            : "{$web_path}{$filename}";
+
+        $template = new ilTemplate(
+            'tpl.il_as_qpl_matching_image.html',
+            true,
+            true,
+            'components/ILIAS/TestQuestionPool'
+        );
+        $template->setVariable(
+            'IMAGE_HREF',
+            $this->refinery->encode()->htmlSpecialCharsAsEntities()->transform("{$web_path}{$filename}")
+        );
+        $template->setVariable(
+            'THUMB_HREF',
+            $this->refinery->encode()->htmlSpecialCharsAsEntities()->transform($thumb_href)
+        );
+        $template->setVariable(
+            'ALT_IMAGE',
+            $this->refinery->encode()->htmlSpecialCharsAsEntities()->transform($this->lng->txt('image'))
+        );
+
+        return $template->get();
+    }
+
     /**
     * Returns a JSON representation of the question
     */
@@ -1134,7 +1172,8 @@ class assMatchingQuestion extends assQuestion implements ilObjAnswerScoringAdjus
         foreach ($this->getShuffler()->transform($this->getTerms()) as $term) {
             $terms[] = [
                 "text" => $this->formatSAQuestion($term->getText()),
-                "id" => $this->getId() . $term->getIdentifier()
+                "id" => $this->getId() . $term->getIdentifier(),
+                "html" => $this->renderImageHtml($term->getPicture())
             ];
         }
         $result['terms'] = $terms;
@@ -1145,7 +1184,8 @@ class assMatchingQuestion extends assQuestion implements ilObjAnswerScoringAdjus
         foreach ($this->getShuffler()->transform($this->getDefinitions()) as $def) {
             $definitions[] = [
                 "text" => $this->formatSAQuestion((string) $def->getText()),
-                "id" => $this->getId() . $def->getIdentifier()
+                "id" => $this->getId() . $def->getIdentifier(),
+                "html" => $this->renderImageHtml($def->getPicture())
             ];
         }
         $result['definitions'] = $definitions;
