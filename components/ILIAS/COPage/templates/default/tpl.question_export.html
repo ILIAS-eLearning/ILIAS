@@ -283,6 +283,7 @@ function renderILQuestion{VAL_ID}()
 
 		$(document).ready(
             function () {
+              ilias.questions.handleMatchingImages({VAL_ID});
               const el = document.getElementById("container{VAL_ID}");
               il.Util.renderMathJax([el]);
               il.test.matching.init(document.querySelector('#ilMatchingQuestionContainer_{VAL_ID}'), questionData.matching_mode);
