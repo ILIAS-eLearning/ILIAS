@@ -33,6 +33,8 @@ use ilCalendarCategory;
 use ILIAS\UI\Component\Symbol\Icon\Icon;
 use ILIAS\UI\Component\Table\DataRow;
 use ilCalendarActions;
+use ilCalendarPresentationGUI;
+use ilCtrlInterface;
 
 class DataRetrieval implements DataRetrievalInterface
 {
@@ -40,7 +42,8 @@ class DataRetrieval implements DataRetrievalInterface
         protected ilCalendarCategories $categories,
         protected ilCalendarActions $actions,
         protected ilLanguage $lng,
-        protected UIFactory $ui_factory
+        protected UIFactory $ui_factory,
+        protected ilCtrlInterface $ctrl
     ) {
     }
 
@@ -83,7 +86,8 @@ class DataRetrieval implements DataRetrievalInterface
         $role_icon = $this->ui_factory->symbol()->icon()->standard('role', $this->lng->txt('obj_role'));
 
         foreach ($data as $id => $datum) {
-            $row_datum = [TableBuilder::TITLE_COLUMN => $datum['title']];
+            $link = $this->ui_factory->link()->standard($datum['title'], $this->buildLinkToCalendar($id));
+            $row_datum = [TableBuilder::TITLE_COLUMN => $link];
             if ($icon = $this->buildTypeIcon($datum['type'], $datum['obj_type'])) {
                 $row_datum[TableBuilder::TYPE_COLUMN] = $icon;
             }
@@ -155,5 +159,14 @@ class DataRetrieval implements DataRetrievalInterface
             $row = $row->withDisabledAction(TableBuilder::ACTION_DELETE);
         }
         return $row;
+    }
+
+    protected function buildLinkToCalendar(int $cat_id): string
+    {
+        $this->ctrl->setParameterByClass(ilCalendarPresentationGUI::class, 'backvm', 1);
+        $this->ctrl->setParameterByClass(ilCalendarPresentationGUI::class, 'category_id', $cat_id);
+        $link = $this->ctrl->getLinkTargetByClass(ilCalendarPresentationGUI::class);
+        $this->ctrl->clearParameterByClass(ilCalendarPresentationGUI::class, 'category_id');
+        return $link;
     }
 }
