@@ -29,15 +29,15 @@ use ILIAS\TestQuestionPool\Questions\GeneralQuestionPropertiesRepository;
  */
 class QuestionPoolCollector
 {
-    use CollectsQuestions;
-
     /** @var array<int, GeneralQuestionProperties> $questions */
     private ?array $questions = null;
     private ?\ilObjQuestionPool $pool_object = null;
+    /** @var list<\ilAssQuestionSkillAssignment>|null */
+    private ?array $skill_assignments = null;
 
     public function __construct(
         private readonly GeneralQuestionPropertiesRepository $question_repository,
-        private readonly \ilDBInterface $db,
+        private readonly QuestionDataReader $question_data,
         private readonly ObjectId $pool_id
     ) {
     }
@@ -47,7 +47,6 @@ class QuestionPoolCollector
      *
      * @return ObjectId
      */
-    #[\Override]
     public function getObjectId(): ObjectId
     {
         return $this->pool_id;
@@ -76,8 +75,14 @@ class QuestionPoolCollector
         return $this->questions ??= $this->question_repository->getForParentObjectId($this->pool_id->toInt());
     }
 
-    private function database(): \ilDBInterface
+    /**
+     * @return list<\ilAssQuestionSkillAssignment>
+     */
+    public function getSkillAssignments(): array
     {
-        return $this->db;
+        return $this->skill_assignments ??= $this->question_data->skillAssignments(
+            $this->pool_id,
+            $this->getQuestionProperties()
+        );
     }
 }

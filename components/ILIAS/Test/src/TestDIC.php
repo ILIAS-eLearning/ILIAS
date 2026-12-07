@@ -53,6 +53,8 @@ use ILIAS\Test\Questions\Properties\Repository as TestQuestionsRepository;
 use ILIAS\Test\Questions\Properties\DatabaseRepository as TestQuestionsDatabaseRepository;
 use ILIAS\Test\Results\Data\Factory as ResultsDataFactory;
 use ILIAS\Test\Results\Presentation\Factory as ResultsPresentationFactory;
+use ILIAS\TestQuestionPool\ExportImport\Export\QuestionDataReader;
+use ILIAS\TestQuestionPool\ExportImport\Export\QuestionsExporter;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Export\ExportContextHolder;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Import\ImportSessionRepository;
 use ILIAS\TestQuestionPool\ExportImport\Import\QuestionsImporter;
@@ -254,6 +256,12 @@ class TestDIC extends ServiceContainer
         $dic['exportimport.transformations_builder'] = static fn($c): TransformationsBuilder =>
             new TransformationsBuilder($DIC, $c);
 
+        $dic['exportimport.question_data_reader'] = static fn($c): QuestionDataReader =>
+            new QuestionDataReader($DIC->database());
+
+        $dic['exportimport.questions_exporter'] = static fn($c): QuestionsExporter =>
+            new QuestionsExporter($c['exportimport.question_data_reader']);
+
         $dic['exportimport.exporter'] = static fn($c): TestExporter =>
             new TestExporter(
                 $c['exportimport.transformations_builder'],
@@ -268,7 +276,9 @@ class TestDIC extends ServiceContainer
                 $c['results.data.repository'],
                 $c['questions.properties.repository'],
                 $c['question.general_properties.repository'],
-                $DIC->taxonomy()->domain()
+                $c['exportimport.question_data_reader'],
+                $DIC->taxonomy()->domain(),
+                $c['exportimport.questions_exporter']
             );
 
         $dic['exportimport.skill_assignments_importer'] = static fn($c): SkillAssignmentsImporter =>

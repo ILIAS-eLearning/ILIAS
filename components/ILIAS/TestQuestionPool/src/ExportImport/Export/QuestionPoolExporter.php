@@ -42,8 +42,9 @@ class QuestionPoolExporter implements Exporter
         private readonly TransformationsBuilder $builder,
         private readonly DataFactory $data_factory,
         private readonly GeneralQuestionPropertiesRepository $question_repository,
-        private readonly \ilDBInterface $db,
-        private readonly Taxonomy $taxonomy
+        private readonly QuestionDataReader $question_data,
+        private readonly Taxonomy $taxonomy,
+        private readonly QuestionsExporter $questions_exporter
     ) {
     }
 
@@ -64,7 +65,7 @@ class QuestionPoolExporter implements Exporter
 
         $collector = new QuestionPoolCollector(
             $this->question_repository,
-            $this->db,
+            $this->question_data,
             $pool_id
         );
         $context->setCollector($collector);
@@ -98,10 +99,8 @@ class QuestionPoolExporter implements Exporter
         );
         $context->serializer()->group(
             'questions',
-            fn() => $this->exportQuestions(
-                $this->collector($context),
-                $context->transformations(),
-                $context->serializer(),
+            fn() => $this->questions_exporter->export(
+                $this->collector($context)->getQuestionProperties(),
                 $context
             )
         );
@@ -189,29 +188,6 @@ class QuestionPoolExporter implements Exporter
             'tax',
             $this->taxonomy->getUsageOfObject($obj_id)
         );
-    }
-
-    private function exportQuestions(
-        QuestionPoolCollector $collector,
-        Transformations $transformations,
-        Serializer $serializer,
-        ExportContext $context
-    ): void {
-        foreach ($collector->getQuestionObjects() as $question) {
-            $normalized = [
-                ... $transformations->normalize($question),
-                'feedback' => $transformations->normalize($collector->getFeedback($question))
-            ];
-
-            if ($question instanceof \assFormulaQuestion) {
-                $normalized['formula_data'] = $transformations->normalize(
-                    $collector->getUnitsAndCategories($question->getId())
-                );
-            }
-
-            $serializer->append('question', $normalized);
-            $context->addDependency('components/ILIAS/COPage', 'pg', ["qpl:{$question->getId()}"]);
-        }
     }
 
     private function exportSkillAssignments(
