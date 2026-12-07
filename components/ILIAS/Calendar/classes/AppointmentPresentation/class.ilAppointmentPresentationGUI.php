@@ -185,7 +185,7 @@ class ilAppointmentPresentationGUI implements ilCalendarAppointmentPresentation
             if ($settings->isBatchFileDownloadsEnabled() && $this->has_files) {
                 // file download
                 $this->ctrl->setParameter($this, "app_id", $this->appointment['event']->getEntryId());
-                $download_btn = $ui->factory()->button()->standard(
+                $download_btn = $ui->factory()->link()->standard(
                     $this->lng->txt("cal_download_files"),
                     $this->ctrl->getLinkTarget($this, 'downloadFiles')
                 );
@@ -195,7 +195,7 @@ class ilAppointmentPresentationGUI implements ilCalendarAppointmentPresentation
             }
 
             foreach ($this->actions as $a) {
-                $btn = $this->ui->factory()->button()->standard(
+                $btn = $this->ui->factory()->link()->standard(
                     $a["txt"],
                     $a["link"]
                 );
