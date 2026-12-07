@@ -1126,7 +1126,8 @@ class ilCalendarCategoryGUI
                 ilCalendarCategories::_getInstance($this->user->getId()),
                 ilCalendarActions::getInstance(),
                 $this->lng,
-                $this->ui_factory
+                $this->ui_factory,
+                $this->ctrl
             ),
             $this->lng,
             $this->ui_factory,

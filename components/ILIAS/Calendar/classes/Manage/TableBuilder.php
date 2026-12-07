@@ -55,7 +55,7 @@ class TableBuilder
         $columns[self::TYPE_COLUMN] = $this->ui_factory->table()->column()->statusIcon(
             $this->lng->txt('type')
         )->withIsSortable(true);
-        $columns[self::TITLE_COLUMN] = $this->ui_factory->table()->column()->text(
+        $columns[self::TITLE_COLUMN] = $this->ui_factory->table()->column()->link(
             $this->lng->txt('title')
         )->withIsSortable(true);
 
