@@ -115,6 +115,15 @@ class ilObjCalendarSettingsGUI extends ilObjectGUI
 
         $form = $this->initFormSettings();
         if ($form->checkInput()) {
+            $day_start = (int) $form->getInput('dst');
+            $day_end = (int) $form->getInput('den');
+            if ($day_end <= $day_start) {
+                $form->setValuesByPost();
+                $this->tpl->setOnScreenMessage('failure', $this->lng->txt('cal_failure_day_end_not_after_start'));
+                $this->settings($form);
+                return;
+            }
+
             $this->calendar_settings->setEnabled((bool) $form->getInput('enable'));
             $this->calendar_settings->setDefaultWeekStart((int) $form->getInput('default_week_start'));
             $this->calendar_settings->setDefaultTimeZone($form->getInput('default_timezone'));
@@ -124,8 +133,8 @@ class ilObjCalendarSettingsGUI extends ilObjectGUI
             $this->calendar_settings->setCourseCalendarVisible((bool) $form->getInput('visible_crs'));
             $this->calendar_settings->enableGroupCalendar((bool) $form->getInput('enabled_grp'));
             $this->calendar_settings->setGroupCalendarVisible((bool) $form->getInput('visible_grp'));
-            $this->calendar_settings->setDefaultDayStart((int) $form->getInput('dst'));
-            $this->calendar_settings->setDefaultDayEnd((int) $form->getInput('den'));
+            $this->calendar_settings->setDefaultDayStart($day_start);
+            $this->calendar_settings->setDefaultDayEnd($day_end);
             $this->calendar_settings->enableSynchronisationCache((bool) $form->getInput('sync_cache'));
             $this->calendar_settings->setSynchronisationCacheMinutes((int) $form->getInput('sync_cache_time'));
             $this->calendar_settings->setCacheMinutes((int) $form->getInput('cache_time'));
@@ -144,6 +153,7 @@ class ilObjCalendarSettingsGUI extends ilObjectGUI
             $this->tpl->setOnScreenMessage('success', $this->lng->txt('settings_saved'), true);
             $this->ctrl->redirect($this, 'settings');
         }
+        $form->setValuesByPost();
         $this->tpl->setOnScreenMessage('failure', $this->lng->txt('err_check_input'), true);
         $this->settings($form);
     }

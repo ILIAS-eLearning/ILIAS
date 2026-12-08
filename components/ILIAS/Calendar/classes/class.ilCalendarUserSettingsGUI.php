@@ -79,13 +79,22 @@ class ilCalendarUserSettingsGUI
     {
         $form = $this->initSettingsForm();
         if ($form->checkInput()) {
+            $day_start = (int) $form->getInput('dst');
+            $day_end = (int) $form->getInput('den');
+            if ($day_end <= $day_start) {
+                $form->setValuesByPost();
+                $this->tpl->setOnScreenMessage('failure', $this->lng->txt('cal_failure_day_end_not_after_start'));
+                $this->show($form);
+                return;
+            }
+
             $this->user_settings->setTimeZone($form->getInput('timezone'));
             $this->user_settings->setExportTimeZoneType((int) $form->getInput('export_tz'));
             $this->user_settings->setWeekStart((int) $form->getInput('weekstart'));
             $this->user_settings->setDateFormat((int) $form->getInput('date_format'));
             $this->user_settings->setTimeFormat((int) $form->getInput('time_format'));
-            $this->user_settings->setDayStart((int) $form->getInput('dst'));
-            $this->user_settings->setDayEnd((int) $form->getInput('den'));
+            $this->user_settings->setDayStart($day_start);
+            $this->user_settings->setDayEnd($day_end);
             $this->user_settings->setShowWeeks((bool) $form->getInput('show_weeks'));
             $this->user_settings->save();
             $this->tpl->setOnScreenMessage('success', $this->lng->txt('settings_saved'), true);
@@ -93,7 +102,7 @@ class ilCalendarUserSettingsGUI
         } else {
             $form->setValuesByPost();
             $this->tpl->setOnScreenMessage('failure', $this->lng->txt('err_check_input'), true);
-            $this->show();
+            $this->show($form);
         }
     }
 

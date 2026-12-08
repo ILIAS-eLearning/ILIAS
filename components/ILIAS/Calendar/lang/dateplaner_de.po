@@ -587,6 +587,9 @@ msgstr "Tagesauswahl"
 msgid "cal_day_start"
 msgstr "Tagesbeginn"
 
+msgid "cal_failure_day_end_not_after_start"
+msgstr "Das Tagesende muss nach dem Tagesbeginn sein."
+
 msgid "cal_day_week_view"
 msgstr "Einstellungen Tages-/Wochenansicht"
 
