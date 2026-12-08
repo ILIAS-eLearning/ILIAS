@@ -90,6 +90,10 @@ class ilPollResultsRenderer
         $color_index = 0;
         foreach ($results->getOrderedAnswerIds() as $id) {
             $label = nl2br($results->getAnswerText($id));
+            if ($this->isInteger($label)) {
+                // KS charts don't handle numeric strings as labels well #48941
+                $label = '"' . $label . '"';
+            }
             $total_votes = $results->getAnswerTotal($id);
             $tooltip = $total_votes . ' (' . round($results->getAnswerPercentage($id)) . '%)';
             $bar_config = new BarConfig();
@@ -150,5 +154,10 @@ class ilPollResultsRenderer
                                                   ->withLegendVisible(false)
                                                   ->withBarConfigs([$votes_label => $bar_config]);
         $tpl->setVariable('CHART', $this->ui_renderer->render($chart));
+    }
+
+    protected function isInteger(string $string): bool
+    {
+        return (string) (int) $string === $string;
     }
 }
