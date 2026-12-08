@@ -228,15 +228,18 @@ class ilCalendarUserSettings
         $this->weekstart = (int) $weekstart;
 
         $this->setDayStart(
-            $this->user->getPref('day_start') ?
+            $this->user->getPref('day_start') !== null ?
                 (int) $this->user->getPref('day_start') :
                 $this->settings->getDefaultDayStart()
         );
-        $this->setDayEnd(
-            $this->user->getPref('day_end') ?
-                (int) $this->user->getPref('day_end') :
-                $this->settings->getDefaultDayEnd()
-        );
+
+        $day_end = $this->user->getPref('day_end') !== null ?
+            (int) $this->user->getPref('day_end') :
+            $this->settings->getDefaultDayEnd();
+        if ($day_end <= $this->getDayStart()) {
+            $day_end = 23;
+        }
+        $this->setDayEnd($day_end);
         $this->setShowWeeks(
             $this->user->getPref('show_weeks') !== null ?
                 (bool) $this->user->getPref('show_weeks') :

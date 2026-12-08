@@ -587,6 +587,9 @@ msgstr "Select Day"
 msgid "cal_day_start"
 msgstr "Day Start"
 
+msgid "cal_failure_day_end_not_after_start"
+msgstr "‘Day End’ must be after ‘Day Start’"
+
 msgid "cal_day_week_view"
 msgstr "Day/Week View Settings"
 
