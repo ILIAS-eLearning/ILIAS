@@ -242,6 +242,7 @@ CVSS-Score: Optional: If you have a cvss estimation (3.1 or 4.0) please let us k
 * Matthias Kunkel, ILIAS open source e-Learning e.V., Cologne, Germany
 * Kevin Pulfermüller, vimotion GmbH, Crailsheim, Germany
 * Lukas Scharmer, Databay AG, Würselen, Germany
+* Ralf Schenk, Databay AG, Würselen, Germany
 * André Schweigert, FAU Kompetenzzentrum Lehre, Fürth, Germany
 * Alexandra Tödt, Leifos GmbH, Cologne, Germany
 * David Tokar, WEKA Intelligence GmbH & Co. KG, Kissing, Germany
