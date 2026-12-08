@@ -17257,7 +17257,7 @@ div.ilc_Page.readonly textarea[disabled] {
 }
 .ilMatchingQuestionTerm > .c-test__dropzone.c-test__dropzone--hover,
 .source_area > .c-test__dropzone.c-test__dropzone--hover {
-  background: rgb(88.7394957983%, 90.8403361345%, 93.6134453782%);
+  background: rgb(226.2857142857, 231.6428571429, 238.7142857143);
   opacity: 0.6;
 }
 .ilMatchingQuestionTerm > .c-test__dropzone.c-test__dropzone--hover::after,
