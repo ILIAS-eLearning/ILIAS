@@ -79,7 +79,12 @@ class UploadValidationStage implements ImportStage
         $unzip = $this->archives->unzip(Streams::ofResource($handle), $options);
         $unzip->extract();
 
-        $manifest = new \ilManifestParser($import_base_dir . DIRECTORY_SEPARATOR . 'manifest.xml');
+        $manifest_file = $import_base_dir . DIRECTORY_SEPARATOR . 'manifest.xml';
+        if (!is_file($manifest_file)) {
+            return $this->processLegacyExportWithoutManifest($session, $import_base_dir);
+        }
+
+        $manifest = new \ilManifestParser($manifest_file);
         $export_file = array_find(
             $manifest->getExportFiles(),
             fn(array $file): bool => $file['component'] === $this->component
@@ -97,6 +102,35 @@ class UploadValidationStage implements ImportStage
                 ->withComponentImportFile($component_import_file)
                 ->withImportBaseDir($import_base_dir)
                 ->withInstallId((int) $manifest->getInstallId())
+        );
+    }
+
+    /**
+     * Question exports of ILIAS 11 and earlier (e.g. "Export" of selected questions) only contain the legacy
+     * question pool XML and QTI files, but no manifest. The install id is taken from the export file name
+     * (`<timestamp>__<install_id>__qpl_<obj_id>`).
+     *
+     * @deprecated This method is only used for legacy imports and will be removed with further ILIAS versions.
+     */
+    private function processLegacyExportWithoutManifest(ImportSession $session, string $import_base_dir): StageResult
+    {
+        $import_name = basename($import_base_dir);
+        $xml_file = $import_base_dir . DIRECTORY_SEPARATOR . "{$import_name}.xml";
+        $qti_file = $import_base_dir . DIRECTORY_SEPARATOR . str_replace('_qpl_', '_qti_', $import_name) . '.xml';
+
+        if (
+            !preg_match('/^\d+__(\d+)__qpl_\d+$/', $import_name, $matches)
+            || !is_file($xml_file)
+            || !is_file($qti_file)
+        ) {
+            $this->log->error("Neither a manifest nor a legacy export found in: {$import_base_dir}");
+            return StageResult::error($session, $this->lng->txt('obj_import_file_error'));
+        }
+
+        return StageResult::completedSuccessfully(
+            $session
+                ->withImportBaseDir($import_base_dir)
+                ->withInstallId((int) $matches[1])
         );
     }
 }

@@ -19,6 +19,7 @@
 declare(strict_types=1);
 
 use ILIAS\Data\Factory as DataFactory;
+use ILIAS\Export\ExportHandler\Factory as ExportHandlerFactory;
 use ILIAS\Filesystem\Util\Archive\Archives;
 use ILIAS\FileUpload\MimeType;
 use ILIAS\GlobalScreen\Services as GlobalScreen;
@@ -44,6 +45,7 @@ use ILIAS\TestQuestionPool\RequestDataCollector;
 use ILIAS\UI\Component\Input\Container\Form\Form;
 use ILIAS\UI\Component\Input\Field\Select;
 use ILIAS\UI\Component\Input\Input;
+use ILIAS\UI\Component\Modal\RoundTrip as RoundTripModal;
 use ILIAS\UI\URLBuilder;
 use ILIAS\UI\URLBuilderToken;
 use ILIAS\UICore\GlobalTemplate;
@@ -70,6 +72,7 @@ use Psr\Log\LoggerInterface;
  * @ilCtrl_Calls   ilObjQuestionPoolGUI: assKprimChoiceGUI, assLongMenuGUI
  * @ilCtrl_Calls   ilObjQuestionPoolGUI: ilQuestionPoolSkillAdministrationGUI
  * @ilCtrl_Calls   ilObjQuestionPoolGUI: ilBulkEditQuestionsGUI
+ * @ilCtrl_Calls   ilObjQuestionPoolGUI: QuestionPoolImportUploadHandlerGUI
  *
  * @ingroup components\ILIASTestQuestionPool
  *
@@ -851,31 +854,41 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
     }
 
     /**
-     * @deprecated 12: Use ILIAS\Test\ExportImport\TestExporter instead
+     * Exports the selected questions through the question pool exporter and downloads the file.
      */
     public function exportQuestions(array $ids): void
     {
-        if ($ids !== []) {
-            $qpl_exp = new ilQuestionpoolExport($this->object, 'xml', $ids);
-            // @PHP8-CR: This seems to be a pointer to an issue with exports. I like to leave this open for now and
-            // schedule a thorough examination / analysis for later, eventually involved T&A TechSquad
-            $export_file = $qpl_exp->buildExportFile();
-            $filename = $export_file;
-            $filename = preg_replace('/.*\//', '', $filename);
-            if ($export_file === '') {
-                $export_file = 'StandIn';
-            }
-            ilFileDelivery::deliverFileLegacy($export_file, $filename);
-            exit();
-        } else {
-            $this->tpl->setOnScreenMessage('info', $this->lng->txt('qpl_export_select_none'), true);
+        if ($ids === []) {
+            $this->tpl->setOnScreenMessage(
+                GlobalTemplate::MESSAGE_TYPE_INFO,
+                $this->lng->txt('qpl_export_select_none'),
+                true
+            );
+            return;
         }
+
+        $factory = new ExportHandlerFactory();
+        $handler = $factory->manager()->handler();
+        $export_configs = $factory->consumer()->exportConfig()->allExportConfigs();
+
+        /** @var ilTestQuestionPoolExportConfig $export_config */
+        $export_config = $export_configs->getElementByComponent('components/ILIAS/TestQuestionPool');
+        $export_config->setQuestionIds(array_map(intval(...), $ids));
+        $export_info = $handler->getExportInfoWithObject(
+            $this->object,
+            time(),
+            $export_configs
+        );
+
+        $element = $handler->createExport($this->user->getId(), $export_info, '');
+        $element->getIRSS()->download();
+        exit();
     }
 
     /**
      * list questions of question pool
      */
-    public function questionsObject(): void
+    public function questionsObject(?RoundTripModal $import_questions_modal = null): void
     {
         if (!$this->access->checkAccess("read", "", $this->request_data_collector->getRefId())) {
             $this->infoScreenForward();
@@ -904,6 +917,17 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
                 $this->ctrl->getLinkTargetByClass([ilRepositoryGUI::class, self::class], 'createQuestionForm')
             );
             $this->toolbar->addComponent($btn);
+
+            if ($import_questions_modal === null) {
+                $import_questions_modal = $this->buildImportQuestionsModal();
+            }
+
+            $btn_import = $this->ui_factory->button()->standard(
+                $this->lng->txt('import'),
+                $import_questions_modal->getShowSignal()
+            );
+            $this->toolbar->addComponent($btn_import);
+            $out[] = $this->ui_renderer->render($import_questions_modal);
 
             if (ilSession::get('qpl_clipboard') != null && count(ilSession::get('qpl_clipboard'))) {
                 $btn_paste = $this->ui_factory->button()->standard(
@@ -1088,23 +1112,81 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
         $this->tpl->setOnScreenMessage('info', $this->lng->txt('qpl_move_insert_clipboard'), true);
     }
 
-    /**
-     * @deprecated 12: excel export is not longer supported
-     */
-    public function createExportExcel(): void
-    {
-        $rbacsystem = $this->rbac_system;
-        if ($rbacsystem->checkAccess('write', $this->request_data_collector->getRefId())) {
-            $question_ids = &$this->object->getAllQuestionIds();
-            $qpl_exp = new ilQuestionpoolExport($this->object, 'xlsx', $question_ids);
-            $qpl_exp->buildExportFile();
-            $this->ctrl->redirectByClass('ilquestionpoolexportgui', '');
-        }
-    }
-
     public function editQuestionForTestObject(): void
     {
         $this->ctrl->redirectByClass(ilAssQuestionPreviewGUI::class, 'show');
+    }
+
+    /**
+     * Opens the question import for the current pool. The uploaded file is handed to the import wizard,
+     * which lets the user select questions and imports only those into this pool.
+     */
+    public function uploadQuestionsImportObject(): void
+    {
+        if (!$this->checkPermissionBool('write')) {
+            $this->redirectAfterMissingWrite();
+            return;
+        }
+
+        $import_questions_modal = $this->buildImportQuestionsModal()->withRequest($this->request);
+        /** @var array{import_file: list<string>}|null $data */
+        $data = $import_questions_modal->getData();
+        if ($data === null) {
+            $this->questionsObject(
+                $import_questions_modal->withOnLoad(
+                    $import_questions_modal->getShowSignal()
+                )
+            );
+            return;
+        }
+
+        $path_to_uploaded_file_in_temp_dir = $data['import_file'][0];
+        if (!$this->temp_file_system->hasDir($path_to_uploaded_file_in_temp_dir)) {
+            $this->abortImportWithFailure();
+            return;
+        }
+
+        $files = $this->temp_file_system->listContents($path_to_uploaded_file_in_temp_dir);
+        if ($files === []) {
+            $this->abortImportWithFailure();
+            return;
+        }
+
+        $file_to_import = $this->import_temp_directory . DIRECTORY_SEPARATOR . $files[0]->getPath();
+        $this->import_session_repository->clear();
+        $this->import_session_repository->setSession(
+            (new ImportSession())
+                ->withFileToImport($file_to_import)
+                ->withTargetPoolObjId($this->object->getId())
+        );
+        $this->import_session_repository->setCurrentStageIndex(0);
+        $this->ctrl->redirectByClass(self::class, 'processImport');
+    }
+
+    private function abortImportWithFailure(): void
+    {
+        $this->tpl->setOnScreenMessage(
+            GlobalTemplate::MESSAGE_TYPE_FAILURE,
+            $this->lng->txt('obj_import_file_error'),
+            true
+        );
+        $this->ctrl->redirectByClass(self::class, self::DEFAULT_CMD);
+    }
+
+    private function buildImportQuestionsModal(): RoundTripModal
+    {
+        $file_upload_input = $this->ui_factory->input()->field()
+            ->file(new \QuestionPoolImportUploadHandlerGUI(), $this->lng->txt('import_file'))
+            ->withAcceptedMimeTypes(self::SUPPORTED_IMPORT_MIME_TYPES)
+            ->withMaxFiles(1)
+            ->withRequired(true);
+
+        return $this->ui_factory->modal()->roundtrip(
+            $this->lng->txt('import_question'),
+            [],
+            ['import_file' => $file_upload_input],
+            $this->ctrl->getFormActionByClass(self::class, 'uploadQuestionsImport')
+        )->withSubmitLabel($this->lng->txt('import'));
     }
 
 
@@ -1121,7 +1203,12 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
 
     public function processImportObject(): void
     {
-        $permission = $this->creation_mode ? 'create' : 'read';
+        $session = $this->import_session_repository->getSession();
+        if ($session->hasTargetPoolObjId()) {
+            $permission = 'write';
+        } else {
+            $permission = $this->creation_mode ? 'create' : 'read';
+        }
         if (!$this->checkPermissionBool($permission, '', $this->object->getType())) {
             $this->redirectAfterMissingWrite();
             return;
@@ -1156,7 +1243,9 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
                     $this->ui_factory,
                     $this->request,
                     $form_action,
-                    $this->lng->txt('import_qpl')
+                    $this->import_session_repository->getSession()->hasTargetPoolObjId()
+                        ? $this->lng->txt('import_question')
+                        : $this->lng->txt('import_qpl')
                 ),
                 new PersistStage(
                     $this->lng,
@@ -1187,15 +1276,18 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
 
     private function renderImportSuccess(StageResult $result): void
     {
-        $pool_obj_id = $this->data_factory->objId($result->session->poolObjId());
-        $pool_ref_id = $pool_obj_id->toReferenceIds()[0]->toInt();
-
         $this->tpl->setOnScreenMessage(
             GlobalTemplate::MESSAGE_TYPE_SUCCESS,
             $this->lng->txt('object_imported'),
             true
         );
-        $this->ctrl->setParameter($this, 'ref_id', $pool_ref_id);
+
+        if (!$result->session->hasTargetPoolObjId()) {
+            $pool_obj_id = $this->data_factory->objId($result->session->poolObjId());
+            $pool_ref_id = $pool_obj_id->toReferenceIds()[0]->toInt();
+            $this->ctrl->setParameter($this, 'ref_id', $pool_ref_id);
+        }
+
         $this->ctrl->redirectByClass(self::class, self::DEFAULT_CMD);
     }
 
@@ -1366,6 +1458,8 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
                     'resetFilter',
                     'createQuestion',
                     'importQuestions',
+                    'uploadQuestionsImport',
+                    'processImport',
                     'deleteQuestions',
                     'filterQuestionBrowser',
                     'view',

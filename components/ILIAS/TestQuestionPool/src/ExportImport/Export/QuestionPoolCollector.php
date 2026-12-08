@@ -35,10 +35,14 @@ class QuestionPoolCollector
     /** @var list<\ilAssQuestionSkillAssignment>|null */
     private ?array $skill_assignments = null;
 
+    /**
+     * @param list<int>|null $question_ids Question ids to export. Null exports every question of the pool.
+     */
     public function __construct(
         private readonly GeneralQuestionPropertiesRepository $question_repository,
         private readonly QuestionDataReader $question_data,
-        private readonly ObjectId $pool_id
+        private readonly ObjectId $pool_id,
+        private readonly ?array $question_ids = null
     ) {
     }
 
@@ -66,13 +70,23 @@ class QuestionPoolCollector
     }
 
     /**
-     * Collect the question properties for all questions in the question pool.
-     *
      * @return array<int, GeneralQuestionProperties>
      */
     public function getQuestionProperties(): array
     {
-        return $this->questions ??= $this->question_repository->getForParentObjectId($this->pool_id->toInt());
+        if ($this->questions !== null) {
+            return $this->questions;
+        }
+
+        $questions = $this->question_repository->getForParentObjectId($this->pool_id->toInt());
+        if ($this->question_ids === null) {
+            return $this->questions = $questions;
+        }
+
+        return $this->questions = array_intersect_key(
+            $questions,
+            array_flip($this->question_ids)
+        );
     }
 
     /**

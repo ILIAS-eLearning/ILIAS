@@ -43,32 +43,38 @@ class ilTestQuestionPoolLegacyImporter extends ilXmlImporter
         string $a_xml,
         ilImportMapping $a_mapping
     ): void {
-        $this->pool_obj = new ilObjQuestionPool(0, true);
-        $this->pool_obj->setType('qpl');
-        $this->pool_obj->setTitle('dummy');
-        $this->pool_obj->setDescription('questionpool import');
-        $this->pool_obj->create(true);
-        $this->pool_obj->createReference();
-        $this->pool_obj->putInTree($this->request_data_collector->getRefId());
-        $this->pool_obj->setPermissions($this->request_data_collector->getRefId());
+        $session = $this->session->getSession();
+        if ($session->hasTargetPoolObjId()) {
+            $this->pool_obj = new ilObjQuestionPool($session->targetPoolObjId(), false);
+        } else {
+            $this->pool_obj = new ilObjQuestionPool(0, true);
+            $this->pool_obj->setType('qpl');
+            $this->pool_obj->setTitle('dummy');
+            $this->pool_obj->setDescription('questionpool import');
+            $this->pool_obj->create(true);
+            $this->pool_obj->createReference();
+            $this->pool_obj->putInTree($this->request_data_collector->getRefId());
+            $this->pool_obj->setPermissions($this->request_data_collector->getRefId());
+        }
 
         $a_mapping->addMapping('components/ILIAS/TestQuestionPool', 'qpl', $a_id, (string) $this->pool_obj->getId());
 
-        $session = $this->session->getSession();
         $session = $session->withPoolObjId($this->pool_obj->getId());
         $this->session->setSession($session);
 
         $qpl_parser = new ilObjQuestionPoolXMLParser($this->pool_obj, $session->legacyXmlFile());
         $qpl_parser->startParsing();
 
-        // set another question pool name (if possible)
-        $qpl_new = $this->request_data_collector->string('qpl_new');
-        if ($qpl_new !== '') {
-            $this->pool_obj->setTitle($qpl_new);
-        }
+        if (!$session->hasTargetPoolObjId()) {
+            // set another question pool name (if possible)
+            $qpl_new = $this->request_data_collector->string('qpl_new');
+            if ($qpl_new !== '') {
+                $this->pool_obj->setTitle($qpl_new);
+            }
 
-        $this->pool_obj->update();
-        $this->pool_obj->saveToDb();
+            $this->pool_obj->update();
+            $this->pool_obj->saveToDb();
+        }
 
         $qti_parser = new ilQTIParser(
             $session->importBaseDir(),
@@ -114,6 +120,10 @@ class ilTestQuestionPoolLegacyImporter extends ilXmlImporter
         }
 
         $this->importQuestionSkillAssignments($session->legacyXmlFile(), $a_mapping, $this->pool_obj->getId());
+
+        if ($session->hasTargetPoolObjId()) {
+            return;
+        }
 
         $a_mapping->addMapping(
             'components/ILIAS/MetaData',
@@ -165,6 +175,10 @@ class ilTestQuestionPoolLegacyImporter extends ilXmlImporter
 
         $fails = new ilAssQuestionSkillAssignmentImportFails($targetParentObjId);
         $fails->registerFailedImports($importer->getFailedImportAssignmentList());
+
+        if ($this->session->getSession()->hasTargetPoolObjId()) {
+            return;
+        }
 
         $this->pool_obj->getObjectProperties()->storePropertyIsOnline(
             $this->pool_obj->getObjectProperties()->getPropertyIsOnline()->withOffline()

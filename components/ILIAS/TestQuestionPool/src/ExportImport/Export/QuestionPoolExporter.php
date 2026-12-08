@@ -66,7 +66,8 @@ class QuestionPoolExporter implements Exporter
         $collector = new QuestionPoolCollector(
             $this->question_repository,
             $this->question_data,
-            $pool_id
+            $pool_id,
+            $this->extractQuestionIds($context)
         );
         $context->setCollector($collector);
 
@@ -159,6 +160,19 @@ class QuestionPoolExporter implements Exporter
         }
 
         return $this->data_factory->objId(array_shift($target_ids));
+    }
+
+    /**
+     * @return list<int>|null
+     */
+    private function extractQuestionIds(ExportContext $context): ?array
+    {
+        $config = $context->config()->getElementByComponent('components/ILIAS/TestQuestionPool');
+        if (!($config instanceof \ilTestQuestionPoolExportConfig)) {
+            return null;
+        }
+
+        return $config->getQuestionIds();
     }
 
     private function collector(ExportContext $context): QuestionPoolCollector
