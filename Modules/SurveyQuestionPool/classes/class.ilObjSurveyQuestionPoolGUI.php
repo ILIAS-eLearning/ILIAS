@@ -137,10 +137,17 @@ class ilObjSurveyQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassI
                 break;
 
             default:
+                if (!in_array($cmd, ["preview", "cancel"], true)) {
+                    $this->checkPermission("write");
+                }
                 $q_gui = SurveyQuestionGUI::_getQuestionGUI(
                     $q_type,
                     $this->edit_request->getQuestionId()
                 );
+                if ($this->edit_request->getQuestionId() > 0 &&
+                    $q_gui->object->getObjId() !== $this->object->getId()) {
+                    throw new ilPermissionException($this->lng->txt("permission_denied"));
+                }
                 $this->log->debug("- This is the switch/case default, going to question id =" . $this->edit_request->getQuestionId());
                 $q_gui->setQuestionTabs();
                 $this->ctrl->forwardCommand($q_gui);
@@ -689,6 +696,8 @@ class ilObjSurveyQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassI
      */
     public function createQuestionObject(): void
     {
+        $this->checkPermission("write");
+
         $ilUser = $this->user;
 
         $ilUser->writePref(
@@ -881,6 +890,8 @@ class ilObjSurveyQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassI
      */
     public function saveObligatoryObject(): void
     {
+        $this->checkPermission("write");
+
         $obligatory = $this->edit_request->getObligatory();
         $this->object->setObligatoryStates($obligatory);
 
