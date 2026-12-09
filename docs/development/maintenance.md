@@ -1028,9 +1028,9 @@ Components are listed alphabetically by their folder name in `components/ILIAS/`
 
 *Belongs to:* [Export](https://docu.ilias.de/go/wiki/wpage_91_1357)
 
-* Authority to Sign off on Conceptual Changes: [smeyer](https://docu.ilias.de/go/usr/191)
-* Authority to Sign off on Code Changes: [smeyer](https://docu.ilias.de/go/usr/191)
-* Authority to Curate Test Cases: [Fabian](https://docu.ilias.de/go/usr/27631)
+* Authority to Sign off on Conceptual Changes: [smeyer](https://docu.ilias.de/go/usr/191), [cludolf](https://docu.ilias.de/go/97658)
+* Authority to Sign off on Code Changes: [smeyer](https://docu.ilias.de/go/usr/191), [cludolf](https://docu.ilias.de/go/97658)
+* Authority to Curate Test Cases: [atoedt](https://docu.ilias.de/go/usr/3139)
 * Authority to (De-)Assign Authorities: [smeyer](https://docu.ilias.de/go/usr/191)
 * Assignee for Issues: [smeyer](https://docu.ilias.de/go/usr/191)
 * Assignee for Security Reports: [smeyer](https://docu.ilias.de/go/usr/191)
