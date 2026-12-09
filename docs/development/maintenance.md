@@ -914,12 +914,12 @@ Components are listed alphabetically by their folder name in `components/ILIAS/`
 
 *Belongs to:* Didactic Templates
 
-* Authority to Sign off on Conceptual Changes: [smeyer](https://docu.ilias.de/go/usr/191)
-* Authority to Sign off on Code Changes: [smeyer](https://docu.ilias.de/go/usr/191)
+* Authority to Sign off on Conceptual Changes: [smeyer](https://docu.ilias.de/go/usr/191), [cludolf](https://docu.ilias.de/go/usr/97658)
+* Authority to Sign off on Code Changes: [smeyer](https://docu.ilias.de/go/usr/191), [cludolf](https://docu.ilias.de/go/usr/97658)
 * Authority to Curate Test Cases: [atoedt](https://docu.ilias.de/go/usr/3139)
 * Authority to (De-)Assign Authorities: [smeyer](https://docu.ilias.de/go/usr/191)
-* Assignee for Issues: [smeyer](https://docu.ilias.de/go/usr/191)
-* Assignee for Security Reports: [smeyer](https://docu.ilias.de/go/usr/191)
+* Assignee for Issues: [cludolf](https://docu.ilias.de/go/usr/97658)
+* Assignee for Security Reports: [cludolf](https://docu.ilias.de/go/usr/97658)
 
 [//]: # (END DidacticTemplate)
 
