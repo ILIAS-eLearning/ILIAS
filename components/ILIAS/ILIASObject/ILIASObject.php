@@ -36,5 +36,7 @@ class ILIASObject implements Component\Component
             new \ILIAS\Object\Setup\ilObjectSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
+        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+            new Component\Resource\ComponentJS($this, 'js/dist/iliasobject.js');
     }
 }
