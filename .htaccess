@@ -18,7 +18,7 @@
 	RedirectMatch 404 /\.git
 	RedirectMatch 404 /patches
 	RedirectMatch 404 /\.github
-	RedirectMatch 404 /libs(/|$)
+	RedirectMatch 404 "/libs(?:$|/(?!ilias/Style/basic_style/images/[A-Za-z0-9\_-]+\\.(?:svg|png)$))"
 </IfModule>
 <IfModule mod_xsendfile.c>
 	XSendFile On
