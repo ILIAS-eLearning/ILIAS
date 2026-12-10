@@ -95,7 +95,9 @@ class ilCalendarUserSettingsGUI
             $this->user_settings->setTimeFormat((int) $form->getInput('time_format'));
             $this->user_settings->setDayStart($day_start);
             $this->user_settings->setDayEnd($day_end);
-            $this->user_settings->setShowWeeks((bool) $form->getInput('show_weeks'));
+            if ($this->settings->getShowWeeks()) {
+                $this->user_settings->setShowWeeks((bool) $form->getInput('show_weeks'));
+            }
             $this->user_settings->save();
             $this->tpl->setOnScreenMessage('success', $this->lng->txt('settings_saved'), true);
             $this->ctrl->redirect($this, "show");
