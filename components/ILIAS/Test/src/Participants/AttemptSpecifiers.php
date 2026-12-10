@@ -26,8 +26,8 @@ use ILIAS\UI\Factory as UIFactory;
 
 enum AttemptSpecifiers: string
 {
-    case ScoredAttempt = 'tst_participant_scored_attempts';
-    case LastAttempt = 'tst_participant_last_attempts';
+    case ScoredAttempt = 'tst_participant_scored_attempt';
+    case LastAttempt = 'tst_participant_last_attempt';
 
     public function getAttemptId(Participant $participant): ?int
     {
