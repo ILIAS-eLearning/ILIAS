@@ -554,10 +554,12 @@ class ilAdvancedMDValues
                 // filter against amet values
                 if ($a_amet_filter) {
                     foreach ($a_amet_filter as $field_id => $element) {
-                        if ($adt_group->hasElement((string) $field_id)) {
-                            if (!$element->isInCondition($adt_group->getElement((string) $field_id))) {
-                                continue(3);
-                            }
+                        if (
+                            !$element->isNull() &&
+                            (!$adt_group->hasElement((string) $field_id) ||
+                            !$element->isInCondition($adt_group->getElement((string) $field_id)))
+                        ) {
+                            continue(3);
                         }
                     }
                 }
