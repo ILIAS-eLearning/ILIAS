@@ -3815,10 +3815,10 @@ msgstr ""
 msgid "tst_participant_fullname_pattern"
 msgstr ""
 
-msgid "tst_participant_last_attempts"
+msgid "tst_participant_last_attempt"
 msgstr ""
 
-msgid "tst_participant_scored_attempts"
+msgid "tst_participant_scored_attempt"
 msgstr ""
 
 msgid "tst_participant_status"
