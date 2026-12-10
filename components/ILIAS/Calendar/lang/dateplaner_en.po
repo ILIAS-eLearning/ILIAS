@@ -1068,7 +1068,7 @@ msgid "cal_show_weeks"
 msgstr "Show Weeks"
 
 msgid "cal_show_weeks_info"
-msgstr "Show ‘weeks’ column in calendar side block."
+msgstr "Show ‘weeks’ column in calendar side block. Users can deactivate this for themselves in their personal calendar settings."
 
 msgid "cal_start"
 msgstr "Start"

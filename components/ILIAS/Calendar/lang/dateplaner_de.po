@@ -1068,7 +1068,7 @@ msgid "cal_show_weeks"
 msgstr "Anzeige Wochenspalte"
 
 msgid "cal_show_weeks_info"
-msgstr "Zeigt die Wochen im Seitenblock \"Kalender\" an."
+msgstr "Zeigt die Wochen im Seitenblock \"Kalender\" an. Kann in den persönlichen Kalendereinstellungen deaktiviert werden."
 
 msgid "cal_start"
 msgstr "Anfang"
