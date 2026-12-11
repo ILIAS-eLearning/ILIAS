@@ -32,6 +32,8 @@ use ILIAS\Test\Logging\TestLogger;
 use ILIAS\Test\Participants\ParticipantRepository;
 use ILIAS\Test\Questions\Properties\Repository as QuestionsRepository;
 use ILIAS\Test\Results\Data\Repository as ResultsRepository;
+use ILIAS\TestQuestionPool\ExportImport\Export\QuestionDataReader;
+use ILIAS\TestQuestionPool\ExportImport\Export\QuestionsExporter;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Export\ExportPhase;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Export\ExportContext;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Export\Exporter;
@@ -57,7 +59,9 @@ class TestExporter implements Exporter
         private readonly ResultsRepository $results_repository,
         private readonly QuestionsRepository $questions_repository,
         private readonly GeneralQuestionPropertiesRepository $general_questions_repository,
-        private readonly Taxonomy $taxonomy
+        private readonly QuestionDataReader $question_data,
+        private readonly Taxonomy $taxonomy,
+        private readonly QuestionsExporter $questions_exporter
     ) {
     }
 
@@ -77,6 +81,7 @@ class TestExporter implements Exporter
             $this->results_repository,
             $this->questions_repository,
             $this->general_questions_repository,
+            $this->question_data,
             $this->db,
             $this->tree,
             $this->lng,
@@ -158,8 +163,6 @@ class TestExporter implements Exporter
             'questions',
             fn() => $this->exportQuestions(
                 $this->collector($context),
-                $context->transformations(),
-                $context->serializer(),
                 $context
             )
         );
@@ -318,31 +321,17 @@ class TestExporter implements Exporter
         }
     }
 
-    private function exportQuestions(
-        TestCollector $collector,
-        Transformations $transformations,
-        Serializer $serializer,
-        ExportContext $context
-    ): void {
+    private function exportQuestions(TestCollector $collector, ExportContext $context): void
+    {
         $question_properties = $collector->getTestQuestionProperties();
 
-        foreach ($collector->getQuestionObjects() as $question) {
-            $normalized = [
-                ... $transformations->normalize($question),
-                'feedback' => $transformations->normalize(
-                    $collector->getFeedback($question)
-                ),
+        $this->questions_exporter->export(
+            $collector->getQuestionProperties(),
+            $context,
+            static fn(\assQuestion $question): array => [
                 'sequence' => $question_properties[$question->getId()]->getSequenceInformation()?->getPlaceInSequence(),
-            ];
-
-            if ($question instanceof \assFormulaQuestion) {
-                $data = $collector->getUnitsAndCategories($question->getId());
-                $normalized['formula_data'] = $transformations->normalize($data);
-            }
-
-            $serializer->append('question', $normalized);
-            $context->addDependency('components/ILIAS/COPage', 'pg', ["qpl:{$question->getId()}"]);
-        }
+            ]
+        );
     }
 
     private function exportQuestionSetConfig(

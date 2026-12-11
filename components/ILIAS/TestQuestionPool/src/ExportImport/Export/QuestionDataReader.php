@@ -25,53 +25,31 @@ use ILIAS\TestQuestionPool\ExportImport\Normalize\Envelopes\Feedback;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Envelopes\Id;
 use ILIAS\TestQuestionPool\Questions\GeneralQuestionProperties;
 
-/**
- * Trait to collect questions and related data from a question pool or test object.
- */
-trait CollectsQuestions
+class QuestionDataReader
 {
-    /**
-     * Get the question properties for all questions related to the target object.
-     *
-     * @return array<int, GeneralQuestionProperties>
-     */
-    abstract public function getQuestionProperties(): array;
-
-    /**
-     * Get the object ID of the object that contains the questions.
-     */
-    abstract public function getObjectId(): ObjectId;
-
-    /**
-     * Get the database interface.
-     */
-    abstract private function database(): \ilDBInterface;
-
-
-    private ?\ilAssQuestionSkillAssignmentList $skill_assignments = null;
-
-    /**
-    * Collect the question objects by instantiating the question objects.
-    *
-    * @return \Generator<\assQuestion>
-    */
-    public function getQuestionObjects(): \Generator
+    public function __construct(private readonly \ilDBInterface $db)
     {
-        foreach ($this->getQuestionProperties() as $question) {
+    }
+
+    /**
+     * @param array<int, GeneralQuestionProperties> $question_properties
+     * @return \Generator<\assQuestion>
+     */
+    public function questionObjects(array $question_properties): \Generator
+    {
+        foreach ($question_properties as $question) {
             yield \assQuestion::instantiateQuestion($question->getQuestionId());
         }
     }
 
-    /*
-        Units
-    */
-
     /**
-     * Get all unit categories and units for a formula question.
-     *
-     * @return array{categories: list<\assFormulaQuestionUnitCategory>, base_units: list<\assFormulaQuestionUnit>, units: list<\assFormulaQuestionUnit>}
+     * @return array{
+     *     categories: list<\assFormulaQuestionUnitCategory>,
+     *     base_units: list<\assFormulaQuestionUnit>,
+     *     units: list<\assFormulaQuestionUnit>
+     * }
      */
-    public function getUnitsAndCategories(int $question_id): array
+    public function unitsAndCategories(int $question_id): array
     {
         $repository = new \ilUnitConfigurationRepository($question_id);
         $data = [
@@ -99,14 +77,7 @@ trait CollectsQuestions
         return $data;
     }
 
-    /*
-        Feedback
-    */
-
-    /**
-     * Collect the feedback content for a question and return it as a Feedback transfer object.
-     */
-    public function getFeedback(\assQuestion $question): Feedback
+    public function feedback(\assQuestion $question): Feedback
     {
         return new Feedback(
             new Id($question->getId(), 'question'),
@@ -116,13 +87,34 @@ trait CollectsQuestions
         );
     }
 
+    /**
+     * @param array<int, GeneralQuestionProperties> $questions
+     * @return list<\ilAssQuestionSkillAssignment>
+     */
+    public function skillAssignments(ObjectId $parent_id, array $questions): array
+    {
+        $skill_assignments = new \ilAssQuestionSkillAssignmentList($this->db);
+        $skill_assignments->setParentObjId($parent_id->toInt());
+        $skill_assignments->loadFromDb();
+        $skill_assignments->loadAdditionalSkillData();
+
+        $assignments = [];
+        foreach ($questions as $question) {
+            $assignments = array_merge(
+                $assignments,
+                $skill_assignments->getAssignmentsByQuestionId($question->getQuestionId())
+            );
+        }
+
+        return $assignments;
+    }
+
+    /**
+     * @return array<int, array{answer_index: int, question_index: int, feedback: string}>
+     */
     private function loadSpecificFeedback(\assQuestion $question): array
     {
-        // Skip if specific feedback is not available or supported by the question type.
-        if (
-            !($question->feedbackOBJ instanceof \ilAssMultiOptionQuestionFeedback) ||
-            !$question->feedbackOBJ->isSpecificAnswerFeedbackAvailable($question->getId())
-        ) {
+        if (!$this->hasSpecificFeedback($question)) {
             return [];
         }
 
@@ -163,43 +155,12 @@ trait CollectsQuestions
         return $feedback;
     }
 
-    /*
-        Skill Assignments
-    */
-
     /**
-     * @return array<\ilAssQuestionSkillAssignment>
+     * @phpstan-assert-if-true \ilAssMultiOptionQuestionFeedback $question->feedbackOBJ
      */
-    public function getSkillAssignments(): array
+    private function hasSpecificFeedback(\assQuestion $question): bool
     {
-        if ($this->skill_assignments === null) {
-            $this->skill_assignments = new \ilAssQuestionSkillAssignmentList($this->database());
-            $this->skill_assignments->setParentObjId($this->getObjectId()->toInt());
-            $this->skill_assignments->loadFromDb();
-            $this->skill_assignments->loadAdditionalSkillData();
-        }
-
-        $assignments = [];
-        foreach ($this->getQuestionProperties() as $question) {
-            $assignments = array_merge(
-                $assignments,
-                $this->skill_assignments->getAssignmentsByQuestionId($question->getQuestionId())
-            );
-        }
-
-        return $assignments;
-    }
-
-    /*
-        CO Page & Media Objects
-    */
-
-    public function getQuestionPageIds(): array
-    {
-        $question_page_ids = [];
-        foreach ($this->getQuestionObjects() as $question) {
-            $question_page_ids[] = "qpl:{$question->getId()}";
-        }
-        return $question_page_ids;
+        return $question->feedbackOBJ instanceof \ilAssMultiOptionQuestionFeedback
+            && $question->feedbackOBJ->isSpecificAnswerFeedbackAvailable($question->getId());
     }
 }

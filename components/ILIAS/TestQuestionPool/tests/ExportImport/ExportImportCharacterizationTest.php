@@ -328,6 +328,7 @@ class ExportImportCharacterizationTest extends assBaseTestCase
             ->withSelectableQuestionIds([11, 12])
             ->withSelectedQuestionIds([12])
             ->withPoolObjId(45)
+            ->withTargetPoolObjId(7)
             ->withTestObjId(88)
             ->withTestRefId(99)
             ->withUserMappings(['identifier' => 'login', 'mapping' => ['alice' => 'alice']])
@@ -371,6 +372,8 @@ class ExportImportCharacterizationTest extends assBaseTestCase
         $this->assertSame([11, 12], $restored->selectableQuestionIds());
         $this->assertSame([12], $restored->selectedQuestionIds());
         $this->assertSame(45, $restored->poolObjId());
+        $this->assertTrue($restored->hasTargetPoolObjId());
+        $this->assertSame(7, $restored->targetPoolObjId());
         $this->assertSame(88, $restored->testObjId());
         $this->assertSame(99, $restored->testRefId());
         $this->assertSame(
@@ -406,6 +409,7 @@ class ExportImportCharacterizationTest extends assBaseTestCase
         $this->assertSame(0, $repository->getCurrentStageIndex());
         $empty = $repository->getSession();
         $this->assertFalse($empty->hasFileToImport());
+        $this->assertFalse($empty->hasTargetPoolObjId());
         $this->assertSame([], $empty->selectedQuestionIds());
         $this->assertFalse($empty->isLegacyImport());
     }

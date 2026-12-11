@@ -23,7 +23,9 @@ namespace ILIAS\TestQuestionPool;
 use ILIAS\Data\Factory as DataFactory;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Export\ExportContextHolder;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Import\ImportSessionRepository;
+use ILIAS\TestQuestionPool\ExportImport\Export\QuestionDataReader;
 use ILIAS\TestQuestionPool\ExportImport\Export\QuestionPoolExporter;
+use ILIAS\TestQuestionPool\ExportImport\Export\QuestionsExporter;
 use ILIAS\TestQuestionPool\ExportImport\Import\QuestionPoolImporter;
 use ILIAS\TestQuestionPool\ExportImport\Import\QuestionsImporter;
 use ILIAS\TestQuestionPool\ExportImport\TransformationsBuilder;
@@ -82,13 +84,18 @@ class QuestionPoolDIC extends ServiceContainer
             new TransformationsBuilder($DIC);
         $dic['exportimport.export_context_holder'] = static fn($c): ExportContextHolder =>
             new ExportContextHolder();
+        $dic['exportimport.question_data_reader'] = static fn($c): QuestionDataReader =>
+            new QuestionDataReader($DIC->database());
+        $dic['exportimport.questions_exporter'] = static fn($c): QuestionsExporter =>
+            new QuestionsExporter($c['exportimport.question_data_reader']);
         $dic['exportimport.exporter'] = static fn($c): QuestionPoolExporter =>
             new QuestionPoolExporter(
                 $c['exportimport.transformations_builder'],
                 new DataFactory(),
                 $c['question.general_properties.repository'],
-                $DIC->database(),
-                $DIC->taxonomy()->domain()
+                $c['exportimport.question_data_reader'],
+                $DIC->taxonomy()->domain(),
+                $c['exportimport.questions_exporter']
             );
 
         $dic['exportimport.session'] = static fn($c): ImportSessionRepository =>
