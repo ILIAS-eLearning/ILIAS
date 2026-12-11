@@ -21,7 +21,9 @@ declare(strict_types=1);
 namespace ILIAS\News;
 
 use ILIAS\DI\Container;
+use ILIAS\News\Domain\BlockNewsStartDateSettings;
 use ILIAS\News\Domain\NewsCollectionService;
+use ILIAS\News\Domain\NewsStartDateResolver;
 use ILIAS\News\Domain\UserContextResolver;
 use ILIAS\Repository\GlobalDICDomainServices;
 use ILIAS\News\Dashboard\DashboardNewsManager;
@@ -59,7 +61,8 @@ class InternalDomainService
             $this->repo_service->cache(),
             $this->resolver(),
             $this->objectDataCache(),
-            $this->DIC->rbac()->system()
+            $this->DIC->rbac()->system(),
+            new NewsStartDateResolver(new BlockNewsStartDateSettings())
         );
     }
 
