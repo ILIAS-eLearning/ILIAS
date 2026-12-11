@@ -104,6 +104,7 @@ class ilContentPagePageCommandForwarder implements ilContentPageObjectConstants
      */
     public function updateContentPageOnPageUpdate(array $parameters): void
     {
+        $this->parentObject->resetTitleAndDescriptionToDefaultLanguage();
         $this->parentObject->update();
     }
 
