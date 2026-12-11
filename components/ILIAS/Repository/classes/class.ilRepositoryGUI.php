@@ -18,6 +18,7 @@
 
 use ILIAS\GlobalScreen\ScreenContext\ContextServices;
 use ILIAS\Repository\StandardGUIRequest;
+use ILIAS\UICore\Ctrl\CommandClassResolver;
 
 /**
  * Class ilRepositoryGUI
@@ -65,6 +66,7 @@ class ilRepositoryGUI implements ilCtrlBaseClassInterface
     protected StandardGUIRequest $request;
     protected bool $creation_mode;
     protected ilObjectGUI $gui_obj;
+    protected CommandClassResolver $command_class_resolver;
 
     public function __construct()
     {
@@ -85,6 +87,7 @@ class ilRepositoryGUI implements ilCtrlBaseClassInterface
         $ilCtrl = $DIC->ctrl();
         $this->tool_context = $DIC->globalScreen()->tool()->context();
         $this->http = $DIC->http();
+        $this->command_class_resolver = $DIC[CommandClassResolver::class];
 
         $this->lng = $lng;
         $this->tpl = $tpl;
@@ -210,14 +213,14 @@ class ilRepositoryGUI implements ilCtrlBaseClassInterface
                     $class_name = $this->ctrl->getClassForClasspath($class_path);
                     if (!$this->creation_mode) {
                         if (is_subclass_of($class_name, "ilObject2GUI")) {
-                            $this->gui_obj = new $class_name($this->cur_ref_id, ilObject2GUI::REPOSITORY_NODE_ID);
+                            $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, $this->cur_ref_id, ilObject2GUI::REPOSITORY_NODE_ID);
                         } else {
-                            $this->gui_obj = new $class_name("", $this->cur_ref_id, true, false);
+                            $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, "", $this->cur_ref_id, true, false);
                         }
                     } elseif (is_subclass_of($class_name, "ilObject2GUI")) {
-                        $this->gui_obj = new $class_name(0, ilObject2GUI::REPOSITORY_NODE_ID, $this->cur_ref_id);
+                        $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, 0, ilObject2GUI::REPOSITORY_NODE_ID, $this->cur_ref_id);
                     } else {
-                        $this->gui_obj = new $class_name("", 0, true, false);
+                        $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, "", 0, true, false);
                     }
                     $this->gui_obj->setCreationMode($this->creation_mode);
                     $this->ctrl->setReturn($this, "return");
