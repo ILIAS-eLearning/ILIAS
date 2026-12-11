@@ -33,4 +33,24 @@ class ilNewsDBUpdateSteps implements ilDatabaseUpdateSteps
             $this->db->addIndex('il_news_item', ['context_obj_type'], 'i3');
         }
     }
+
+    public function step_2(): void
+    {
+        $table_name = 'il_news_item';
+        $column_name = 'title';
+
+        if (!$this->db->tableColumnExists($table_name, $column_name)) {
+            return;
+        }
+
+        $this->db->modifyTableColumn(
+            $table_name,
+            $column_name,
+            [
+                'type' => ilDBConstants::T_TEXT,
+                'length' => 255,
+                'notnull' => false,
+            ],
+        );
+    }
 }
