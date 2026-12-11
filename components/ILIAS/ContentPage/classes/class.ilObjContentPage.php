@@ -63,6 +63,22 @@ class ilObjContentPage extends ilObject2 implements ilContentPageObjectConstants
         return $this->objTrans;
     }
 
+    /**
+     * ilObject::read() populates title and description with the translation of the current user's language.
+     * They must be reset before calling update() without user input, otherwise doUpdate() persists this
+     * translation as the default one.
+     */
+    public function resetTitleAndDescriptionToDefaultLanguage(): void
+    {
+        $translation = $this->getObjectTranslation();
+        if (count($translation->getLanguages()) <= 1) {
+            return;
+        }
+
+        $this->setTitle($translation->getDefaultTitle());
+        $this->setDescription($translation->getDefaultDescription());
+    }
+
     protected function initType(): void
     {
         $this->type = self::OBJ_TYPE;
