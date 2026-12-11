@@ -26,6 +26,8 @@ use ILIAS\Setup\Objective;
 use ILIAS\Setup\Agent;
 use ILIAS\Setup\Config;
 use ILIAS\Setup\ObjectiveConstructor;
+use ILIAS\UICore\Ctrl\CommandClassArtifactObjective;
+use ILIAS\UICore\Ctrl\CommandClassFactory;
 
 /**
  * Class ilUICoreSetupAgent
@@ -34,6 +36,14 @@ use ILIAS\Setup\ObjectiveConstructor;
  */
 class ilUICoreSetupAgent implements Agent
 {
+    /**
+     * @param iterable<CommandClassFactory> $command_class_factories
+     */
+    public function __construct(
+        private readonly iterable $command_class_factories = []
+    ) {
+    }
+
     /**
      * @inheritdoc
      */
@@ -79,6 +89,7 @@ class ilUICoreSetupAgent implements Agent
             new ilCtrlBaseClassArtifactObjective(),
             new ilCtrlStructureArtifactObjective(),
             new ilCtrlSecurityArtifactObjective(),
+            new CommandClassArtifactObjective($this->command_class_factories),
         );
     }
 

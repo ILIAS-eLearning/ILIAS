@@ -37,8 +37,18 @@ class UICore implements Component\Component
         $implement[UICore\GlobalTemplate::class] = static fn() =>
             new UICore\GlobalTemplateLegacyInitialisationAdapter();
 
+        $define[] = UICore\Ctrl\CommandClassResolver::class;
+
+        $implement[UICore\Ctrl\CommandClassResolver::class] = static fn() =>
+            new UICore\Ctrl\ContributedCommandClassResolver(
+                $seek[UICore\Ctrl\CommandClassFactory::class],
+                static fn(): array => require UICore\Ctrl\CommandClassArtifactObjective::PATH()
+            );
+
         $contribute[\ILIAS\Setup\Agent::class] = fn() =>
-            new \ilUICoreSetupAgent();
+            new \ilUICoreSetupAgent(
+                $seek[UICore\Ctrl\CommandClassFactory::class]
+            );
 
         /* This library was missing after discussing dependencies for ILIAS 10
         $contribute[Component\Resource\PublicAsset::class] = static fn() =>
