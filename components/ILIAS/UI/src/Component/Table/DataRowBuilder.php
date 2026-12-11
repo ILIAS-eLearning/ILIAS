@@ -26,4 +26,9 @@ interface DataRowBuilder
      * @param array<string, mixed> $record
      */
     public function buildDataRow(string $id, array $record): DataRow;
+
+    /**
+     * @param array<string, mixed> $record
+     */
+    public function buildSummaryRow(array $record): SummaryRow;
 }
