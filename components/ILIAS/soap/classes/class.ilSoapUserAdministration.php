@@ -32,8 +32,10 @@ class ilSoapUserAdministration extends ilSoapAdministration
      */
     public function login(string $client, string $username, string $password)
     {
-        unset($_COOKIE[session_name()]);
-        $_COOKIE['ilClientId'] = $client;
+        if (is_array($_COOKIE)) {
+            unset($_COOKIE[session_name()]);
+            $_COOKIE['ilClientId'] = $client;
+        }
 
         try {
             $this->initIlias();
