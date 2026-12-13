@@ -35,6 +35,11 @@ $il-card-border-radius: 0;
 		width: 100%;
 		position: relative;
 
+		// the image link spans the whole card, otherwise it shrinks to the image (a:has(img) is inline-block)
+		a {
+			display: block;
+		}
+
 		a:focus-visible {
 			position: static;
 		}

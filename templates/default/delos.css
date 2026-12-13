@@ -4671,6 +4671,9 @@ button .minimize, button .close, button .c-input-tree_select .c-input-tree_selec
   width: 100%;
   position: relative;
 }
+.il-card .il-card-image-container a {
+  display: block;
+}
 .il-card .il-card-image-container a:focus-visible {
   position: static;
 }
