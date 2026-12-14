@@ -38,7 +38,7 @@ class ilTestPlayerFixedQuestionSetGUI extends ilTestPlayerAbstractGUI
             $this->lng,
             $this->refinery,
             $this->component_repository,
-            $this->components_factory
+            $this->component_factory
         );
         $question_list->setParentObjId($this->object->getId());
         $question_list->setQuestionInstanceTypeFilter(null);
