@@ -25,43 +25,43 @@ use PHPUnit\Framework\MockObject\InvocationMocker;
 
 class ilForumTopicTest extends TestCase
 {
-    private MockObject&ilDBInterface $mockDatabase;
-    private MockObject&ilObjUser $mockUser;
     private ?Container $dic = null;
+    private (MockObject&ilDBInterface)|null $database = null;
+    private (MockObject&ilObjUser)|null $user = null;
 
     public function testConstruct(): void
     {
         $id = 78;
 
-        $valueAsObject = new stdClass();
+        $value_as_object = new stdClass();
 
-        $valueAsObject->thr_top_fk = 8;
-        $valueAsObject->thr_display_user_id = 8;
-        $valueAsObject->thr_usr_alias = '';
-        $valueAsObject->thr_subject = '';
-        $valueAsObject->thr_date = '';
-        $valueAsObject->thr_update = '';
-        $valueAsObject->import_name = '';
-        $valueAsObject->thr_num_posts = 8;
-        $valueAsObject->thr_last_post = '';
-        $valueAsObject->visits = 8;
-        $valueAsObject->is_sticky = false;
-        $valueAsObject->is_closed = false;
-        $valueAsObject->frm_obj_id = 8;
-        $valueAsObject->avg_rating = 9;
-        $valueAsObject->thr_author_id = 8;
+        $value_as_object->thr_top_fk = 8;
+        $value_as_object->thr_display_user_id = 8;
+        $value_as_object->thr_usr_alias = '';
+        $value_as_object->thr_subject = '';
+        $value_as_object->thr_date = '';
+        $value_as_object->thr_update = '';
+        $value_as_object->import_name = '';
+        $value_as_object->thr_num_posts = 8;
+        $value_as_object->thr_last_post = '';
+        $value_as_object->visits = 8;
+        $value_as_object->is_sticky = false;
+        $value_as_object->is_closed = false;
+        $value_as_object->frm_obj_id = 8;
+        $value_as_object->avg_rating = 9;
+        $value_as_object->thr_author_id = 8;
 
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $mockStatement->expects(self::once())
+        $mock_statement = $this->createMock(ilDBStatement::class);
+        $mock_statement->expects(self::once())
                       ->method('fetchRow')
                       ->with(ilDBConstants::FETCHMODE_OBJECT)
-                      ->willReturn($valueAsObject);
+                      ->willReturn($value_as_object);
 
         $this->withIgnoredQuery(
-            $this->mockDatabase->expects(self::once())->method('queryF'),
+            $this->database()->expects(self::once())->method('queryF'),
             ['integer'],
             [$id]
-        )->willReturn($mockStatement);
+        )->willReturn($mock_statement);
 
         $instance = new ilForumTopic($id);
 
@@ -116,8 +116,9 @@ class ilForumTopicTest extends TestCase
 
     public function testInsert(): void
     {
+        $this->database();
         $instance = new ilForumTopic();
-        $nextId = 8;
+        $next_id = 8;
         $instance->setId(9);
         $instance->setForumId(10);
         $instance->setSubject('aa');
@@ -132,12 +133,12 @@ class ilForumTopicTest extends TestCase
         $instance->setAverageRating(78);
         $instance->setThrAuthorId(8890);
 
-        $this->mockDatabase->expects(self::once())->method('nextId')->with('frm_threads')->willReturn($nextId);
+        $this->database()->expects(self::once())->method('nextId')->with('frm_threads')->willReturn($next_id);
 
-        $this->mockDatabase->expects(self::once())->method('insert')->with(
+        $this->database()->expects(self::once())->method('insert')->with(
             'frm_threads',
             [
-                'thr_pk' => ['integer', $nextId],
+                'thr_pk' => ['integer', $next_id],
                 'thr_top_fk' => ['integer', 10],
                 'thr_subject' => ['text', 'aa'],
                 'thr_display_user_id' => ['integer', 188],
@@ -159,15 +160,17 @@ class ilForumTopicTest extends TestCase
 
     public function testInsertFalse(): void
     {
+        $this->database();
         $instance = new ilForumTopic();
-        $this->mockDatabase->expects(self::never())->method('nextId');
-        $this->mockDatabase->expects(self::never())->method('insert');
+        $this->database()->expects(self::never())->method('nextId');
+        $this->database()->expects(self::never())->method('insert');
         $instance->setForumId(0);
         $this->assertFalse($instance->insert());
     }
 
     public function testUpdate(): void
     {
+        $this->database();
         $instance = new ilForumTopic();
         $instance->setId(8);
         $instance->setForumId(789);
@@ -177,7 +180,7 @@ class ilForumTopicTest extends TestCase
         $instance->setAverageRating(27);
 
         $this->withIgnoredQuery(
-            $this->mockDatabase->expects(self::once())->method('manipulateF'),
+            $this->database()->expects(self::once())->method('manipulateF'),
             ['integer', 'text', 'timestamp', 'integer', 'text', 'text', 'integer'],
             [
                 789,
@@ -194,17 +197,18 @@ class ilForumTopicTest extends TestCase
 
     public function testUpdateFalse(): void
     {
+        $this->database();
         $instance = new ilForumTopic();
-        $this->mockDatabase->expects(self::never())->method('manipulateF');
+        $this->database()->expects(self::never())->method('manipulateF');
         $instance->setForumId(0);
         $this->assertFalse($instance->update());
     }
 
     public function testReload(): void
     {
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $mockStatement->expects(self::once())->method('fetchRow')->willReturn(null);
-        $this->mockDatabase->expects(self::once())->method('queryF')->willReturn($mockStatement);
+        $mock_statement = $this->createMock(ilDBStatement::class);
+        $mock_statement->expects(self::once())->method('fetchRow')->willReturn(null);
+        $this->database()->expects(self::once())->method('queryF')->willReturn($mock_statement);
         $instance = new ilForumTopic();
         $instance->setId(89);
         $instance->reload();
@@ -213,31 +217,31 @@ class ilForumTopicTest extends TestCase
     public function testGetPostRootId(): void
     {
         $id = 909;
-        $stdObject = new stdClass();
-        $stdObject->pos_fk = 5678;
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->mockDatabase->expects(self::once())->method('queryF')->with(
+        $std_object = new stdClass();
+        $std_object->pos_fk = 5678;
+        $mock_statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::once())->method('queryF')->with(
             'SELECT pos_fk FROM frm_posts_tree WHERE thr_fk = %s AND parent_pos = %s AND depth = %s ORDER BY rgt DESC',
             ['integer', 'integer', 'integer'],
             [$id, 0, 1]
-        )->willReturn($mockStatement);
-        $this->mockDatabase->expects(self::once())->method('fetchObject')->with($mockStatement)->willReturn($stdObject);
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchObject')->with($mock_statement)->willReturn($std_object);
 
         $instance = new ilForumTopic();
         $instance->setId($id);
-        $this->assertSame($stdObject->pos_fk, $instance->getPostRootId());
+        $this->assertSame($std_object->pos_fk, $instance->getPostRootId());
     }
 
     public function testGetPostRootIdFailed(): void
     {
         $id = 909;
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->mockDatabase->expects(self::once())->method('queryF')->with(
+        $mock_statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::once())->method('queryF')->with(
             'SELECT pos_fk FROM frm_posts_tree WHERE thr_fk = %s AND parent_pos = %s AND depth = %s ORDER BY rgt DESC',
             ['integer', 'integer', 'integer'],
             [$id, 0, 1]
-        )->willReturn($mockStatement);
-        $this->mockDatabase->expects(self::once())->method('fetchObject')->with($mockStatement)->willReturn(null);
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchObject')->with($mock_statement)->willReturn(null);
 
         $instance = new ilForumTopic();
         $instance->setId($id);
@@ -247,13 +251,13 @@ class ilForumTopicTest extends TestCase
     public function testCountPosts(): void
     {
         $id = 789;
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
+        $mock_statement = $this->createStub(ilDBStatement::class);
         $this->withIgnoredQuery(
-            $this->mockDatabase->expects(self::once())->method('queryF'),
+            $this->database()->expects(self::once())->method('queryF'),
             ['integer'],
             [$id]
-        )->willReturn($mockStatement);
-        $this->mockDatabase->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(['cnt' => 678]);
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(['cnt' => 678]);
 
         $instance = new ilForumTopic();
         $instance->setId($id);
@@ -263,13 +267,13 @@ class ilForumTopicTest extends TestCase
     public function testCountPostsFailed(): void
     {
         $id = 789;
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
+        $mock_statement = $this->createStub(ilDBStatement::class);
         $this->withIgnoredQuery(
-            $this->mockDatabase->expects(self::once())->method('queryF'),
+            $this->database()->expects(self::once())->method('queryF'),
             ['integer'],
             [$id]
-        )->willReturn($mockStatement);
-        $this->mockDatabase->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(null);
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(null);
 
         $instance = new ilForumTopic();
         $instance->setId($id);
@@ -279,15 +283,15 @@ class ilForumTopicTest extends TestCase
     public function testCountActivePosts(): void
     {
         $id = 789;
-        $userId = 354;
-        $this->mockUser->expects(self::once())->method('getId')->willReturn($userId);
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
+        $user_id = 354;
+        $this->user()->expects(self::once())->method('getId')->willReturn($user_id);
+        $mock_statement = $this->createStub(ilDBStatement::class);
         $this->withIgnoredQuery(
-            $this->mockDatabase->expects(self::once())->method('queryF'),
+            $this->database()->expects(self::once())->method('queryF'),
             ['integer', 'integer', 'integer', 'integer'],
-            ['1', '0', $userId, $id]
-        )->willReturn($mockStatement);
-        $this->mockDatabase->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(['cnt' => 79]);
+            ['1', '0', $user_id, $id]
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(['cnt' => 79]);
 
         $instance = new ilForumTopic();
         $instance->setId($id);
@@ -297,15 +301,15 @@ class ilForumTopicTest extends TestCase
     public function testCountActivePostsFailed(): void
     {
         $id = 789;
-        $userId = 354;
-        $this->mockUser->expects(self::once())->method('getId')->willReturn($userId);
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
+        $user_id = 354;
+        $this->user()->expects(self::once())->method('getId')->willReturn($user_id);
+        $mock_statement = $this->createStub(ilDBStatement::class);
         $this->withIgnoredQuery(
-            $this->mockDatabase->expects(self::once())->method('queryF'),
+            $this->database()->expects(self::once())->method('queryF'),
             ['integer', 'integer', 'integer', 'integer'],
-            ['1', '0', $userId, $id]
-        )->willReturn($mockStatement);
-        $this->mockDatabase->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(null);
+            ['1', '0', $user_id, $id]
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(null);
 
         $instance = new ilForumTopic();
         $instance->setId($id);
@@ -314,119 +318,122 @@ class ilForumTopicTest extends TestCase
 
     public function testGetAllPostIds(): void
     {
-        $firstRow = new stdClass();
-        $firstRow->pos_pk = 89;
+        $first_row = new stdClass();
+        $first_row->pos_pk = 89;
         $id = 284;
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $mockStatement->expects(self::exactly(2))
+        $mock_statement = $this->createMock(ilDBStatement::class);
+        $mock_statement->expects(self::exactly(2))
                       ->method('fetchRow')
                       ->with(ilDBConstants::FETCHMODE_OBJECT)
-                      ->willReturnOnConsecutiveCalls($firstRow, null);
-        $this->mockDatabase->expects(self::once())->method('queryF')->with(
+                      ->willReturnOnConsecutiveCalls($first_row, null);
+        $this->database()->expects(self::once())->method('queryF')->with(
             'SELECT pos_pk FROM frm_posts WHERE pos_thr_fk = %s',
             ['integer'],
             [$id]
-        )->willReturn($mockStatement);
+        )->willReturn($mock_statement);
 
         $instance = new ilForumTopic();
         $instance->setId($id);
-        $this->assertSame([$firstRow->pos_pk => $firstRow->pos_pk], $instance->getAllPostIds());
+        $this->assertSame([$first_row->pos_pk => $first_row->pos_pk], $instance->getAllPostIds());
     }
 
     public function testIsNotificationEnabled(): void
     {
         $id = 723;
-        $userId = 639;
+        $user_id = 639;
 
+        $this->database();
         $instance = new ilForumTopic();
         $instance->setId($id);
 
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->mockDatabase->expects(self::once())->method('queryF')->with(
+        $mock_statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::once())->method('queryF')->with(
             'SELECT COUNT(notification_id) cnt FROM frm_notification WHERE user_id = %s AND thread_id = %s',
             ['integer', 'integer'],
-            [$userId, $id]
-        )->willReturn($mockStatement);
-        $this->mockDatabase->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(['cnt' => 46]);
+            [$user_id, $id]
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(['cnt' => 46]);
 
-        $this->assertTrue($instance->isNotificationEnabled($userId));
+        $this->assertTrue($instance->isNotificationEnabled($user_id));
     }
 
     public function testIsNotificationEnabledNoResult(): void
     {
         $id = 723;
-        $userId = 639;
+        $user_id = 639;
 
+        $this->database();
         $instance = new ilForumTopic();
         $instance->setId($id);
 
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->mockDatabase->expects(self::once())->method('queryF')->with(
+        $mock_statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::once())->method('queryF')->with(
             'SELECT COUNT(notification_id) cnt FROM frm_notification WHERE user_id = %s AND thread_id = %s',
             ['integer', 'integer'],
-            [$userId, $id]
-        )->willReturn($mockStatement);
-        $this->mockDatabase->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(null);
+            [$user_id, $id]
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(null);
 
-        $this->assertFalse($instance->isNotificationEnabled($userId));
+        $this->assertFalse($instance->isNotificationEnabled($user_id));
     }
 
     public function testIsNotificationEnabledInvalidIds(): void
     {
         $id = 723;
-        $userId = 0;
+        $user_id = 0;
 
+        $this->database();
         $instance = new ilForumTopic();
         $instance->setId($id);
 
-        $this->mockDatabase->expects(self::never())->method('queryF');
-        $this->mockDatabase->expects(self::never())->method('fetchAssoc');
+        $this->database()->expects(self::never())->method('queryF');
+        $this->database()->expects(self::never())->method('fetchAssoc');
 
-        $this->assertFalse($instance->isNotificationEnabled($userId));
+        $this->assertFalse($instance->isNotificationEnabled($user_id));
     }
 
     public function testEnableNotification(): void
     {
-        $nextId = 3847;
+        $next_id = 3847;
         $id = 3739;
-        $userId = 8283;
+        $user_id = 8283;
 
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->mockDatabase->expects(self::once())->method('nextId')->with('frm_notification')->willReturn($nextId);
-        $this->mockDatabase->expects(self::once())->method('queryF')->willReturn($mockStatement);
+        $mock_statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::once())->method('nextId')->with('frm_notification')->willReturn($next_id);
+        $this->database()->expects(self::once())->method('queryF')->willReturn($mock_statement);
         $this->withIgnoredQuery(
-            $this->mockDatabase->expects(self::once())->method('manipulateF'),
+            $this->database()->expects(self::once())->method('manipulateF'),
             ['integer', 'integer', 'integer'],
-            [$nextId, $userId, $id]
+            [$next_id, $user_id, $id]
         )->willReturn(0);
-        $this->mockDatabase->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(['cnt' => 0]);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(['cnt' => 0]);
 
         $instance = new ilForumTopic();
         $instance->setId($id);
-        $instance->enableNotification($userId);
+        $instance->enableNotification($user_id);
     }
 
     public function testDisableNotification(): void
     {
         $id = 384;
-        $userId = 48475;
+        $user_id = 48475;
 
-        $this->mockDatabase->expects(self::once())->method('manipulateF')->with(
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             'DELETE FROM frm_notification WHERE user_id = %s AND thread_id = %s',
             ['integer', 'integer'],
-            [$userId, $id]
+            [$user_id, $id]
         );
 
         $instance = new ilForumTopic();
         $instance->setId($id);
-        $instance->disableNotification($userId);
+        $instance->disableNotification($user_id);
     }
 
     public function testMakeSticky(): void
     {
         $id = 1929;
 
-        $this->mockDatabase->expects(self::once())->method('manipulateF')->with(
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             'UPDATE frm_threads SET is_sticky = %s WHERE thr_pk = %s',
             ['integer', 'integer'],
             [1, $id]
@@ -439,7 +446,7 @@ class ilForumTopicTest extends TestCase
 
     public function testMakeStickyFailed(): void
     {
-        $this->mockDatabase->expects(self::never())->method('manipulateF');
+        $this->database()->expects(self::never())->method('manipulateF');
 
         $instance = new ilForumTopic();
         $this->assertFalse($instance->makeSticky());
@@ -449,7 +456,7 @@ class ilForumTopicTest extends TestCase
     {
         $id = 1929;
 
-        $this->mockDatabase->expects(self::once())->method('manipulateF')->with(
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             'UPDATE frm_threads SET is_sticky = %s WHERE thr_pk = %s',
             ['integer', 'integer'],
             [0, $id]
@@ -465,7 +472,7 @@ class ilForumTopicTest extends TestCase
     {
         $id = 1929;
 
-        $this->mockDatabase->expects(self::never())->method('manipulateF');
+        $this->database()->expects(self::never())->method('manipulateF');
 
         $instance = new ilForumTopic();
         $instance->setId($id);
@@ -476,7 +483,7 @@ class ilForumTopicTest extends TestCase
     {
         $id = 1929;
 
-        $this->mockDatabase->expects(self::once())->method('manipulateF')->with(
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             'UPDATE frm_threads SET is_closed = %s WHERE thr_pk = %s',
             ['integer', 'integer'],
             [1, $id]
@@ -492,7 +499,7 @@ class ilForumTopicTest extends TestCase
     {
         $id = 1929;
 
-        $this->mockDatabase->expects(self::once())->method('manipulateF')->with(
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             'UPDATE frm_threads SET is_closed = %s WHERE thr_pk = %s',
             ['integer', 'integer'],
             [0, $id]
@@ -511,12 +518,32 @@ class ilForumTopicTest extends TestCase
         $this->dic = is_object($DIC) ? clone $DIC : $DIC;
 
         $DIC = new Container();
+        $DIC['ilDB'] = $this->createStub(ilDBInterface::class);
+        $DIC['ilUser'] = $this->createStub(ilObjUser::class);
+    }
 
-        $this->mockDatabase = $this->getMockBuilder(ilDBInterface::class)->getMock();
-        $this->mockUser = $this->getMockBuilder(ilObjUser::class)->disableOriginalConstructor()->getMock();
+    private function database(): MockObject&ilDBInterface
+    {
+        if ($this->database === null) {
+            global $DIC;
 
-        $DIC['ilDB'] = $this->mockDatabase;
-        $DIC['ilUser'] = $this->mockUser;
+            $this->database = $this->createMock(ilDBInterface::class);
+            $DIC['ilDB'] = $this->database;
+        }
+
+        return $this->database;
+    }
+
+    private function user(): MockObject&ilObjUser
+    {
+        if ($this->user === null) {
+            global $DIC;
+
+            $this->user = $this->createMock(ilObjUser::class);
+            $DIC['ilUser'] = $this->user;
+        }
+
+        return $this->user;
     }
 
     protected function tearDown(): void
