@@ -20,6 +20,13 @@ declare(strict_types=1);
 
 namespace ILIAS\Database;
 
+use ilDBStatement;
+use ilDBConstants;
+use ilDatabaseException;
+use ilAtomQuery;
+use ILIAS\Database\Integrity\Integrity;
+use ILIAS\Database\PDO\FieldDefinition\ForeignKeyConstraints;
+
 /**
  * Opens the database on the first call.
  *
@@ -27,13 +34,20 @@ namespace ILIAS\Database;
  * create a lazy proxy, so every call is forwarded to the connection that
  * exists once initialisation has finished.
  */
-final readonly class LazyConnection implements Connection
+final class LazyConnection implements Connection
 {
+    private \Closure $resolve;
+
     /**
      * @param \Closure(): \ilDBInterface $resolve
      */
-    public function __construct(private \Closure $resolve)
+    public function __construct(\Closure $resolve)
     {
+        $this->resolve = function () use (&$resolve) {
+            $x = $resolve();
+            $this->resolve = static fn() => $x;
+            return $x;
+        };
     }
 
     private function connection(): \ilDBInterface
@@ -41,44 +55,23 @@ final readonly class LazyConnection implements Connection
         return ($this->resolve)();
     }
 
-    public static function getReservedWords(): array
-    {
-        return \ilDBPdo::getReservedWords();
-    }
-
-    public static function isReservedWord(string $a_word): bool
-    {
-        return \ilDBPdo::isReservedWord($a_word);
-    }
-
-    public function doesCollationSupportMB4Strings(): bool
-    {
-        return $this->connection()->doesCollationSupportMB4Strings();
-    }
-
-    public function sanitizeMB4StringIfNotSupported(string $query): string
-    {
-        return $this->connection()->sanitizeMB4StringIfNotSupported($query);
-    }
-
-    public function initFromIniFile(?\ilIniFile $ini = null): void
-    {
-        $this->connection()->initFromIniFile($ini);
-    }
-
-    public function connect(bool $return_false_on_error = false): ?bool
-    {
-        return $this->connection()->connect($return_false_on_error);
-    }
-
     public function nextId(string $table_name): int
     {
         return $this->connection()->nextId($table_name);
     }
 
-    public function createTable(string $table_name, array $fields, bool $drop_table = false, bool $ignore_erros = false): bool
-    {
-        return $this->connection()->createTable($table_name, $fields, $drop_table, $ignore_erros);
+    public function createTable(
+        string $table_name,
+        array $fields,
+        bool $drop_table = false,
+        bool $ignore_erros = false
+    ): bool {
+        return $this->connection()->createTable(
+            $table_name,
+            $fields,
+            $drop_table,
+            $ignore_erros
+        );
     }
 
     public function addPrimaryKey(string $table_name, array $primary_keys): bool
@@ -121,12 +114,15 @@ final readonly class LazyConnection implements Connection
         return $this->connection()->renameTable($old_name, $new_name);
     }
 
-    public function query(string $query): \ilDBStatement
+    /**
+     * Run a (read-only) Query on the database
+     */
+    public function query(string $query): ilDBStatement
     {
         return $this->connection()->query($query);
     }
 
-    public function fetchAll(\ilDBStatement $statement, int $fetch_mode = 2): array
+    public function fetchAll(ilDBStatement $statement, int $fetch_mode = ilDBConstants::FETCHMODE_ASSOC): array
     {
         return $this->connection()->fetchAll($statement, $fetch_mode);
     }
@@ -146,32 +142,39 @@ final readonly class LazyConnection implements Connection
         return $this->connection()->renameTableColumn($table_name, $column_old_name, $column_new_name);
     }
 
+    /**
+     * @return int The number of rows affected by the manipulation
+     */
     public function insert(string $table_name, array $values): int
     {
         return $this->connection()->insert($table_name, $values);
     }
 
-    public function fetchObject(\ilDBStatement $query_result): ?\stdClass
-    {
-        return $this->connection()->fetchObject($query_result);
-    }
-
+    /**
+     * @description $where MUST contain existing columns only. statements like [1 => ['integer', 1]] will not work, use a full query and @see manipulate() instead in that case.
+     *
+     * @return int The number of rows affected by the manipulation
+     */
     public function update(string $table_name, array $values, array $where): int
     {
         return $this->connection()->update($table_name, $values, $where);
     }
 
+    /**
+     * Run a (write) Query on the database
+     * @return int The number of rows affected by the manipulation
+     */
     public function manipulate(string $query): int
     {
         return $this->connection()->manipulate($query);
     }
 
-    public function fetchAssoc(\ilDBStatement $statement): ?array
+    public function fetchAssoc(ilDBStatement $statement): ?array
     {
         return $this->connection()->fetchAssoc($statement);
     }
 
-    public function numRows(\ilDBStatement $statement): int
+    public function numRows(ilDBStatement $statement): int
     {
         return $this->connection()->numRows($statement);
     }
@@ -191,44 +194,26 @@ final readonly class LazyConnection implements Connection
         return $this->connection()->indexExistsByFields($table_name, $fields);
     }
 
-    public function getDSN(): string
-    {
-        return $this->connection()->getDSN();
-    }
-
-    public function getDBType(): string
-    {
-        return $this->connection()->getDBType();
-    }
-
-    public function lockTables(array $tables): void
-    {
-        $this->connection()->lockTables($tables);
-    }
-
-    public function unlockTables(): void
-    {
-        $this->connection()->unlockTables();
-    }
-
-    public function in(string $field, array $values, bool $negate = false, string $type = ''): string
+    public function in(string $field, array $values, bool $negate = false, string $type = ""): string
     {
         return $this->connection()->in($field, $values, $negate, $type);
     }
 
-    public function queryF(string $query, array $types, array $values): \ilDBStatement
+    /**
+     * @param $types  string[]
+     */
+    public function queryF(string $query, array $types, array $values): ilDBStatement
     {
         return $this->connection()->queryF($query, $types, $values);
     }
 
+    /**
+     * @param $types  string[]
+     * @return int The number of rows affected by the manipulation
+     */
     public function manipulateF(string $query, array $types, array $values): int
     {
         return $this->connection()->manipulateF($query, $types, $values);
-    }
-
-    public function useSlave(bool $bool): bool
-    {
-        return $this->connection()->useSlave($bool);
     }
 
     public function setLimit(int $limit, int $offset = 0): void
@@ -236,16 +221,29 @@ final readonly class LazyConnection implements Connection
         $this->connection()->setLimit($limit, $offset);
     }
 
-    public function like(string $column, string $type, string $value = '?', bool $case_insensitive = true): string
+    /**
+     * Generate a like subquery.
+     */
+    public function like(string $column, string $type, string $value = "?", bool $case_insensitive = true): string
     {
         return $this->connection()->like($column, $type, $value, $case_insensitive);
     }
 
+    /**
+     * @return string the now statement
+     */
     public function now(): string
     {
         return $this->connection()->now();
     }
 
+    /**
+     * Replace into method.
+     * @param string        table name
+     * @param array         primary key values: array("field1" => array("text", $name), "field2" => ...)
+     * @param array         other values: array("field1" => array("text", $name), "field2" => ...)
+     * @return int The number of rows affected by the manipulation
+     */
     public function replace(string $table, array $primary_keys, array $other_columns): int
     {
         return $this->connection()->replace($table, $primary_keys, $other_columns);
@@ -254,26 +252,6 @@ final readonly class LazyConnection implements Connection
     public function equals(string $columns, $value, string $type, bool $emptyOrNull = false): string
     {
         return $this->connection()->equals($columns, $value, $type, $emptyOrNull);
-    }
-
-    public function setDBUser(string $user): void
-    {
-        $this->connection()->setDBUser($user);
-    }
-
-    public function setDBPort(int $port): void
-    {
-        $this->connection()->setDBPort($port);
-    }
-
-    public function setDBPassword(string $password): void
-    {
-        $this->connection()->setDBPassword($password);
-    }
-
-    public function setDBHost(string $host): void
-    {
-        $this->connection()->setDBHost($host);
     }
 
     public function upper(string $expression): string
@@ -291,14 +269,12 @@ final readonly class LazyConnection implements Connection
         return $this->connection()->substr($expression);
     }
 
-    public function prepare(string $a_query, ?array $a_types = null, ?array $a_result_types = null): \ilDBStatement
+    /**
+     * Prepare a statement to be used with execute.
+     */
+    public function prepare(string $a_query, ?array $a_types = null, ?array $a_result_types = null): ilDBStatement
     {
         return $this->connection()->prepare($a_query, $a_types, $a_result_types);
-    }
-
-    public function prepareManip(string $a_query, ?array $a_types = null): \ilDBStatement
-    {
-        return $this->connection()->prepareManip($a_query, $a_types);
     }
 
     public function enableResultBuffering(bool $a_status): void
@@ -306,7 +282,10 @@ final readonly class LazyConnection implements Connection
         $this->connection()->enableResultBuffering($a_status);
     }
 
-    public function execute(\ilDBStatement $stmt, array $data = []): \ilDBStatement
+    /**
+     * @throws ilDatabaseException
+     */
+    public function execute(ilDBStatement $stmt, array $data = []): ilDBStatement
     {
         return $this->connection()->execute($stmt, $data);
     }
@@ -316,6 +295,9 @@ final readonly class LazyConnection implements Connection
         return $this->connection()->sequenceExists($sequence);
     }
 
+    /**
+     * @return string[]
+     */
     public function listSequences(): array
     {
         return $this->connection()->listSequences();
@@ -341,16 +323,17 @@ final readonly class LazyConnection implements Connection
         return $this->connection()->supportsTransactions();
     }
 
+    /**
+     * @return string[]
+     */
     public function listTables(): array
     {
         return $this->connection()->listTables();
     }
 
-    public function loadModule(string $module)
-    {
-        return $this->connection()->loadModule($module);
-    }
-
+    /**
+     * @return string[]
+     */
     public function getAllowedAttributes(): array
     {
         return $this->connection()->getAllowedAttributes();
@@ -376,7 +359,7 @@ final readonly class LazyConnection implements Connection
         return $this->connection()->modifyTableColumn($table, $column, $attributes);
     }
 
-    public function free(\ilDBStatement $a_st): void
+    public function free(ilDBStatement $a_st): void
     {
         $this->connection()->free($a_st);
     }
@@ -386,32 +369,36 @@ final readonly class LazyConnection implements Connection
         return $this->connection()->checkTableName($a_name);
     }
 
+    /**
+     * @throws \ilDatabaseException
+     */
     public function beginTransaction(): bool
     {
         return $this->connection()->beginTransaction();
     }
 
+    /**
+     * @throws \ilDatabaseException
+     */
     public function commit(): bool
     {
         return $this->connection()->commit();
     }
 
+    /**
+     * @throws \ilDatabaseException
+     */
     public function rollback(): bool
     {
         return $this->connection()->rollback();
     }
 
-    public function constraintName(string $a_table, string $a_constraint): string
-    {
-        return $this->connection()->constraintName($a_table, $a_constraint);
-    }
-
-    public function dropIndex(string $a_table, string $a_name = 'i1'): bool
+    public function dropIndex(string $a_table, string $a_name = "i1"): bool
     {
         return $this->connection()->dropIndex($a_table, $a_name);
     }
 
-    public function createDatabase(string $a_name, string $a_charset = 'utf8', string $a_collation = ''): bool
+    public function createDatabase(string $a_name, string $a_charset = "utf8", string $a_collation = ""): bool
     {
         return $this->connection()->createDatabase($a_name, $a_charset, $a_collation);
     }
@@ -451,24 +438,38 @@ final readonly class LazyConnection implements Connection
         return $this->connection()->getStorageEngine();
     }
 
-    public function buildAtomQuery(): \ilAtomQuery
+    public function buildAtomQuery(): ilAtomQuery
     {
         return $this->connection()->buildAtomQuery();
     }
 
-    public function groupConcat(string $a_field_name, string $a_seperator = ',', ?string $a_order = null): string
+    public function groupConcat(string $a_field_name, string $a_seperator = ",", ?string $a_order = null): string
     {
         return $this->connection()->groupConcat($a_field_name, $a_seperator, $a_order);
     }
 
-    public function cast(string $a_field_name, string $a_dest_type): string
-    {
-        return $this->connection()->cast($a_field_name, $a_dest_type);
-    }
-
-    public function addForeignKey(string $foreign_key_name, array $field_names, string $table_name, array $reference_field_names, string $reference_table, ?\ILIAS\Database\PDO\FieldDefinition\ForeignKeyConstraints $on_update = null, ?\ILIAS\Database\PDO\FieldDefinition\ForeignKeyConstraints $on_delete = null): bool
-    {
-        return $this->connection()->addForeignKey($foreign_key_name, $field_names, $table_name, $reference_field_names, $reference_table, $on_update, $on_delete);
+    /**
+     * @param string[] $field_names
+     * @param string[] $reference_field_names
+     */
+    public function addForeignKey(
+        string $foreign_key_name,
+        array $field_names,
+        string $table_name,
+        array $reference_field_names,
+        string $reference_table,
+        ?ForeignKeyConstraints $on_update = null,
+        ?ForeignKeyConstraints $on_delete = null
+    ): bool {
+        return $this->connection()->addForeignKey(
+            $foreign_key_name,
+            $field_names,
+            $table_name,
+            $reference_field_names,
+            $reference_table,
+            $on_update,
+            $on_delete
+        );
     }
 
     public function dropForeignKey(string $foreign_key_name, string $table_name): bool
@@ -481,7 +482,7 @@ final readonly class LazyConnection implements Connection
         return $this->connection()->foreignKeyExists($foreign_key_name, $table_name);
     }
 
-    public function buildIntegrityAnalyser(): \ILIAS\Database\Integrity\Integrity
+    public function buildIntegrityAnalyser(): Integrity
     {
         return $this->connection()->buildIntegrityAnalyser();
     }

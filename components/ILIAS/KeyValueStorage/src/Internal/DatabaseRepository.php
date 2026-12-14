@@ -24,6 +24,7 @@ use ILIAS\KeyValueStorage\Repository;
 use ILIAS\KeyValueStorage\Subject\SubjectId;
 use ILIAS\KeyValueStorage\Subject\SubjectProvider;
 use ILIAS\KeyValueStorage\SubjectRepository;
+use ILIAS\Database\Connection;
 
 /**
  * Persistent storage in the table owned by this component.
@@ -56,7 +57,7 @@ final readonly class DatabaseRepository implements Repository, SubjectRepository
     private const string GLOBAL_PROVIDER = '';
     private const string GLOBAL_SUBJECT = '';
 
-    public function __construct(private \ilDBInterface $connection)
+    public function __construct(private Connection $connection)
     {
     }
 

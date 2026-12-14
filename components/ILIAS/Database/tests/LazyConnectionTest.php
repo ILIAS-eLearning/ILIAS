@@ -44,4 +44,18 @@ class LazyConnectionTest extends TestCase
         self::assertSame("'value'", $connection->quote('value', \ilDBConstants::T_TEXT));
         self::assertSame(1, $resolved);
     }
+
+    public function testActualLazyness(): void
+    {
+        $creations = 0;
+        $c = new LazyConnection(function () use (&$creations) {
+            $creations++;
+            return $this->createStub(\ilDBInterface::class);
+        });
+
+        $c->quote('foo', \ilDBConstants::T_TEXT);
+        $c->query('bar');
+
+        self::assertSame(1, $creations);
+    }
 }
