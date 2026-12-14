@@ -177,6 +177,26 @@ What you need to call when creating your new main object on import:
   $a_mapping->addMapping("components/ILIAS/ILIASObject", "obj", $a_rec["Id"], $newObj->getId());
 ```
 
+## Repository-object storage, ownership and transfer
+
+Wiki and learning-module pages use object-level style settings; container-page settings are exposed from the page action menu, but in all cases the style assignment belongs to the repository object.
+
+| Stored value | Meaning and export/import implication |
+|---|---|
+| `style_usage.obj_id` / `style_id` | Maps a repository object ID to its selected style object ID; `sty_usage` transfers this relation and import remaps both IDs. |
+| `style_data.id` / `owner_obj` | Identifies the style and its owning repository object (not a user or reference ID); schema `10.0` exports and remaps `OwnerObj`, while older schemas omit it and imports infer ownership from usage. |
+| `style_data.owner_obj = 0` | A global content style configured in the content style administration and selectable by repository objects, without a repository-object owner. |
+| Container-owned style | A reusable container style remains owned by that container, and descendants can select it only when the container shares its styles; their selection is still stored separately in `style_usage`. |
+| Effective style | Export uses the effective style, which may differ from the stored assignment because a global fixed style overrides it or a global default is used when no valid selectable/owned style remains. |
+
+### Business rules (expected behaviour)
+
+- When a repository object's effective style ID is not `0`, its export must include that style and the usage information linking it to the object, including selected global styles and styles applied through global default or fixed settings.
+- When exporting a container package (e.g. a course), each content style referenced by multiple included objects must be exported only once, together with the usage information for all referencing objects in the package.
+- When importing a repository object, styles used by that object and included in the package must be assigned to it, with the imported repository object as their owning object (`style_data.owner_obj`), even if they were global styles in the source installation.
+- When importing a package in which multiple repository objects reference the same content style, each referencing object included in the import must receive a separate copy of that style and become its owner; each object's usage must point to its own copy.
+- Repository-object imports must not create or modify global content styles (`owner_obj = 0`); only direct style imports in the content style administration may do so.
+
 
 
 

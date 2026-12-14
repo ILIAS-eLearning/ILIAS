@@ -25,17 +25,11 @@ declare(strict_types=1);
 class ilBlogExporter extends ilXmlExporter
 {
     protected ilBlogDataSet $ds;
-    protected \ILIAS\Style\Content\DomainService $content_style_domain;
 
     public function init(): void
     {
-        global $DIC;
-
         $this->ds = new ilBlogDataSet();
         $this->ds->setDSPrefix("ds");
-        $this->content_style_domain = $DIC
-            ->contentStyle()
-            ->domain();
     }
 
     public function getXmlExportTailDependencies(
@@ -62,20 +56,11 @@ class ilBlogExporter extends ilXmlExporter
         }
 
         // style
-        $style_ids = array();
-        foreach ($a_ids as $id) {
-            $style_id = $this->content_style_domain->styleForObjId((int) $id)->getExportStyleId();
-            if ($style_id > 0) {
-                $style_ids[] = $style_id;
-            }
-        }
-        if (count($style_ids)) {
-            $res[] = array(
-                "component" => "components/ILIAS/Style",
-                "entity" => "sty",
-                "ids" => $style_ids
-            );
-        }
+        $res[] = array(
+            "component" => "components/ILIAS/Style",
+            "entity" => "object_style",
+            "ids" => $a_ids
+        );
 
         // service settings
         $res[] = array(
