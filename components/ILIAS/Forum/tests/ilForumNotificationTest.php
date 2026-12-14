@@ -24,10 +24,10 @@ use PHPUnit\Framework\MockObject\MockObject;
 
 class ilForumNotificationTest extends TestCase
 {
-    private MockObject&ilDBInterface $database;
-    private MockObject&ilObjUser $user;
-    private MockObject&ilTree $tree;
     private ?Container $dic = null;
+    private (MockObject&ilDBInterface)|null $database = null;
+    private (MockObject&ilObjUser)|null $user = null;
+    private (MockObject&ilTree)|null $tree = null;
 
     public function testConstruct(): void
     {
@@ -59,135 +59,135 @@ class ilForumNotificationTest extends TestCase
 
     public function testIsAdminForceNotification(): void
     {
-        $forumId = 745;
-        $userId = 271;
+        $forum_id = 745;
+        $user_id = 271;
 
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->database->expects(self::once())->method('queryF')->with(
+        $mock_statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::once())->method('queryF')->with(
             '
 			SELECT admin_force_noti FROM frm_notification
 			WHERE user_id = %s
 			AND frm_id = %s
 			AND user_id_noti > %s ',
             ['integer', 'integer', 'integer'],
-            [$userId, $forumId, 0]
-        )->willReturn($mockStatement);
-        $this->database->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(['admin_force_noti' => '1']);
+            [$user_id, $forum_id, 0]
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(['admin_force_noti' => '1']);
 
         $instance = new ilForumNotification(375);
-        $instance->setForumId($forumId);
-        $instance->setUserId($userId);
+        $instance->setForumId($forum_id);
+        $instance->setUserId($user_id);
 
         $this->assertTrue($instance->isAdminForceNotification());
     }
 
     public function testIsAdminForceNotificationFailed(): void
     {
-        $forumId = 745;
-        $userId = 271;
+        $forum_id = 745;
+        $user_id = 271;
 
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->database->expects(self::once())->method('queryF')->with(
+        $mock_statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::once())->method('queryF')->with(
             '
 			SELECT admin_force_noti FROM frm_notification
 			WHERE user_id = %s
 			AND frm_id = %s
 			AND user_id_noti > %s ',
             ['integer', 'integer', 'integer'],
-            [$userId, $forumId, 0]
-        )->willReturn($mockStatement);
-        $this->database->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(null);
+            [$user_id, $forum_id, 0]
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(null);
 
         $instance = new ilForumNotification(375);
-        $instance->setForumId($forumId);
-        $instance->setUserId($userId);
+        $instance->setForumId($forum_id);
+        $instance->setUserId($user_id);
 
         $this->assertFalse($instance->isAdminForceNotification());
     }
 
     public function testIsUserToggleNotification(): void
     {
-        $forumId = 745;
-        $userId = 271;
+        $forum_id = 745;
+        $user_id = 271;
 
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->database->expects(self::once())->method('queryF')->with(
+        $mock_statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::once())->method('queryF')->with(
             '
 			SELECT user_toggle_noti FROM frm_notification
 			WHERE user_id = %s
 			AND frm_id = %s
 			AND user_id_noti > %s',
             ['integer', 'integer', 'integer'],
-            [$userId, $forumId, 0]
-        )->willReturn($mockStatement);
-        $this->database->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(['user_toggle_noti' => '1']);
+            [$user_id, $forum_id, 0]
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(['user_toggle_noti' => '1']);
 
         $instance = new ilForumNotification(375);
-        $instance->setForumId($forumId);
-        $instance->setUserId($userId);
+        $instance->setForumId($forum_id);
+        $instance->setUserId($user_id);
 
         $this->assertTrue($instance->isUserToggleNotification());
     }
 
     public function testIsUserToggleNotificationFailed(): void
     {
-        $forumId = 745;
-        $userId = 271;
+        $forum_id = 745;
+        $user_id = 271;
 
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->database->expects(self::once())->method('queryF')->with(
+        $mock_statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::once())->method('queryF')->with(
             '
 			SELECT user_toggle_noti FROM frm_notification
 			WHERE user_id = %s
 			AND frm_id = %s
 			AND user_id_noti > %s',
             ['integer', 'integer', 'integer'],
-            [$userId, $forumId, 0]
-        )->willReturn($mockStatement);
-        $this->database->expects(self::once())->method('fetchAssoc')->with($mockStatement)->willReturn(null);
+            [$user_id, $forum_id, 0]
+        )->willReturn($mock_statement);
+        $this->database()->expects(self::once())->method('fetchAssoc')->with($mock_statement)->willReturn(null);
 
         $instance = new ilForumNotification(375);
-        $instance->setForumId($forumId);
-        $instance->setUserId($userId);
+        $instance->setForumId($forum_id);
+        $instance->setUserId($user_id);
 
         $this->assertFalse($instance->isUserToggleNotification());
     }
 
     public function testInsertAdminForce(): void
     {
-        $userToggle = true;
-        $adminForce = false;
-        $forumId = 970;
-        $userId = 530;
-        $objUserId = 3627;
+        $user_toggle = true;
+        $admin_force = false;
+        $forum_id = 970;
+        $user_id = 530;
+        $obj_user_id = 3627;
         $interested_in_events = 15;
-        $nextId = 3737;
+        $next_id = 3737;
 
-        $this->user->expects(self::once())->method('getId')->willReturn($objUserId);
+        $this->user()->expects(self::once())->method('getId')->willReturn($obj_user_id);
 
-        $this->database->expects(self::once())->method('nextId')->willReturn($nextId);
-        $this->database->expects(self::once())->method('manipulateF')->with(
+        $this->database()->expects(self::once())->method('nextId')->willReturn($next_id);
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             '
 			INSERT INTO frm_notification
 				(notification_id, user_id, frm_id, admin_force_noti, user_toggle_noti, interested_events, user_id_noti)
 			VALUES(%s, %s, %s, %s, %s, %s, %s)',
             ['integer', 'integer', 'integer', 'integer', 'integer', 'integer', 'integer'],
             [
-                $nextId,
-                $userId,
-                $forumId,
-                $adminForce,
-                $userToggle,
+                $next_id,
+                $user_id,
+                $forum_id,
+                $admin_force,
+                $user_toggle,
                 $interested_in_events,
-                $objUserId
+                $obj_user_id
             ]
         );
 
         $instance = new ilForumNotification(480);
-        $instance->setUserId($userId);
-        $instance->setForumId($forumId);
-        $instance->setAdminForce($adminForce);
-        $instance->setUserToggle($userToggle);
+        $instance->setUserId($user_id);
+        $instance->setForumId($forum_id);
+        $instance->setAdminForce($admin_force);
+        $instance->setUserToggle($user_toggle);
         $instance->setInterestedEvents($interested_in_events);
 
         $instance->insertAdminForce();
@@ -195,10 +195,10 @@ class ilForumNotificationTest extends TestCase
 
     public function testDeleteAdminForce(): void
     {
-        $userId = 739;
-        $forumId = 48849;
+        $user_id = 739;
+        $forum_id = 48849;
 
-        $this->database->expects(self::once())->method('manipulateF')->with(
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             '
 			DELETE FROM frm_notification
 			WHERE 	user_id = %s
@@ -206,21 +206,21 @@ class ilForumNotificationTest extends TestCase
 			AND		admin_force_noti = %s
 			AND		user_id_noti > %s',
             ['integer', 'integer', 'integer', 'integer'],
-            [$userId, $forumId, 1, 0]
+            [$user_id, $forum_id, 1, 0]
         );
 
         $instance = new ilForumNotification(292);
-        $instance->setUserId($userId);
-        $instance->setForumId($forumId);
+        $instance->setUserId($user_id);
+        $instance->setForumId($forum_id);
 
         $instance->deleteAdminForce();
     }
 
     public function testDeleteUserToggle(): void
     {
-        $forumId = 3877;
-        $userId = 3839;
-        $this->database->expects(self::once())->method('manipulateF')->with(
+        $forum_id = 3877;
+        $user_id = 3839;
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             '
 			DELETE FROM frm_notification
 			WHERE 	user_id = %s
@@ -229,96 +229,96 @@ class ilForumNotificationTest extends TestCase
 			AND		user_toggle_noti = %s
 			AND		user_id_noti > %s',
             ['integer', 'integer', 'integer', 'integer', 'integer'],
-            [$userId, $forumId, 1, 1, 0]
+            [$user_id, $forum_id, 1, 1, 0]
         );
 
         $instance = new ilForumNotification(3830);
-        $instance->setUserId($userId);
-        $instance->setForumId($forumId);
+        $instance->setUserId($user_id);
+        $instance->setForumId($forum_id);
         $instance->deleteUserToggle();
     }
 
     public function testupdateUserToggle(): void
     {
-        $userToggle = true;
-        $forumId = 3877;
-        $userId = 3839;
+        $user_toggle = true;
+        $forum_id = 3877;
+        $user_id = 3839;
 
-        $this->database->expects(self::once())->method('manipulateF')->with(
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             'UPDATE frm_notification SET user_toggle_noti = %s WHERE user_id = %s AND frm_id = %s AND admin_force_noti = %s',
             ['integer', 'integer', 'integer', 'integer'],
-            [$userToggle, $userId, $forumId, 1]
+            [$user_toggle, $user_id, $forum_id, 1]
         );
 
         $instance = new ilForumNotification(3830);
-        $instance->setUserId($userId);
-        $instance->setForumId($forumId);
-        $instance->setUserToggle($userToggle);
+        $instance->setUserId($user_id);
+        $instance->setForumId($forum_id);
+        $instance->setUserToggle($user_toggle);
         $instance->updateUserToggle();
     }
 
     public function testCheckForumsExistsInsert(): void
     {
-        $userId = 927;
-        $refId = 847;
-        $nodeData = [
-            'child' => $refId
+        $user_id = 927;
+        $ref_id = 847;
+        $node_data = [
+            'child' => $ref_id
         ];
-        $subTree = [['child' => 3719, 'ref_id' => 3738, 'obj_id' => 182]];
-        $pathNode = [['child' => $refId, 'type' => 'aa']];
+        $sub_tree = [['child' => 3719, 'ref_id' => 3738, 'obj_id' => 182]];
+        $path_node = [['child' => $ref_id, 'type' => 'aa']];
 
-        $this->tree->expects(self::once())->method('getNodeData')->with($refId)->willReturn($nodeData);
-        $this->tree->expects(self::once())->method('getNodePath')->with($subTree[0]['child'], $refId)->willReturn($pathNode);
-        $this->tree->expects(self::once())->method('getSubTree')->with(
-            $nodeData,
+        $this->tree()->expects(self::once())->method('getNodeData')->with($ref_id)->willReturn($node_data);
+        $this->tree()->expects(self::once())->method('getNodePath')->with($sub_tree[0]['child'], $ref_id)->willReturn($path_node);
+        $this->tree()->expects(self::once())->method('getSubTree')->with(
+            $node_data,
             true,
             ['frm']
-        )->willReturn($subTree);
+        )->willReturn($sub_tree);
 
-        ilForumNotification::checkForumsExistsInsert($refId, $userId);
+        ilForumNotification::checkForumsExistsInsert($ref_id, $user_id);
     }
 
     public function testUpdate(): void
     {
-        $forumId = 1122;
-        $userId = 484;
+        $forum_id = 1122;
+        $user_id = 484;
         $events = 848;
-        $userToggle = true;
-        $adminForce = false;
-        $this->database->expects(self::once())->method('manipulateF')->with(
+        $user_toggle = true;
+        $admin_force = false;
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             'UPDATE frm_notification SET admin_force_noti = %s, user_toggle_noti = %s, ' .
             'interested_events = %s WHERE user_id = %s AND frm_id = %s',
             ['integer', 'integer', 'integer', 'integer', 'integer'],
             [
-                (int) $adminForce,
-                (int) $userToggle,
+                (int) $admin_force,
+                (int) $user_toggle,
                 $events,
-                $userId,
-                $forumId
+                $user_id,
+                $forum_id
             ]
         );
 
         $instance = new ilForumNotification(8380);
-        $instance->setAdminForce($adminForce);
-        $instance->setUserToggle($userToggle);
+        $instance->setAdminForce($admin_force);
+        $instance->setUserToggle($user_toggle);
         $instance->setInterestedEvents($events);
-        $instance->setUserId($userId);
-        $instance->setForumId($forumId);
+        $instance->setUserId($user_id);
+        $instance->setForumId($forum_id);
 
         $instance->update();
     }
 
     public function testDeleteNotificationAllUsers(): void
     {
-        $forumId = 490;
-        $this->database->expects(self::once())->method('manipulateF')->with(
+        $forum_id = 490;
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             'DELETE FROM frm_notification WHERE frm_id = %s AND user_id_noti > %s',
             ['integer', 'integer'],
-            [$forumId, 0]
+            [$forum_id, 0]
         );
 
         $instance = new ilForumNotification(3490);
-        $instance->setForumId($forumId);
+        $instance->setForumId($forum_id);
 
         $instance->deleteNotificationAllUsers();
     }
@@ -326,7 +326,7 @@ class ilForumNotificationTest extends TestCase
 
     public function testRead(): void
     {
-        $forumId = 4859;
+        $forum_id = 4859;
         $row = [
             'notification_id' => 789,
             'user_id' => 490,
@@ -337,19 +337,19 @@ class ilForumNotificationTest extends TestCase
             'interested_events' => 8,
             'user_id_noti' => 6,
         ];
-        $mockStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->database->expects(self::exactly(2))->method('fetchAssoc')->willReturn(
+        $mock_statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::exactly(2))->method('fetchAssoc')->willReturn(
             $row,
             null
         );
-        $this->database->expects(self::once())->method('queryF')->with(
+        $this->database()->expects(self::once())->method('queryF')->with(
             'SELECT * FROM frm_notification WHERE frm_id = %s',
             ['integer'],
-            [$forumId]
-        )->willReturn($mockStatement);
+            [$forum_id]
+        )->willReturn($mock_statement);
 
         $instance = new ilForumNotification(84849);
-        $instance->setForumId($forumId);
+        $instance->setForumId($forum_id);
 
         $this->assertSame([
             $row['user_id'] => $row,
@@ -358,19 +358,19 @@ class ilForumNotificationTest extends TestCase
 
     public function testMergeThreadNotifications(): void
     {
-        $srcRow = ['user_id' => 47349];
-        $mismatchUserIdRow = ['user_id' => 37, 'notification_id' => 48];
-        $matchUserIdRow = ['user_id' => $srcRow['user_id'], 'notification_id' => 380];
-        $targetId = 840;
-        $srcId = 5749;
-        $srcStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $targetStatement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
+        $src_row = ['user_id' => 47349];
+        $mismatch_user_id_row = ['user_id' => 37, 'notification_id' => 48];
+        $match_user_id_row = ['user_id' => $src_row['user_id'], 'notification_id' => 380];
+        $target_id = 840;
+        $src_id = 5749;
+        $src_statement = $this->createStub(ilDBStatement::class);
+        $target_statement = $this->createStub(ilDBStatement::class);
         $consecutive_query_string = [
             'SELECT notification_id, user_id FROM frm_notification WHERE frm_id = %s AND  thread_id = %s ORDER BY user_id ASC',
             'SELECT DISTINCT user_id FROM frm_notification WHERE frm_id = %s AND  thread_id = %s ORDER BY user_id ASC'
         ];
-        $consecutive_query_value = [[0, $srcId], [0, $targetId]];
-        $this->database->expects(self::exactly(2))->method('queryF')->with(
+        $consecutive_query_value = [[0, $src_id], [0, $target_id]];
+        $this->database()->expects(self::exactly(2))->method('queryF')->with(
             $this->callback(function ($value) use (&$consecutive_query_string) {
                 $this->assertSame(array_shift($consecutive_query_string), $value);
                 return true;
@@ -380,16 +380,16 @@ class ilForumNotificationTest extends TestCase
                 $this->assertSame(array_shift($consecutive_query_value), $value);
                 return true;
             })
-        )->willReturnOnConsecutiveCalls($srcStatement, $targetStatement);
+        )->willReturnOnConsecutiveCalls($src_statement, $target_statement);
 
         $consecutive_fetch = [
-            $targetStatement,
-            $targetStatement,
-            $srcStatement,
-            $srcStatement,
-            $srcStatement
+            $target_statement,
+            $target_statement,
+            $src_statement,
+            $src_statement,
+            $src_statement
         ];
-        $this->database->expects(self::exactly(5))
+        $this->database()->expects(self::exactly(5))
                        ->method('fetchAssoc')
                        ->with(
                            $this->callback(function ($value) use (&$consecutive_fetch) {
@@ -397,41 +397,41 @@ class ilForumNotificationTest extends TestCase
                                return true;
                            })
                        )
-                       ->willReturnOnConsecutiveCalls($srcRow, null, $matchUserIdRow, $mismatchUserIdRow, null);
+                       ->willReturnOnConsecutiveCalls($src_row, null, $match_user_id_row, $mismatch_user_id_row, null);
 
-        $this->database->expects(self::once())->method('manipulateF')->with(
+        $this->database()->expects(self::once())->method('manipulateF')->with(
             'DELETE FROM frm_notification WHERE notification_id = %s',
             ['integer'],
-            [$matchUserIdRow['notification_id']]
+            [$match_user_id_row['notification_id']]
         );
 
-        $this->database->expects(self::once())->method('update')->with(
+        $this->database()->expects(self::once())->method('update')->with(
             'frm_notification',
-            ['thread_id' => ['integer', $targetId]],
-            ['thread_id' => ['integer', $srcId]]
+            ['thread_id' => ['integer', $target_id]],
+            ['thread_id' => ['integer', $src_id]]
         );
 
-        ilForumNotification::mergeThreadNotifications($srcId, $targetId);
+        ilForumNotification::mergeThreadNotifications($src_id, $target_id);
     }
 
     public function testExistsNotification(): void
     {
-        $adminForce = false;
-        $forumId = 7332;
-        $userId = 5758;
+        $admin_force = false;
+        $forum_id = 7332;
+        $user_id = 5758;
 
-        $statement = $this->getMockBuilder(ilDBStatement::class)->disableOriginalConstructor()->getMock();
-        $this->database->expects(self::once())->method('queryF')->with(
+        $statement = $this->createStub(ilDBStatement::class);
+        $this->database()->expects(self::once())->method('queryF')->with(
             'SELECT user_id FROM frm_notification WHERE user_id = %s AND frm_id = %s AND admin_force_noti = %s',
             ['integer', 'integer', 'integer'],
-            [$userId, $forumId, (int) $adminForce]
+            [$user_id, $forum_id, (int) $admin_force]
         )->willReturn($statement);
 
-        $this->database->expects(self::once())->method('numRows')->with($statement)->willReturn(8);
+        $this->database()->expects(self::once())->method('numRows')->with($statement)->willReturn(8);
 
         $instance = new ilForumNotification(434);
-        $instance->setForumId($forumId);
-        $instance->setUserId($userId);
+        $instance->setForumId($forum_id);
+        $instance->setUserId($user_id);
 
         $this->assertTrue($instance->existsNotification());
     }
@@ -443,11 +443,46 @@ class ilForumNotificationTest extends TestCase
         $this->dic = is_object($DIC) ? clone $DIC : $DIC;
 
         $DIC = new Container();
+        $DIC['ilDB'] = $this->createStub(ilDBInterface::class);
+        $DIC['ilUser'] = $this->createStub(ilObjUser::class);
+        $DIC['ilObjDataCache'] = $this->createStub(ilObjectDataCache::class);
+        $DIC['tree'] = $this->createStub(ilTree::class);
+    }
 
-        $DIC['ilDB'] = ($this->database = $this->createMock(ilDBInterface::class));
-        $DIC['ilUser'] = ($this->user = $this->getMockBuilder(ilObjUser::class)->disableOriginalConstructor()->getMock());
-        $DIC['ilObjDataCache'] = $this->getMockBuilder(ilObjectDataCache::class)->disableOriginalConstructor()->getMock();
-        $DIC['tree'] = ($this->tree = $this->getMockBuilder(ilTree::class)->disableOriginalConstructor()->getMock());
+    private function database(): MockObject&ilDBInterface
+    {
+        if ($this->database === null) {
+            global $DIC;
+
+            $this->database = $this->createMock(ilDBInterface::class);
+            $DIC['ilDB'] = $this->database;
+        }
+
+        return $this->database;
+    }
+
+    private function user(): MockObject&ilObjUser
+    {
+        if ($this->user === null) {
+            global $DIC;
+
+            $this->user = $this->createMock(ilObjUser::class);
+            $DIC['ilUser'] = $this->user;
+        }
+
+        return $this->user;
+    }
+
+    private function tree(): MockObject&ilTree
+    {
+        if ($this->tree === null) {
+            global $DIC;
+
+            $this->tree = $this->createMock(ilTree::class);
+            $DIC['tree'] = $this->tree;
+        }
+
+        return $this->tree;
     }
 
     protected function tearDown(): void
