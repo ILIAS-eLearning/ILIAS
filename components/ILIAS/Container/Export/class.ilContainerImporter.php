@@ -74,21 +74,9 @@ class ilContainerImporter extends ilXmlImporter
 
         // style
         $sty_map = $a_mapping->getMappingsOfEntity('components/ILIAS/Style', 'sty');
-        $source_obj_ids = array_flip($a_mapping->getMappingsOfEntity('components/ILIAS/Container', 'objs'));
         foreach ($sty_map as $old_sty_id => $new_sty_id) {
             if (isset(ilContainerXmlParser::$style_map[$old_sty_id])) {
                 foreach (ilContainerXmlParser::$style_map[$old_sty_id] as $obj_id) {
-                    $source_obj_id = $source_obj_ids[$obj_id] ?? null;
-                    if (
-                        ilObjStyleSheet::lookupObjectStyle((int) $obj_id) > 0 ||
-                        ($source_obj_id !== null && (int) $a_mapping->getMapping(
-                            'components/ILIAS/Style',
-                            'source_usage',
-                            (string) $source_obj_id
-                        ) > 0)
-                    ) {
-                        continue;
-                    }
                     ilObjStyleSheet::writeStyleUsage((int) $obj_id, (int) $new_sty_id);
                 }
             }

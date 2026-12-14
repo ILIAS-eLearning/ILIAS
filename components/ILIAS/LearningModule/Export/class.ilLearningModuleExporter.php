@@ -125,11 +125,14 @@ class ilLearningModuleExporter extends ilXmlExporter
             }
 
             // style
-            $deps[] = array(
-                "component" => "components/ILIAS/Style",
-                "entity" => "object_style",
-                "ids" => $a_ids
-            );
+            foreach ($a_ids as $id) {
+                $style_id = $this->content_style_domain->styleForObjId($id)->getExportStyleId();
+                $deps[] = array(
+                    "component" => "components/ILIAS/Style",
+                    "entity" => "sty",
+                    "ids" => $style_id
+                );
+            }
         }
 
         return $deps;

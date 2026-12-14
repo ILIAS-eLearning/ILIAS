@@ -23,6 +23,15 @@
  */
 class ilContainerExporter extends ilXmlExporter
 {
+    protected \ILIAS\Style\Content\DomainService $content_style_domain;
+
+    public function __construct()
+    {
+        global $DIC;
+        $this->content_style_domain = $DIC->contentStyle()
+            ->domain();
+    }
+
     public function init(): void
     {
     }
@@ -63,11 +72,22 @@ class ilContainerExporter extends ilXmlExporter
         }
 
         // style
-        $res[] = [
-            "component" => "components/ILIAS/Style",
-            "entity" => "object_style",
-            "ids" => $a_ids
-        ];
+        $style_ids = [];
+        foreach ($a_ids as $id) {
+            // see #24888
+            $style = $this->content_style_domain->styleForObjId((int) $id);
+            $style_id = $style->getExportStyleId();
+            if ($style_id > 0) {
+                $style_ids[] = $style_id;
+            }
+        }
+        if (count($style_ids)) {
+            $res[] = [
+                "component" => "components/ILIAS/Style",
+                "entity" => "sty",
+                "ids" => $style_ids
+            ];
+        }
 
         $ref_ids = [];
         foreach ($a_ids as $id) {

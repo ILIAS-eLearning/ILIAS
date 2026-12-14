@@ -25,6 +25,7 @@ class ilWikiExporter extends ilXmlExporter
 {
     private ilWikiDataSet $ds;
     protected \ILIAS\Wiki\InternalRepoService $page_repo;
+    protected \ILIAS\Style\Content\DomainService $content_style_domain;
     protected ilLogger $wiki_log;
 
     public function init(): void
@@ -36,6 +37,8 @@ class ilWikiExporter extends ilXmlExporter
         $this->ds->initByExporter($this);
         $this->ds->setDSPrefix("ds");
         $this->wiki_log = ilLoggerFactory::getLogger('wiki');
+        $this->content_style_domain = $DIC->contentStyle()
+                                          ->domain();
         $this->page_repo = $repo;
     }
 
@@ -87,11 +90,27 @@ class ilWikiExporter extends ilXmlExporter
         }
 
         // style
+        /*
+        $obj_ids = (is_array($a_ids))
+            ? $a_ids
+            : array($a_ids);
         $deps[] = array(
             "component" => "components/ILIAS/Style",
             "entity" => "object_style",
-            "ids" => $a_ids
-        );
+            "ids" => $obj_ids
+        );*/
+
+        // style
+        foreach ($a_ids as $id) {
+            $style_id = $this->content_style_domain->styleForObjId($id)->getExportStyleId();
+            if ($style_id > 0) {
+                $deps[] = array(
+                    "component" => "components/ILIAS/Style",
+                    "entity" => "sty",
+                    "ids" => $style_id
+                );
+            }
+        }
 
         // service settings
         $deps[] = array(

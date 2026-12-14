@@ -182,31 +182,10 @@ class ilLearningModuleImporter extends ilXmlImporter
         $alls_map = $a_mapping->getMappingsOfEntity("components/ILIAS/LearningModule", "lm_style");
         foreach ($alls_map as $new_lm_id => $old_style_id) {
             $new_style_id = (int) $a_mapping->getMapping("components/ILIAS/Style", "sty", $old_style_id);
-            if (
-                $new_lm_id <= 0 ||
-                $new_style_id <= 0 ||
-                ilObjStyleSheet::lookupObjectStyle((int) $new_lm_id) > 0
-            ) {
-                continue;
+            if ($new_lm_id > 0 && $new_style_id > 0) {
+                ilObjStyleSheet::writeStyleUsage($new_lm_id, $new_style_id);
+                ilObjStyleSheet::writeOwner($new_lm_id, $new_style_id);
             }
-
-            $source_lm_id = array_search(
-                (string) $new_lm_id,
-                $a_mapping->getMappingsOfEntity("components/ILIAS/ILIASObject", "obj"),
-                true
-            );
-            if ($source_lm_id !== false && (int) $a_mapping->getMapping(
-                "components/ILIAS/Style",
-                "source_usage",
-                (string) $source_lm_id
-            ) === (int) $old_style_id) {
-                continue;
-            }
-
-            $style_obj = ilObjectFactory::getInstanceByObjId($new_style_id, false);
-            $owned_style_id = $style_obj->ilClone();
-            ilObjStyleSheet::writeStyleUsage((int) $new_lm_id, $owned_style_id);
-            ilObjStyleSheet::writeOwner((int) $new_lm_id, $owned_style_id);
         }
 
         // menu item ref ids

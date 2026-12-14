@@ -51,14 +51,4 @@ class ilStyleImporter extends ilXmlImporter
             $a_mapping
         );
     }
-
-    public function finalProcessing(ilImportMapping $a_mapping): void
-    {
-        $this->ds->resolvePendingStyleUsages($a_mapping);
-    }
-
-    public function afterContainerImportProcessing(ilImportMapping $mapping): void
-    {
-        $this->ds->resolvePendingStyleUsages($mapping);
-    }
 }
