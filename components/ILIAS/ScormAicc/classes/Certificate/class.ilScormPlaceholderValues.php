@@ -91,7 +91,7 @@ class ilScormPlaceholderValues implements ilCertificatePlaceholderValues
         $this->language->loadLanguageModule('certificate');
 
         $object = $this->objectHelper->getInstanceByObjId($objId);
-        $points = $object->getPointsInPercent();
+        $points = $object->getPointsInPercent($userId);
         if (is_null($points)) {
             $txtPoints = $this->language->txt('certificate_points_notavailable');
         } else {
@@ -103,7 +103,7 @@ class ilScormPlaceholderValues implements ilCertificatePlaceholderValues
             ) . ' %';
         }
 
-        $max_points = $object->getMaxPoints();
+        $max_points = $object->getMaxPoints($userId);
         $txtMaxPoints = (string) $max_points;
         if (is_null($max_points)) {
             $txtMaxPoints = $this->language->txt('certificate_points_notavailable');
