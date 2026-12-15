@@ -38,11 +38,6 @@ class StaticUrlHandler extends BaseHandler implements Handler
 
     public function handle(Request $request, Context $context, Factory $response_factory): Response
     {
-        $registration_settings = new \ilRegistrationSettings();
-        if ($registration_settings->getRegistrationType() === \ilRegistrationSettings::IL_REG_DISABLED) {
-            return $response_factory->cannot();
-        }
-
         return $response_factory->can($context->ctrl()->getLinkTargetByClass(
             [
                 \ilStartUpGUI::class,

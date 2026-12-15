@@ -38,11 +38,6 @@ class StaticUrlHandler extends BaseHandler implements Handler
 
     public function handle(Request $request, Context $context, Factory $response_factory): Response
     {
-        $settings = new \ilSetting();
-        if (!$settings->get('password_assistance', '0')) {
-            return $response_factory->cannot();
-        }
-
         $path = implode('/', $request->getAdditionalParameters() ?? []);
 
         return match ($path) {
