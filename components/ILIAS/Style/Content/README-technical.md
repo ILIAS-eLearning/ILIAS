@@ -118,18 +118,9 @@ $content_style_domain->styleForRefId($this->object->getRefId())->cloneTo($new_ob
 
 ## Exporting
 
-In your Exporter class add a tail dependency for the "sty" entity of the style service. 
+In your Exporter class add a tail dependency for the `object_style` entity of the style service, passing repository object IDs. The style service exports the effective style and its usage for each object.
 
 ```php
-
-public function init(): void
-{
-    global $DIC;
-    ...
-    $this->content_style_domain = $DIC
-        ->contentStyle()
-        ->domain();
-}
 
 public function getXmlExportTailDependencies(
     string $a_entity,
@@ -140,18 +131,11 @@ public function getXmlExportTailDependencies(
 
     ...
 
-    $style_ids = array();
-    foreach ($a_ids as $id) {
-        $style_id = $this->content_style_domain->styleForObjId((int) $id)->getExportStyleId();
-        if ($style_id > 0) {
-            $style_ids[] = $style_id;
-        }
-    }
-    if (count($style_ids)) {
+    if (count($a_ids)) {
         $res[] = array(
             "component" => "components/ILIAS/Style",
-            "entity" => "sty",
-            "ids" => $style_ids
+            "entity" => "object_style",
+            "ids" => $a_ids
         );
     }
 
@@ -176,6 +160,28 @@ What you need to call when creating your new main object on import:
 ```php
   $a_mapping->addMapping("components/ILIAS/ILIASObject", "obj", $a_rec["Id"], $newObj->getId());
 ```
+
+## Repository-object storage, ownership and transfer
+
+Wiki and learning-module pages use object-level style settings; container-page settings are exposed from the page action menu, but in all cases the style assignment belongs to the repository object.
+
+| Stored value | Meaning and export/import implication |
+|---|---|
+| `style_usage.obj_id` / `style_id` | Maps a repository object ID to its selected style object ID; `sty_usage` transfers this relation and import remaps both IDs. |
+| `style_data.id` / `owner_obj` | Identifies the style and its owning repository object (not a user or reference ID); schema `10.0` exports and remaps `OwnerObj`, while older schemas omit it and imports infer ownership from usage. |
+| `style_data.owner_obj = 0` | A global content style configured in the content style administration and selectable by repository objects, without a repository-object owner. |
+| Container-owned style | A reusable container style remains owned by that container, and descendants can select it only when the container shares its styles; their selection is still stored separately in `style_usage`. |
+| Effective style | Export uses the effective style, which may differ from the stored assignment because a global fixed style overrides it or a global default is used when no valid selectable/owned style remains. |
+
+### Business rules (expected behaviour)
+
+- Imports assume that distinct repository objects in an export have distinct object IDs, as they do within the same source installation.
+- When a repository object's effective style ID is not `0`, its export must include that style and the usage information linking it to the object, including selected global styles and styles applied through global default or fixed settings. (see docu.ilias.de/go/wiki/wpage_8327_1357)
+- Since export does not pass reference IDs, a selected container-shared style is exported if it is effective at any reference of the object; this heuristic may select a style that is not effective at the exported location.
+- A container export (e.g. a course) may contain multiple copies of a content style referenced by included objects.
+- When importing a repository object, styles used by that object and included in the package must be assigned to it, with the imported repository object as their owning object (`style_data.owner_obj`), even if they were global styles in the source installation.
+- When importing a package in which multiple repository objects reference the same content style, each referencing object included in the import must receive a separate copy of that style and become its owner; each object's usage must point to its own copy.
+- Repository-object imports must not create or modify global content styles (`owner_obj = 0`); only direct style imports in the content style administration may do so.
 
 
 

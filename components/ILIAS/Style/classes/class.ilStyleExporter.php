@@ -36,6 +36,7 @@ class ilStyleExporter extends ilXmlExporter
     {
         ilFileUtils::makeDirParents($this->getAbsoluteExportDirectory());
         $this->ds->initByExporter($this);
+        $this->ds->clearEffectiveUsage();
         return $this->ds->getXmlRepresentation($a_entity, $a_schema_version, [$a_id], "", true, true);
     }
 

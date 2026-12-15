@@ -69,9 +69,21 @@ class ilBlogImporter extends ilXmlImporter
         }
 
         $sty_map = $a_mapping->getMappingsOfEntity("components/ILIAS/Style", "sty");
+        $source_blog_ids = array_flip($a_mapping->getMappingsOfEntity("components/ILIAS/Blog", "blog"));
         foreach ($sty_map as $old_sty_id => $new_sty_id) {
             if (is_array(ilBlogDataSet::$style_map[$old_sty_id] ?? false)) {
                 foreach (ilBlogDataSet::$style_map[$old_sty_id] as $blog_id) {
+                    $source_blog_id = $source_blog_ids[$blog_id] ?? null;
+                    if (
+                        ilObjStyleSheet::lookupObjectStyle((int) $blog_id) > 0 ||
+                        ($source_blog_id !== null && (int) $a_mapping->getMapping(
+                            "components/ILIAS/Style",
+                            "source_usage",
+                            (string) $source_blog_id
+                        ) > 0)
+                    ) {
+                        continue;
+                    }
                     $this->content_style_domain
                         ->styleForObjId($blog_id)
                         ->updateStyleId((int) $new_sty_id);
