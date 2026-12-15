@@ -517,6 +517,8 @@ class ilAdvancedMDValues
             $obj_id = (int) ($rec[$a_obj_id_key] ?? 0);
             $sub_id = $rec[$a_obj_subid_key];
 
+            $filter_bridges_by_field_id = $a_amet_filter;
+
             // get adv records
             foreach (ilAdvancedMDRecord::_getSelectedRecordsByObject(
                 $adv_rec_obj_type,
@@ -552,13 +554,10 @@ class ilAdvancedMDValues
 
                 $adt_group = $record_groups[$record_id]->getADT();
                 // filter against amet values
-                if ($a_amet_filter) {
-                    foreach ($a_amet_filter as $field_id => $element) {
-                        if (
-                            !$element->isNull() &&
-                            (!$adt_group->hasElement((string) $field_id) ||
-                            !$element->isInCondition($adt_group->getElement((string) $field_id)))
-                        ) {
+                foreach ($filter_bridges_by_field_id ?? [] as $field_id => $element) {
+                    if ($adt_group->hasElement((string) $field_id)) {
+                        unset($filter_bridges_by_field_id[$field_id]);
+                        if (!$element->isInCondition($adt_group->getElement((string) $field_id))) {
                             continue(3);
                         }
                     }
@@ -573,6 +572,13 @@ class ilAdvancedMDValues
                     } else {
                         $rec["md_" . $element_id] = null;
                     }
+                }
+            }
+
+            // Also filter out objects with inapplicable fields #48972
+            foreach ($filter_bridges_by_field_id ?? [] as $field_id => $element) {
+                if (!$element->isNull()) {
+                    continue(2);
                 }
             }
 
