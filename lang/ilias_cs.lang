@@ -1304,6 +1304,7 @@ assessment#:#suggest_range#:#Doporučený rozsah
 assessment#:#suggestedSolutionType#:#Typ doporučeného řešení
 assessment#:#suggested_solution#:#Obsah pro rekapitulaci
 assessment#:#suggested_solution_added_successfully#:#Doporučené řešení jste nastavil/a úspěšně!
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#Synchronize Question###26 08 2024 new variable
 assessment#:#ta_resulttable_vc_mode_aria#:#switch question mode###26 08 2024 new variable
 assessment#:#tab_nest_answers#:#Nesting###29 07 2022 new variable
@@ -1708,6 +1709,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b>Otázky tý
 assessment#:#tst_out_of_time_message#:#Čas vyhrazený pro vykonání tohoto testu vypršel.
 assessment#:#tst_participant#:#Účastník
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#Účastníkův status
 assessment#:#tst_participating_users#:#Účastnící se uživatelé
 assessment#:#tst_pass_best_pass#:#Bodovat nejlepší průchod
@@ -6493,6 +6496,8 @@ content#:#cont_ed_insert_tabs#:#Vložit tabulku
 content#:#cont_ed_insert_templ#:#Vložit šablonu obsahu
 content#:#cont_ed_insert_vrfc#:#Insert Certificate###29 07 2022 new variable
 content#:#cont_ed_item_down#:#Přesunout položku dolů
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#Přesunout položku nahoru
 content#:#cont_ed_list#:#Rozšířený seznam
 content#:#cont_ed_moveafter#:#Přesunout za
@@ -8811,8 +8816,6 @@ dcl#:#dcl_no_export_data_available#:#Pro export nejsou k dispozici žádná data
 dcl#:#dcl_no_fields_yet#:#Zde není žádné pole definované pro tuto tabulku, takže zatím nemůžete vytvářet žádné položky.
 dcl#:#dcl_no_search_results_found_for#:#Žádné moduly nenalezeny pro
 dcl#:#dcl_no_such_reference#:#Následující hodnoty nejsou dostupné tabulce odkazů:
-dcl#:#dcl_no_table_found#:#No table found.###04 05 2026 new variable
-dcl#:#dcl_no_tableview_found#:#No visible tableview found!###29 10 2025 new variable
 dcl#:#dcl_not_checked#:#Nevybráno
 dcl#:#dcl_not_supported_in_import#:#Tento typ pole není v importu podporováno
 dcl#:#dcl_notification_activate#:#Activate Notification for Data Collection###29 10 2025 new variable
@@ -10302,6 +10305,7 @@ glo#:#glo_introduction#:#Introduction###26 08 2024 new variable
 glo#:#glo_link_glo_in_glo#:#Mají teď být všechny výrazy v glosáři cílového glosáře spojeny s aktuálním glosářem?
 glo#:#glo_link_to_usages#:#Link###29 10 2025 new variable
 glo#:#glo_md_advanced#:#Further Details###29 10 2025 new variable
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#Term Definition###29 07 2022 new variable
 glo#:#glo_please_select_other_glo#:#Please select another glossary.###29 07 2022 new variable
 glo#:#glo_quit_box#:#Quit Box###26 08 2024 new variable

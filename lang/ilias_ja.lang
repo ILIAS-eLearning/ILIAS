@@ -1304,6 +1304,7 @@ assessment#:#suggest_range#:#推奨範囲
 assessment#:#suggestedSolutionType#:#推奨解答のタイプ
 assessment#:#suggested_solution#:#要約用のコンテンツ
 assessment#:#suggested_solution_added_successfully#:#要約用のコンテンツを正しくセットしました
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#問題を同期
 assessment#:#ta_resulttable_vc_mode_aria#:#問題モードを切替る
 assessment#:#tab_nest_answers#:#ネストにする
@@ -1708,6 +1709,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b>すでに�
 assessment#:#tst_out_of_time_message#:#コノテストの処理時間上限値に達しました!
 assessment#:#tst_participant#:#受験者
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#受験者状況
 assessment#:#tst_participating_users#:#受講中のユーザ
 assessment#:#tst_pass_best_pass#:#試験最高成績
@@ -6494,6 +6497,8 @@ content#:#cont_ed_insert_tabs#:#アコーディオンを挿入
 content#:#cont_ed_insert_templ#:#コンテンツテンプレートを挿入
 content#:#cont_ed_insert_vrfc#:#証明書を挿入
 content#:#cont_ed_item_down#:#アイテムを下へ移動
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#アイテムを上へ移動
 content#:#cont_ed_list#:#詳細リスト
 content#:#cont_ed_moveafter#:#後へ移動
@@ -8812,8 +8817,6 @@ dcl#:#dcl_no_export_data_available#:#エクスポート用のデータまたは�
 dcl#:#dcl_no_fields_yet#:#このテーブルに定義されるフィールドがないのでまだ何もエントリを作成できません。
 dcl#:#dcl_no_search_results_found_for#:#モジュールが見つかりません
 dcl#:#dcl_no_such_reference#:#レファレンステーブル中に次の値はありません:
-dcl#:#dcl_no_table_found#:#表示可能なテーブルが見つかりません！
-dcl#:#dcl_no_tableview_found#:#表示可能なテーブルビューがありません!
 dcl#:#dcl_not_checked#:#未チェック
 dcl#:#dcl_not_supported_in_import#:#このタイプのフィールドはインポートではサポートされません。
 dcl#:#dcl_notification_activate#:#通知を有効にする
@@ -10303,6 +10306,7 @@ glo#:#glo_introduction#:#Introduction
 glo#:#glo_link_glo_in_glo#:#ターゲットの用語の全ての用語集をここで現在の用語へリンクしますか?
 glo#:#glo_link_to_usages#:#Link
 glo#:#glo_md_advanced#:#詳細情報
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#用語の定義
 glo#:#glo_please_select_other_glo#:#別の用語集を選択してください。
 glo#:#glo_quit_box#:#ボックスを止める。

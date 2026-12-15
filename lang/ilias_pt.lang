@@ -1289,6 +1289,7 @@ assessment#:#suggest_range#:#Sugerir faixa
 assessment#:#suggestedSolutionType#:#Consultar
 assessment#:#suggested_solution#:#Conteúdo para recapitulação
 assessment#:#suggested_solution_added_successfully#:#Definiu com sucesso um conteúdo para recapitulação!
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#Synchronize Question###03 09 2026 new variable
 assessment#:#ta_resulttable_vc_mode_aria#:#switch question mode###03 09 2026 new variable
 assessment#:#tab_nest_answers#:#Nesting###29 07 2022 new variable
@@ -1693,6 +1694,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#Administrar o 
 assessment#:#tst_out_of_time_message#:#You have reached the maximum allowed processing time of the test!###03 09 2026 new variable
 assessment#:#tst_participant#:#Participante
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#Estado do participante
 assessment#:#tst_participating_users#:#Utilizadores participantes
 assessment#:#tst_pass_best_pass#:#N.º
@@ -6478,6 +6481,8 @@ content#:#cont_ed_insert_tabs#:#Variável para texto
 content#:#cont_ed_insert_templ#:#Inserir modelo de conteúdo
 content#:#cont_ed_insert_vrfc#:#Insert Certificate###30 04 2021 new variable
 content#:#cont_ed_item_down#:#Frequentemente, os módulos de aprendizagem SCORM devolvem dados errados sobre o tempo de processamento. Para evitar isso, o ILIAS pode determinar o tempo de processamento de acordo com os padrões rigorosos de SCORM.
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#adlcp:timelimitaction
 content#:#cont_ed_list#:# Lista avançada
 content#:#cont_ed_moveafter#:#Tabela de conteúdos
@@ -8796,8 +8801,6 @@ dcl#:#dcl_no_export_data_available#:#Nenhuns dados ou campos disponíveis para e
 dcl#:#dcl_no_fields_yet#:#Não há campos definidos para esta tabela e, por conseguinte, não pode criar ainda nenhuma entrada.
 dcl#:#dcl_no_search_results_found_for#:#Não foram encontrados módulos para
 dcl#:#dcl_no_such_reference#:#O seguinte valor não está disponível na tabela de referência:
-dcl#:#dcl_no_table_found#:#No visible table found!###03 09 2026 new variable
-dcl#:#dcl_no_tableview_found#:#No visible tableview found!###03 09 2026 new variable
 dcl#:#dcl_not_checked#:#Não selecionado.
 dcl#:#dcl_not_supported_in_import#:#Este tipo de campo não é suportado na importação
 dcl#:#dcl_notification_activate#:#Activate Notifications###03 09 2026 new variable
@@ -10287,6 +10290,7 @@ glo#:#glo_introduction#:#Introduction###03 09 2026 new variable
 glo#:#glo_link_glo_in_glo#:#Todos os termos do glossário de destino devem estar agora ligados no atual glossário?
 glo#:#glo_link_to_usages#:#Link###03 09 2026 new variable
 glo#:#glo_md_advanced#:#Further Details###03 09 2026 new variable
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#Term Definition###30 04 2021 new variable
 glo#:#glo_please_select_other_glo#:#Please select another glossary.###29 06 2022 new variable
 glo#:#glo_quit_box#:#Quit Box###03 09 2026 new variable

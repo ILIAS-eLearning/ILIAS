@@ -1303,6 +1303,7 @@ assessment#:#suggest_range#:#Suggest Range###24 10 2013 new variable
 assessment#:#suggestedSolutionType#:#建议方案的类型
 assessment#:#suggested_solution#:#Content for Recapitulation###27 01 2015 new variable
 assessment#:#suggested_solution_added_successfully#:#您成功的设置了一个建议方案！
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#Synchronize Question###26 08 2024 new variable
 assessment#:#ta_resulttable_vc_mode_aria#:#switch question mode###26 08 2024 new variable
 assessment#:#tab_nest_answers#:#Nesting###29 07 2022 new variable
@@ -1707,6 +1708,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b>Question re
 assessment#:#tst_out_of_time_message#:#进行此测试的时间已过。
 assessment#:#tst_participant#:#参与者
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s###26 09 2014 new variable
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#参与者状态
 assessment#:#tst_participating_users#:#参与的用户
 assessment#:#tst_pass_best_pass#:#得分最高的用户
@@ -6492,6 +6495,8 @@ content#:#cont_ed_insert_tabs#:#插入制表符(Tabs)
 content#:#cont_ed_insert_templ#:#Insert Content Template###26 09 2014 new variable
 content#:#cont_ed_insert_vrfc#:#Insert Certificate###29 07 2022 new variable
 content#:#cont_ed_item_down#:#下移项目
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#上移项目
 content#:#cont_ed_list#:# 高级列表
 content#:#cont_ed_moveafter#:#后移
@@ -8810,8 +8815,6 @@ dcl#:#dcl_no_export_data_available#:#No data or fields available for export.###2
 dcl#:#dcl_no_fields_yet#:#这个表没有定义字段，因此您还不能创建任何条目。
 dcl#:#dcl_no_search_results_found_for#:#没有模块发现
 dcl#:#dcl_no_such_reference#:#The following value is not available in the reference table:###24 10 2013 new variable
-dcl#:#dcl_no_table_found#:#No table found.###04 05 2026 new variable
-dcl#:#dcl_no_tableview_found#:#No visible tableview found!###29 10 2025 new variable
 dcl#:#dcl_not_checked#:#未勾选的
 dcl#:#dcl_not_supported_in_import#:#This type of field is not supported in the import###24 10 2013 new variable
 dcl#:#dcl_notification_activate#:#Activate Notification for Data Collection###29 10 2025 new variable
@@ -10301,6 +10304,7 @@ glo#:#glo_introduction#:#Introduction###26 08 2024 new variable
 glo#:#glo_link_glo_in_glo#:#Should all glossary terms of the target glossary be linked in the current glossary now?###25 10 2016 new variable
 glo#:#glo_link_to_usages#:#Link###29 10 2025 new variable
 glo#:#glo_md_advanced#:#Further Details###29 10 2025 new variable
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#Term Definition###29 07 2022 new variable
 glo#:#glo_please_select_other_glo#:#Please select another glossary.###29 07 2022 new variable
 glo#:#glo_quit_box#:#Quit Box###26 08 2024 new variable
