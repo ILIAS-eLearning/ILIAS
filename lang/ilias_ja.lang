@@ -251,7 +251,7 @@ administration#:#language_settings#:#言語設定
 administration#:#language_statistics#:#統計
 administration#:#language_translation#:#ページ翻訳
 administration#:#language_translation_enabled#:#ページ翻訳をする
-administration#:#language_unsupported_characters#:#Nothing was saved. The following entries contain invalid or unsupported characters (e.g. emojis): %s###17 11 2026 new variable
+administration#:#language_unsupported_characters#:#何も保存されませんでした。次のエントリには無効またはサポートされていない文字が含まれています（例：絵文字）： %s
 administration#:#language_variables_saved#:#変更の言語は正しく保存されました。
 administration#:#log_scan#:#Logスキャン結果
 administration#:#log_scan_desc#:#スキャン結果を'scanlog.log'としてクライアントデータディレクトリへ書込む。
@@ -2203,13 +2203,13 @@ awrn#:#awrn_use_osd#:#ポップアップオンラインユーザ
 awrn#:#awrn_use_osd_info#:#オンラインはだれ?'リスト上へ新しいオンラインユーザを示すポップアップを表示する。
 awrn#:#awrn_user_show#:#アカウントを"オンラインはだれ?"へ表示する
 awrn#:#awrn_user_show_default#:#「オンラインはだれ?」の表示用デフォルト値
-awrn#:#awrn_user_show_default_info#:#"オンラインはだれ?"のユーザーのステータス表示のデフォルト値を定義します。
+awrn#:#awrn_user_show_default_info#:#オンラインはだれ?のユーザーのステータス表示のデフォルト値を定義します。
 awrn#:#user_awrn_default#:#Default
 awrn#:#user_awrn_hide#:#ステータスを表示しない
 awrn#:#user_awrn_show#:#ステータスを表示する
 background_tasks#:#abort#:#強制終了
-background_tasks#:#background_task_garbage_collection#:#Background Tasks GC###17 11 2026 new variable
-background_tasks#:#background_task_garbage_collection_info#:#This job cleans up stale tasks and related database tables.###17 11 2026 new variable
+background_tasks#:#background_task_garbage_collection#:#バックグランドタスク
+background_tasks#:#background_task_garbage_collection_info#:#このジョブは、古くなったタスクと関連するデータベースのテーブルを整理します。
 background_tasks#:#background_tasks#:#バックグラウンドタスク
 background_tasks#:#background_tasks_running#:#バックグラウンドタスク
 background_tasks#:#completed#:#完了しました
@@ -3510,6 +3510,7 @@ cntr#:#sorting_new_items_direction#:#新規オブジェクトの並び替え順
 cntr#:#sorting_new_items_order#:#新規オブジェクトの順
 cntr#:#sorting_new_items_position#:#新規オブジェクトの位置
 cntr#:#tab_back_to_repository#:#リピジトリへ戻る
+common#:#HH#:#HH:MM
 common#:#HH#:#HH:MM
 common#:#absolute_path#:#絶対Path
 common#:#accept_usr_agreement_btn#:#承諾
@@ -7302,8 +7303,8 @@ content#:#cont_versions#:#バージョン
 content#:#cont_whole_glossary#:#用語集全体
 content#:#cont_width#:#幅
 content#:#cont_width_height_info#:#表示サイズは固定サイズに設定できます。幅950 pixels高さ650 pixelはサイズ設定用の検証値です。入力値がない場合はブラウザが表示サイズを決定します。
-content#:#cont_width_px_perc#:#Width###17 11 2026 new variable
-content#:#cont_width_px_perc_info#:#(e.g. px or % value)###17 11 2026 new variable
+content#:#cont_width_px_perc#:#幅
+content#:#cont_width_px_perc_info#:#(例：px または % の値)
 content#:#cont_wiki_link_dialog#:#Wiki Page (Dialog)へリンク
 content#:#cont_wiki_page#:#Wikiページ
 content#:#cont_wiki_page_link#:#Wikiページリンク
