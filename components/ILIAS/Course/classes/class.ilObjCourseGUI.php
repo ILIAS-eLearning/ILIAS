@@ -2375,6 +2375,7 @@ class ilObjCourseGUI extends ilContainerGUI
                 break;
 
             case 'ilbadgemanagementgui':
+                $this->checkPermission('write');
                 $this->tabs_gui->setTabActive('obj_tool_setting_badges');
                 $bgui = new ilBadgeManagementGUI($this->object->getRefId(), $this->object->getId(), 'crs');
                 $this->ctrl->forwardCommand($bgui);
