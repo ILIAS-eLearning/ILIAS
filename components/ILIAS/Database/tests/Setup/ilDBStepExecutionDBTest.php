@@ -31,7 +31,7 @@ class ilDBStepExecutionDBTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->db = $this->createMock(\ilDBInterface::class);
+        $this->db = $this->createStub(\ilDBInterface::class);
         $this->execution_db = new \ilDBStepExecutionDB($this->db, fn(): \DateTime => new \DateTime());
     }
 
@@ -126,7 +126,7 @@ class ilDBStepExecutionDBTest extends TestCase
 
     public function testGetLastStartedStepStartsWithZero(): void
     {
-        $result = $this->getMockBuilder(ilDBStatement::class)->getMock();
+        $result = $this->getStubBuilder(ilDBStatement::class)->getStub();
         $this->db
             ->method("query")
             ->willReturn($result);
@@ -139,7 +139,7 @@ class ilDBStepExecutionDBTest extends TestCase
 
     public function testGetLastFinishedStepStartsWithZero(): void
     {
-        $result = $this->getMockBuilder(ilDBStatement::class)->getMock();
+        $result = $this->getStubBuilder(ilDBStatement::class)->getStub();
         $this->db
             ->method("query")
             ->willReturn($result);
@@ -152,6 +152,7 @@ class ilDBStepExecutionDBTest extends TestCase
 
     public function testStartedWritesToDB(): void
     {
+        $this->db = $this->createMock(\ilDBInterface::class);
         $STEP = 2;
         $NOW = "2021-08-12 13:37:23.111111";
 
@@ -186,6 +187,7 @@ class ilDBStepExecutionDBTest extends TestCase
 
     public function testFinishedWritesToDB(): void
     {
+        $this->db = $this->createMock(\ilDBInterface::class);
         $STEP = 2;
         $NOW = "2021-08-12 13:37:23.222222";
 
@@ -217,6 +219,8 @@ class ilDBStepExecutionDBTest extends TestCase
 
     public function testGetLastStartedStepQueriesDB(): void
     {
+        $this->db = $this->createMock(\ilDBInterface::class);
+        $this->execution_db = new \ilDBStepExecutionDB($this->db, fn(): \DateTime => new \DateTime());
         $STEP = 23;
 
         $this->db->expects($this->once())
@@ -229,7 +233,7 @@ class ilDBStepExecutionDBTest extends TestCase
                 }
             );
 
-        $result = $this->getMockBuilder(ilDBStatement::class)->getMock();
+        $result = $this->getStubBuilder(ilDBStatement::class)->getStub();
         $this->db->expects($this->once())
             ->method("query")
             ->with(
@@ -247,6 +251,8 @@ class ilDBStepExecutionDBTest extends TestCase
 
     public function testGetLastFinishedStepQueriesDB(): void
     {
+        $this->db = $this->createMock(\ilDBInterface::class);
+        $this->execution_db = new \ilDBStepExecutionDB($this->db, fn(): \DateTime => new \DateTime());
         $STEP = 23;
 
         $this->db->expects($this->once())
@@ -260,7 +266,7 @@ class ilDBStepExecutionDBTest extends TestCase
             );
 
 
-        $result = $this->getMockBuilder(ilDBStatement::class)->getMock();
+        $result = $this->getStubBuilder(ilDBStatement::class)->getStub();
         $this->db->expects($this->once())
             ->method("query")
             ->with(

@@ -31,8 +31,8 @@ class WordOnlyMarkdownShapeTest extends TestCase
 
     protected function setUp(): void
     {
-        $markup = $this->createMock(Data\Text\Markup::class);
-        $language = $this->createMock(ilLanguage::class);
+        $markup = $this->createStub(Data\Text\Markup::class);
+        $language = $this->createStub(ilLanguage::class);
         $data_factory = new Data\Factory();
         $refinery = new ILIAS\Refinery\Factory($data_factory, $language);
         $this->word_only_markdown_shape = new WordOnlyMarkdown(new \ILIAS\Refinery\String\MarkdownFormattingToHTML());

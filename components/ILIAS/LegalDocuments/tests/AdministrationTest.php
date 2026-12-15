@@ -49,17 +49,17 @@ class AdministrationTest extends TestCase
 
     public function testConstruct(): void
     {
-        $config = $this->getMockBuilder(Config::class)->disableOriginalConstructor()->getMock();
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
-        $ui = $this->getMockBuilder(UI::class)->disableOriginalConstructor()->getMock();
+        $config = $this->getStubBuilder(Config::class)->disableOriginalConstructor()->getStub();
+        $container = $this->getStubBuilder(Container::class)->disableOriginalConstructor()->getStub();
+        $ui = $this->getStubBuilder(UI::class)->disableOriginalConstructor()->getStub();
 
         $this->assertInstanceOf(Administration::class, new Administration($config, $container, $ui));
     }
 
     public function testDeleteDocumentsConfirmation(): void
     {
-        $config = $this->getMockBuilder(Config::class)->disableOriginalConstructor()->getMock();
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
+        $config = $this->getStubBuilder(Config::class)->disableOriginalConstructor()->getStub();
+        $container = $this->getStubBuilder(Container::class)->disableOriginalConstructor()->getStub();
         $ui = $this->mockMethod(UI::class, 'txt', ['sure_delete_documents_p'], 'translated');
 
         $documents = [$this->doc(9, 'First title'), $this->doc(49, 'Second title')];
@@ -83,13 +83,13 @@ class AdministrationTest extends TestCase
 
     public function testDeleteDocuments(): void
     {
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
-        $ui = $this->getMockBuilder(UI::class)->disableOriginalConstructor()->getMock();
+        $container = $this->getStubBuilder(Container::class)->disableOriginalConstructor()->getStub();
+        $ui = $this->getStubBuilder(UI::class)->disableOriginalConstructor()->getStub();
 
         $documents = [
-            $this->getMockBuilder(Document::class)->disableOriginalConstructor()->getMock(),
-            $this->getMockBuilder(Document::class)->disableOriginalConstructor()->getMock(),
-            $this->getMockBuilder(Document::class)->disableOriginalConstructor()->getMock(),
+            $this->getStubBuilder(Document::class)->disableOriginalConstructor()->getStub(),
+            $this->getStubBuilder(Document::class)->disableOriginalConstructor()->getStub(),
+            $this->getStubBuilder(Document::class)->disableOriginalConstructor()->getStub(),
         ];
 
         $repository = $this->getMockBuilder(DocumentRepository::class)->getMock();
@@ -115,8 +115,8 @@ class AdministrationTest extends TestCase
 
     public function testWithDocumentAndCriterion(): void
     {
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
-        $ui = $this->getMockBuilder(UI::class)->disableOriginalConstructor()->getMock();
+        $container = $this->getStubBuilder(Container::class)->disableOriginalConstructor()->getStub();
+        $ui = $this->getStubBuilder(UI::class)->disableOriginalConstructor()->getStub();
 
         $criterion = $this->mockMethod(Criterion::class, 'id', [], 98);
         $document = $this->mockMethod(Document::class, 'criteria', [], [

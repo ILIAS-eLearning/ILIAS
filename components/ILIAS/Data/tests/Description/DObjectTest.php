@@ -37,13 +37,13 @@ class DObjectTest extends TestCase
     #[DataProvider('simpleObjectsProvider')]
     public function testSimpleObject(string $field, $object, $expected): void
     {
-        $md = $this->createMock(\ILIAS\Data\Text\SimpleDocumentMarkdown::class);
+        $md = $this->createStub(\ILIAS\Data\Text\SimpleDocumentMarkdown::class);
         $desc = new DObject(
             $md,
             new Field(
                 $field,
                 new DValue(
-                    $this->createMock(\ILIAS\Data\Text\SimpleDocumentMarkdown::class),
+                    $this->createStub(\ILIAS\Data\Text\SimpleDocumentMarkdown::class),
                     ValueType::INT
                 )
             )
@@ -109,7 +109,7 @@ class DObjectTest extends TestCase
             $this->expectException(\InvalidArgumentException::class);
         }
 
-        $field = new Field($name, $this->createMock(Description::class));
+        $field = new Field($name, $this->createStub(Description::class));
         $this->assertEquals($name, $field->getName());
     }
 
@@ -129,7 +129,7 @@ class DObjectTest extends TestCase
     public function testObviouslyNotMatching($data): void
     {
         $desc = new DObject(
-            $this->createMock(\ILIAS\Data\Text\SimpleDocumentMarkdown::class)
+            $this->createStub(\ILIAS\Data\Text\SimpleDocumentMarkdown::class)
         );
         $res = $desc->getPrimitiveRepresentation($data);
 

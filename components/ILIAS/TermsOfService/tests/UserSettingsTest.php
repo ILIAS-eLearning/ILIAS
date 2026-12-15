@@ -41,16 +41,16 @@ class UserSettingsTest extends TestCase
     public function testConstruct(): void
     {
         $this->assertInstanceOf(UserSettings::class, new UserSettings(
-            $this->mock(ilObjUser::class),
-            $this->mock(SelectSetting::class),
-            $this->mock(Refinery::class)
+            $this->stub(ilObjUser::class),
+            $this->stub(SelectSetting::class),
+            $this->stub(Refinery::class)
         ));
     }
 
     public function testWithdrawalRequested(): void
     {
-        $setting = $this->mock(Setting::class);
-        $convert = $this->mock(Convert::class);
+        $setting = $this->stub(Setting::class);
+        $convert = $this->stub(Convert::class);
 
         $marshal = $this->mockMethod(Marshal::class, 'boolean', [], $convert);
 
@@ -62,9 +62,9 @@ class UserSettingsTest extends TestCase
         });
 
         $instance = new UserSettings(
-            $this->mock(ilObjUser::class),
+            $this->stub(ilObjUser::class),
             $settings,
-            $this->mock(Refinery::class)
+            $this->stub(Refinery::class)
         );
 
         $this->assertSame($setting, $instance->withdrawalRequested());
@@ -95,11 +95,11 @@ class UserSettingsTest extends TestCase
         $user->expects($this->once())->method('setAgreeDate')->with('another date');
         $user->expects($this->once())->method('update');
 
-        $refinery = $this->mockTree(Refinery::class, ['byTrying' => $by_trying]);
+        $refinery = $this->stubTree(Refinery::class, ['byTrying' => $by_trying]);
 
         $instance = new UserSettings(
             $user,
-            $this->mock(SelectSetting::class),
+            $this->stub(SelectSetting::class),
             $refinery
         );
 

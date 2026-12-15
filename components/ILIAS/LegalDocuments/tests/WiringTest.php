@@ -41,15 +41,16 @@ class WiringTest extends TestCase
 
     public function testConstruct(): void
     {
-        $this->assertInstanceOf(Wiring::class, new Wiring($this->mock(SlotConstructor::class), $this->mock(Map::class)));
+        $this->assertInstanceOf(Wiring::class, new Wiring($this->stub(SlotConstructor::class), $this->stub(Map::class)));
     }
 
     public function testAfterLogin(): void
     {
         $map = $this->mock(Map::class);
         $proc = $this->fail(...);
+        $map->expects($this->once())->method('add')->with('after-login', $proc)->willReturnSelf();
 
-        $instance = new Wiring($this->mock(SlotConstructor::class), $this->mockMethod(Map::class, 'add', ['after-login', $proc], $map));
+        $instance = new Wiring($this->stub(SlotConstructor::class), $map);
         $this->assertSame($map, $instance->afterLogin($proc)->map());
     }
 
@@ -57,16 +58,17 @@ class WiringTest extends TestCase
     {
         $map = $this->mock(Map::class);
         $proc = $this->fail(...);
+        $map->expects($this->once())->method('set')->with('footer', 'foo', $proc)->willReturnSelf();
 
-        $instance = new Wiring($this->mockTree(SlotConstructor::class, ['id' => 'foo']), $this->mockMethod(Map::class, 'set', ['footer', 'foo', $proc], $map));
+        $instance = new Wiring($this->stubTree(SlotConstructor::class, ['id' => 'foo']), $map);
         $this->assertSame($map, $instance->showInFooter($proc)->map());
     }
 
     public function testCanWithdraw(): void
     {
-        $withdraw_process = $this->mock(WithdrawProcess::class);
+        $withdraw_process = $this->stub(WithdrawProcess::class);
 
-        $instance = new Wiring($this->mock(SlotConstructor::class), new Map());
+        $instance = new Wiring($this->stub(SlotConstructor::class), new Map());
 
         $map = $instance->canWithdraw($withdraw_process)->map()->value();
 
@@ -86,14 +88,14 @@ class WiringTest extends TestCase
     public function testShowOnLoginPage(): void
     {
         $proc = $this->fail(...);
-        $instance = new Wiring($this->mockTree(SlotConstructor::class, ['id' => 'foo']), new Map());
+        $instance = new Wiring($this->stubTree(SlotConstructor::class, ['id' => 'foo']), new Map());
         $this->assertSame(['show-on-login-page' => ['foo' => $proc]], $instance->showOnLoginPage($proc)->map()->value());
     }
 
     public function testHasAgreement(): void
     {
-        $instance = new Wiring($this->mock(SlotConstructor::class), new Map());
-        $map = $instance->hasAgreement($this->mock(Agreement::class), 'bar')->map()->value();
+        $instance = new Wiring($this->stub(SlotConstructor::class), new Map());
+        $map = $instance->hasAgreement($this->stub(Agreement::class), 'bar')->map()->value();
 
         $this->assertSame([
             'public-page',
@@ -110,8 +112,8 @@ class WiringTest extends TestCase
 
     public function testHasHistory(): void
     {
-        $document = $this->mock(ProvideDocument::class);
-        $history = $this->mock(ProvideHistory::class);
+        $document = $this->stub(ProvideDocument::class);
+        $history = $this->stub(ProvideHistory::class);
         $slot = $this->mockMethod(SlotConstructor::class, 'history', [$document], $history);
         $slot->method('id')->willReturn('foo');
         $map = $this->mockTree(Map::class, ['value' => ['document' => ['foo' => $document]]]);
@@ -124,9 +126,10 @@ class WiringTest extends TestCase
     public function testOnSelfRegistration(): void
     {
         $map = $this->mock(Map::class);
-        $self_registration = $this->mock(SelfRegistration::class);
+        $self_registration = $this->stub(SelfRegistration::class);
+        $map->expects($this->once())->method('add')->with('self-registration', $self_registration)->willReturnSelf();
 
-        $instance = new Wiring($this->mock(SlotConstructor::class), $this->mockMethod(Map::class, 'add', ['self-registration', $self_registration], $map));
+        $instance = new Wiring($this->stub(SlotConstructor::class), $map);
         $this->assertSame($map, $instance->onSelfRegistration($self_registration)->map());
     }
 
@@ -134,32 +137,35 @@ class WiringTest extends TestCase
     {
         $map = $this->mock(Map::class);
         $proc = $this->fail(...);
+        $map->expects($this->once())->method('add')->with('filter-online-users', $proc)->willReturnSelf();
 
-        $instance = new Wiring($this->mock(SlotConstructor::class), $this->mockMethod(Map::class, 'add', ['filter-online-users', $proc], $map));
+        $instance = new Wiring($this->stub(SlotConstructor::class), $map);
         $this->assertSame($map, $instance->hasOnlineStatusFilter($proc)->map());
     }
 
     public function testCanReadInternalMails(): void
     {
         $map = $this->mock(Map::class);
-        $constraint = $this->mock(Constraint::class);
+        $constraint = $this->stub(Constraint::class);
+        $map->expects($this->once())->method('add')->with('constrain-internal-mail', $constraint)->willReturnSelf();
 
-        $instance = new Wiring($this->mock(SlotConstructor::class), $this->mockMethod(Map::class, 'add', ['constrain-internal-mail', $constraint], $map));
+        $instance = new Wiring($this->stub(SlotConstructor::class), $map);
         $this->assertSame($map, $instance->canReadInternalMails($constraint)->map());
     }
 
     public function testCanUseSoapApi(): void
     {
         $map = $this->mock(Map::class);
-        $constraint = $this->mock(Constraint::class);
+        $constraint = $this->stub(Constraint::class);
+        $map->expects($this->once())->method('add')->with('use-soap-api', $constraint)->willReturnSelf();
 
-        $instance = new Wiring($this->mock(SlotConstructor::class), $this->mockMethod(Map::class, 'add', ['use-soap-api', $constraint], $map));
+        $instance = new Wiring($this->stub(SlotConstructor::class), $map);
         $this->assertSame($map, $instance->canUseSoapApi($constraint)->map());
     }
 
     public function testHasDocuments(): void
     {
-        $instance = new Wiring($this->mock(SlotConstructor::class), new Map());
+        $instance = new Wiring($this->stub(SlotConstructor::class), new Map());
         $map = $instance->hasDocuments([], new SelectionMap())->map()->value();
 
         $this->assertSame([
@@ -175,10 +181,11 @@ class WiringTest extends TestCase
     {
         $map = $this->mock(Map::class);
         $proc = $this->fail(...);
+        $map->expects($this->once())->method('set')->with('user-management-fields', 'foo', $proc)->willReturnSelf();
 
         $instance = new Wiring(
-            $this->mockTree(SlotConstructor::class, ['id' => 'foo']),
-            $this->mockMethod(Map::class, 'set', ['user-management-fields', 'foo', $proc], $map)
+            $this->stubTree(SlotConstructor::class, ['id' => 'foo']),
+            $map
         );
 
         $this->assertSame($map, $instance->hasUserManagementFields($proc)->map());
@@ -187,11 +194,12 @@ class WiringTest extends TestCase
     public function testHasPublicApi(): void
     {
         $map = $this->mock(Map::class);
-        $public_api = $this->mock(PublicApi::class);
+        $public_api = $this->stub(PublicApi::class);
+        $map->expects($this->once())->method('set')->with('public-api', 'foo', $public_api)->willReturnSelf();
 
         $instance = new Wiring(
-            $this->mockTree(SlotConstructor::class, ['id' => 'foo']),
-            $this->mockMethod(Map::class, 'set', ['public-api', 'foo', $public_api], $map)
+            $this->stubTree(SlotConstructor::class, ['id' => 'foo']),
+            $map
         );
 
         $this->assertSame($map, $instance->hasPublicApi($public_api)->map());
@@ -201,10 +209,11 @@ class WiringTest extends TestCase
     {
         $map = $this->mock(Map::class);
         $public_page = fn() => null;
+        $map->expects($this->once())->method('set')->with('public-page', 'foo')->willReturnSelf();
 
         $instance = new Wiring(
-            $this->mockTree(SlotConstructor::class, ['id' => 'foo']),
-            $this->mockMethod(Map::class, 'set', ['public-page', 'foo'], $map)
+            $this->stubTree(SlotConstructor::class, ['id' => 'foo']),
+            $map
         );
 
         $this->assertSame($map, $instance->hasPublicPage($public_page)->map());
@@ -212,21 +221,23 @@ class WiringTest extends TestCase
 
     public function testHasPublicPageWithGotoLink(): void
     {
-        $m = $this->mock(Map::class);
-        $map = $this->mockMethod(Map::class, 'add', ['goto'], $m);
+        $map = $this->mock(Map::class);
+        $map->expects($this->once())->method('add')->with('goto')->willReturnSelf();
+        $wiring_map = $this->mock(Map::class);
+        $wiring_map->expects($this->once())->method('set')->with('public-page', 'foo')->willReturn($map);
         $public_page = fn() => null;
 
         $instance = new Wiring(
-            $this->mockTree(SlotConstructor::class, ['id' => 'foo']),
-            $this->mockMethod(Map::class, 'set', ['public-page', 'foo'], $map)
+            $this->stubTree(SlotConstructor::class, ['id' => 'foo']),
+            $wiring_map
         );
 
-        $this->assertSame($m, $instance->hasPublicPage($public_page, 'foo')->map());
+        $this->assertSame($map, $instance->hasPublicPage($public_page, 'foo')->map());
     }
 
     public function testMap(): void
     {
-        $map = $this->mock(Map::class);
-        $this->assertSame($map, (new Wiring($this->mock(SlotConstructor::class), $map))->map());
+        $map = $this->stub(Map::class);
+        $this->assertSame($map, (new Wiring($this->stub(SlotConstructor::class), $map))->map());
     }
 }

@@ -129,7 +129,7 @@ class ilDatabaseUpdateStepsExecutedObjectiveTest extends TestCase
         };
         $steps_reader = new class () extends ilDBStepReader {
         };
-        $db = $this->createMock(ilDBInterface::class);
+        $db = $this->createStub(ilDBInterface::class);
         $env = new ArrayEnvironment([
             ilDBStepReader::class => $steps_reader,
             ilDatabaseUpdateStepExecutionLog::class => $execution_log,
@@ -208,7 +208,7 @@ class ilDatabaseUpdateStepsExecutedObjectiveTest extends TestCase
                 return 1;
             }
         };
-        $db = $this->createMock(ilDBInterface::class);
+        $db = $this->createStub(ilDBInterface::class);
         $env = new ArrayEnvironment([
             ilDatabaseUpdateStepExecutionLog::class => $execution_log,
             Environment::RESOURCE_DATABASE => $db
