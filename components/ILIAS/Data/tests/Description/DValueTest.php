@@ -35,7 +35,7 @@ class DDValueTest extends TestCase
     public function testIntRepresentation(ValueType $type, $value, $is_match): void
     {
         $desc = new DValue(
-            $this->createMock(\ILIAS\Data\Text\SimpleDocumentMarkdown::class),
+            $this->createStub(\ILIAS\Data\Text\SimpleDocumentMarkdown::class),
             $type
         );
 

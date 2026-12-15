@@ -31,7 +31,7 @@ class SimpleDocumentMarkdownShapeTest extends TestCase
 
     protected function setUp(): void
     {
-        $language = $this->createMock(ilLanguage::class);
+        $language = $this->createStub(ilLanguage::class);
         $data_factory = new Data\Factory();
         $refinery = new ILIAS\Refinery\Factory($data_factory, $language);
         $this->simple_doc_markdown_shape = new SimpleDocumentMarkdown(new \ILIAS\Refinery\String\MarkdownFormattingToHTML());

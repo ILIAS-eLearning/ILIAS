@@ -32,8 +32,8 @@ class AdministrationEditLinksTest extends TestCase
 {
     public function testConstruct(): void
     {
-        $admin = $this->getMockBuilder(Administration::class)->disableOriginalConstructor()->getMock();
-        $gui = $this->getMockBuilder(ilLegalDocumentsAdministrationGUI::class)->disableOriginalConstructor()->getMock();
+        $admin = $this->getStubBuilder(Administration::class)->disableOriginalConstructor()->getStub();
+        $gui = $this->getStubBuilder(ilLegalDocumentsAdministrationGUI::class)->disableOriginalConstructor()->getStub();
         $this->assertInstanceOf(AdministrationEditLinks::class, new AdministrationEditLinks($gui, $admin));
     }
 
@@ -41,11 +41,11 @@ class AdministrationEditLinksTest extends TestCase
     public function testMethods(string $method, string $target, int $argc): void
     {
         $admin = $this->getMockBuilder(Administration::class)->disableOriginalConstructor()->getMock();
-        $gui = $this->getMockBuilder(ilLegalDocumentsAdministrationGUI::class)->disableOriginalConstructor()->getMock();
+        $gui = $this->getStubBuilder(ilLegalDocumentsAdministrationGUI::class)->disableOriginalConstructor()->getStub();
 
         $args = [
-            $this->getMockBuilder(Document::class)->disableOriginalConstructor()->getMock(),
-            $this->getMockBuilder(Criterion::class)->disableOriginalConstructor()->getMock(),
+            $this->getStubBuilder(Document::class)->disableOriginalConstructor()->getStub(),
+            $this->getStubBuilder(Criterion::class)->disableOriginalConstructor()->getStub(),
         ];
 
         $args = array_slice($args, 0, $argc);

@@ -30,7 +30,7 @@ class MarkdownShapeTest extends TestCase
 
     protected function setUp(): void
     {
-        $language = $this->createMock(ilLanguage::class);
+        $language = $this->createStub(ilLanguage::class);
         $data_factory = new Data\Factory();
         $refinery = new ILIAS\Refinery\Factory($data_factory, $language);
         $this->markdown_shape = new Markdown(new \ILIAS\Refinery\String\MarkdownFormattingToHTML());

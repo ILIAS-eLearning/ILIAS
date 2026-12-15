@@ -28,8 +28,8 @@ class AssociationTest extends TestCase
 {
     public function testConstruct(): void
     {
-        $field = $this->getMockBuilder(Field::class)->disableOriginalConstructor()->getMock();
-        $ref_field = $this->getMockBuilder(Field::class)->disableOriginalConstructor()->getMock();
+        $field = $this->getStubBuilder(Field::class)->disableOriginalConstructor()->getStub();
+        $ref_field = $this->getStubBuilder(Field::class)->disableOriginalConstructor()->getStub();
 
         $instance = new Association($field, $ref_field);
         $this->assertInstanceOf(Association::class, $instance);
@@ -37,8 +37,8 @@ class AssociationTest extends TestCase
 
     public function testField(): void
     {
-        $field = $this->getMockBuilder(Field::class)->disableOriginalConstructor()->getMock();
-        $ref_field = $this->getMockBuilder(Field::class)->disableOriginalConstructor()->getMock();
+        $field = $this->getStubBuilder(Field::class)->disableOriginalConstructor()->getStub();
+        $ref_field = $this->getStubBuilder(Field::class)->disableOriginalConstructor()->getStub();
 
         $instance = new Association($field, $ref_field);
         $this->assertEquals($field, $instance->field());
@@ -46,8 +46,8 @@ class AssociationTest extends TestCase
 
     public function testReferenceField(): void
     {
-        $field = $this->getMockBuilder(Field::class)->disableOriginalConstructor()->getMock();
-        $ref_field = $this->getMockBuilder(Field::class)->disableOriginalConstructor()->getMock();
+        $field = $this->getStubBuilder(Field::class)->disableOriginalConstructor()->getStub();
+        $ref_field = $this->getStubBuilder(Field::class)->disableOriginalConstructor()->getStub();
 
         $instance = new Association($field, $ref_field);
         $this->assertEquals($ref_field, $instance->referenceField());

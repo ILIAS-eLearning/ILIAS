@@ -39,24 +39,24 @@ class ConsumerTest extends TestCase
 
     public function testConstruct(): void
     {
-        $this->assertInstanceOf(Consumer::class, new Consumer($this->mock(Container::class)));
+        $this->assertInstanceOf(Consumer::class, new Consumer($this->stub(Container::class)));
     }
 
     public function testId(): void
     {
-        $this->assertSame(Consumer::ID, (new Consumer($this->mock(Container::class)))->id());
+        $this->assertSame(Consumer::ID, (new Consumer($this->stub(Container::class)))->id());
     }
 
     public function testDisabledUses(): void
     {
-        $by_trying = $this->mockTree(ByTrying::class, ['transform' => false]);
+        $by_trying = $this->stubTree(ByTrying::class, ['transform' => false]);
         $settings = $this->mockMethod(ilSetting::class, 'get', ['dpro_enabled', ''], 'false');
 
         $container = $this->mockTree(Container::class, [
             'settings' => $settings,
             'refinery' => ['byTrying' => $by_trying],
         ]);
-        $container->expects($this->once())->method('offsetGet')->with('ilObjDataCache')->willReturn($this->mock(ilObjectDataCache::class));
+        $container->expects($this->once())->method('offsetGet')->with('ilObjDataCache')->willReturn($this->stub(ilObjectDataCache::class));
 
         $slot = $this->mock(UseSlot::class);
         $slot->expects($this->once())->method('hasDocuments')->willReturn($slot);
@@ -67,12 +67,12 @@ class ConsumerTest extends TestCase
 
         $instance = new Consumer($container);
 
-        $this->assertSame($slot, $instance->uses($slot, $this->mock(LazyProvide::class)));
+        $this->assertSame($slot, $instance->uses($slot, $this->stub(LazyProvide::class)));
     }
 
     public function testUsesWithoutAcceptance(): void
     {
-        $by_trying = $this->mockTree(ByTrying::class, ['transform' => true]);
+        $by_trying = $this->stubTree(ByTrying::class, ['transform' => true]);
         $settings = $this->mock(ilSetting::class);
         $consecutive = ['dpro_enabled', 'dpro_no_acceptance'];
         $settings->expects($this->exactly(2))->method('get')->with(
@@ -86,9 +86,9 @@ class ConsumerTest extends TestCase
         $container = $this->mockTree(Container::class, [
             'settings' => $settings,
             'refinery' => ['byTrying' => $by_trying],
-            'ctrl' => $this->mock(ilCtrl::class),
+            'ctrl' => $this->stub(ilCtrl::class),
         ]);
-        $container->expects($this->once())->method('offsetGet')->with('ilObjDataCache')->willReturn($this->mock(ilObjectDataCache::class));
+        $container->expects($this->once())->method('offsetGet')->with('ilObjDataCache')->willReturn($this->stub(ilObjectDataCache::class));
 
         $slot = $this->mock(UseSlot::class);
         $slot->expects($this->once())->method('hasDocuments')->willReturn($slot);
@@ -100,12 +100,12 @@ class ConsumerTest extends TestCase
 
         $instance = new Consumer($container);
 
-        $this->assertSame($slot, $instance->uses($slot, $this->mock(LazyProvide::class)));
+        $this->assertSame($slot, $instance->uses($slot, $this->stub(LazyProvide::class)));
     }
 
     public function testUses(): void
     {
-        $by_trying = $this->mock(ByTrying::class);
+        $by_trying = $this->stub(ByTrying::class);
         $by_trying->method('transform')->willReturnOnConsecutiveCalls(true, false);
 
         $settings = $this->mock(ilSetting::class);
@@ -121,9 +121,9 @@ class ConsumerTest extends TestCase
         $container = $this->mockTree(Container::class, [
             'settings' => $settings,
             'refinery' => ['byTrying' => $by_trying],
-            'ctrl' => $this->mock(ilCtrl::class),
+            'ctrl' => $this->stub(ilCtrl::class),
         ]);
-        $container->expects($this->once())->method('offsetGet')->with('ilObjDataCache')->willReturn($this->mock(ilObjectDataCache::class));
+        $container->expects($this->once())->method('offsetGet')->with('ilObjDataCache')->willReturn($this->stub(ilObjectDataCache::class));
 
         $slot = $this->mock(UseSlot::class);
         $slot->expects($this->once())->method('hasDocuments')->willReturn($slot);
@@ -141,6 +141,6 @@ class ConsumerTest extends TestCase
 
         $instance = new Consumer($container);
 
-        $this->assertSame($slot, $instance->uses($slot, $this->mock(LazyProvide::class)));
+        $this->assertSame($slot, $instance->uses($slot, $this->stub(LazyProvide::class)));
     }
 }

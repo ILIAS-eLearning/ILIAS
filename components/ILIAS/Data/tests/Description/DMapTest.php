@@ -38,10 +38,10 @@ class DMapTest extends TestCase
 
     public function setUp(): void
     {
-        $this->k = $this->createMock(DValue::class);
-        $this->v = $this->createMock(Description::class);
+        $this->k = $this->createStub(DValue::class);
+        $this->v = $this->createStub(Description::class);
         $this->m = new DMap(
-            $this->createMock(\ILIAS\Data\Text\SimpleDocumentMarkdown::class),
+            $this->createStub(\ILIAS\Data\Text\SimpleDocumentMarkdown::class),
             $this->k,
             $this->v
         );
@@ -79,6 +79,13 @@ class DMapTest extends TestCase
             "b" => 2
         ];
 
+        $this->k = $this->createMock(DValue::class);
+        $this->v = $this->createMock(Description::class);
+        $this->m = new DMap(
+            $this->createStub(\ILIAS\Data\Text\SimpleDocumentMarkdown::class),
+            $this->k,
+            $this->v
+        );
         $keys = ["c", "d"];
         $this->k->expects($this->exactly(2))
             ->method("getPrimitiveRepresentation")

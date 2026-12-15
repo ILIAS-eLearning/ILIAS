@@ -27,7 +27,7 @@ class ErrorIncidentUserMessageTest extends TestCase
 {
     public function testFormatsFallbackMessageWithoutLanguage(): void
     {
-        $settings = $this->createMock(ilLoggingErrorSettings::class);
+        $settings = $this->createStub(ilLoggingErrorSettings::class);
         $settings->method('mail')->willReturn('admin@example.org');
 
         $message_formatter = new ErrorIncidentUserMessage($settings);
@@ -39,7 +39,7 @@ class ErrorIncidentUserMessageTest extends TestCase
 
     public function testFormatsLocalizedMessageWithLanguage(): void
     {
-        $settings = $this->createMock(ilLoggingErrorSettings::class);
+        $settings = $this->createStub(ilLoggingErrorSettings::class);
         $settings->method('mail')->willReturn('');
 
         $language = $this->createMock(ilLanguage::class);
