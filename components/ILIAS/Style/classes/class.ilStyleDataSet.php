@@ -18,6 +18,7 @@
 
 use ILIAS\Style\Content\Access;
 use ILIAS\Style\Content;
+use ILIAS\Style\Content\Usage\UsageTransfer;
 use ILIAS\ResourceStorage\Identification\ResourceIdentification;
 use ILIAS\Dataset\IRSSContainerExportConfig;
 
@@ -38,7 +39,7 @@ use ILIAS\Dataset\IRSSContainerExportConfig;
  * - sty_container: table sty_rep_container
  *
  * - object_style: this is a special entity which allows to export using the ID of the consuming object (e.g. wiki)
- *                 the "sty" entity will be detemined and exported afterwards (if a non global style has been assigned)
+ *                 the effective "sty" entity and usage will be exported afterwards
  *
  * @author Alex Killing <alex.killing@gmx.de>
  */
@@ -51,7 +52,8 @@ class ilStyleDataSet extends ilDataSet
     protected ilLogger $log;
     protected ilRbacSystem $rbacsystem;
     protected \ilObjUser $user;
-    protected array $styles_with_explicit_owner = [];
+    protected UsageTransfer $style_usage_transfer;
+    protected array $pending_style_usages = [];
 
     public function __construct()
     {
@@ -66,6 +68,12 @@ class ilStyleDataSet extends ilDataSet
         $this->style_domain = $DIC->contentStyle()->internal()->domain();
         $this->content_style_domain = $DIC->contentStyle()->domain();
         $this->repo = $DIC->contentStyle()->internal()->repo();
+        $this->style_usage_transfer = new UsageTransfer();
+    }
+
+    public function clearEffectiveUsage(): void
+    {
+        $this->style_usage_transfer->clearEffectiveUsage();
     }
 
 
@@ -305,6 +313,7 @@ class ilStyleDataSet extends ilDataSet
                 case "5.1.0":
                 case "8.0":
                 case "10.0":
+                    $this->data = [];
                     foreach ($a_ids as $id) {
                         $this->data[] = array("ObjectId" => $id);
                     }
@@ -441,6 +450,11 @@ class ilStyleDataSet extends ilDataSet
                     $this->getDirectDataFromQuery("SELECT obj_id, style_id" .
                         " FROM style_usage " .
                         " WHERE " . $ilDB->in("style_id", $a_ids, false, "integer"));
+                    $this->data = UsageTransfer::mergeUsageRecords(
+                        $this->data,
+                        $this->style_usage_transfer->getEffectiveUsages(),
+                        $a_ids
+                    );
                     break;
             }
         }
@@ -480,11 +494,28 @@ class ilStyleDataSet extends ilDataSet
         $this->ds_log->debug("entity: " . $a_entity . ", rec: " . print_r($a_rec, true));
         switch ($a_entity) {
             case "object_style":
-                $this->ds_log->debug("object id: " . ($a_rec["ObjectId"] ?? null));
-                $style_id = $this->content_style_domain->styleForObjId($a_rec["ObjectId"] ?? 0)->getExportStyleId();
+                if ($a_rec === null) {
+                    return array("sty" => array("ids" => 0));
+                }
+                $object_id = (int) ($a_rec["ObjectId"] ?? 0);
+                $this->ds_log->debug("object id: " . $object_id);
+                $object_style = $this->content_style_domain->styleForObjId($object_id);
+                $selected_style_id = $object_style->getStyleId();
+                $style_id = $object_style->getExportStyleId();
+                if ($selected_style_id > 0 && $selected_style_id !== $style_id) {
+                    $style_id = UsageTransfer::resolveSelectedExportStyle(
+                        $selected_style_id,
+                        $style_id,
+                        ilObject::_getAllReferences($object_id),
+                        fn(int $ref_id): int => $this->content_style_domain->styleForRefId($ref_id)->getExportStyleId()
+                    );
+                }
                 $this->ds_log->debug("style id: " . $style_id);
-                //if ($style_id > 0 && !ilObjStyleSheet::_lookupStandard($style_id))
                 if ($style_id > 0 && ilObject::_lookupType($style_id) == "sty") {			// #0019337 always export style, if valid
+                    $this->style_usage_transfer->registerEffectiveUsage(
+                        $style_id,
+                        $object_id
+                    );
                     return array(
                         "sty" => array("ids" => $style_id));
                 }
@@ -556,12 +587,8 @@ class ilStyleDataSet extends ilDataSet
 
             case "sty":
                 $this->log->debug("Entity: " . $a_entity);
-                if ($new_id = $a_mapping->getMapping('components/ILIAS/Container', 'objs', $a_rec['Id'])) {
-                    $newObj = ilObjectFactory::getInstanceByObjId($new_id, false);
-                } else {
-                    $newObj = new ilObjStyleSheet();
-                    $newObj->create(0, true);
-                }
+                $newObj = new ilObjStyleSheet();
+                $newObj->create(0, true);
 
                 $newObj->setTitle($a_rec["Title"]);
                 $newObj->setDescription($a_rec["Description"]);
@@ -572,15 +599,22 @@ class ilStyleDataSet extends ilDataSet
                     "obj",
                     $a_rec["OwnerObj"] ?? 0
                 );
+                if ($owner_obj_id <= 0) {
+                    $object_mappings = $a_mapping->getMappingsOfEntity("components/ILIAS/ILIASObject", "obj");
+                    foreach ($object_mappings as $mapped_obj_id) {
+                        $mapped_obj_id = (int) $mapped_obj_id;
+                        if ($mapped_obj_id > 0 && ilObject::_lookupType($mapped_obj_id) !== "sty") {
+                            $owner_obj_id = $mapped_obj_id;
+                            break;
+                        }
+                    }
+                }
                 if ($owner_obj_id > 0) {
                     ilObjStyleSheet::writeOwner($owner_obj_id, $newObj->getId());
                 }
 
-                if (array_key_exists("OwnerObj", $a_rec)) {
-                    $this->styles_with_explicit_owner[$newObj->getId()] = true;
-                }
-
                 $this->current_obj = $newObj;
+                $this->style_usage_transfer->registerImportedStyle((int) $a_rec["Id"], $newObj->getId());
                 $a_mapping->addMapping("components/ILIAS/Style", "sty", $a_rec["Id"], $newObj->getId());
                 $a_mapping->addMapping("components/ILIAS/ILIASObject", "obj", $a_rec["Id"], $newObj->getId());
                 $this->log->debug("Added mapping Services/Style sty  " . $a_rec["Id"] . " > " . $newObj->getId());
@@ -647,15 +681,56 @@ class ilStyleDataSet extends ilDataSet
                 break;
 
             case "sty_usage":
-                $obj_id = (int) $a_mapping->getMapping("components/ILIAS/ILIASObject", "obj", $a_rec["ObjId"]);
-                $style_id = (int) $a_mapping->getMapping("components/ILIAS/Style", "sty", $a_rec["StyleId"]);
-                if ($obj_id > 0 && $style_id > 0) {
-                    ilObjStyleSheet::writeStyleUsage($obj_id, $style_id);
-                    if (!isset($this->styles_with_explicit_owner[$style_id])) {
-                        ilObjStyleSheet::writeOwner($obj_id, $style_id);
-                    }
+                $source_obj_id = (int) $a_rec["ObjId"];
+                $source_style_id = (int) $a_rec["StyleId"];
+                if ($source_obj_id > 0 && $source_style_id > 0) {
+                    $a_mapping->addMapping(
+                        "components/ILIAS/Style",
+                        "source_usage",
+                        (string) $source_obj_id,
+                        (string) $source_style_id
+                    );
+                    $key = $source_style_id . ":" . $source_obj_id;
+                    $this->pending_style_usages[$key] = [
+                        "obj_id" => $source_obj_id,
+                        "style_id" => $source_style_id,
+                        "target_style_id" => $this->style_usage_transfer->getImportedStyle($source_style_id),
+                        "target_obj_id" => (int) $a_mapping->getMapping(
+                            "components/ILIAS/ILIASObject",
+                            "obj",
+                            (string) $source_obj_id
+                        )
+                    ];
+                    $this->resolvePendingStyleUsages($a_mapping);
                 }
                 break;
         }
+    }
+
+    public function resolvePendingStyleUsages(ilImportMapping $mapping): void
+    {
+        $pending = [];
+        foreach ($this->pending_style_usages as $key => $usage) {
+            $target_obj_id = $usage["target_obj_id"] ?: (int) $mapping->getMapping(
+                "components/ILIAS/ILIASObject",
+                "obj",
+                (string) $usage["obj_id"]
+            );
+            $target_style_id = $usage["target_style_id"] ?: $this->style_usage_transfer->getImportedStyle($usage["style_id"]);
+            if (!UsageTransfer::hasImportTargets($target_obj_id, $target_style_id)) {
+                $usage["target_obj_id"] = $target_obj_id;
+                $usage["target_style_id"] = $target_style_id;
+                $pending[$key] = $usage;
+                continue;
+            }
+
+            if ($this->style_usage_transfer->claimImportedStyle($target_style_id, $target_obj_id)) {
+                ilObjStyleSheet::writeStyleUsage($target_obj_id, $target_style_id);
+                ilObjStyleSheet::writeOwner($target_obj_id, $target_style_id);
+            } else {
+                $this->log->warning("Cannot assign imported style $target_style_id to multiple objects without separate definitions");
+            }
+        }
+        $this->pending_style_usages = $pending;
     }
 }

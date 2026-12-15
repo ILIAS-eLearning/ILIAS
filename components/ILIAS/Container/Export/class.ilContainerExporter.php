@@ -25,15 +25,13 @@ use ILIAS\Container\Sorting\Export\DataSet as SortingDataSet;
  */
 class ilContainerExporter extends ilXmlExporter
 {
-    protected \ILIAS\Style\Content\DomainService $content_style_domain;
-
     protected SortingDataSet $sorting_data_set;
 
     public function __construct()
     {
         global $DIC;
 
-        $this->content_style_domain = $DIC->contentStyle()->domain();
+        parent::__construct();
         $this->sorting_data_set = $DIC->container()->internal()->domain()->sorting()->dataSet();
     }
 
@@ -79,22 +77,11 @@ class ilContainerExporter extends ilXmlExporter
         }
 
         // style
-        $style_ids = [];
-        foreach ($a_ids as $id) {
-            // see #24888
-            $style = $this->content_style_domain->styleForObjId((int) $id);
-            $style_id = $style->getExportStyleId();
-            if ($style_id > 0) {
-                $style_ids[] = $style_id;
-            }
-        }
-        if (count($style_ids)) {
-            $res[] = [
-                "component" => "components/ILIAS/Style",
-                "entity" => "sty",
-                "ids" => $style_ids
-            ];
-        }
+        $res[] = [
+            "component" => "components/ILIAS/Style",
+            "entity" => "object_style",
+            "ids" => $a_ids
+        ];
 
         $ref_ids = [];
         foreach ($a_ids as $id) {

@@ -75,7 +75,6 @@ class ilContainerXmlWriter extends ilXmlWriter
         $attrs['Type'] = ilObject::_lookupType($obj_id);
         $attrs['Page'] = ilContainerPage::_exists('cont', $obj_id);
         $attrs['StartPage'] = ilContainerStartObjectsPage::_exists('cstr', $obj_id);
-        $attrs['Style'] = ilObjStyleSheet::lookupObjectStyle($obj_id);
         if ($this->objDefinition->supportsOfflineHandling($attrs['Type'])) {
             $attrs['Offline'] = ilObject::lookupOfflineStatus($obj_id) ? '1' : '0';
         }

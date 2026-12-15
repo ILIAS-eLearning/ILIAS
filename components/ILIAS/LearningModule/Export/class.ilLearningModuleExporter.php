@@ -16,11 +16,6 @@
  *
  *********************************************************************/
 
-/**
- * Exporter class for html learning modules
- *
- * @author Stefan Meyer <meyer@leifos.com>
- */
 class ilLearningModuleExporter extends ilXmlExporter
 {
     private ilLearningModuleDataSet $ds;
@@ -125,19 +120,16 @@ class ilLearningModuleExporter extends ilXmlExporter
             }
 
             // style
-            foreach ($a_ids as $id) {
-                $style_id = $this->content_style_domain->styleForObjId($id)->getExportStyleId();
-                $deps[] = array(
-                    "component" => "components/ILIAS/Style",
-                    "entity" => "sty",
-                    "ids" => $style_id
-                );
-            }
             $deps[] = [
                 "component" => "components/ILIAS/Tracking",
                 "entity" => "lpsettings",
                 "ids" => $a_ids
             ];
+            $deps[] = array(
+                "component" => "components/ILIAS/Style",
+                "entity" => "object_style",
+                "ids" => $a_ids
+            );
         }
 
         return $deps;

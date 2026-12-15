@@ -388,6 +388,7 @@ class ilBlogDataSet extends ilDataSet
                 $this->reading_time->activate($newObj->getId(), (bool) ($a_rec["ReadingTime"] ?? false));
 
                 $a_mapping->addMapping("components/ILIAS/Blog", "blog", $a_rec["Id"], (string) $newObj->getId());
+                $a_mapping->addMapping("components/ILIAS/ILIASObject", "obj", $a_rec["Id"], (string) $newObj->getId());
                 $a_mapping->addMapping(
                     'components/ILIAS/MetaData',
                     'md',
