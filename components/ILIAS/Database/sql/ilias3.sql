@@ -7355,6 +7355,7 @@ INSERT INTO `il_db_steps` VALUES ('ILIAS\\Export\\Setup\\DBUpdateSteps10',1,'202
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\Export\\Setup\\DBUpdateSteps10',2,'2025-07-18 06:53:06.823700','2025-07-18 06:53:06.827577');
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\Export\\Setup\\DBUpdateSteps10',3,'2025-07-18 06:53:06.827816','2025-07-18 06:53:06.830359');
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\File\\Setup\\Database\\V11\\FileObjectRBACDatabaseSteps',1,'2026-08-11 14:08:06.500427','2026-08-11 14:08:06.500771');
+INSERT INTO `il_db_steps` VALUES ('ILIAS\\Forum\\Setup\\Database\\V10\\RecalculateThreadAndPostCountersHotfix',1,'2026-12-15 14:46:52.662248','2026-12-15 14:46:52.663146');
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\GlobalScreen_\\UI\\Footer\\Setup\\DB100',1,'2025-07-18 06:53:06.887638','2025-07-18 06:53:06.888332');
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\GlobalScreen_\\UI\\Footer\\Setup\\DB100',2,'2025-07-18 06:53:06.888657','2025-07-18 06:53:06.890333');
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\GlobalScreen_\\UI\\Footer\\Setup\\DB100',3,'2025-07-18 06:53:06.890586','2025-07-18 06:53:06.894480');
@@ -7648,6 +7649,7 @@ INSERT INTO `il_db_steps` VALUES ('ilLTIDatabaseUpdateSteps',31,'2026-11-02 11:1
 INSERT INTO `il_db_steps` VALUES ('ilLTIDatabaseUpdateSteps',32,'2026-11-02 11:16:54.697732','2026-11-02 11:16:54.699968');
 INSERT INTO `il_db_steps` VALUES ('ilLTIDatabaseUpdateSteps',33,'2026-11-02 11:16:54.700342','2026-11-02 11:16:54.706304');
 INSERT INTO `il_db_steps` VALUES ('ilLTIDatabaseUpdateSteps',34,'2026-11-02 11:16:54.706575','2026-11-02 11:16:54.708704');
+INSERT INTO `il_db_steps` VALUES ('ilLTIDatabaseUpdateSteps',35,'2026-12-15 14:46:52.650610','2026-12-15 14:46:52.661170');
 INSERT INTO `il_db_steps` VALUES ('ilMailDatabaseUpdateSteps',1,'2023-12-12 16:39:40.663356','2023-12-12 16:39:40.671293');
 INSERT INTO `il_db_steps` VALUES ('ilMailDatabaseUpdateSteps',2,'2023-12-12 16:39:40.671949','2023-12-12 16:39:40.672918');
 INSERT INTO `il_db_steps` VALUES ('ilMailDatabaseUpdateSteps',3,'2023-12-12 16:39:40.673495','2023-12-12 16:39:40.674173');
@@ -13297,6 +13299,25 @@ CREATE TABLE `lti_int_provider_obj` (
 
 
 --
+-- Table structure for table `lti_pending_requests`
+--
+
+CREATE TABLE `lti_pending_requests` (
+  `session_id` varchar(64) NOT NULL,
+  `kind` varchar(64) NOT NULL,
+  `request_key` varchar(64) NOT NULL,
+  `request_data` longtext NOT NULL,
+  `created` int(11) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`session_id`,`kind`,`request_key`),
+  KEY `i1_idx` (`kind`,`created`)
+) ;
+
+--
+-- Dumping data for table `lti_pending_requests`
+--
+
+
+--
 -- Table structure for table `mail`
 --
 
@@ -14392,7 +14413,7 @@ INSERT INTO `object_data` VALUES (34,'typ','lm','Learning module Object',-1,'200
 INSERT INTO `object_data` VALUES (35,'typ','notf','Note Folder Object',-1,'2002-12-21 00:04:00','2002-12-21 00:04:00','',NULL,NULL);
 INSERT INTO `object_data` VALUES (36,'typ','note','Note Object',-1,'2002-12-21 00:04:00','2002-12-21 00:04:00','',NULL,NULL);
 INSERT INTO `object_data` VALUES (37,'typ','frm','Forum object',-1,'2002-07-15 15:54:22','2003-08-15 12:36:40','',NULL,NULL);
-INSERT INTO `object_data` VALUES (70,'lng','en','installed',-1,NULL,'2026-11-02 13:17:10','',NULL,NULL);
+INSERT INTO `object_data` VALUES (70,'lng','en','installed',-1,NULL,'2026-12-15 14:46:52','',NULL,NULL);
 INSERT INTO `object_data` VALUES (71,'lng','de','not_installed',6,'2003-08-15 10:25:19','2015-12-22 16:29:24','',NULL,NULL);
 INSERT INTO `object_data` VALUES (72,'lng','es','not_installed',6,'2003-08-15 10:25:19','2003-08-15 10:25:19','',NULL,NULL);
 INSERT INTO `object_data` VALUES (73,'lng','it','not_installed',6,'2003-08-15 10:25:19','2003-08-15 10:25:19','',NULL,NULL);
@@ -26361,5 +26382,5 @@ CREATE TABLE `xmlvalue_seq` (
 
 
 
--- Dump completed on 2026-11-02 13:17:11
+-- Dump completed on 2026-12-15 15:47:32
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
