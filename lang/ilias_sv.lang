@@ -1280,6 +1280,7 @@ assessment#:#suggest_range#:#Föreslå område
 assessment#:#suggestedSolutionType#:#referera till
 assessment#:#suggested_solution#:#Innehåll för repetition
 assessment#:#suggested_solution_added_successfully#:#Hänvisningen till innehåll för repetition har lagts till med framgång!
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#Synchronize Question###26 08 2024 new variable
 assessment#:#ta_resulttable_vc_mode_aria#:#switch question mode###21 11 2023 new variable
 assessment#:#tab_nest_answers#:#indentation
@@ -1696,6 +1697,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#Frågor<b>om i
 assessment#:#tst_out_of_time_message#:#You have reached the maximum allowed processing time of the test!###21 11 2023 new variable
 assessment#:#tst_participant#:#Deltagare
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#Deltagarnas status
 assessment#:#tst_participating_users#:#Deltagande användare
 assessment#:#tst_pass_best_pass#:#Rating den bästa körningen av testet
@@ -6492,6 +6495,8 @@ content#:#cont_ed_insert_tabs#:#Insert dragspel
 content#:#cont_ed_insert_templ#:#Insert innehållsmall
 content#:#cont_ed_insert_vrfc#:#Infoga certifikat
 content#:#cont_ed_item_down#:#Move entry down
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#Flytta inmatningen till toppen
 content#:#cont_ed_list#:#Utökad lista
 content#:#cont_ed_moveafter#:#Flytta till
@@ -8787,8 +8792,6 @@ dcl#:#dcl_no_fields_yet#:#Inga fält har skapats för denna tabell ännu, så in
 dcl#:#dcl_no_read_access_on_any_standard_view#:#Du har inte läsbehörighet till någon standardtabellvy.
 dcl#:#dcl_no_search_results_found_for#:#Inga moduler hittades med
 dcl#:#dcl_no_such_reference#:#Följande värde finns inte i referenstabellen
-dcl#:#dcl_no_table_found#:#No visible table found!###16 12 2025 new variable
-dcl#:#dcl_no_tableview_found#:#No visible tableview found!###18 07 2025 new variable
 dcl#:#dcl_not_checked#:#Inte vald
 dcl#:#dcl_not_supported_in_import#:#Den här fälttypen stöds inte under import.
 dcl#:#dcl_notification_activate_dcl#:# Aktivera avisering
@@ -10288,6 +10291,7 @@ glo#:#glo_introduction#:#Introduction###21 11 2023 new variable
 glo#:#glo_link_glo_in_glo#:#Ska alla ordlistetermer från målordlistan nu länkas till den befintliga ordlistan?
 glo#:#glo_link_to_usages#:#Link###21 05 2025 new variable
 glo#:#glo_md_advanced#:#Further Details###21 05 2025 new variable
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#Definition av termer
 glo#:#glo_please_select_other_glo#:#Välj en annan ordlista.
 glo#:#glo_quit_box#:#Quit Box###21 11 2023 new variable

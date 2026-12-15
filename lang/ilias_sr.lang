@@ -1280,6 +1280,7 @@ assessment#:#suggest_range#:#Suggest Range###24 10 2013 new variable
 assessment#:#suggestedSolutionType#:#Suggested solution type###24 02 2009 new variable
 assessment#:#suggested_solution#:#Content for Recapitulation###27 01 2015 new variable
 assessment#:#suggested_solution_added_successfully#:#Uspešno ste postavili predloženo rešenje!
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#Synchronize Question###26 08 2024 new variable
 assessment#:#ta_resulttable_vc_mode_aria#:#switch question mode###26 08 2024 new variable
 assessment#:#tab_nest_answers#:#Nesting###29 07 2022 new variable
@@ -1696,6 +1697,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b>Question re
 assessment#:#tst_out_of_time_message#:#You have reached the maximum allowed processing time of the test!###26 08 2024 new variable
 assessment#:#tst_participant#:#Participant###28 08 2012 new variable
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s###26 09 2014 new variable
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#Participant Status###28 08 2012 new variable
 assessment#:#tst_participating_users#:#Participating Users ### 2006-8-11 --- Add new translation here.
 assessment#:#tst_pass_best_pass#:#Score the best pass of a user###03 Nov 2005 new variable
@@ -6492,6 +6495,8 @@ content#:#cont_ed_insert_tabs#:#Insert Tabs###02 06 2008 new variable
 content#:#cont_ed_insert_templ#:#Insert Content Template###26 09 2014 new variable
 content#:#cont_ed_insert_vrfc#:#Insert Certificate###29 07 2022 new variable
 content#:#cont_ed_item_down#:#pomeri predmet dole
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#pomeri predmet gore
 content#:#cont_ed_list#:# Advanced List###26 06 2009 new variable
 content#:#cont_ed_moveafter#:#pomeri posle
@@ -8787,8 +8792,6 @@ dcl#:#dcl_no_fields_yet#:#There are no fields defined for this table thus you ca
 dcl#:#dcl_no_read_access_on_any_standard_view#:#You don't have read access on any standard view of a table.###10 11 2018 new variable
 dcl#:#dcl_no_search_results_found_for#:#No modules have been found for###28 11 2012 new variable
 dcl#:#dcl_no_such_reference#:#The following value is not available in the reference table:###24 10 2013 new variable
-dcl#:#dcl_no_table_found#:#No visible table found!###16 12 2025 new variable
-dcl#:#dcl_no_tableview_found#:#No visible tableview found!###18 07 2025 new variable
 dcl#:#dcl_not_checked#:#Not checked.###28 08 2012 new variable
 dcl#:#dcl_not_supported_in_import#:#This type of field is not supported in the import###24 10 2013 new variable
 dcl#:#dcl_notification_activate_dcl#:#Activate Notification for Data Collection###28 08 2012 new variable
@@ -10288,6 +10291,7 @@ glo#:#glo_introduction#:#Introduction###26 08 2024 new variable
 glo#:#glo_link_glo_in_glo#:#Should all glossary terms of the target glossary be linked in the current glossary now?###25 10 2016 new variable
 glo#:#glo_link_to_usages#:#Link###21 05 2025 new variable
 glo#:#glo_md_advanced#:#Further Details###21 05 2025 new variable
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#Term Definition###29 07 2022 new variable
 glo#:#glo_please_select_other_glo#:#Please select another glossary.###29 07 2022 new variable
 glo#:#glo_quit_box#:#Quit Box###26 08 2024 new variable

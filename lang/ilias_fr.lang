@@ -1265,6 +1265,7 @@ assessment#:#suggest_range#:#Suggérer un Intervalle
 assessment#:#suggestedSolutionType#:#Type de solution suggérée
 assessment#:#suggested_solution#:#Contenu pour Récapitulation
 assessment#:#suggested_solution_added_successfully#:#Vous avez ajouté une ressource avec succès !
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#Synchronize Question###26 08 2024 new variable
 assessment#:#ta_resulttable_vc_mode_aria#:#switch question mode###31 10 2023 new variable
 assessment#:#tab_nest_answers#:#Nesting
@@ -1681,6 +1682,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b>Question re
 assessment#:#tst_out_of_time_message#:#Le temps imparti pour passer ce test est écoulé.
 assessment#:#tst_participant#:#Participant
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#Type de Participant
 assessment#:#tst_participating_users#:#Participants
 assessment#:#tst_pass_best_pass#:#Garder le Meilleur Essai
@@ -6477,6 +6480,8 @@ content#:#cont_ed_insert_tabs#:#Insérer un accordéon
 content#:#cont_ed_insert_templ#:#Insérer un modèle de contenu
 content#:#cont_ed_insert_vrfc#:#Insérer un certificat
 content#:#cont_ed_item_down#:#Déplacer un objet vers le bas
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#Déplacer un objet vers le haut
 content#:#cont_ed_list#:#Liste avancée
 content#:#cont_ed_moveafter#:#Déplacer après
@@ -8772,8 +8777,6 @@ dcl#:#dcl_no_fields_yet#:#Aucun champ n'a été défini dans la table. Vous ne p
 dcl#:#dcl_no_read_access_on_any_standard_view#:#Vous n’avez pas d’accès de lecture pour la moindre vue standard d’un tableau.
 dcl#:#dcl_no_search_results_found_for#:#Aucune module n'a été trouvé pour
 dcl#:#dcl_no_such_reference#:#La valeur suivante n'est pas disponible dans la table de références :
-dcl#:#dcl_no_table_found#:#No visible table found!###16 12 2025 new variable
-dcl#:#dcl_no_tableview_found#:#No visible tableview found!###18 07 2025 new variable
 dcl#:#dcl_not_checked#:#Non coché.
 dcl#:#dcl_not_supported_in_import#:#Ce type de champ n'est pas supporté dans l'import.
 dcl#:#dcl_notification_activate_dcl#:#Activer les Notifications pour la Collection de Données
@@ -10273,6 +10276,7 @@ glo#:#glo_introduction#:#Introduction###31 10 2023 new variable
 glo#:#glo_link_glo_in_glo#:#Est-ce que tous les termes du glossaire cible doivent être liés au glossaire actuel maintenant?
 glo#:#glo_link_to_usages#:#Link###21 05 2025 new variable
 glo#:#glo_md_advanced#:#Further Details###21 05 2025 new variable
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#Term Definition
 glo#:#glo_please_select_other_glo#:#Please select another glossary.
 glo#:#glo_quit_box#:#Quit Box###31 10 2023 new variable

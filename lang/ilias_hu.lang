@@ -1280,6 +1280,7 @@ assessment#:#suggest_range#:#Ajánlott tartomány
 assessment#:#suggestedSolutionType#:#Hivatkozás a következőre
 assessment#:#suggested_solution#:#Ismétlő összefoglaló tartalma
 assessment#:#suggested_solution_added_successfully#:#Sikeresen beállított tartalmat ismétlő összefoglaláshoz.
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#Kérdés szinkronizálása
 assessment#:#ta_resulttable_vc_mode_aria#:#váltás kérdés módra
 assessment#:#tab_nest_answers#:#Behúzás
@@ -1696,6 +1697,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b>A már telj
 assessment#:#tst_out_of_time_message#:#Sajnálom, elhasználta a teszt kitöltésére engedélyezett időkeretet!
 assessment#:#tst_participant#:#Kitöltő
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#Kitöltő állapota
 assessment#:#tst_participating_users#:#Felhasználók
 assessment#:#tst_pass_best_pass#:#Legnagyobb elért pontszám számít
@@ -6492,6 +6495,8 @@ content#:#cont_ed_insert_tabs#:#Harmonika beszúrása
 content#:#cont_ed_insert_templ#:#Tartalomsablon beillesztése
 content#:#cont_ed_insert_vrfc#:#Tanúsítvány beszúrása
 content#:#cont_ed_item_down#:#Elem mozgatása lefelé
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#Elem mozgatása felfelé
 content#:#cont_ed_list#:#Fejlettebb felsorolás
 content#:#cont_ed_moveafter#:#Mozgatás utána
@@ -8787,8 +8792,6 @@ dcl#:#dcl_no_fields_yet#:#Ez az adatkészlet még nem tartalmaz mezőket. A meta
 dcl#:#dcl_no_read_access_on_any_standard_view#:#A táblázat alapértelmezett nézetéhez nincs olvasási hozzáférése.
 dcl#:#dcl_no_search_results_found_for#:#Egyetlen tananyagot sem sikerült találni ez alapján:
 dcl#:#dcl_no_such_reference#:#Az alábbi érték nem érhető el a referenciatáblában:
-dcl#:#dcl_no_table_found#:#Egy látható tábla se található!
-dcl#:#dcl_no_tableview_found#:#Egy látható táblanézet se található!
 dcl#:#dcl_not_checked#:#Nem kipipált
 dcl#:#dcl_not_supported_in_import#:#Ez a mezőtípus nem támogatott az importban.
 dcl#:#dcl_notification_activate_dcl#:#Értesítés bekapcsolása adatgyűjtésre
@@ -10288,6 +10291,7 @@ glo#:#glo_introduction#:#Bemutatkozás
 glo#:#glo_link_glo_in_glo#:#Biztos, hogy a célfogalomtár összes fogalmát linkeli a jelenlegi fogalomtárban?
 glo#:#glo_link_to_usages#:#Link
 glo#:#glo_md_advanced#:#További részletek
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#Fogalommeghatározás
 glo#:#glo_please_select_other_glo#:#Válasszon másik fogalomtárat.
 glo#:#glo_quit_box#:#Doboz bezárása

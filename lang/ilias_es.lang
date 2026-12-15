@@ -1283,6 +1283,7 @@ assessment#:#suggest_range#:#Sugerir rango
 assessment#:#suggestedSolutionType#:#Consultar
 assessment#:#suggested_solution#:#Contenido para recapitulación
 assessment#:#suggested_solution_added_successfully#:#¡Has establecido correctamente un contenido para la recapitulación!
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#Sincronizar pregunta
 assessment#:#ta_resulttable_vc_mode_aria#:#cambiar modo de pregunta
 assessment#:#tab_nest_answers#:#Anidamiento
@@ -1699,6 +1700,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b>Las pregunt
 assessment#:#tst_out_of_time_message#:#¡Ha alcanzado el tiempo máximo permitido para realizar la prueba!
 assessment#:#tst_participant#:#Participante
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#Estado del participante
 assessment#:#tst_participating_users#:#Usuarios participantes
 assessment#:#tst_pass_best_pass#:#Puntuar el mejor intento
@@ -6496,6 +6499,8 @@ content#:#cont_ed_insert_tabs#:#Insertar acordeón/carrusel
 content#:#cont_ed_insert_templ#:#Insertar plantilla de contenido
 content#:#cont_ed_insert_vrfc#:#Insertar certificado
 content#:#cont_ed_item_down#:#Mover elemento hacia abajo
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#Mover elemento hacia arriba
 content#:#cont_ed_list#:# Lista avanzada
 content#:#cont_ed_moveafter#:#Mover después
@@ -8791,8 +8796,6 @@ dcl#:#dcl_no_fields_yet#:#No puede añadir entradas a esta tabla ya que aún no 
 dcl#:#dcl_no_read_access_on_any_standard_view#:#No tiene acceso de lectura en ninguna vista estándar de una tabla.
 dcl#:#dcl_no_search_results_found_for#:#No se han encontrado módulos para
 dcl#:#dcl_no_such_reference#:#El siguiente valor no está disponible en la tabla de referencia:
-dcl#:#dcl_no_table_found#:#¡No se encontró ninguna tabla visible!
-dcl#:#dcl_no_tableview_found#:#¡No se encontró ninguna vista de tabla visible!
 dcl#:#dcl_not_checked#:#No marcado.
 dcl#:#dcl_not_supported_in_import#:#Este tipo de campo no está soportado en la importación
 dcl#:#dcl_notification_activate_dcl#:#Activar notificación para la Colección de datos
@@ -10292,6 +10295,7 @@ glo#:#glo_introduction#:#Introducción
 glo#:#glo_link_glo_in_glo#:#¿Deben enlazarse ahora todos los términos del glosario de destino en el glosario actual?
 glo#:#glo_link_to_usages#:#Enlace
 glo#:#glo_md_advanced#:#Más detalles
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#Definición de término
 glo#:#glo_please_select_other_glo#:#Por favor, seleccione otro glosario.
 glo#:#glo_quit_box#:#Salir de la caja

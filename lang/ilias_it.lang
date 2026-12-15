@@ -1279,6 +1279,7 @@ assessment#:#suggest_range#:#Suggerisci intervallo
 assessment#:#suggestedSolutionType#:#Tipo di soluzione proposta
 assessment#:#suggested_solution#:#Contenuto per la ricapitolazione
 assessment#:#suggested_solution_added_successfully#:#Hai risposto correttamente!
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#Synchronize Question###28 11 2025 new variable
 assessment#:#ta_resulttable_vc_mode_aria#:#switch question mode###30 04 2024 new variable
 assessment#:#tab_nest_answers#:#Nesting###29 07 2022 new variable
@@ -1695,6 +1696,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b> La domanda
 assessment#:#tst_out_of_time_message#:#You have reached the maximum allowed processing time of the test!###30 04 2024 new variable
 assessment#:#tst_participant#:#Participante
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#Stato del partecipante
 assessment#:#tst_participating_users#:#Utenti partecipanti
 assessment#:#tst_pass_best_pass#:#Punteggio della miglior prova dell'utente
@@ -6491,6 +6494,8 @@ content#:#cont_ed_insert_tabs#:#Inserisci Tabs
 content#:#cont_ed_insert_templ#:#Inserisci modello di contenuto
 content#:#cont_ed_insert_vrfc#:#Insert Certificate
 content#:#cont_ed_item_down#:#sposta loggetto in basso
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#Sposta elemento in alto
 content#:#cont_ed_list#:# Lista avanzata
 content#:#cont_ed_moveafter#:#sposta dopo
@@ -8786,8 +8791,6 @@ dcl#:#dcl_no_fields_yet#:#Non sono presenti campi definiti per questa tabella, p
 dcl#:#dcl_no_read_access_on_any_standard_view#:#Non si dispone di accesso in lettura in una qualsiasi visualizzazione standard sulla tabella.
 dcl#:#dcl_no_search_results_found_for#:#Non sono stati trovati moduli per:
 dcl#:#dcl_no_such_reference#:#Il seguente valore non è disponibile nella tabella di riferimento:
-dcl#:#dcl_no_table_found#:#No visible table found!###28 11 2025 new variable
-dcl#:#dcl_no_tableview_found#:#No visible tableview found!###08 07 2025 new variable
 dcl#:#dcl_not_checked#:#Non controllato.
 dcl#:#dcl_not_supported_in_import#:#Questo tipo di campo non è supportato nell’importazione
 dcl#:#dcl_notification_activate_dcl#:#Attiva notifica per raccolta dati
@@ -10287,6 +10290,7 @@ glo#:#glo_introduction#:#Introduction###30 04 2024 new variable
 glo#:#glo_link_glo_in_glo#:#Tutti i termini del glossario del glossario di destinazione dovrebbero essere collegati adesso all’attuale glossario?
 glo#:#glo_link_to_usages#:#Link###28 11 2025 new variable
 glo#:#glo_md_advanced#:#Further Details###28 11 2025 new variable
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#Termine Definizione
 glo#:#glo_please_select_other_glo#:#Please select another glossary.###29 06 2022 new variable
 glo#:#glo_quit_box#:#Quit Box###30 04 2024 new variable

@@ -1280,6 +1280,7 @@ assessment#:#suggest_range#:#Predlagaj področje
 assessment#:#suggestedSolutionType#:#opozori na
 assessment#:#suggested_solution#:#Vsebine za ponavljanje
 assessment#:#suggested_solution_added_successfully#:#Opozorilo o vsebinah za ponavljanje je bilo uspešno dodano!
+assessment#:#sync_question_do_not_apply#:#Do Not Apply###15 12 2026 new variable
 assessment#:#sync_question_to_pool#:#Synchronize Question###26 08 2024 new variable
 assessment#:#ta_resulttable_vc_mode_aria#:#switch question mode###26 08 2024 new variable
 assessment#:#tab_nest_answers#:#Nesting###19 08 2022 new variable
@@ -1696,6 +1697,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b>Vprašanja 
 assessment#:#tst_out_of_time_message#:#You have reached the maximum allowed processing time of the test!###26 08 2024 new variable
 assessment#:#tst_participant#:#Udeleženec
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s
+assessment#:#tst_participant_last_attempt#:#Last Attempt###15 12 2026 new variable
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt###15 12 2026 new variable
 assessment#:#tst_participant_status#:#Status udeleženca
 assessment#:#tst_participating_users#:#Sodelujoči uporabniki
 assessment#:#tst_pass_best_pass#:#Ocenite najboljše opravljanje testa
@@ -6492,6 +6495,8 @@ content#:#cont_ed_insert_tabs#:#Vstavi harmoniko
 content#:#cont_ed_insert_templ#:#Vstavi predlogo vsebine
 content#:#cont_ed_insert_vrfc#:#Insert Certificate###19 08 2022 new variable
 content#:#cont_ed_item_down#:#Premakni vnos navzdol
+content#:#cont_ed_item_indent#:#Indent###15 12 2026 new variable
+content#:#cont_ed_item_outdent#:#Outdent###15 12 2026 new variable
 content#:#cont_ed_item_up#:#Premakni vnos navzgor
 content#:#cont_ed_list#:#Napredni seznam
 content#:#cont_ed_moveafter#:#Premakni za
@@ -8787,8 +8792,6 @@ dcl#:#dcl_no_fields_yet#:#Za to tabelo še niso bila ustvarjena polja, zato ne m
 dcl#:#dcl_no_read_access_on_any_standard_view#:#Nimate bralnega dostopa do nobenega od privzetih pogledov tabele.
 dcl#:#dcl_no_search_results_found_for#:#Najden ni bil noben modul z:
 dcl#:#dcl_no_such_reference#:#Naslednja vrednost ni na voljo v referenčni tabeli:
-dcl#:#dcl_no_table_found#:#No visible table found!###16 12 2025 new variable
-dcl#:#dcl_no_tableview_found#:#No visible tableview found!###18 07 2025 new variable
 dcl#:#dcl_not_checked#:#Ni izbrano
 dcl#:#dcl_not_supported_in_import#:#Ta tip polja ni podprt za uvoz.
 dcl#:#dcl_notification_activate_dcl#:#Aktiviraj obveščanje
@@ -10288,6 +10291,7 @@ glo#:#glo_introduction#:#Introduction###26 08 2024 new variable
 glo#:#glo_link_glo_in_glo#:#Ali želite vse pojme iz ciljnega glosarja povezati v trenutni glosar?
 glo#:#glo_link_to_usages#:#Link###21 05 2025 new variable
 glo#:#glo_md_advanced#:#Further Details###21 05 2025 new variable
+glo#:#glo_no_definition#:#No Definition Provided###15 12 2026 new variable
 glo#:#glo_page_type_gdf#:#Term Definition
 glo#:#glo_please_select_other_glo#:#Please select another glossary.
 glo#:#glo_quit_box#:#Quit Box###26 08 2024 new variable
