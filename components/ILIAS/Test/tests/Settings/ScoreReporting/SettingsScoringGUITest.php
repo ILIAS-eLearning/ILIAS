@@ -71,6 +71,7 @@ class SettingsScoringGUITest extends ilTestBaseTestCase
             $refinery,
             $request,
             $this->getMockBuilder(ilObjUser::class)->disableOriginalConstructor()->getMock(),
+            $this->createMock(\ILIAS\Test\Results\Data\Repository::class),
         );
 
         $this->assertInstanceOf(SettingsScoringGUI::class, $testObj);

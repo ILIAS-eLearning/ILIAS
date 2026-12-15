@@ -193,7 +193,7 @@ class ilDclRecordListGUI
             $target .= $this->http->wrapper()->query()->retrieve('table_id', $this->refinery->to()->string());
         }
         if ($this->http->wrapper()->query()->has('tableview_id')) {
-            $target .= '_' . $this->http->wrapper()->query()->retrieve('tableview_id', $this->refinery->to()->string());
+            $target .= '/' . $this->http->wrapper()->query()->retrieve('tableview_id', $this->refinery->to()->string());
         }
 
         $this->tpl->setPermanentLink("dcl", $this->parent_obj->getRefId(), $target);

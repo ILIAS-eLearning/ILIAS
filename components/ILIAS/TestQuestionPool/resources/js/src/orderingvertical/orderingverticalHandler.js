@@ -33,23 +33,6 @@ const answerElementClass = 'dd-item';
  */
 const placeholderClass = 'c-test__dropzone';
 
-function setup(parentElement) {
-  const answers = parentElement.querySelectorAll(`.${answerElementClass}`);
-  let elementHeight = 0;
-  answers.forEach(
-    (elem) => {
-      if (elem.offsetHeight < elementHeight) {
-        elementHeight = elem.offsetHeight;
-      }
-    },
-  );
-  parentElement.querySelectorAll(`.${placeholderClass}`).forEach(
-    (elem) => {
-      elem.style.height = `${answers.item(0).offsetHeight}px`;
-    },
-  );
-}
-
 function updatePlaceholders(parentElement) {
   const placeholderElement = parentElement.querySelector(`.${placeholderClass}`);
   parentElement.querySelectorAll(`.${answerElementClass}`).forEach(
@@ -71,18 +54,15 @@ function updatePlaceholders(parentElement) {
   );
 }
 
-function updateIndentationInputs(draggedElement, target, parentElement) {
-  let i = 0;
-  let root = target.parentElement.parentElement;
-  while (root !== parentElement) {
-    root = root.parentElement.parentElement;
-    i += 1;
-  }
-  draggedElement.querySelector(indentationInputQuery).value = i;
-
-  draggedElement.querySelectorAll(`.${answerElementClass}`).forEach(
+function updateIndentationInputs(parentElement) {
+  parentElement.querySelectorAll(`.${answerElementClass}`).forEach(
     (elem) => {
-      i += 1;
+      let i = 0;
+      let ancestor = elem.parentElement.closest(`.${answerElementClass}`);
+      while (ancestor !== null && parentElement.contains(ancestor)) {
+        ancestor = ancestor.parentElement.closest(`.${answerElementClass}`);
+        i += 1;
+      }
       elem.querySelector(indentationInputQuery).value = i;
     },
   );
@@ -99,7 +79,7 @@ function updatePositionInputs(parentElement) {
 }
 
 function changeHandler(draggedElement, target, parentElement) {
-  updateIndentationInputs(draggedElement, target, parentElement);
+  updateIndentationInputs(parentElement);
   updatePositionInputs(parentElement);
 }
 
@@ -115,7 +95,6 @@ function onStartPrepareHandler(draggedElement, parentElement) {
 }
 
 export default function orderingVerticalHandler(parentElement, makeDraggable) {
-  setup(parentElement);
   makeDraggable(
     'move',
     parentElement,

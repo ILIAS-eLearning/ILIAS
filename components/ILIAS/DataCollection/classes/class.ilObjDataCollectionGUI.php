@@ -94,43 +94,39 @@ class ilObjDataCollectionGUI extends ilObject2GUI
                     'table_id',
                     $this->refinery->kindlyTo()->int()
                 );
-            }
-
-            if (!isset($this->table_id) || !in_array($this->table_id, array_keys($this->object->getTables()))) {
-                if (isset($this->table_id)) {
-                    $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_FAILURE, $this->lng->txt('table_not_found'), true);
-                    unset($this->table_id);
-                }
-                $tables = ilObjDataCollectionAccess::hasWriteAccess($this->ref_id) ? $this->object->getTables() : $this->object->getVisibleTables();
+            } else {
+                $tables = $this->object->getVisibleTables();
                 if ($tables !== []) {
                     $this->table_id = array_shift($tables)->getId();
-                    $tableview = (ilDclCache::getTableCache($this->table_id))->getFirstTableViewId();
-                    if ($tableview !== null) {
-                        $this->tableview_id = $tableview;
-                    }
                 }
-            } else {
-                if ($this->http->wrapper()->post()->has('tableview_id')) {
-                    $this->tableview_id = $this->http->wrapper()->post()->retrieve(
-                        'tableview_id',
-                        $this->refinery->kindlyTo()->int()
-                    );
-                } elseif ($this->http->wrapper()->query()->has('tableview_id')) {
-                    $this->tableview_id = $this->http->wrapper()->query()->retrieve(
-                        'tableview_id',
-                        $this->refinery->kindlyTo()->int()
-                    );
-                }
+            }
 
-                if (!isset($this->tableview_id) || !in_array($this->tableview_id, array_keys($this->object->getTableById($this->table_id)->getTableViews()))) {
-                    if (isset($this->tableview_id)) {
-                        $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_FAILURE, $this->lng->txt('tableview_not_found'), true);
-                    }
-                    $tableview = (ilDclCache::getTableCache($this->table_id))->getFirstTableViewId();
-                    if ($tableview !== null) {
-                        $this->tableview_id = $tableview;
-                    }
+            if (!isset($this->table_id) || !in_array($this->table_id, array_keys($this->object->getVisibleTables()))) {
+                $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_FAILURE, $this->lng->txt('table_not_found'), true);
+                unset($this->table_id);
+                return;
+            }
+
+            if ($this->http->wrapper()->post()->has('tableview_id')) {
+                $this->tableview_id = $this->http->wrapper()->post()->retrieve(
+                    'tableview_id',
+                    $this->refinery->kindlyTo()->int()
+                );
+            } elseif ($this->http->wrapper()->query()->has('tableview_id')) {
+                $this->tableview_id = $this->http->wrapper()->query()->retrieve(
+                    'tableview_id',
+                    $this->refinery->kindlyTo()->int()
+                );
+            } else {
+                $tableview = (ilDclCache::getTableCache($this->table_id))->getFirstTableViewId();
+                if ($tableview !== null) {
+                    $this->tableview_id = $tableview;
                 }
+            }
+
+            if (!isset($this->tableview_id) || !in_array($this->tableview_id, array_keys($this->object->getTableById($this->table_id)->getVisibleTableViews()))) {
+                $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_FAILURE, $this->lng->txt('tableview_not_found'), true);
+                unset($this->tableview_id);
             }
         }
     }
@@ -210,11 +206,7 @@ class ilObjDataCollectionGUI extends ilObject2GUI
                 $this->addHeaderAction();
                 $this->prepareOutput();
                 $this->tabs->activateTab(self::TAB_CONTENT);
-                if (!isset($this->table_id)) {
-                    $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_INFO, $this->lng->txt('dcl_no_table_found'));
-                } elseif (!isset($this->tableview_id)) {
-                    $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_INFO, $this->lng->txt('dcl_no_tableview_found'));
-                } else {
+                if (isset($this->table_id) && isset($this->tableview_id)) {
                     $recordlist_gui = new ilDclRecordListGUI($this, $this->table_id, $this->tableview_id);
                     $this->ctrl->forwardCommand($recordlist_gui);
                 }
@@ -222,11 +214,7 @@ class ilObjDataCollectionGUI extends ilObject2GUI
             case strtolower(ilDclRecordEditGUI::class):
                 $this->prepareOutput();
                 $this->tabs->activateTab(self::TAB_CONTENT);
-                if (!isset($this->table_id)) {
-                    $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_INFO, $this->lng->txt('dcl_no_table_found'));
-                } elseif (!isset($this->tableview_id)) {
-                    $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_INFO, $this->lng->txt('dcl_no_tableview_found'));
-                } else {
+                if (isset($this->table_id) && isset($this->tableview_id)) {
                     $recordedit_gui = new ilDclRecordEditGUI($this, $this->table_id, $this->tableview_id);
                     $this->ctrl->forwardCommand($recordedit_gui);
                 }
@@ -265,9 +253,7 @@ class ilObjDataCollectionGUI extends ilObject2GUI
                 break;
             case strtolower(ilDclDetailedViewGUI::class):
                 $this->prepareOutput();
-                if (!isset($this->tableview_id)) {
-                    $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_INFO, $this->lng->txt('dcl_no_tableview_found'));
-                } else {
+                if (isset($this->tableview_id)) {
                     $recordview_gui = new ilDclDetailedViewGUI($this, $this->tableview_id);
                     $this->ctrl->forwardCommand($recordview_gui);
                     $this->tabs->setBackTarget(
@@ -281,9 +267,7 @@ class ilObjDataCollectionGUI extends ilObject2GUI
                 break;
             case strtolower(ilNoteGUI::class):
                 $this->prepareOutput();
-                if (!isset($this->tableview_id)) {
-                    $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_INFO, $this->lng->txt('dcl_no_tableview_found'));
-                } else {
+                if (isset($this->tableview_id)) {
                     $recordviewGui = new ilDclDetailedViewGUI($this, $this->tableview_id);
                     $this->ctrl->forwardCommand($recordviewGui);
                     $this->tabs->clearTargets();
@@ -295,11 +279,7 @@ class ilObjDataCollectionGUI extends ilObject2GUI
                 $this->handleExport();
                 break;
             case strtolower(ilDclPropertyFormGUI::class):
-                if (!isset($this->table_id)) {
-                    $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_INFO, $this->lng->txt('dcl_no_table_found'));
-                } elseif (!isset($this->tableview_id)) {
-                    $this->tpl->setOnScreenMessage($this->tpl::MESSAGE_TYPE_INFO, $this->lng->txt('dcl_no_tableview_found'));
-                } else {
+                if (isset($this->table_id) && isset($this->tableview_id)) {
                     $recordedit_gui = new ilDclRecordEditGUI($this, $this->table_id, $this->tableview_id);
                     $recordedit_gui->getRecord();
                     $recordedit_gui->initForm();

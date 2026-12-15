@@ -32,7 +32,7 @@ use ILIAS\User\Profile\PersonalProfileGUI;
  * @ilCtrl_Calls ilDashboardGUI: ilPortfolioRepositoryGUI, ilObjChatroomGUI
  * @ilCtrl_Calls ilDashboardGUI: ilMyStaffGUI
  * @ilCtrl_Calls ilDashboardGUI: ilGroupUserActionsGUI, ilAchievementsGUI
- * @ilCtrl_Calls ilDashboardGUI: ilPDMailBlockGUI
+ * @ilCtrl_Calls ilDashboardGUI: ilPDMailBlockGUI, ilPDNewsBlockGUI
  * @ilCtrl_Calls ilDashboardGUI: ilDashboardPageGUI
  * @ilCtrl_Calls ilDashboardGUI: ilSelectedItemsBlockGUI, ilDashboardRecommendedContentGUI, ilMembershipBlockGUI, ilDashboardLearningSequenceGUI, ilStudyProgrammeDashboardViewGUI, ilObjStudyProgrammeGUI
  * @ilCtrl_Calls ilDashboardGUI: ilObjIndividualAssessmentGUI
@@ -124,6 +124,11 @@ class ilDashboardGUI implements ilCtrlBaseClassInterface
                 $this->ctrl->forwardCommand($settings_gui);
                 break;
 
+            case strtolower(ilDashboardPageGUI::class):
+                $page_gui = new ilDashboardPageGUI($this->lng->lang_key);
+                $this->ctrl->forwardCommand($page_gui);
+                break;
+
             case strtolower(ilCalendarPresentationGUI::class):
                 $this->getStandardTemplates();
                 $this->displayHeader();
@@ -152,6 +157,12 @@ class ilDashboardGUI implements ilCtrlBaseClassInterface
                 $this->setTabs();
                 $pd_news_gui = new ilPDNewsGUI();
                 $this->ctrl->forwardCommand($pd_news_gui);
+                break;
+
+            case strtolower(ilPDNewsBlockGUI::class):
+                $this->getStandardTemplates();
+                $this->setTabs();
+                $this->ctrl->forwardCommand(new ilPDNewsBlockGUI());
                 break;
 
             case strtolower(ilColumnGUI::class):

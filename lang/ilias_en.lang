@@ -1304,7 +1304,8 @@ assessment#:#suggest_range#:#Suggest Range
 assessment#:#suggestedSolutionType#:#Refer to
 assessment#:#suggested_solution#:#Content for Recapitulation
 assessment#:#suggested_solution_added_successfully#:#You successfully set a content for recapitulation!
-assessment#:#sync_question_to_pool#:#Synchronize Question
+assessment#:#sync_question_do_not_apply#:#Do Not Apply
+assessment#:#sync_question_to_pool#:#Apply
 assessment#:#ta_resulttable_vc_mode_aria#:#switch question mode
 assessment#:#tab_nest_answers#:#Nesting
 assessment#:#tax_filter#:#Taxonomy
@@ -1708,6 +1709,8 @@ assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b>Questions f
 assessment#:#tst_out_of_time_message#:#The time available for taking this test has expired.
 assessment#:#tst_participant#:#Participant
 assessment#:#tst_participant_fullname_pattern#:#%2$s, %1$s
+assessment#:#tst_participant_last_attempt#:#Last Attempt
+assessment#:#tst_participant_scored_attempt#:#Scored Attempt
 assessment#:#tst_participant_status#:#Participant Status
 assessment#:#tst_participating_users#:#Participating Users
 assessment#:#tst_pass_best_pass#:#Use best score achieved
@@ -1894,7 +1897,7 @@ assessment#:#tst_show_solution_answers_only_desc#:#If is selected, the ILIAS con
 assessment#:#tst_show_solution_details_singlepage#:#Scored Answers on single pages
 assessment#:#tst_show_solution_details_singlepage_desc#:#Participants can access each question individually and see if their answers were correct and how many points they scored.
 assessment#:#tst_show_solution_feedback#:#Feedback
-assessment#:#tst_show_solution_feedback_desc#:#Provide participants with feedback on the answers they have given. For this, feedback needs to have been added to the individual questions and ‘Access to Test Results’ and then ‘Make Detailed Results Available’ (see above) need to have been activated.
+assessment#:#tst_show_solution_feedback_desc#:#Provide participants with feedback on the answers they have given. For this, feedback needs to have been added to the individual questions and 'Access to Test Results' and then 'Make Detailed Results Available' (see above) need to have been activated. Feedback entered during manual scoring is only displayed if the question has been marked as 'Scoring Completed' for the respective participant.
 assessment#:#tst_show_solution_printview#:#Printable List of Answers
 assessment#:#tst_show_solution_printview_desc#:#Once the test is finished, an overview of all questions with the answers of the respective participant will be generated. This list will be offered within the ‘My Results’ tab in a subtab ‘Printable List of Answers’.
 assessment#:#tst_show_solution_signature#:#Signature Placeholder
@@ -6494,6 +6497,8 @@ content#:#cont_ed_insert_tabs#:#Insert Accordion/Carousel
 content#:#cont_ed_insert_templ#:#Insert Content Template
 content#:#cont_ed_insert_vrfc#:#Insert Certificate
 content#:#cont_ed_item_down#:#Move Item Down
+content#:#cont_ed_item_indent#:#Indent
+content#:#cont_ed_item_outdent#:#Outdent
 content#:#cont_ed_item_up#:#Move Item Up
 content#:#cont_ed_list#:# Advanced List
 content#:#cont_ed_moveafter#:#Move After
@@ -8812,8 +8817,6 @@ dcl#:#dcl_no_export_data_available#:#No data or fields available for export.
 dcl#:#dcl_no_fields_yet#:#You cannot add any entries to this table as it does not yet have any fields. To create a field, click on a table in the ‘Tables’ tab and and then on the ‘Add New Field’ button.
 dcl#:#dcl_no_search_results_found_for#:#No modules have been found for
 dcl#:#dcl_no_such_reference#:#The following value is not available in the reference table:
-dcl#:#dcl_no_table_found#:#No table found.
-dcl#:#dcl_no_tableview_found#:#No table view found.
 dcl#:#dcl_not_checked#:#Not Checked
 dcl#:#dcl_not_supported_in_import#:#This type of field is not supported in the import.
 dcl#:#dcl_notification_activate#:#Activate Notifications
@@ -10303,6 +10306,7 @@ glo#:#glo_introduction#:#Introduction
 glo#:#glo_link_glo_in_glo#:#Should all glossary terms of the target glossary be linked in the current glossary now?
 glo#:#glo_link_to_usages#:#Link
 glo#:#glo_md_advanced#:#Further Details
+glo#:#glo_no_definition#:#No Definition Provided
 glo#:#glo_page_type_gdf#:#Term Definition
 glo#:#glo_please_select_other_glo#:#Please select another glossary.
 glo#:#glo_quit_box#:#Quit Box

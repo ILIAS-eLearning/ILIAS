@@ -16,18 +16,30 @@
  *
  *********************************************************************/
 
-use ILIAS\News\Data\NewsCriteria;
 use ILIAS\Authentication\Password\LocalUserPasswordManager;
+use ILIAS\News\Data\NewsCriteria;
 
 /**
  * BlockGUI class for block NewsForContext
  *
  * @author Alexander Killing <killing@leifos.de>
- * @ilCtrl_IsCalledBy ilPDNewsBlockGUI: ilColumnGUI
+ * @ilCtrl_IsCalledBy ilPDNewsBlockGUI: ilColumnGUI, ilDashboardGUI
  */
 class ilPDNewsBlockGUI extends ilNewsForContextBlockGUI
 {
     public static string $block_type = "pdnews";
+
+    /** @var class-string[] */
+    private const SETTINGS_GUI_PATH = [ilDashboardGUI::class, self::class];
+
+    /** @var string[] */
+    private const SETTINGS_PAGE_COMMANDS = [
+        'editSettings',
+        'saveSettings',
+        'changeFeedSettings',
+        'cancelSettings',
+        'showFeedUrl',
+    ];
 
     public function __construct()
     {
@@ -64,16 +76,92 @@ class ilPDNewsBlockGUI extends ilNewsForContextBlockGUI
     {
         global $DIC;
 
-        return match($DIC->ctrl()->getCmd()) {
-            'showNews', 'showFeedUrl', 'editSettings', 'saveSettings', 'changeFeedSettings' => IL_SCREEN_CENTER,
-            default => IL_SCREEN_SIDE
-        };
+        return $DIC->ctrl()->getCmd() === 'showNews' ? IL_SCREEN_CENTER : IL_SCREEN_SIDE;
     }
 
     public function executeCommand()
     {
-        $cmd = $this->ctrl->getCmd();
+        if (strcasecmp($this->ctrl->getNextClass(), ilNewsItemGUI::class) === 0) {
+            $news_item_gui = new ilNewsItemGUI();
+            $news_item_gui->setEnableEdit($this->getEnableEdit());
+            return $this->ctrl->forwardCommand($news_item_gui);
+        }
+
+        $cmd = $this->ctrl->getCmd('getHTML');
+
+        if (in_array($cmd, self::SETTINGS_PAGE_COMMANDS, true)) {
+            if (!$this->isDirectDashboardRequest()) {
+                $this->ctrl->redirectByClass(self::SETTINGS_GUI_PATH, $cmd);
+            }
+
+            $this->executeSettingsPageCommand($cmd);
+            return '';
+        }
+
         return $this->$cmd();
+    }
+
+    private function isDirectDashboardRequest(): bool
+    {
+        foreach ($this->ctrl->getCallHistory() as $call) {
+            if (!is_array($call)) {
+                continue;
+            }
+            $cmd_class = (string) ($call[ilCtrlInterface::PARAM_CMD_CLASS] ?? '');
+            if (strtolower($cmd_class) === strtolower(ilColumnGUI::class)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private function executeSettingsPageCommand(string $cmd): void
+    {
+        if (!$this->isSettingsCommandAllowed($cmd)) {
+            $this->main_tpl->setOnScreenMessage(
+                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                $this->lng->txt('permission_denied'),
+                true
+            );
+            $this->ctrl->redirectByClass(ilDashboardGUI::class, 'show');
+        }
+
+        $this->displaySettingsHeader();
+
+        $content = match ($cmd) {
+            'editSettings' => $this->editSettings(),
+            'saveSettings' => $this->saveSettings(),
+            'changeFeedSettings' => $this->changeFeedSettings(),
+            'cancelSettings' => $this->runCancelSettings(),
+            'showFeedUrl' => $this->showFeedUrl(),
+            default => '',
+        };
+
+        if ($content !== '') {
+            $this->main_tpl->setContent($content);
+        }
+
+        $this->main_tpl->printToStdout();
+    }
+
+    private function isSettingsCommandAllowed(string $cmd): bool
+    {
+        $news_set = new ilSetting('news');
+
+        if ($cmd === 'showFeedUrl') {
+            return (bool) $news_set->get('enable_rss_for_internal');
+        }
+
+        return (bool) ($news_set->get('allow_shorter_periods')
+            || $news_set->get('allow_longer_periods')
+            || $news_set->get('enable_private_feed'));
+    }
+
+    private function displaySettingsHeader(): void
+    {
+        $this->main_tpl->setTitle($this->lng->txt('news_internal_news'));
+        $this->main_tpl->setTitleIcon(ilUtil::getImagePath('standard/icon_nwss.svg'));
     }
 
     public function getHTML(): string
@@ -94,14 +182,14 @@ class ilPDNewsBlockGUI extends ilNewsForContextBlockGUI
         if ($enable_internal_rss) {
             // @todo: rss icon html ilRSSButtonGUI::get(ilRSSButtonGUI::ICON_RSS)
             $this->addBlockCommand(
-                $ilCtrl->getLinkTarget($this, "showFeedUrl"),
+                $ilCtrl->getLinkTargetByClass(self::SETTINGS_GUI_PATH, 'showFeedUrl'),
                 $lng->txt("news_get_feed_url")
             );
         }
 
         if ($allow_shorter_periods || $allow_longer_periods || $enable_private_feed) {
             $this->addBlockCommand(
-                $ilCtrl->getLinkTarget($this, "editSettings"),
+                $ilCtrl->getLinkTargetByClass(self::SETTINGS_GUI_PATH, 'editSettings'),
                 $lng->txt("settings")
             );
         }
@@ -114,59 +202,55 @@ class ilPDNewsBlockGUI extends ilNewsForContextBlockGUI
         return ilBlockGUI::getHTML() . $en;
     }
 
-
     public function showFeedUrl(): string
     {
-        $lng = $this->lng;
-        $ilCtrl = $this->ctrl;
-        $ilUser = $this->user;
-
         $news_set = new ilSetting("news");
 
         if ($news_set->get("enable_private_feed")) {
             $tpl = new ilTemplate("tpl.show_priv_feed_url.html", true, true, "components/ILIAS/News");
 
-            $tpl->setVariable("TXT_PRIV_TITLE", $lng->txt("news_get_priv_feed_title"));
+            $tpl->setVariable("TXT_PRIV_TITLE", $this->lng->txt("news_get_priv_feed_title"));
 
-            // #14365
-            if (ilObjUser::_getFeedPass($GLOBALS['DIC']['ilUser']->getId())) {
-                $tpl->setVariable("TXT_PRIV_INFO", $lng->txt("news_get_priv_feed_info"));
-                $tpl->setVariable("TXT_PRIV_FEED_URL", $lng->txt("news_feed_url"));
+            if (ilObjUser::_getFeedPass($this->user->getId())) {
+                $tpl->setVariable("TXT_PRIV_INFO", $this->lng->txt("news_get_priv_feed_info"));
+                $tpl->setVariable("TXT_PRIV_FEED_URL", $this->lng->txt("news_feed_url"));
                 $tpl->setVariable(
                     "VAL_PRIV_FEED_URL",
-                    str_replace("://", "://" . $ilUser->getLogin() . ":-password-@", ILIAS_HTTP_PATH) . "/privfeed.php?client_id=" . rawurlencode(CLIENT_ID) . "&user_id=" . $ilUser->getId() .
-                        "&hash=" . ilObjUser::_lookupFeedHash($ilUser->getId(), true)
+                    str_replace("://", "://" . $this->user->getLogin() . ":-password-@", ILIAS_HTTP_PATH) . "/privfeed.php?client_id=" . rawurlencode(CLIENT_ID) . "&user_id=" . $this->user->getId() .
+                        "&hash=" . ilObjUser::_lookupFeedHash($this->user->getId(), true)
                 );
                 $tpl->setVariable(
                     "VAL_PRIV_FEED_URL_TXT",
-                    str_replace("://", "://" . $ilUser->getLogin() . ":-password-@", ILIAS_HTTP_PATH) . "/privfeed.php?client_id=" . rawurlencode(CLIENT_ID) . "&<br />user_id=" . $ilUser->getId() .
-                        "&hash=" . ilObjUser::_lookupFeedHash($ilUser->getId(), true)
+                    str_replace("://", "://" . $this->user->getLogin() . ":-password-@", ILIAS_HTTP_PATH) . "/privfeed.php?client_id=" . rawurlencode(CLIENT_ID) . "&<br />user_id=" . $this->user->getId() .
+                        "&hash=" . ilObjUser::_lookupFeedHash($this->user->getId(), true)
                 );
             } else {
-                $tpl->setVariable("TXT_PRIV_INFO", $lng->txt("news_inactive_private_feed_info"));
-                $tpl->setVariable("EDIT_SETTINGS_URL", $ilCtrl->getLinkTarget($this, "editSettings"));
-                $tpl->setVariable("EDIT_SETTINGS_TXT", $lng->txt("news_edit_news_settings"));
+                $tpl->setVariable("TXT_PRIV_INFO", $this->lng->txt("news_inactive_private_feed_info"));
+                $tpl->setVariable(
+                    "EDIT_SETTINGS_URL",
+                    $this->ctrl->getLinkTargetByClass(self::SETTINGS_GUI_PATH, 'editSettings')
+                );
+                $tpl->setVariable("EDIT_SETTINGS_TXT", $this->lng->txt("news_edit_news_settings"));
             }
         } else {
             $tpl = new ilTemplate("tpl.show_feed_url.html", true, true, "components/ILIAS/News");
         }
-        $tpl->setVariable("TXT_TITLE", $lng->txt("news_get_feed_title"));
-        $tpl->setVariable("TXT_INFO", $lng->txt("news_get_feed_info"));
-        $tpl->setVariable("TXT_FEED_URL", $lng->txt("news_feed_url"));
+        $tpl->setVariable("TXT_TITLE", $this->lng->txt("news_get_feed_title"));
+        $tpl->setVariable("TXT_INFO", $this->lng->txt("news_get_feed_info"));
+        $tpl->setVariable("TXT_FEED_URL", $this->lng->txt("news_feed_url"));
         $tpl->setVariable(
             "VAL_FEED_URL",
-            ILIAS_HTTP_PATH . "/feed.php?client_id=" . rawurlencode(CLIENT_ID) . "&user_id=" . $ilUser->getId() .
-                "&hash=" . ilObjUser::_lookupFeedHash($ilUser->getId(), true)
+            ILIAS_HTTP_PATH . "/feed.php?client_id=" . rawurlencode(CLIENT_ID) . "&user_id=" . $this->user->getId() .
+                "&hash=" . ilObjUser::_lookupFeedHash($this->user->getId(), true)
         );
         $tpl->setVariable(
             "VAL_FEED_URL_TXT",
-            ILIAS_HTTP_PATH . "/feed.php?client_id=" . rawurlencode(CLIENT_ID) . "&<br />user_id=" . $ilUser->getId() .
-                "&hash=" . ilObjUser::_lookupFeedHash($ilUser->getId(), true)
+            ILIAS_HTTP_PATH . "/feed.php?client_id=" . rawurlencode(CLIENT_ID) . "&<br />user_id=" . $this->user->getId() .
+                "&hash=" . ilObjUser::_lookupFeedHash($this->user->getId(), true)
         );
 
-
         $panel = $this->ui->factory()->panel()->standard(
-            $lng->txt("news_internal_news"),
+            $this->lng->txt("news_internal_news"),
             $this->ui->factory()->legacy()->content($tpl->get())
         );
 
@@ -175,9 +259,6 @@ class ilPDNewsBlockGUI extends ilNewsForContextBlockGUI
 
     public function editSettings(?ilPropertyFormGUI $a_private_form = null): string
     {
-        $ilUser = $this->user;
-        $lng = $this->lng;
-        $ilCtrl = $this->ctrl;
         $returnForm = "";
 
         $news_set = new ilSetting("news");
@@ -187,25 +268,25 @@ class ilPDNewsBlockGUI extends ilNewsForContextBlockGUI
 
         if (!$a_private_form && ($allow_shorter_periods || $allow_longer_periods)) {
             $form = new ilPropertyFormGUI();
-            $form->setFormAction($ilCtrl->getFormAction($this));
-            $form->setTitle($lng->txt("news_settings"));
+            $form->setFormAction($this->ctrl->getFormActionByClass(self::SETTINGS_GUI_PATH));
+            $form->setTitle($this->lng->txt("news_settings"));
 
             $default_per = ilNewsItem::_lookupDefaultPDPeriod();
-            $per = ilNewsItem::_lookupUserPDPeriod($ilUser->getId());
+            $per = ilNewsItem::_lookupUserPDPeriod($this->user->getId());
 
             $form->setTableWidth("100%");
 
             $per_opts = [
-                2 => "2 " . $lng->txt("days"),
-                3 => "3 " . $lng->txt("days"),
-                5 => "5 " . $lng->txt("days"),
-                7 => "1 " . $lng->txt("week"),
-                14 => "2 " . $lng->txt("weeks"),
-                30 => "1 " . $lng->txt("month"),
-                60 => "2 " . $lng->txt("months"),
-                120 => "4 " . $lng->txt("months"),
-                180 => "6 " . $lng->txt("months"),
-                366 => "1 " . $lng->txt("year")
+                2 => "2 " . $this->lng->txt("days"),
+                3 => "3 " . $this->lng->txt("days"),
+                5 => "5 " . $this->lng->txt("days"),
+                7 => "1 " . $this->lng->txt("week"),
+                14 => "2 " . $this->lng->txt("weeks"),
+                30 => "1 " . $this->lng->txt("month"),
+                60 => "2 " . $this->lng->txt("months"),
+                120 => "4 " . $this->lng->txt("months"),
+                180 => "6 " . $this->lng->txt("months"),
+                366 => "1 " . $this->lng->txt("year")
             ];
 
             $unset = [];
@@ -222,15 +303,15 @@ class ilPDNewsBlockGUI extends ilNewsForContextBlockGUI
             }
 
             $per_sel = new ilSelectInputGUI(
-                $lng->txt("news_pd_period"),
+                $this->lng->txt("news_pd_period"),
                 "news_pd_period"
             );
             $per_sel->setOptions($per_opts);
             $per_sel->setValue((string) $per);
             $form->addItem($per_sel);
 
-            $form->addCommandButton("saveSettings", $lng->txt("save"));
-            $form->addCommandButton("cancelSettings", $lng->txt("cancel"));
+            $form->addCommandButton("saveSettings", $this->lng->txt("save"));
+            $form->addCommandButton("cancelSettings", $this->lng->txt("cancel"));
 
             $returnForm = $form->getHTML();
         }
@@ -249,80 +330,76 @@ class ilPDNewsBlockGUI extends ilNewsForContextBlockGUI
 
     protected function initPrivateSettingsForm(): ilPropertyFormGUI
     {
-        $ilCtrl = $this->ctrl;
-        $lng = $this->lng;
-        $ilUser = $this->user;
-
         $feed_form = new ilPropertyFormGUI();
-        $feed_form->setFormAction($ilCtrl->getFormAction($this));
-        $feed_form->setTitle($lng->txt("priv_feed_settings"));
+        $feed_form->setFormAction($this->ctrl->getFormActionByClass(self::SETTINGS_GUI_PATH));
+        $feed_form->setTitle($this->lng->txt("priv_feed_settings"));
 
         $feed_form->setTableWidth("100%");
 
-        $enable_private_feed = new ilCheckboxInputGUI($lng->txt("news_enable_private_feed"), "enable_private_feed");
-        $enable_private_feed->setChecked((bool) ilObjUser::_getFeedPass($ilUser->getId()));
+        $enable_private_feed = new ilCheckboxInputGUI($this->lng->txt("news_enable_private_feed"), "enable_private_feed");
+        $enable_private_feed->setChecked((bool) ilObjUser::_getFeedPass($this->user->getId()));
         $feed_form->addItem($enable_private_feed);
 
-        $passwd = new ilPasswordInputGUI($lng->txt("password"), "desired_password");
+        $passwd = new ilPasswordInputGUI($this->lng->txt("password"), "desired_password");
         $passwd->setRequired(true);
         $passwd->setInfo(ilSecuritySettingsChecker::getPasswordRequirementsInfo());
         $enable_private_feed->addSubItem($passwd);
 
-        $feed_form->addCommandButton("changeFeedSettings", $lng->txt("save"));
-        $feed_form->addCommandButton("cancelSettings", $lng->txt("cancel"));
+        $feed_form->addCommandButton("changeFeedSettings", $this->lng->txt("save"));
+        $feed_form->addCommandButton("cancelSettings", $this->lng->txt("cancel"));
 
         return $feed_form;
     }
 
     public function saveSettings(): string
     {
-        $ilCtrl = $this->ctrl;
-        $ilUser = $this->user;
-
-        $news_set = new ilSetting("news");
-
         ilBlockSetting::_write(
             $this->getBlockType(),
             "news_pd_period",
             $this->std_request->getDashboardPeriod(),
-            $ilUser->getId(),
+            $this->user->getId(),
             0
         );
 
         $this->domain->collection()->invalidateCache($this->user->getId());
 
-        $ilCtrl->returnToParent($this);
+        $this->ctrl->redirectByClass(ilDashboardGUI::class, 'show');
         return "";
     }
 
     public function changeFeedSettings(): string
     {
-        $ilCtrl = $this->ctrl;
-        $lng = $this->lng;
-        $ilUser = $this->user;
-
         $form = $this->initPrivateSettingsForm();
         if ($form->checkInput()) {
-            // Deactivate private Feed - just delete the password
             if (!$form->getInput("enable_private_feed")) {
-                $ilUser->setFeedPass("");
-                $this->main_tpl->setOnScreenMessage('success', $lng->txt("priv_feed_disabled"), true);
-                // $ilCtrl->returnToParent($this);
-                $ilCtrl->redirect($this, "showFeedUrl");
+                $this->user->setFeedPass("");
+                $this->main_tpl->setOnScreenMessage('success', $this->lng->txt("priv_feed_disabled"), true);
+                $this->ctrl->redirectByClass(self::SETTINGS_GUI_PATH, 'showFeedUrl');
             } else {
                 $passwd = $form->getInput("desired_password");
-                if (LocalUserPasswordManager::getInstance()->verifyPassword($ilUser, $passwd)) {
-                    $form->getItemByPostVar("desired_password")->setAlert($lng->txt("passwd_equals_ilpasswd"));
-                    $this->main_tpl->setOnScreenMessage('failure', $lng->txt("form_input_not_valid"));
+                if (LocalUserPasswordManager::getInstance()->verifyPassword($this->user, $passwd)) {
+                    $form->getItemByPostVar("desired_password")->setAlert($this->lng->txt("passwd_equals_ilpasswd"));
+                    $this->main_tpl->setOnScreenMessage('failure', $this->lng->txt("form_input_not_valid"));
                 } else {
-                    $ilUser->setFeedPass($passwd);
-                    $this->main_tpl->setOnScreenMessage('success', $lng->txt("saved_successfully"), true);
-                    $ilCtrl->redirect($this, "showFeedUrl");
+                    $this->user->setFeedPass($passwd);
+                    $this->main_tpl->setOnScreenMessage('success', $this->lng->txt("saved_successfully"), true);
+                    $this->ctrl->redirectByClass(self::SETTINGS_GUI_PATH, 'showFeedUrl');
                 }
             }
         }
 
         $form->setValuesByPost();
         return $this->editSettings($form);
+    }
+
+    public function cancelSettings(): void
+    {
+        $this->ctrl->redirectByClass(ilDashboardGUI::class, 'show');
+    }
+
+    private function runCancelSettings(): string
+    {
+        $this->cancelSettings();
+        return '';
     }
 }

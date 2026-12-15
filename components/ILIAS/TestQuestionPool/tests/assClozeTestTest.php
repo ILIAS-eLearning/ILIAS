@@ -182,4 +182,62 @@ class assClozeTestTest extends assBaseTestCase
 
         $this->assertEquals($expected, $actual);
     }
+
+    public function test_cloneQuestionTypeSpecificProperties_shouldUpdateMaximumPointsOfTarget(): void
+    {
+        $calls = [];
+
+        $db = $this->getDatabaseMock();
+        $db->expects($this->exactly(2))
+            ->method('manipulateF')
+            ->willReturnCallback(static function (string $query) use (&$calls): int {
+                if (str_contains($query, 'INSERT INTO qpl_a_cloze_combi_res')) {
+                    $calls[] = 'insert';
+                }
+                return 1;
+            });
+        $db->expects($this->once())
+            ->method('update')
+            ->with(
+                'qpl_questions',
+                ['points' => ['float', 1.0]],
+                ['question_id' => ['integer', 42]]
+            )
+            ->willReturnCallback(static function () use (&$calls): int {
+                $calls[] = 'update';
+                return 1;
+            });
+        $this->setGlobalVariable('ilDB', $db);
+
+        $original_cloze_test = new assClozeTest();
+        $original_cloze_test->setGapCombinationsExists(true);
+        $original_cloze_test->setGapCombinations([
+            [
+                'cid' => 0,
+                'gap_fi' => 0,
+                'answer' => 'a',
+                'points' => 1,
+                'row_id' => 0,
+                'type' => '0',
+                'best_solution' => 1
+            ]
+        ]);
+
+        $target_cloze_test = $this
+            ->getMockBuilder(assClozeTest::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['getId', 'getMaximumPoints'])
+            ->getMock();
+        $target_cloze_test->method('getId')->willReturn(42);
+        $target_cloze_test->expects($this->once())
+            ->method('getMaximumPoints')
+            ->willReturnCallback(static function () use (&$calls): float {
+                $calls[] = 'maximum_points';
+                return 1.0;
+            });
+
+        $original_cloze_test->cloneQuestionTypeSpecificProperties($target_cloze_test);
+
+        $this->assertSame(['insert', 'maximum_points', 'update'], $calls);
+    }
 }

@@ -18,6 +18,7 @@
 
 declare(strict_types=1);
 
+use ILIAS\Filesystem\Util\LegacyPathHelper;
 use ILIAS\TestQuestionPool\Questions\QuestionLMExportable;
 use ILIAS\TestQuestionPool\Questions\QuestionAutosaveable;
 use ILIAS\Test\Logging\AdditionalInformationGenerator;
@@ -139,64 +140,81 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         $this->rebuildThumbnails();
 
         $this->db->manipulateF(
-            "DELETE FROM qpl_a_mterm WHERE question_fi = %s",
-            [ 'integer' ],
-            [ $this->getId() ]
+            'DELETE FROM qpl_a_mterm WHERE question_fi = %s',
+            [ilDBConstants::T_INTEGER],
+            [$this->getId()]
         );
 
         // delete old definitions
         $this->db->manipulateF(
-            "DELETE FROM qpl_a_mdef WHERE question_fi = %s",
-            [ 'integer' ],
-            [ $this->getId() ]
+            'DELETE FROM qpl_a_mdef WHERE question_fi = %s',
+            [ilDBConstants::T_INTEGER],
+            [$this->getId()]
         );
 
         $termids = [];
         // write terms
-        foreach ($this->terms as $key => $term) {
+        foreach ($this->terms as $term) {
             $next_id = $this->db->nextId('qpl_a_mterm');
-            $this->db->insert('qpl_a_mterm', [
-                'term_id' => ['integer', $next_id],
-                'question_fi' => ['integer', $this->getId()],
-                'picture' => ['text', $term->getPicture()],
-                'term' => ['text', $term->getText()],
-                'ident' => ['integer', $term->getIdentifier()]
-            ]);
+            $this->db->insert(
+                'qpl_a_mterm',
+                [
+                    'term_id' => [ilDBConstants::T_INTEGER, $next_id],
+                    'question_fi' => [ilDBConstants::T_INTEGER, $this->getId()],
+                    'picture' => [ilDBConstants::T_TEXT, $term->getPicture()],
+                    'term' => [ilDBConstants::T_TEXT, $term->getText()],
+                    'ident' => [ilDBConstants::T_INTEGER, $term->getIdentifier()]
+                ]
+            );
             $termids[$term->getIdentifier()] = $next_id;
         }
 
         $definitionids = [];
         // write definitions
-        foreach ($this->definitions as $key => $definition) {
+        foreach ($this->definitions as $definition) {
             $next_id = $this->db->nextId('qpl_a_mdef');
-            $this->db->insert('qpl_a_mdef', [
-                'def_id' => ['integer', $next_id],
-                'question_fi' => ['integer', $this->getId()],
-                'picture' => ['text', $definition->getPicture()],
-                'definition' => ['text', $definition->getText()],
-                'ident' => ['integer', $definition->getIdentifier()]
-            ]);
+            $this->db->insert(
+                'qpl_a_mdef',
+                [
+                    'def_id' => [ilDBConstants::T_INTEGER, $next_id],
+                    'question_fi' => [ilDBConstants::T_INTEGER, $this->getId()],
+                    'picture' => [ilDBConstants::T_TEXT, $definition->getPicture()],
+                    'definition' => [ilDBConstants::T_TEXT, $definition->getText()],
+                    'ident' => [ilDBConstants::T_INTEGER, $definition->getIdentifier()]
+                ]
+            );
             $definitionids[$definition->getIdentifier()] = $next_id;
         }
 
         $this->db->manipulateF(
-            "DELETE FROM qpl_a_matching WHERE question_fi = %s",
-            [ 'integer' ],
-            [ $this->getId() ]
+            'DELETE FROM qpl_a_matching WHERE question_fi = %s',
+            [ilDBConstants::T_INTEGER],
+            [$this->getId()]
         );
-        $matchingpairs = $this->getMatchingPairs();
-        foreach ($matchingpairs as $key => $pair) {
-            $next_id = $this->db->nextId('qpl_a_matching');
+
+        foreach ($this->getMatchingPairs() as $pair) {
+            $term_id = $termids[$pair->getTerm()->getIdentifier()] ?? null;
+            $definition_id = $definitionids[$pair->getDefinition()->getIdentifier()] ?? null;
+            if ($term_id === null || $definition_id === null) {
+                continue;
+            }
+
             $this->db->manipulateF(
-                "INSERT INTO qpl_a_matching (answer_id, question_fi, points, term_fi, definition_fi) VALUES (%s, %s, %s, %s, %s)",
-                [ 'integer', 'integer', 'float', 'integer', 'integer' ],
+                'INSERT INTO qpl_a_matching (answer_id, question_fi, points, term_fi, definition_fi) VALUES (%s, %s, %s, %s, %s)',
                 [
-                                    $next_id,
-                                    $this->getId(),
-                                    $pair->getPoints(),
-                                    $termids[$pair->getTerm()->getIdentifier()],
-                                    $definitionids[$pair->getDefinition()->getIdentifier()]
-                                ]
+                    ilDBConstants::T_INTEGER,
+                    ilDBConstants::T_INTEGER,
+                    ilDBConstants::T_FLOAT,
+                    ilDBConstants::T_INTEGER,
+                    ilDBConstants::T_INTEGER
+                ],
+                [
+                    $this->db->nextId('qpl_a_matching'),
+                    $this->getId(),
+                    $pair->getPoints(),
+                    $term_id,
+                    $definition_id
+                ]
             );
         }
     }
@@ -1106,6 +1124,43 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         }
     }
 
+    private function renderImageHtml(string $filename): string
+    {
+        if ($filename === '') {
+            return '';
+        }
+
+        $web_path = $this->getImagePathWeb();
+        $thumb_suffix = "{$this->getThumbPrefix()}{$filename}";
+        $thumb_path = "{$this->getImagePath()}{$thumb_suffix}";
+        $thumb_href = LegacyPathHelper::deriveFilesystemFrom($thumb_path)->has(
+            LegacyPathHelper::createRelativePath($thumb_path)
+        )
+            ? "{$web_path}{$thumb_suffix}"
+            : "{$web_path}{$filename}";
+
+        $template = new ilTemplate(
+            'tpl.il_as_qpl_matching_image.html',
+            true,
+            true,
+            'components/ILIAS/TestQuestionPool'
+        );
+        $template->setVariable(
+            'IMAGE_HREF',
+            $this->refinery->encode()->htmlSpecialCharsAsEntities()->transform("{$web_path}{$filename}")
+        );
+        $template->setVariable(
+            'THUMB_HREF',
+            $this->refinery->encode()->htmlSpecialCharsAsEntities()->transform($thumb_href)
+        );
+        $template->setVariable(
+            'ALT_IMAGE',
+            $this->refinery->encode()->htmlSpecialCharsAsEntities()->transform($this->lng->txt('image'))
+        );
+
+        return $template->get();
+    }
+
     /**
     * Returns a JSON representation of the question
     */
@@ -1131,7 +1186,8 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         foreach ($this->getShuffler()->transform($this->getTerms()) as $term) {
             $terms[] = [
                 "text" => $this->formatSAQuestion($term->getText()),
-                "id" => $this->getId() . $term->getIdentifier()
+                "id" => $this->getId() . $term->getIdentifier(),
+                "html" => $this->renderImageHtml($term->getPicture())
             ];
         }
         $result['terms'] = $terms;
@@ -1142,7 +1198,8 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         foreach ($this->getShuffler()->transform($this->getDefinitions()) as $def) {
             $definitions[] = [
                 "text" => $this->formatSAQuestion((string) $def->getText()),
-                "id" => $this->getId() . $def->getIdentifier()
+                "id" => $this->getId() . $def->getIdentifier(),
+                "html" => $this->renderImageHtml($def->getPicture())
             ];
         }
         $result['definitions'] = $definitions;

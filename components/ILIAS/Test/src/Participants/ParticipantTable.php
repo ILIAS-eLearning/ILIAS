@@ -39,13 +39,16 @@ use Psr\Http\Message\ServerRequestInterface;
 class ParticipantTable implements DataRetrieval
 {
     private const ID = 'pt';
+
     private ?iterable $records = null;
     private bool $scoring_enabled = false;
+    private AttemptSpecifiers $attempt_specifier;
 
     public function __construct(
         private readonly UIFactory $ui_factory,
         private readonly \ilUIService $ui_service,
         private readonly Language $lng,
+        private readonly \ilCtrl $ctrl,
         private readonly \ilTestAccess $test_access,
         private readonly RequestDataCollector $test_request,
         private readonly \ilTestParticipantAccessFilterFactory $participant_access_filter,
@@ -57,6 +60,7 @@ class ParticipantTable implements DataRetrieval
         private readonly ParticipantTableActions $table_actions
     ) {
         $this->scoring_enabled = $this->test_object->getGlobalSettings()->isManualScoringEnabled();
+        $this->attempt_specifier = AttemptSpecifiers::tryFrom($this->test_request->getViewMode()) ?? AttemptSpecifiers::LastAttempt;
     }
 
     public function execute(URLBuilder $url_builder): ?Modal
@@ -86,6 +90,7 @@ class ParticipantTable implements DataRetrieval
         return [
             $summary_information,
             $filter,
+            $this->attempt_specifier->buildViewControl($this->ctrl, $this->lng, $this->ui_factory),
             $table->withActions($this->table_actions->getEnabledActions(...$this->acquireParameters($url_builder)))
         ];
     }
@@ -117,9 +122,9 @@ class ParticipantTable implements DataRetrieval
             $total_duration = $record->getTotalDuration($processing_time);
             $status_of_attempt = $record->getAttemptOverviewInformation()?->getStatusOfAttempt() ?? StatusOfAttempt::NOT_YET_STARTED;
             $row = [
-                'name' => $record->getDisplayName($this->lng, $this->test_object->getAnonymity()),
-                'login' => $record->getLogin(),
-                'matriculation' => $record->getMatriculation(),
+                'name' => $record->getUser()->getDisplayName($this->lng, $this->test_object->getAnonymity()),
+                'login' => $record->getUser()->getLogin(),
+                'matriculation' => $record->getUser()->getMatriculation(),
                 'total_time_on_task' => $record->getAttemptOverviewInformation()?->getHumanReadableTotalTimeOnTask() ?? '',
                 'status_of_attempt' => $status_of_attempt->getTranslation($this->lng),
                 'id_of_attempt' => $record->getAttemptOverviewInformation()?->getExamId(),
@@ -170,7 +175,7 @@ class ParticipantTable implements DataRetrieval
 
             yield $this->table_actions->onDataRow(
                 $row_builder->buildDataRow(
-                    "{$record->getUserId()}_{$record->getActiveId()}",
+                    "{$record->getUser()->getUserId()}_{$record->getActiveId()}",
                     $row
                 ),
                 $record
@@ -251,11 +256,32 @@ class ParticipantTable implements DataRetrieval
                 Participant $b
             ) => $a->getAttemptOverviewInformation()?->getReachedPointsInPercent()
                 <=> $b->getAttemptOverviewInformation()?->getReachedPointsInPercent(),
-            'test_passed' => static fn(
+            // Mantis #46955 always move not yet attempted passes to the end of the list.
+            'test_passed' => static function (
                 Participant $a,
-                Participant $b
-            ) => $a->getAttemptOverviewInformation()?->hasPassingMark()
-                <=> $b->getAttemptOverviewInformation()?->hasPassingMark(),
+                Participant $b,
+                string $direction
+            ) {
+                $a_attempt = $a->getAttemptOverviewInformation();
+                $b_attempt = $b->getAttemptOverviewInformation();
+
+                $a_passed = $a_attempt?->getStatusOfAttempt()->isFinished() ? $a_attempt?->hasPassingMark() : null;
+                $b_passed = $b_attempt?->getStatusOfAttempt()->isFinished() ? $b_attempt?->hasPassingMark() : null;
+
+                if ($a_passed === null && $b_passed === null) {
+                    return 0;
+                }
+
+                if ($a_passed === null) {
+                    return $direction === 'DESC' ? -1 : 1;
+                }
+
+                if ($b_passed === null) {
+                    return $direction === 'DESC' ? 1 : -1;
+                }
+
+                return $a_passed <=> $b_passed;
+            },
             'mark' => static fn(
                 Participant $a,
                 Participant $b
@@ -263,7 +289,7 @@ class ParticipantTable implements DataRetrieval
             'matriculation' => static fn(
                 Participant $a,
                 Participant $b
-            ) => $a->getMatriculation() <=> $b->getMatriculation(),
+            ) => $a->getUser()->getMatriculation() <=> $b->getUser()->getMatriculation(),
             'id_of_attempt' => static fn(
                 Participant $a,
                 Participant $b
@@ -479,10 +505,10 @@ class ParticipantTable implements DataRetrieval
         return $columns;
     }
 
-    private function loadRecords(?array $filter, Order $order): iterable
+    private function loadRecords(?array $filter, Order $order): void
     {
         if ($this->records !== null) {
-            return $this->records;
+            return;
         }
 
         $records = iterator_to_array(
@@ -493,14 +519,31 @@ class ParticipantTable implements DataRetrieval
                 $order
             )
         );
+        $accessible_user_ids = $this->buildAccessFilteredParticipantsList($records);
 
-        $this->records = array_filter(
-            $records,
-            fn(Participant $participant) => in_array(
-                $participant->getUserId(),
-                $this->buildAccessFilteredParticipantsList($records)
-            )
+        $this->records = $this->results_data_factory->addAttemptOverviewInformationToParticipants(
+            $this->results_presentation_settings,
+            $this->test_object,
+            array_filter(
+                $records,
+                static fn(Participant $participant): bool => in_array(
+                    $participant->getUser()->getUserId(),
+                    $accessible_user_ids,
+                    true
+                )
+            ),
+            $this->attempt_specifier
         );
+    }
+
+    /**
+     * @return iterable<Participant>
+     */
+    private function retrieveRecords(?array $filter, Order $order): iterable
+    {
+        if ($this->records === null) {
+            $this->loadRecords($filter, $order);
+        }
 
         return $this->records;
     }
@@ -517,7 +560,7 @@ class ParticipantTable implements DataRetrieval
         $access_results_access_filter = $this->participant_access_filter
             ->getAccessResultsUserFilter($this->test_object->getRefId());
         $participant_ids = array_map(
-            fn(Participant $participant) => $participant->getUserId(),
+            fn(Participant $participant) => $participant->getUser()->getUserId(),
             $records
         );
         return $manage_access_filter($participant_ids) + $access_results_access_filter($participant_ids);
@@ -532,11 +575,7 @@ class ParticipantTable implements DataRetrieval
         return $this->limitRecords(
             $this->orderRecords(
                 $this->filterRecords(
-                    $this->results_data_factory->addAttemptOverviewInformationToParticipants(
-                        $this->results_presentation_settings,
-                        $this->test_object,
-                        $this->loadRecords($filter_data, $order)
-                    ),
+                    $this->retrieveRecords($filter_data, $order),
                     $filter_data
                 ),
                 $order
@@ -583,7 +622,7 @@ class ParticipantTable implements DataRetrieval
         uasort($records, static function (Participant $a, Participant $b) use ($order, $post_load_order_fields) {
             foreach ($order->get() as $subject => $direction) {
                 $post_load_order_field = $post_load_order_fields[$subject] ?? fn() => 0;
-                $index = $post_load_order_field($a, $b);
+                $index = $post_load_order_field($a, $b, $direction);
 
                 if ($index !== 0) {
                     return $direction === 'DESC' ? $index * -1 : $index;

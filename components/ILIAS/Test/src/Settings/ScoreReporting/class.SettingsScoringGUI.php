@@ -21,6 +21,7 @@ declare(strict_types=1);
 namespace ILIAS\Test\Settings\ScoreReporting;
 
 use ILIAS\Test\Settings\TestSettingsGUI;
+use ILIAS\Test\Results\Data\Repository as TestResultRepository;
 use ILIAS\Test\Scoring\Manual\TestScoring;
 use ILIAS\Test\Scoring\Settings\Settings as SettingsScoring;
 use ILIAS\Test\Logging\TestLogger;
@@ -71,7 +72,8 @@ class SettingsScoringGUI extends TestSettingsGUI
         protected readonly UIRenderer $ui_renderer,
         protected readonly Refinery $refinery,
         protected readonly Request $request,
-        protected readonly \ilObjUser $active_user
+        protected readonly \ilObjUser $active_user,
+        protected readonly TestResultRepository $test_result_repository
     ) {
         parent::__construct($test_gui->getObject());
     }
@@ -115,9 +117,10 @@ class SettingsScoringGUI extends TestSettingsGUI
                             ->getData();
                         $this->storeScoreSettings($settings);
                         (new TestScoring(
-                            $this,
-                            $this->user,
-                            $this->db
+                            $this->test_object,
+                            $this->active_user,
+                            $this->db,
+                            $this->test_result_repository
                         ))->recalculateSolutions();
                         $this->tpl->setOnScreenMessage('success', $this->lng->txt("msg_score_settings_modified_and_recalc"), true);
                         $this->ctrl->redirect($this, self::CMD_SHOW_FORM);

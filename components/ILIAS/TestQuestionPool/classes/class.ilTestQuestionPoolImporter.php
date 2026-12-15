@@ -86,17 +86,24 @@ class ilTestQuestionPoolImporter extends ilXmlImporter
 
         $this->pool_obj = $new_obj;
 
-        $new_obj->fromXML($xmlfile);
+        $questions_only = $a_mapping->getMapping(
+            'components/ILIAS/TestQuestionPool',
+            'qpl',
+            'questions_only'
+        ) === '1';
+        if (!$questions_only) {
+            $new_obj->fromXML($xmlfile);
 
-        $qpl_new = $this->request_data_collector->string('qpl_new');
+            $qpl_new = $this->request_data_collector->string('qpl_new');
 
-        // set another question pool name (if possible)
-        if ($qpl_new !== '') {
-            $new_obj->setTitle($qpl_new);
+            // set another question pool name (if possible)
+            if ($qpl_new !== '') {
+                $new_obj->setTitle($qpl_new);
+            }
+
+            $new_obj->update();
+            $new_obj->saveToDb();
         }
-
-        $new_obj->update();
-        $new_obj->saveToDb();
 
         // FIXME: Copied from ilObjQuestionPoolGUI::importVerifiedFileObject
         // TODO: move all logic to ilObjQuestionPoolGUI::importVerifiedFile and call
@@ -150,15 +157,16 @@ class ilTestQuestionPoolImporter extends ilXmlImporter
         $this->importQuestionSkillAssignments($xmlfile, $a_mapping, $new_obj->getId());
 
         $a_mapping->addMapping('components/ILIAS/TestQuestionPool', 'qpl', $a_id, (string) $new_obj->getId());
-        $a_mapping->addMapping(
-            'components/ILIAS/MetaData',
-            'md',
-            $a_id . ':0:qpl',
-            $new_obj->getId() . ':0:qpl'
-        );
 
-
-        $new_obj->saveToDb();
+        if (!$questions_only) {
+            $a_mapping->addMapping(
+                'components/ILIAS/MetaData',
+                'md',
+                $a_id . ':0:qpl',
+                $new_obj->getId() . ':0:qpl'
+            );
+            $new_obj->saveToDb();
+        }
     }
 
     /**

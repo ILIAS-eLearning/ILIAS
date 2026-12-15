@@ -118,26 +118,37 @@ class ilTestLearningObjectivesStatusGUI
 
             $loc_settings = ilLOSettings::getInstanceByObjId($this->getCrsObjId());
             $compare_value = null;
-            if ($objtv["type"] === ilLOUserResults::TYPE_QUALIFIED
+            if (
+                ($objtv['type'] ?? null) === ilLOUserResults::TYPE_QUALIFIED
                 && $loc_settings->getInitialTest() === 1
-                && isset($objtv['initial']['result_perc'])) {
+                && isset($objtv['initial']['result_perc'])
+            ) {
                 $compare_value = $objtv['initial']['result_perc'];
             }
 
-            $items[] = $this->ui_factory->item()->standard($objtv["title"])
-                ->withLeadIcon(
-                    $this->ui_factory->symbol()->icon()->custom(
-                        ilObject::_getIcon($objtv["id"], "small", "lobj"),
-                        $this->lng->txt("crs_objectives")
-                    )
-                )->withProgress(
+            $item = $this->ui_factory->item()->standard($objtv['title'])->withLeadIcon(
+                $this->ui_factory->symbol()->icon()->custom(
+                    ilObject::_getIcon($objtv['id'], 'small', 'lobj'),
+                    $this->lng->txt('crs_objectives')
+                )
+            );
+
+            if (
+                isset($objtv['result_perc'], $objtv['limit_perc'])
+                && is_numeric($objtv['result_perc'])
+                && is_numeric($objtv['limit_perc'])
+            ) {
+                $item = $item->withProgress(
                     $this->ui_factory->chart()->progressMeter()->standard(
                         100,
-                        $objtv['result_perc'],
-                        $objtv['limit_perc'],
-                        $compare_value
+                        (int) $objtv['result_perc'],
+                        (int) $objtv['limit_perc'],
+                        $compare_value !== null ? (int) $compare_value : null
                     )
                 );
+            }
+
+            $items[] = $item;
 
             // since ilContainerObjectiveGUI::buildObjectiveProgressBar() "sets an empty ref_id" for ilObjTestGUI,
             // after creating links for different test refs, the "saved ref_id param" for ilObjTestGUI gets overwritten.

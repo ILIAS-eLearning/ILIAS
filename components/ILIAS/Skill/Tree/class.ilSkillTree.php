@@ -34,6 +34,16 @@ class ilSkillTree extends ilTree
         $this->setTableNames('skl_tree', 'skl_tree_node');
     }
 
+    public function insertNode(
+        int $a_node_id,
+        int $a_parent_id,
+        int $a_pos = self::POS_LAST_NODE,
+        bool $a_reset_deletion_date = false
+    ): void {
+        parent::insertNode($a_node_id, $a_parent_id, $a_pos, $a_reset_deletion_date);
+        unset($this->by_type_data[$this->getTreeId()]);
+    }
+
     /**
      * @return array{skill_id: int, child: int, tref_id: int, parent: int}[]
      */
