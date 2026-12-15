@@ -24,10 +24,10 @@ class SubscriberRepositoryTest extends ilOnScreenChatBaseTestCase
 {
     public function testSubscribersCanBeRetrieved(): void
     {
-        $user = $this->getMockBuilder(ilObjUser::class)->onlyMethods(['getId'])->disableOriginalConstructor()->getMock();
+        $user = $this->getStubBuilder(ilObjUser::class)->onlyMethods(['getId'])->disableOriginalConstructor()->getStub();
         $user->method('getId')->willReturn(1);
         $db = $this->createMock(ilDBInterface::class);
-        $resultMock = $this->createMock(ilDBStatement::class);
+        $result = $this->createStub(ilDBStatement::class);
 
         $consecutive = ['FROM osc_activity', 'FROM osc_messages'];
         $db->expects($this->exactly(2))
@@ -40,14 +40,14 @@ class SubscriberRepositoryTest extends ilOnScreenChatBaseTestCase
                 $this->isArray(),
                 $this->isArray()
             )
-            ->willReturn($resultMock);
+            ->willReturn($result);
 
         $db->expects($this->once())
             ->method('query')
             ->with($this->stringContains('FROM osc_conversation'))
-            ->willReturn($resultMock);
+            ->willReturn($result);
 
-        $db->expects($this->exactly(10))->method('fetchAssoc')->with($resultMock)->willReturnOnConsecutiveCalls(
+        $db->expects($this->exactly(10))->method('fetchAssoc')->with($result)->willReturnOnConsecutiveCalls(
             ['conversation_id' => '1'],
             ['conversation_id' => '2'],
             null,
@@ -61,13 +61,13 @@ class SubscriberRepositoryTest extends ilOnScreenChatBaseTestCase
         );
 
         $repository = new class ($db, $user) extends Subscriber {
-            public function getDataByUserIds(array $usrIds): array
+            public function getDataByUserIds(array $user_ids): array
             {
                 $data = [];
-                foreach ($usrIds as $usrId) {
-                    $data[$usrId] = [
-                        'public_name' => 'User ' . $usrId,
-                        'profile_image' => 'Image ' . $usrId
+                foreach ($user_ids as $user_id) {
+                    $data[$user_id] = [
+                        'public_name' => 'User ' . $user_id,
+                        'profile_image' => 'Image ' . $user_id
                     ];
                 }
 

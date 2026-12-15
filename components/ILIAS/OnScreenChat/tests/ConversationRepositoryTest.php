@@ -80,22 +80,22 @@ class ConversationRepositoryTest extends ilOnScreenChatBaseTestCase
             ],
         ];
 
-        $user = $this->getMockBuilder(ilObjUser::class)->onlyMethods(['getId'])->disableOriginalConstructor()->getMock();
+        $user = $this->getStubBuilder(ilObjUser::class)->onlyMethods(['getId'])->disableOriginalConstructor()->getStub();
         $user->method('getId')->willReturn(1);
         $db = $this->createMock(ilDBInterface::class);
-        $resultMock = $this->createMock(ilDBStatement::class);
+        $result = $this->createStub(ilDBStatement::class);
 
         $db->expects($this->once())
             ->method('query')
             ->with($this->stringContains('FROM osc_conversation'))
-            ->willReturn($resultMock);
+            ->willReturn($result);
 
         $db->expects($this->exactly(count($conversations_fixture) - 1))
             ->method('queryF')
             ->with($this->stringContains('FROM osc_messages'))
-            ->willReturn($resultMock);
+            ->willReturn($result);
 
-        $db->expects($this->exactly((count($conversations_fixture) * 2) - 1 + 1))->method('fetchAssoc')->with($resultMock)->willReturnOnConsecutiveCalls(
+        $db->expects($this->exactly((count($conversations_fixture) * 2) - 1 + 1))->method('fetchAssoc')->with($result)->willReturnOnConsecutiveCalls(
             $conversations_fixture[0]['conversation'],
             $conversations_fixture[0]['messages'][0],
             $conversations_fixture[1]['conversation'],

@@ -31,12 +31,12 @@ class ImprintStandardGUIRequestTest extends TestCase
 
     protected function getRequest(array $get, array $post): \ILIAS\Imprint\StandardGUIRequest
     {
-        $http_mock = $this->createMock(ILIAS\HTTP\Services::class);
-        $lng_mock = $this->createMock(ilLanguage::class);
+        $http = $this->createStub(ILIAS\HTTP\Services::class);
+        $language = $this->createStub(ilLanguage::class);
         $data = new \ILIAS\Data\Factory();
-        $refinery = new \ILIAS\Refinery\Factory($data, $lng_mock);
+        $refinery = new \ILIAS\Refinery\Factory($data, $language);
         return new \ILIAS\Imprint\StandardGUIRequest(
-            $http_mock,
+            $http,
             $refinery,
             $get,
             $post

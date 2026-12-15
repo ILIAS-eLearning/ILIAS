@@ -24,8 +24,8 @@ use PHPUnit\Framework\MockObject\MockObject;
 
 abstract class ilChatroomAbstractTestBase extends TestCase
 {
-    protected MockObject&ilChatroom $ilChatroomMock;
-    protected MockObject&ilChatroomUser $ilChatroomUserMock;
+    protected ilChatroom $chatroom;
+    protected ilChatroomUser $chatroom_user;
     private ?Container $dic = null;
 
     protected function setUp(): void
@@ -38,7 +38,7 @@ abstract class ilChatroomAbstractTestBase extends TestCase
 
         $this->setGlobalVariable(
             'tpl',
-            $this->getMockBuilder(ilGlobalTemplateInterface::class)->getMock()
+            $this->createStub(ilGlobalTemplateInterface::class)
         );
 
         parent::setUp();
@@ -55,11 +55,11 @@ abstract class ilChatroomAbstractTestBase extends TestCase
 
     protected function createIlChatroomUserMock(): ilChatroomUser&MockObject
     {
-        $this->ilChatroomUserMock = $this->getMockBuilder(ilChatroomUser::class)->disableOriginalConstructor()->onlyMethods(
+        $this->chatroom_user = $this->getMockBuilder(ilChatroomUser::class)->disableOriginalConstructor()->onlyMethods(
             ['getUserId', 'getUsername']
         )->getMock();
 
-        return $this->ilChatroomUserMock;
+        return $this->chatroom_user;
     }
 
     protected function createGlobalIlDBMock(): ilDBInterface&MockObject

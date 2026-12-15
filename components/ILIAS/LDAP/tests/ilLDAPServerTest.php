@@ -34,25 +34,16 @@ class ilLDAPServerTest extends TestCase
 
         $DIC = new Container();
 
-        $this->setGlobalVariable('lng', $this->getLanguageMock());
+        $this->setGlobalVariable('lng', $this->language());
         $this->setGlobalVariable(
             'ilDB',
             $this->getMockBuilder(ilDBInterface::class)->disableAutoReturnValueGeneration()->getMock()
         );
 
-        $this->setGlobalVariable(
-            'ilSetting',
-            $this->getMockBuilder(\ILIAS\Administration\Setting::class)->getMock()
-        );
-        $this->setGlobalVariable(
-            'ilErr',
-            $this->getMockBuilder(ilErrorHandling::class)->disableOriginalConstructor()->getMock()
-        );
+        $this->setGlobalVariable('ilSetting', $this->createStub(\ILIAS\Administration\Setting::class));
+        $this->setGlobalVariable('ilErr', $this->createStub(ilErrorHandling::class));
 
-        $logger = $this
-            ->getMockBuilder(ilLogger::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $logger = $this->createStub(ilLogger::class);
         $logger_factory = $this->getMockBuilder(ilLoggerFactory::class)->disableOriginalConstructor()->getMock();
         $logger_factory
             ->expects($this->once())
@@ -85,24 +76,21 @@ class ilLDAPServerTest extends TestCase
         $DIC[$name] = static fn(Container $c) => $GLOBALS[$name];
     }
 
-    protected function getLanguageMock(): MockObject&ilLanguage
+    protected function language(): ilLanguage
     {
-        $lng = $this
-            ->getMockBuilder(ilLanguage::class)
+        return $this->getStubBuilder(ilLanguage::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['txt', 'getInstalledLanguages', 'loadLanguageModule'])
-            ->getMock();
-
-        return $lng;
+            ->getStub();
     }
 
     public function testConstructorWithoutParam(): void
     {
         global $DIC;
 
-        /** @var MockObject&ilDBInterface $ilDB */
-        $ilDB = $DIC['ilDB'];
-        $ilDB
+        /** @var MockObject&ilDBInterface $database */
+        $database = $DIC['ilDB'];
+        $database
             ->expects($this->never())
             ->method('quote');
 
@@ -114,19 +102,19 @@ class ilLDAPServerTest extends TestCase
     {
         global $DIC;
 
-        /** @var MockObject&ilDBInterface $ilDB */
-        $ilDB = $DIC['ilDB'];
-        $ilDB->expects($this->once())->method('quote')->with(1)->willReturn('1');
+        /** @var MockObject&ilDBInterface $database */
+        $database = $DIC['ilDB'];
+        $database->expects($this->once())->method('quote')->with(1)->willReturn('1');
 
-        $res = $this->getMockBuilder(ilDBStatement::class)->disableAutoReturnValueGeneration()->getMock();
-        $ilDB
+        $result = $this->getMockBuilder(ilDBStatement::class)->disableAutoReturnValueGeneration()->getMock();
+        $database
             ->expects($this->once())
             ->method('query')
             ->with(
                 'SELECT * FROM ldap_server_settings WHERE server_id = 1'
             )
-            ->willReturn($res);
-        $res
+            ->willReturn($result);
+        $result
             ->expects($this->exactly(2))
             ->method('fetchRow')
             ->willReturnOnConsecutiveCalls(

@@ -28,7 +28,7 @@ class CronJobManagerTest extends TestCase
 {
     private function createClockFactoryMock(): \ILIAS\Data\Clock\ClockFactory
     {
-        $clock_factory = $this->createMock(ILIAS\Data\Clock\ClockFactory::class);
+        $clock_factory = $this->createStub(ILIAS\Data\Clock\ClockFactory::class);
         $now = new DateTimeImmutable('@' . time());
         $clock_factory->method('system')->willReturn(
             new readonly class ($now) implements \ILIAS\Data\Clock\ClockInterface {
@@ -48,19 +48,16 @@ class CronJobManagerTest extends TestCase
 
     public function testCronManagerActivatesJobWhenJobWasReset(): void
     {
-        $db = $this->createMock(ilDBInterface::class);
-        $setting = $this->getMockBuilder(ilSetting::class)->disableOriginalConstructor()->getMock();
-        $logger = $this->getMockBuilder(ilLogger::class)->disableOriginalConstructor()->getMock();
+        $db = $this->createStub(ilDBInterface::class);
+        $setting = $this->createStub(ilSetting::class);
+        $logger = $this->createStub(ilLogger::class);
         $repository = $this->createMock(JobRepository::class);
         $job = $this->createMock(CronJob::class);
-        $user = $this->getMockBuilder(ilObjUser::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['getId'])
-            ->getMock();
+        $user = $this->createStub(ilObjUser::class);
 
         $clock_factory = $this->createClockFactoryMock();
 
-        $cronManager = new JobManagerImpl(
+        $cron_manager = new JobManagerImpl(
             $repository,
             $db,
             $setting,
@@ -93,24 +90,21 @@ class CronJobManagerTest extends TestCase
             true
         );
 
-        $cronManager->resetJob($job, $user);
+        $cron_manager->resetJob($job, $user);
     }
 
     public function testCronManagerNotifiesJobWhenJobGetsActivated(): void
     {
-        $db = $this->createMock(ilDBInterface::class);
-        $setting = $this->getMockBuilder(ilSetting::class)->disableOriginalConstructor()->getMock();
-        $logger = $this->getMockBuilder(ilLogger::class)->disableOriginalConstructor()->getMock();
+        $db = $this->createStub(ilDBInterface::class);
+        $setting = $this->createStub(ilSetting::class);
+        $logger = $this->createStub(ilLogger::class);
         $repository = $this->createMock(JobRepository::class);
         $job = $this->createMock(CronJob::class);
-        $user = $this->getMockBuilder(ilObjUser::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['getId'])
-            ->getMock();
+        $user = $this->createStub(ilObjUser::class);
 
         $clock_factory = $this->createClockFactoryMock();
 
-        $cronManager = new JobManagerImpl(
+        $cron_manager = new JobManagerImpl(
             $repository,
             $db,
             $setting,
@@ -141,25 +135,22 @@ class CronJobManagerTest extends TestCase
             true
         );
 
-        $cronManager->activateJob($job, $user, true);
-        $cronManager->activateJob($job, $user, false);
+        $cron_manager->activateJob($job, $user, true);
+        $cron_manager->activateJob($job, $user, false);
     }
 
     public function testCronManagerNotifiesJobWhenJobGetsDeactivated(): void
     {
-        $db = $this->createMock(ilDBInterface::class);
-        $setting = $this->getMockBuilder(ilSetting::class)->disableOriginalConstructor()->getMock();
-        $logger = $this->getMockBuilder(ilLogger::class)->disableOriginalConstructor()->getMock();
+        $db = $this->createStub(ilDBInterface::class);
+        $setting = $this->createStub(ilSetting::class);
+        $logger = $this->createStub(ilLogger::class);
         $repository = $this->createMock(JobRepository::class);
         $job = $this->createMock(CronJob::class);
-        $user = $this->getMockBuilder(ilObjUser::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['getId'])
-            ->getMock();
+        $user = $this->createStub(ilObjUser::class);
 
         $clock_factory = $this->createClockFactoryMock();
 
-        $cronManager = new JobManagerImpl(
+        $cron_manager = new JobManagerImpl(
             $repository,
             $db,
             $setting,
@@ -190,7 +181,7 @@ class CronJobManagerTest extends TestCase
             false
         );
 
-        $cronManager->deactivateJob($job, $user, true);
-        $cronManager->deactivateJob($job, $user, false);
+        $cron_manager->deactivateJob($job, $user, true);
+        $cron_manager->deactivateJob($job, $user, false);
     }
 }

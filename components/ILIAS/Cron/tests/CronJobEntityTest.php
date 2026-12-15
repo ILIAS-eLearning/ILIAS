@@ -33,7 +33,7 @@ class CronJobEntityTest extends TestCase
         int $schedule_value = 5,
         bool $is_plugin = false
     ): JobEntity {
-        $job_instance ??= $this->createMock(CronJob::class);
+        $job_instance ??= $this->createStub(CronJob::class);
 
         if ($schedule_type === null) {
             $schedule_type = JobScheduleType::IN_MINUTES->value;
@@ -94,14 +94,14 @@ class CronJobEntityTest extends TestCase
 
     public function testEffectiveScheduleCanBeDetermined(): void
     {
-        $job_instance = $this->createMock(CronJob::class);
+        $job_instance = $this->createStub(CronJob::class);
         $job_instance->method('hasFlexibleSchedule')->willReturn(true);
 
         $entity = $this->getEntity($job_instance);
         $this->assertSame(JobScheduleType::IN_MINUTES, $entity->getEffectiveScheduleType());
         $this->assertSame(5, $entity->getEffectiveScheduleValue());
 
-        $another_job_instance = $this->createMock(CronJob::class);
+        $another_job_instance = $this->createStub(CronJob::class);
         $another_job_instance->method('hasFlexibleSchedule')->willReturn(false);
         $another_job_instance->method('getDefaultScheduleType')->willReturn(
             JobScheduleType::IN_HOURS
@@ -112,7 +112,7 @@ class CronJobEntityTest extends TestCase
         $this->assertSame(JobScheduleType::IN_HOURS, $another_entity->getEffectiveScheduleType());
         $this->assertSame(5, $another_entity->getEffectiveScheduleValue());
 
-        $yet_another_job_instance = $this->createMock(CronJob::class);
+        $yet_another_job_instance = $this->createStub(CronJob::class);
         $yet_another_job_instance->method('hasFlexibleSchedule')->willReturn(true);
         $yet_another_job_instance->method('getDefaultScheduleType')->willReturn(
             JobScheduleType::IN_HOURS

@@ -74,7 +74,7 @@ class ilSessionTest extends TestCase
 
         $this->setGlobalVariable(
             'ilClientIniFile',
-            $this->getMockBuilder(ilIniFile::class)->disableOriginalConstructor()->getMock()
+            $this->createStub(ilIniFile::class)
         );
 
         /** @var \PHPUnit\Framework\MockObject\MockObject&ilSetting $setting */
@@ -180,17 +180,17 @@ class ilSessionTest extends TestCase
                     return true;
                 })
             )->willReturnOnConsecutiveCalls(
-                $this->createMock(ilDBStatement::class),
-                $this->createMock(ilDBStatement::class),
-                $this->createMock(ilDBStatement::class),
-                $this->createMock(ilDBStatement::class),
-                $this->createMock(ilDBStatement::class),
-                $this->createMock(ilDBStatement::class),
-                $this->createMock(ilDBStatement::class),
-                $this->createMock(ilDBStatement::class),
-                $this->createMock(ilDBStatement::class),
-                $this->createMock(ilDBStatement::class),
-                $this->createMock(ilDBStatement::class)
+                $this->createStub(ilDBStatement::class),
+                $this->createStub(ilDBStatement::class),
+                $this->createStub(ilDBStatement::class),
+                $this->createStub(ilDBStatement::class),
+                $this->createStub(ilDBStatement::class),
+                $this->createStub(ilDBStatement::class),
+                $this->createStub(ilDBStatement::class),
+                $this->createStub(ilDBStatement::class),
+                $this->createStub(ilDBStatement::class),
+                $this->createStub(ilDBStatement::class),
+                $this->createStub(ilDBStatement::class)
             );
         $ilDB
             ->expects($this->exactly(4))
