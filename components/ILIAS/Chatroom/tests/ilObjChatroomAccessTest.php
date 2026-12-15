@@ -19,6 +19,7 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * Class ilObjChatroomAccessTest
@@ -27,7 +28,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 class ilObjChatroomAccessTest extends ilChatroomAbstractTestBase
 {
     protected ilObjChatroomAccess $access;
-    protected ilDBInterface&MockObject $db;
+    protected Stub&ilDBInterface $db;
 
     public function testCommandDefitionFullfilsExpectations(): void
     {
@@ -44,17 +45,17 @@ class ilObjChatroomAccessTest extends ilChatroomAbstractTestBase
 
     public function testGotoCheckFails(): void
     {
-        $user = $this->getMockBuilder(ilObjUser::class)->disableOriginalConstructor()->onlyMethods(
+        $user = $this->getStubBuilder(ilObjUser::class)->disableOriginalConstructor()->onlyMethods(
             ['getId']
-        )->getMock();
+        )->getStub();
         $user->method('getId')->willReturn(6);
 
-        $this->setGlobalVariable('ilObjDataCache', $this->createMock(ilObjectDataCache::class));
+        $this->setGlobalVariable('ilObjDataCache', $this->createStub(ilObjectDataCache::class));
 
         $this->setGlobalVariable('ilUser', $user);
 
-        $chatroomSettings = $this->createMock(ilDBStatement::class);
-        $chatroomSettings
+        $chatroom_settings = $this->createMock(ilDBStatement::class);
+        $chatroom_settings
             ->expects($this->exactly(2))
             ->method('fetchAssoc')
             ->willReturnOnConsecutiveCalls(
@@ -65,16 +66,16 @@ class ilObjChatroomAccessTest extends ilChatroomAbstractTestBase
                 null,
             );
 
-        $this->db
+        $this->mockDatabase()
             ->expects($this->atLeastOnce())
             ->method('fetchAssoc')
             ->willReturnCallback(static fn(ilDBStatement $statement) => $statement->fetchAssoc());
 
-        $this->db
+        $this->mockDatabase()
             ->expects($this->once())
             ->method('query')
             ->with($this->stringContains("FROM settings WHERE module='chatroom'", false))
-            ->willReturn($chatroomSettings);
+            ->willReturn($chatroom_settings);
         $this->setGlobalVariable('ilDB', $this->db);
 
         $rbacsystem = $this->getMockBuilder(ilRbacSystem::class)->disableOriginalConstructor()->onlyMethods(
@@ -104,16 +105,16 @@ class ilObjChatroomAccessTest extends ilChatroomAbstractTestBase
 
     public function testGotoCheckSucceeds(): void
     {
-        $user = $this->getMockBuilder(ilObjUser::class)->disableOriginalConstructor()->onlyMethods(
+        $user = $this->getStubBuilder(ilObjUser::class)->disableOriginalConstructor()->onlyMethods(
             ['getId']
-        )->getMock();
+        )->getStub();
         $user->method('getId')->willReturn(6);
 
-        $this->setGlobalVariable('ilObjDataCache', $this->createMock(ilObjectDataCache::class));
+        $this->setGlobalVariable('ilObjDataCache', $this->createStub(ilObjectDataCache::class));
         $this->setGlobalVariable('ilUser', $user);
 
-        $chatroomSettings = $this->createMock(ilDBStatement::class);
-        $chatroomSettings
+        $chatroom_settings = $this->createMock(ilDBStatement::class);
+        $chatroom_settings
             ->expects($this->exactly(2))
             ->method('fetchAssoc')
             ->willReturnOnConsecutiveCalls(
@@ -124,16 +125,16 @@ class ilObjChatroomAccessTest extends ilChatroomAbstractTestBase
                 null
             );
 
-        $this->db
+        $this->mockDatabase()
             ->expects($this->atLeastOnce())
             ->method('fetchAssoc')
             ->willReturnCallback(static fn(ilDBStatement $statement) => $statement->fetchAssoc());
 
-        $this->db
+        $this->mockDatabase()
             ->expects($this->once())
             ->method('query')
             ->with($this->stringContains("FROM settings WHERE module='chatroom'", false))
-            ->willReturn($chatroomSettings);
+            ->willReturn($chatroom_settings);
         $this->setGlobalVariable('ilDB', $this->db);
 
         $rbacsystem = $this->getMockBuilder(ilRbacSystem::class)->disableOriginalConstructor()->onlyMethods(
@@ -158,14 +159,14 @@ class ilObjChatroomAccessTest extends ilChatroomAbstractTestBase
 
     public function testAccessChecksFail(): void
     {
-        $userId = 1;
-        $refId = 99;
-        $objId = 6;
+        $user_id = 1;
+        $ref_id = 99;
+        $obj_id = 6;
 
         $user = $this->getMockBuilder(ilObjUser::class)->disableOriginalConstructor()->onlyMethods(
             ['getId']
         )->getMock();
-        $user->expects($this->once())->method('getId')->willReturn($userId);
+        $user->expects($this->once())->method('getId')->willReturn($user_id);
 
         $this->setGlobalVariable('ilUser', $user);
 
@@ -173,26 +174,26 @@ class ilObjChatroomAccessTest extends ilChatroomAbstractTestBase
             ['checkAccessOfUser']
         )->getMock();
         $rbacsystem->expects($this->once())->method('checkAccessOfUser')->with(
-            $this->equalTo($userId),
+            $this->equalTo($user_id),
             $this->equalTo('write'),
-            $this->equalTo($refId)
+            $this->equalTo($ref_id)
         )->willReturn(false);
 
         $this->setGlobalVariable('rbacsystem', $rbacsystem);
 
-        $this->assertFalse($this->access->_checkAccess('unused', 'write', $refId, $objId));
+        $this->assertFalse($this->access->_checkAccess('unused', 'write', $ref_id, $obj_id));
     }
 
     public function testAccessChecksSucceed(): void
     {
-        $userId = 1;
-        $refId = 99;
-        $objId = 6;
+        $user_id = 1;
+        $ref_id = 99;
+        $obj_id = 6;
 
         $user = $this->getMockBuilder(ilObjUser::class)->disableOriginalConstructor()->onlyMethods(
             ['getId']
         )->getMock();
-        $user->expects($this->once())->method('getId')->willReturn($userId);
+        $user->expects($this->once())->method('getId')->willReturn($user_id);
 
         $this->setGlobalVariable('ilUser', $user);
 
@@ -205,25 +206,39 @@ class ilObjChatroomAccessTest extends ilChatroomAbstractTestBase
             ['checkAccessOfUser']
         )->getMock();
         $rbacsystem->expects($this->once())->method('checkAccessOfUser')->with(
-            $this->equalTo($userId),
+            $this->equalTo($user_id),
             $this->equalTo('write'),
-            $this->equalTo($refId)
+            $this->equalTo($ref_id)
         )->willReturn(true);
 
         $this->setGlobalVariable('rbacsystem', $rbacsystem);
 
-        $this->assertTrue($this->access->_checkAccess('unused', 'write', $refId, $objId));
+        $this->assertTrue($this->access->_checkAccess('unused', 'write', $ref_id, $obj_id));
     }
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $settingsReflection = new ReflectionClass(ilSetting::class);
-        $cache = $settingsReflection->getProperty('settings_cache');
-        $cache->setValue($settingsReflection, []);
+        $settings_reflection = new ReflectionClass(ilSetting::class);
+        $cache = $settings_reflection->getProperty('settings_cache');
+        $cache->setValue($settings_reflection, []);
 
         $this->access = new ilObjChatroomAccess();
-        $this->db = $this->createGlobalIlDBMock();
+        $this->db = $this->createStub(ilDBInterface::class);
+        $this->db->method('quote')->willReturnCallback(static fn($arg): string => "'" . $arg . "'");
+        $this->setGlobalVariable('ilDB', $this->db);
+    }
+
+    private function mockDatabase(): ilDBInterface&MockObject
+    {
+        if (!$this->db instanceof MockObject) {
+            $database = $this->createMock(ilDBInterface::class);
+            $database->method('quote')->willReturnCallback(static fn($arg): string => "'" . $arg . "'");
+            $this->db = $database;
+            $this->setGlobalVariable('ilDB', $database);
+        }
+
+        return $this->db;
     }
 }

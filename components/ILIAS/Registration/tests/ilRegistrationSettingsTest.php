@@ -36,11 +36,11 @@ class ilRegistrationSettingsTest extends TestCase
 
     public function testConstruct(): void
     {
-        $settings = $this->getMockBuilder(ilSetting::class)->disableOriginalConstructor()->onlyMethods(['get'])->getMock();
+        $settings = $this->createStub(ilSetting::class);
         $settings->method('get')->willReturn('');
 
-        $settings = new ilRegistrationSettings($settings);
-        $this->assertInstanceOf(ilRegistrationSettings::class, $settings);
+        $registration_settings = new ilRegistrationSettings($settings);
+        $this->assertInstanceOf(ilRegistrationSettings::class, $registration_settings);
     }
 
     protected function setGlobalVariable(string $name, $value): void
@@ -59,7 +59,7 @@ class ilRegistrationSettingsTest extends TestCase
         $this->dic = new Container();
         $GLOBALS['DIC'] = $this->dic;
 
-        $this->setGlobalVariable('ilDB', $this->createMock(ilDBInterface::class));
-        $this->setGlobalVariable('ilSetting', $this->createMock(ilSetting::class));
+        $this->setGlobalVariable('ilDB', $this->createStub(ilDBInterface::class));
+        $this->setGlobalVariable('ilSetting', $this->createStub(ilSetting::class));
     }
 }

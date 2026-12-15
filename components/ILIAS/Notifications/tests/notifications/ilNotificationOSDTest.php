@@ -70,7 +70,7 @@ class ilNotificationOSDTest extends ilNotificationsBaseTestCase
                 if (str_contains($query, 'SELECT count(*) AS count')) {
                     $this->result = [0 => ['count' => count($this->result)]];
                 }
-                return $this->createMock(ilPDOStatement::class);
+                return $this->createStub(ilPDOStatement::class);
             }
         );
         $this->db->expects(self::exactly($fetchAssoc))->method('fetchAssoc')->willReturnCallback(
@@ -109,7 +109,7 @@ class ilNotificationOSDTest extends ilNotificationsBaseTestCase
         $this->handler = new \ILIAS\Notifications\ilNotificationOSDHandler(
             new ILIAS\Notifications\Repository\ilNotificationOSDRepository($this->db)
         );
-        $this->user = $this->createMock(ilObjUser::class);
+        $this->user = $this->createStub(ilObjUser::class);
         $this->user->method('getId')->willReturn(4);
     }
 

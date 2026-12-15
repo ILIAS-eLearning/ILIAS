@@ -22,72 +22,70 @@ use PHPUnit\Framework\TestCase;
 
 class ilSamlMappedUserAttributeValueParserTest extends TestCase
 {
-    protected function getMappingRuleMock(string $externalAttributeReference): ilExternalAuthUserAttributeMappingRule
+    protected function getMappingRuleMock(string $external_attribute_reference): ilExternalAuthUserAttributeMappingRule
     {
-        $rule = $this->getMockBuilder(ilExternalAuthUserAttributeMappingRule::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $rule = $this->createStub(ilExternalAuthUserAttributeMappingRule::class);
         $rule
             ->method('getExternalAttribute')
-            ->willReturn($externalAttributeReference);
+            ->willReturn($external_attribute_reference);
         $rule
             ->method('getAttribute')
-            ->willReturn($externalAttributeReference);
+            ->willReturn($external_attribute_reference);
 
         return $rule;
     }
 
     public function testValueGivenAsStringCanBeRetrievedForExternalAttribute(): void
     {
-        $expectedValue = 'ILIAS';
+        $expected_value = 'ILIAS';
 
-        $attributeKey = 'firstname';
-        $attributeValue = $expectedValue;
+        $attribute_key = 'firstname';
+        $attribute_value = $expected_value;
 
-        $userData = [$attributeKey => $attributeValue];
+        $user_data = [$attribute_key => $attribute_value];
 
-        $parser = new ilSamlMappedUserAttributeValueParser($this->getMappingRuleMock($attributeKey), $userData);
-        $this->assertSame($expectedValue, $parser->parse());
+        $parser = new ilSamlMappedUserAttributeValueParser($this->getMappingRuleMock($attribute_key), $user_data);
+        $this->assertSame($expected_value, $parser->parse());
     }
 
     public function testValueGivenAsArrayCanBeRetrievedForExternalAttribute(): void
     {
-        $expectedValue = 'ILIAS';
+        $expected_value = 'ILIAS';
 
-        $attributeKey = 'firstname';
-        $attributeValue = [$expectedValue];
+        $attribute_key = 'firstname';
+        $attribute_value = [$expected_value];
 
-        $userData = [$attributeKey => $attributeValue];
+        $user_data = [$attribute_key => $attribute_value];
 
-        $parser = new ilSamlMappedUserAttributeValueParser($this->getMappingRuleMock($attributeKey), $userData);
-        $this->assertSame($expectedValue, $parser->parse());
+        $parser = new ilSamlMappedUserAttributeValueParser($this->getMappingRuleMock($attribute_key), $user_data);
+        $this->assertSame($expected_value, $parser->parse());
     }
 
     public function testValueGivenAsArrayCanBeRetrievedForExternalAttributeWithSpecificIndex(): void
     {
-        $expectedValue = 'ILIAS';
-        $expectedValueIndex = 5;
+        $expected_value = 'ILIAS';
+        $expected_value_index = 5;
 
-        $attributeKey = 'firstname';
-        $attributeValue = [$expectedValueIndex => $expectedValue];
+        $attribute_key = 'firstname';
+        $attribute_value = [$expected_value_index => $expected_value];
 
-        $userData = [$attributeKey => $attributeValue];
+        $user_data = [$attribute_key => $attribute_value];
 
         $parser = new ilSamlMappedUserAttributeValueParser(
-            $this->getMappingRuleMock($attributeKey . '|' . $expectedValueIndex),
-            $userData
+            $this->getMappingRuleMock($attribute_key . '|' . $expected_value_index),
+            $user_data
         );
-        $this->assertSame($expectedValue, $parser->parse());
+        $this->assertSame($expected_value, $parser->parse());
     }
 
     public function testExceptionIsRaisedIfAnExpectedAttributeIsMissing(): void
     {
         $this->expectException(ilSamlException::class);
 
-        $attributeKey = 'firstname';
-        $userData = [];
+        $attribute_key = 'firstname';
+        $user_data = [];
 
-        $parser = new ilSamlMappedUserAttributeValueParser($this->getMappingRuleMock($attributeKey), $userData);
+        $parser = new ilSamlMappedUserAttributeValueParser($this->getMappingRuleMock($attribute_key), $user_data);
         $parser->parse();
     }
 
@@ -95,17 +93,17 @@ class ilSamlMappedUserAttributeValueParserTest extends TestCase
     {
         $this->expectException(ilSamlException::class);
 
-        $expectedValue = 'ILIAS';
-        $expectedValueIndex = 5;
+        $expected_value = 'ILIAS';
+        $expected_value_index = 5;
 
-        $attributeKey = 'firstname';
-        $attributeValue = [($expectedValueIndex + 1) => $expectedValue];
+        $attribute_key = 'firstname';
+        $attribute_value = [($expected_value_index + 1) => $expected_value];
 
-        $userData = [$attributeKey => $attributeValue];
+        $user_data = [$attribute_key => $attribute_value];
 
         $parser = new ilSamlMappedUserAttributeValueParser(
-            $this->getMappingRuleMock($attributeKey . '|' . $expectedValueIndex),
-            $userData
+            $this->getMappingRuleMock($attribute_key . '|' . $expected_value_index),
+            $user_data
         );
         $parser->parse();
     }
@@ -114,17 +112,17 @@ class ilSamlMappedUserAttributeValueParserTest extends TestCase
     {
         $this->expectException(ilSamlException::class);
 
-        $expectedValue = ['ILIAS'];
-        $expectedValueIndex = 5;
+        $expected_value = ['ILIAS'];
+        $expected_value_index = 5;
 
-        $attributeKey = 'firstname';
-        $attributeValue = [$expectedValueIndex => $expectedValue];
+        $attribute_key = 'firstname';
+        $attribute_value = [$expected_value_index => $expected_value];
 
-        $userData = [$attributeKey => $attributeValue];
+        $user_data = [$attribute_key => $attribute_value];
 
         $parser = new ilSamlMappedUserAttributeValueParser(
-            $this->getMappingRuleMock($attributeKey . '|' . $expectedValueIndex),
-            $userData
+            $this->getMappingRuleMock($attribute_key . '|' . $expected_value_index),
+            $user_data
         );
         $parser->parse();
     }

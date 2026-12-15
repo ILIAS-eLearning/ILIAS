@@ -19,7 +19,6 @@
 declare(strict_types=1);
 
 use ILIAS\Refinery\Factory;
-use PHPUnit\Framework\MockObject\MockObject;
 use ILIAS\Mail\Autoresponder\AutoresponderService;
 use ILIAS\Mail\Attachments\MailAttachments;
 use ILIAS\LegalDocuments\Conductor;
@@ -34,12 +33,12 @@ use ILIAS\Mail\TemplateEngine\TemplateEngineInterface;
 
 class ilMailTest extends ilMailBaseTestCase
 {
-    private MockObject&ilDBInterface $mock_database;
-    private MockObject&ilMailAddressTypeFactory $mock_address_type_factory;
-    private MockObject&ilLogger $mock_log;
-    private MockObject&ilMailRfc822AddressParserFactory $mock_parser_factory;
-    private MockObject&ilLanguage $mock_language;
-    private MockObject&ilFileDataMail $mock_mail_file_data;
+    private (Stub&ilDBInterface)|null $mock_database = null;
+    private (Stub&ilMailAddressTypeFactory)|null $mock_address_type_factory = null;
+    private (Stub&ilLogger)|null $mock_log = null;
+    private (Stub&ilMailRfc822AddressParserFactory)|null $mock_parser_factory = null;
+    private (Stub&ilLanguage)|null $mock_language = null;
+    private (Stub&ilFileDataMail)|null $mock_mail_file_data = null;
 
     public function testExternalMailDeliveryWorksAsExpected(): void
     {
@@ -302,6 +301,7 @@ class ilMailTest extends ilMailBaseTestCase
 
     public function testFormatNamesForOutput(): void
     {
+        $this->mock_language = $this->createMock(ilLanguage::class);
         $instance = $this->create();
 
         $this->mock_language->expects($this->once())->method('txt')->with('not_available')->willReturn('not_available');
@@ -366,6 +366,7 @@ class ilMailTest extends ilMailBaseTestCase
         $expected = [$one, $one];
         $folder_id = 89;
         $usr_id = 901;
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create(234, $usr_id);
         /** @var ilDBStatement&Stub $statement */
         $statement = $this->createStub(ilDBStatement::class);
@@ -383,6 +384,7 @@ class ilMailTest extends ilMailBaseTestCase
         $usr_id = 46;
         $folder_id = 68;
         $num_rows = 89;
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create(345, $usr_id);
         /** @var ilDBStatement&Stub $statement */
         $statement = $this->createStub(ilDBStatement::class);
@@ -403,6 +405,7 @@ class ilMailTest extends ilMailBaseTestCase
     {
         $mail_ids = [1, 2, 3, 4, 5, 6];
         $usr_id = 987;
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create(567, $usr_id);
 
         $this->mock_database->expects($this->once())->method('in')->with('mail_id', $mail_ids, false, 'integer')->willReturn('');
@@ -415,6 +418,7 @@ class ilMailTest extends ilMailBaseTestCase
     {
         $mail_ids = [1, 2, 3, 4, 5, 6];
         $usr_id = 987;
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create(567, $usr_id);
 
         $this->mock_database->expects($this->once())->method('in')->with('mail_id', $mail_ids, false, 'integer')->willReturn('');
@@ -428,6 +432,7 @@ class ilMailTest extends ilMailBaseTestCase
         $mail_ids = [1, 2, 3, 4, 5, 6];
         $folder_id = 890;
         $usr_id = 987;
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create(567, $usr_id);
         $this->mock_database->expects($this->once())->method('in')->with('mail_id', $mail_ids, false, 'integer')->willReturn('');
         $this->mock_database->expects($this->once())->method('manipulateF')->willReturnCallback($this->queryCallback(1, ['integer', 'integer', 'integer'], [$folder_id, $usr_id, $usr_id]));
@@ -438,6 +443,7 @@ class ilMailTest extends ilMailBaseTestCase
     public function testMoveMailsToFolderFalse(): void
     {
         $mail_ids = [];
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create();
         $this->mock_database->expects($this->never())->method('in');
         $this->mock_database->expects($this->never())->method('manipulateF');
@@ -450,6 +456,7 @@ class ilMailTest extends ilMailBaseTestCase
         $next_id = 789;
         $usr_id = 5678;
         $folder_id = 47;
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create(4749, $usr_id);
 
         $this->mock_database->expects($this->once())->method('nextId')->with('mail')->willReturn($next_id);
@@ -470,6 +477,7 @@ class ilMailTest extends ilMailBaseTestCase
         $date_time = new DateTimeImmutable($send_time, $tz);
 
         $folder_id = 7890;
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create();
         $to = 'abc';
         $cc = 'bcde';
@@ -523,6 +531,8 @@ class ilMailTest extends ilMailBaseTestCase
 
     public function testUpdateDraftLeavesMailsOfOtherUsersUntouched(): void
     {
+        $this->mock_database = $this->createMock(ilDBInterface::class);
+        $this->mock_mail_file_data = $this->createMock(ilFileDataMail::class);
         $instance = $this->create();
         $this->mock_database->method('queryF')->willReturn($this->createStub(ilDBStatement::class));
         $this->mock_database->method('numRows')->willReturn(0);
@@ -548,6 +558,7 @@ class ilMailTest extends ilMailBaseTestCase
         $context_id = '9080';
         $params = [];
 
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create(789, $usr_id);
 
         $this->mock_database->expects($this->once())->method('replace')->with('mail_saved', [
@@ -589,6 +600,7 @@ class ilMailTest extends ilMailBaseTestCase
     public function testRetrievalFromStage(): void
     {
         $usr_id = 789;
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create(67, $usr_id);
         /** @var ilDBStatement&Stub $mock_statement */
         $mock_statement = $this->createStub(ilDBStatement::class);
@@ -609,6 +621,9 @@ class ilMailTest extends ilMailBaseTestCase
         $cc = 'hjhjkl';
         $bcc = 'jklhjk';
 
+        $this->mock_log = $this->createMock(ilLogger::class);
+        $this->mock_parser_factory = $this->createMock(ilMailRfc822AddressParserFactory::class);
+        $this->mock_address_type_factory = $this->createMock(ilMailAddressTypeFactory::class);
         $instance = $this->create();
         $consecutive_debug = [
             'Started parsing of recipient string: ' . $to,
@@ -637,10 +652,10 @@ class ilMailTest extends ilMailBaseTestCase
             }),
         )->willReturn($mock_parser);
 
-        $mock_addressType = $this->getMockBuilder(ilMailAddressType::class)->disableOriginalConstructor()->getMock();
-        $mock_addressType->expects($this->exactly(3))->method('validate')->willReturn(empty($errors));
-        $mock_addressType->expects($this->exactly(empty($errors) ? 0 : 3))->method('getErrors')->willReturn($errors);
-        $this->mock_address_type_factory->expects($this->exactly(3))->method('getByPrefix')->with($mock_address)->willReturn($mock_addressType);
+        $address_type = $this->getMockBuilder(ilMailAddressType::class)->disableOriginalConstructor()->getMock();
+        $address_type->expects($this->exactly(3))->method('validate')->willReturn(empty($errors));
+        $address_type->expects($this->exactly(empty($errors) ? 0 : 3))->method('getErrors')->willReturn($errors);
+        $this->mock_address_type_factory->expects($this->exactly(3))->method('getByPrefix')->with($mock_address)->willReturn($address_type);
 
         $this->assertSame([], $instance->validateRecipients($to, $cc, $bcc));
     }
@@ -671,6 +686,7 @@ class ilMailTest extends ilMailBaseTestCase
     public function testPersistingToStageReleasesReplacedStageCollection(): void
     {
         $usr_id = 897;
+        $this->mock_mail_file_data = $this->createMock(ilFileDataMail::class);
         $instance = $this->create(789, $usr_id);
         /** @var ilDBStatement&Stub $statement */
         $statement = $this->createStub(ilDBStatement::class);
@@ -701,6 +717,7 @@ class ilMailTest extends ilMailBaseTestCase
     public function testPersistingSameStageCollectionKeepsIt(): void
     {
         $usr_id = 897;
+        $this->mock_mail_file_data = $this->createMock(ilFileDataMail::class);
         $instance = $this->create(789, $usr_id);
         /** @var ilDBStatement&Stub $statement */
         $statement = $this->createStub(ilDBStatement::class);
@@ -726,6 +743,7 @@ class ilMailTest extends ilMailBaseTestCase
         $attachments = MailAttachments::fromIrss(
             new ResourceCollectionIdentification('657497dc-5079-4f95-b19d-aecdaf81ff1a')
         );
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create(789, $usr_id);
         /** @var ilDBStatement&Stub $statement */
         $statement = $this->createStub(ilDBStatement::class);
@@ -770,6 +788,7 @@ class ilMailTest extends ilMailBaseTestCase
     private function createAndExpectDatabaseCall(int $some_mail_id, array $row_data): ilMail
     {
         $usr_id = 900;
+        $this->mock_database = $this->createMock(ilDBInterface::class);
         $instance = $this->create(234, $usr_id);
         /** @var ilDBStatement&Stub $statement */
         $statement = $this->createStub(ilDBStatement::class);
@@ -785,15 +804,22 @@ class ilMailTest extends ilMailBaseTestCase
         $refinery = $this->getStubBuilder(Factory::class)->disableOriginalConstructor()->getStub();
         $this->setGlobalVariable('refinery', $refinery);
 
+        $this->mock_address_type_factory ??= $this->createStub(ilMailAddressTypeFactory::class);
+        $this->mock_parser_factory ??= $this->createStub(ilMailRfc822AddressParserFactory::class);
+        $this->mock_log ??= $this->createStub(ilLogger::class);
+        $this->mock_database ??= $this->createStub(ilDBInterface::class);
+        $this->mock_language ??= $this->createStub(ilLanguage::class);
+        $this->mock_mail_file_data ??= $this->createStub(ilFileDataMail::class);
+
         $instance = new ilMail(
             $usr_id,
-            ($this->mock_address_type_factory = $this->getMockBuilder(ilMailAddressTypeFactory::class)->disableOriginalConstructor()->getMock()),
-            ($this->mock_parser_factory = $this->getMockBuilder(ilMailRfc822AddressParserFactory::class)->disableOriginalConstructor()->getMock()),
+            $this->mock_address_type_factory,
+            $this->mock_parser_factory,
             $this->getStubBuilder(ilAppEventHandler::class)->disableOriginalConstructor()->getStub(),
-            ($this->mock_log = $this->getMockBuilder(ilLogger::class)->disableOriginalConstructor()->getMock()),
-            ($this->mock_database = $this->createMock(ilDBInterface::class)),
-            ($this->mock_language = $this->getMockBuilder(ilLanguage::class)->disableOriginalConstructor()->getMock()),
-            ($this->mock_mail_file_data = $this->getMockBuilder(ilFileDataMail::class)->disableOriginalConstructor()->getMock()),
+            $this->mock_log,
+            $this->mock_database,
+            $this->mock_language,
+            $this->mock_mail_file_data,
             $this->getStubBuilder(ilMailOptions::class)->disableOriginalConstructor()->getStub(),
             $this->getStubBuilder(ilMailbox::class)->disableOriginalConstructor()->getStub(),
             $this->getStubBuilder(ilMailMimeSenderFactory::class)->disableOriginalConstructor()->getStub(),

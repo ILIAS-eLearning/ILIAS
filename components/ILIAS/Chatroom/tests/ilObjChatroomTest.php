@@ -24,14 +24,15 @@ class ilObjChatroomTest extends ilChatroomAbstractTestBase
 
     public function testPersonalInformationCanBeRetrieved(): void
     {
-        $this->ilChatroomUserMock->expects($this->once())->method('getUserId')->willReturn(6);
-        $this->ilChatroomUserMock->expects($this->once())->method('getUsername')->willReturn('username');
+        $chatroom_user = $this->createIlChatroomUserMock();
+        $chatroom_user->expects($this->once())->method('getUserId')->willReturn(6);
+        $chatroom_user->expects($this->once())->method('getUsername')->willReturn('username');
 
-        $userInfo = $this->object->getPersonalInformation($this->ilChatroomUserMock);
+        $user_info = $this->object->getPersonalInformation($chatroom_user);
 
-        $this->assertInstanceOf(stdClass::class, $userInfo);
-        $this->assertSame('username', $userInfo->username);
-        $this->assertSame(6, $userInfo->id);
+        $this->assertInstanceOf(stdClass::class, $user_info);
+        $this->assertSame('username', $user_info->username);
+        $this->assertSame(6, $user_info->id);
     }
 
     public function testPublicRoomObjIdCanBeRetrieved(): void
@@ -55,8 +56,6 @@ class ilObjChatroomTest extends ilChatroomAbstractTestBase
     protected function setUp(): void
     {
         parent::setUp();
-
-        $this->createIlChatroomUserMock();
 
         $this->object = (new ReflectionClass(ilObjChatroom::class))->newInstanceWithoutConstructor();
     }

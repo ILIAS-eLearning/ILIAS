@@ -19,49 +19,50 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class ilChatroomUserTest extends ilChatroomAbstractTestBase
 {
-    protected ilObjUser&MockObject $ilUserMock;
+    protected Stub&ilObjUser $il_user;
     protected ilChatroomUser $user;
 
     public function testGetUserIdIfNotAnonymous(): void
     {
-        $userId = 6;
+        $user_id = 6;
 
-        $this->ilUserMock->expects($this->once())->method('getId')->willReturn($userId);
-        $this->ilUserMock->expects($this->once())->method('isAnonymous')->willReturn(false);
+        $this->mockIlUser()->expects($this->once())->method('getId')->willReturn($user_id);
+        $this->mockIlUser()->expects($this->once())->method('isAnonymous')->willReturn(false);
 
-        $this->assertSame($userId, $this->user->getUserId());
+        $this->assertSame($user_id, $this->user->getUserId());
     }
 
     public function testGetUserIdFromSessionIfAnonymous(): void
     {
-        $userId = 6;
-        $roomId = 99;
+        $user_id = 6;
+        $room_id = 99;
 
-        $this->ilUserMock->expects($this->once())->method('getId')->willReturn($userId);
-        $this->ilUserMock->expects($this->once())->method('isAnonymous')->willReturn(true);
+        $this->mockIlUser()->expects($this->once())->method('getId')->willReturn($user_id);
+        $this->mockIlUser()->expects($this->once())->method('isAnonymous')->willReturn(true);
 
-        $this->ilChatroomMock->method('getRoomId')->willReturn($roomId);
+        $this->chatroom->method('getRoomId')->willReturn($room_id);
 
         $session = [
-            $roomId => [
-                'user_id' => $userId,
+            $room_id => [
+                'user_id' => $user_id,
             ],
         ];
         ilSession::set('chat', $session);
 
-        $this->assertSame($userId, $this->user->getUserId());
+        $this->assertSame($user_id, $this->user->getUserId());
     }
 
     public function testGetUserIdRandomGeneratedIfAnonymous(): void
     {
-        $this->ilUserMock->expects($this->once())->method('getId')->willReturn(0);
-        $this->ilUserMock->expects($this->once())->method('isAnonymous')->willReturn(true);
+        $this->mockIlUser()->expects($this->once())->method('getId')->willReturn(0);
+        $this->mockIlUser()->expects($this->once())->method('isAnonymous')->willReturn(true);
 
-        $this->ilChatroomMock->method('getRoomId')->willReturn(99);
+        $this->chatroom->method('getRoomId')->willReturn(99);
 
         $this->assertNotNull($this->user->getUserId());
     }
@@ -76,15 +77,15 @@ class ilChatroomUserTest extends ilChatroomAbstractTestBase
     public function testGetUsernameFromSession(): void
     {
         $username = 'username';
-        $roomId = 99;
+        $room_id = 99;
 
         ilSession::set('chat', [
-            $roomId => [
+            $room_id => [
                 'username' => $username,
             ],
         ]);
 
-        $this->ilChatroomMock->method('getRoomId')->willReturn(99);
+        $this->chatroom->method('getRoomId')->willReturn(99);
 
         $this->assertSame($username, $this->user->getUsername());
     }
@@ -96,33 +97,33 @@ class ilChatroomUserTest extends ilChatroomAbstractTestBase
     public function testGetUsernameFromIlObjUser(): void
     {
         $username = 'login';
-        $roomId = 99;
+        $room_id = 99;
         ilSession::set('chat', [
-            $roomId => [
+            $room_id => [
                 'username' => '',
             ],
         ]);
 
-        $this->ilUserMock->expects($this->once())->method('getPublicName')->willReturn($username);
-        $this->ilChatroomMock->method('getRoomId')->willReturn($roomId);
+        $this->mockIlUser()->expects($this->once())->method('getPublicName')->willReturn($username);
+        $this->chatroom->method('getRoomId')->willReturn($room_id);
 
         $this->assertSame($username, $this->user->getUsername());
     }
 
     public function testBuildAnonymousName(): void
     {
-        $this->ilChatroomMock->method('getSetting')->willReturn('#_anonymous');
+        $this->chatroom->method('getSetting')->willReturn('#_anonymous');
 
-        $firstName = $this->user->buildAnonymousName();
-        $secondName = $this->user->buildAnonymousName();
+        $first_name = $this->user->buildAnonymousName();
+        $second_name = $this->user->buildAnonymousName();
 
-        $this->assertNotEquals($firstName, $secondName);
+        $this->assertNotEquals($first_name, $second_name);
     }
 
     public function testBuildLogin(): void
     {
         $username = 'username';
-        $this->ilUserMock->expects($this->once())->method('getLogin')->willReturn($username);
+        $this->mockIlUser()->expects($this->once())->method('getLogin')->willReturn($username);
 
         $this->assertSame($username, $this->user->buildLogin());
     }
@@ -130,7 +131,7 @@ class ilChatroomUserTest extends ilChatroomAbstractTestBase
     public function testBuildFullname(): void
     {
         $fullname = 'John Doe';
-        $this->ilUserMock->expects($this->once())->method('getPublicName')->willReturn($fullname);
+        $this->mockIlUser()->expects($this->once())->method('getPublicName')->willReturn($fullname);
 
         $this->assertSame($fullname, $this->user->buildFullname());
     }
@@ -139,16 +140,16 @@ class ilChatroomUserTest extends ilChatroomAbstractTestBase
     {
         $firstname = 'John';
         $lastname = 'Doe';
-        $this->ilUserMock->expects($this->once())->method('getFirstname')->willReturn($firstname);
-        $this->ilUserMock->expects($this->once())->method('getLastname')->willReturn($lastname);
+        $this->mockIlUser()->expects($this->once())->method('getFirstname')->willReturn($firstname);
+        $this->mockIlUser()->expects($this->once())->method('getLastname')->willReturn($lastname);
 
         $this->assertSame('J. Doe', $this->user->buildShortname());
     }
 
     public function testGetChatNameSuggestionsIfAnonymous(): void
     {
-        $this->ilUserMock->method('isAnonymous')->willReturn(true);
-        $this->ilChatroomMock->method('getSetting')->willReturn('#_anonymous');
+        $this->il_user->method('isAnonymous')->willReturn(true);
+        $this->chatroom->method('getSetting')->willReturn('#_anonymous');
 
         $first = $this->user->getChatNameSuggestions();
         $second = $this->user->getChatNameSuggestions();
@@ -158,12 +159,13 @@ class ilChatroomUserTest extends ilChatroomAbstractTestBase
 
     public function testGetChatNameSuggestionsIfNotAnonymous(): void
     {
-        $this->ilUserMock->method('isAnonymous')->willReturn(false);
-        $this->ilUserMock->expects($this->once())->method('getFirstname')->willReturn('John');
-        $this->ilUserMock->expects($this->once())->method('getLastname')->willReturn('Doe');
-        $this->ilUserMock->expects($this->once())->method('getPublicName')->willReturn('John Doe');
-        $this->ilUserMock->expects($this->once())->method('getLogin')->willReturn('jdoe');
-        $this->ilChatroomMock->method('getSetting')->willReturn('#_anonymous');
+        $user = $this->mockIlUser();
+        $user->method('isAnonymous')->willReturn(false);
+        $user->expects($this->once())->method('getFirstname')->willReturn('John');
+        $user->expects($this->once())->method('getLastname')->willReturn('Doe');
+        $user->expects($this->once())->method('getPublicName')->willReturn('John Doe');
+        $user->expects($this->once())->method('getLogin')->willReturn('jdoe');
+        $this->chatroom->method('getSetting')->willReturn('#_anonymous');
 
         $suggestions = $this->user->getChatNameSuggestions();
 
@@ -184,13 +186,35 @@ class ilChatroomUserTest extends ilChatroomAbstractTestBase
     {
         parent::setUp();
 
-        $this->ilUserMock = $this->getMockBuilder(ilObjUser::class)->disableOriginalConstructor()->onlyMethods(
+        $this->il_user = $this->ilObjUserStub();
+        $this->chatroom = $this->getStubBuilder(ilChatroom::class)->disableOriginalConstructor()->onlyMethods(
+            ['getRoomId', 'getSetting']
+        )->getStub();
+
+        $this->user = new ilChatroomUser($this->il_user, $this->chatroom);
+    }
+
+    private function mockIlUser(): ilObjUser&MockObject
+    {
+        if (!$this->il_user instanceof MockObject) {
+            $this->il_user = $this->ilObjUserMock();
+            $this->user = new ilChatroomUser($this->il_user, $this->chatroom);
+        }
+
+        return $this->il_user;
+    }
+
+    private function ilObjUserStub(): Stub&ilObjUser
+    {
+        return $this->getStubBuilder(ilObjUser::class)->disableOriginalConstructor()->onlyMethods(
+            ['getId', 'isAnonymous', 'getLogin', 'getPublicName', 'getFirstname', 'getLastname']
+        )->getStub();
+    }
+
+    private function ilObjUserMock(): ilObjUser&MockObject
+    {
+        return $this->getMockBuilder(ilObjUser::class)->disableOriginalConstructor()->onlyMethods(
             ['getId', 'isAnonymous', 'getLogin', 'getPublicName', 'getFirstname', 'getLastname']
         )->getMock();
-        $this->ilChatroomMock = $this->getMockBuilder(ilChatroom::class)->disableOriginalConstructor()->onlyMethods(
-            ['getRoomId', 'getSetting']
-        )->getMock();
-
-        $this->user = new ilChatroomUser($this->ilUserMock, $this->ilChatroomMock);
     }
 }
