@@ -44,29 +44,24 @@ class ilContactGUITest extends TestCase
     public function setUp(): void
     {
         $this->container = [
-            'ilDB' => $this->mock(ilDBInterface::class),
-            'tpl' => $this->mock(ilGlobalTemplateInterface::class),
-            'ilCtrl' => $this->mock(ilCtrlInterface::class),
-            'lng' => $this->mock(ilLanguage::class),
-            'ilTabs' => $this->mock(ilTabsGUI::class),
-            'ilHelp' => $this->mock(ilHelpGUI::class),
-            'ilToolbar' => $this->mock(ilToolbarGUI::class),
-            'ilUser' => $this->mock(ilObjUser::class),
-            'ilErr' => $this->mock(ilErrorHandling::class),
-            'rbacsystem' => $this->mock(ilRbacSystem::class),
-            'ui.renderer' => $this->mock(Renderer::class),
-            'ui.factory' => $this->mock(UIFactory::class),
-            'query' => $this->mock(ArrayBasedRequestWrapper::class),
-            'static_url' => $this->mock(StaticURL::class),
-            'ilObjDataCache' => $this->mock(ilObjectDataCache::class),
+            'ilDB' => $this->createStub(ilDBInterface::class),
+            'tpl' => $this->createStub(ilGlobalTemplateInterface::class),
+            'ilCtrl' => $this->createStub(ilCtrlInterface::class),
+            'lng' => $this->createStub(ilLanguage::class),
+            'ilTabs' => $this->createStub(ilTabsGUI::class),
+            'ilHelp' => $this->createStub(ilHelpGUI::class),
+            'ilToolbar' => $this->createStub(ilToolbarGUI::class),
+            'ilUser' => $this->createStub(ilObjUser::class),
+            'ilErr' => $this->createStub(ilErrorHandling::class),
+            'rbacsystem' => $this->createStub(ilRbacSystem::class),
+            'ui.renderer' => $this->createStub(Renderer::class),
+            'ui.factory' => $this->createStub(UIFactory::class),
+            'query' => $this->createStub(ArrayBasedRequestWrapper::class),
+            'static_url' => $this->createStub(StaticURL::class),
+            'ilObjDataCache' => $this->createStub(ilObjectDataCache::class),
         ];
         $this->old_dic = $GLOBALS['DIC'] ?? null;
-        $GLOBALS['DIC'] = $this->mockTree(Container::class, [
-            'database' => $this->container['ilDB'],
-            'ui' => ['renderer' => $this->container['ui.renderer'], 'factory' => $this->container['ui.factory']],
-            'http' => ['wrapper' => ['query' => $this->container['query']]],
-        ]);
-        $GLOBALS['DIC']->method('offsetGet')->willReturnCallback(fn($k) => $this->container[$k]);
+        $this->installDic();
     }
 
     public function tearDown(): void
@@ -89,6 +84,11 @@ class ilContactGUITest extends TestCase
 
     public function testShowContacts(): void
     {
+        $this->container['query'] = $this->createMock(ArrayBasedRequestWrapper::class);
+        $this->container['tpl'] = $this->createMock(ilGlobalTemplateInterface::class);
+        $this->container['ui.renderer'] = $this->createMock(Renderer::class);
+        $this->installDic();
+
         $this->setMailRefId(123);
         $this->setBuddySystem($this->mockMethod(ilBuddySystem::class, 'isEnabled', [], true));
 
@@ -120,15 +120,15 @@ class ilContactGUITest extends TestCase
             }
         });
 
-        $relations_table_class::$components = [$this->mock(Component::class)];
+        $relations_table_class::$components = [$this->createStub(Component::class)];
 
-        $ul = $this->mock(Unordered::class);
-        $message_box = $this->mock(MessageBox::class);
+        $ul = $this->createStub(Unordered::class);
+        $message_box = $this->createMock(MessageBox::class);
         $message_box->expects(self::once())->method('withButtons')->willReturn($message_box);
 
 
-        $this->container['ui.factory']->method('messageBox')->willReturn($this->mockTree(MessageBoxFactory::class, ['success' => $message_box]));
-        $this->container['ui.factory']->method('listing')->willReturn($this->mockTree(Listing::class, ['unordered' => $ul]));
+        $this->container['ui.factory']->method('messageBox')->willReturn($this->stubTree(MessageBoxFactory::class, ['success' => $message_box]));
+        $this->container['ui.factory']->method('listing')->willReturn($this->stubTree(Listing::class, ['unordered' => $ul]));
 
         $render_params = [null, 'bar' => $ul, 'foo' => [$message_box, ...$relations_table_class::$components]];
         $this->container['ui.renderer']->expects(self::exactly(2))->method('render')->willReturnCallback(function ($arg) use (&$render_params) {
@@ -153,6 +153,37 @@ class ilContactGUITest extends TestCase
     {
         $p = new ReflectionProperty(ilBuddySystem::class, 'instance');
         $p->setValue(null, $system);
+    }
+
+    private function installDic(): void
+    {
+        $GLOBALS['DIC'] = $this->stubTree(Container::class, [
+            'database' => $this->container['ilDB'],
+            'ui' => ['renderer' => $this->container['ui.renderer'], 'factory' => $this->container['ui.factory']],
+            'http' => ['wrapper' => ['query' => $this->container['query']]],
+        ]);
+        $GLOBALS['DIC']->method('offsetGet')->willReturnCallback(fn($key) => $this->container[$key]);
+    }
+
+    /**
+     * @param array<string, mixed> $tree
+     */
+    private function stubTree(string $class, array $tree): object
+    {
+        $reflection = new ReflectionClass($class);
+        $stub = $this->createStub($class);
+        foreach ($tree as $name => $value) {
+            $type = (string) $reflection->getMethod($name)->getReturnType();
+            $type = $type === 'self' ? $class : $type;
+            $type = preg_replace('/^\?/', '', $type);
+            $stub->method($name)->willReturn(
+                class_exists($type) || interface_exists($type)
+                    ? (is_array($value) ? $this->stubTree($type, $value) : $value)
+                    : $value
+            );
+        }
+
+        return $stub;
     }
 
     private function setMailRefId(?int $mail_ref): void

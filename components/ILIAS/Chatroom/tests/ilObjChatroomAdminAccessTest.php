@@ -19,11 +19,12 @@
 declare(strict_types=1);
 
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 
 class ilObjChatroomAdminAccessTest extends ilChatroomAbstractTestBase
 {
-    protected ilObjChatroomAdminAccess $adminAccess;
-    protected ilRbacSystem&MockObject $ilAccessMock;
+    protected ilObjChatroomAdminAccess $admin_access;
+    protected Stub&ilRbacSystem $rbac;
 
     public function testCommandDefitionFullfilsExpectations(): void
     {
@@ -33,7 +34,7 @@ class ilObjChatroomAdminAccessTest extends ilChatroomAbstractTestBase
             ['permission' => 'write', 'cmd' => 'versions', 'lang_var' => 'versions'],
         ];
 
-        $commands = $this->adminAccess::_getCommands();
+        $commands = $this->admin_access::_getCommands();
 
         $this->assertIsArray($commands);
         $this->assertSame($expected, $commands);
@@ -41,43 +42,56 @@ class ilObjChatroomAdminAccessTest extends ilChatroomAbstractTestBase
 
     public function testGotoCheckFails(): void
     {
-        $this->ilAccessMock->expects($this->once())
+        $this->mockRbac()->expects($this->once())
             ->method('checkAccess')
             ->with(
                 $this->equalTo('visible'),
                 $this->equalTo('1')
             )->willReturn(false);
 
-        $this->assertFalse($this->adminAccess::_checkGoto(''));
-        $this->assertFalse($this->adminAccess::_checkGoto('chtr'));
-        $this->assertFalse($this->adminAccess::_checkGoto('chtr_'));
-        $this->assertFalse($this->adminAccess::_checkGoto('chtr_'));
-        $this->assertFalse($this->adminAccess::_checkGoto('chtr_test'));
-        $this->assertFalse($this->adminAccess::_checkGoto('chtr_1'));
+        $this->assertFalse($this->admin_access::_checkGoto(''));
+        $this->assertFalse($this->admin_access::_checkGoto('chtr'));
+        $this->assertFalse($this->admin_access::_checkGoto('chtr_'));
+        $this->assertFalse($this->admin_access::_checkGoto('chtr_'));
+        $this->assertFalse($this->admin_access::_checkGoto('chtr_test'));
+        $this->assertFalse($this->admin_access::_checkGoto('chtr_1'));
     }
 
     public function testGotoCheckSucceeds(): void
     {
-        $this->ilAccessMock->expects($this->once())
+        $this->mockRbac()->expects($this->once())
             ->method('checkAccess')
             ->with(
                 $this->equalTo('visible'),
                 $this->equalTo('5')
             )->willReturn(true);
 
-        $this->assertTrue($this->adminAccess::_checkGoto('chtr_5'));
+        $this->assertTrue($this->admin_access::_checkGoto('chtr_5'));
     }
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->ilAccessMock = $this->getMockBuilder(ilRbacSystem::class)
+        $this->rbac = $this->getStubBuilder(ilRbacSystem::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['checkAccess'])
-            ->getMock();
-        $this->setGlobalVariable('rbacsystem', $this->ilAccessMock);
+            ->getStub();
+        $this->setGlobalVariable('rbacsystem', $this->rbac);
 
-        $this->adminAccess = new ilObjChatroomAdminAccess();
+        $this->admin_access = new ilObjChatroomAdminAccess();
+    }
+
+    private function mockRbac(): ilRbacSystem&MockObject
+    {
+        if (!$this->rbac instanceof MockObject) {
+            $this->rbac = $this->getMockBuilder(ilRbacSystem::class)
+                ->disableOriginalConstructor()
+                ->onlyMethods(['checkAccess'])
+                ->getMock();
+            $this->setGlobalVariable('rbacsystem', $this->rbac);
+        }
+
+        return $this->rbac;
     }
 }

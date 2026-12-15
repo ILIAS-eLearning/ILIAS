@@ -51,7 +51,7 @@ class VirusScannerFactoryTest extends VirusScannerBaseTestCase
             define('IL_VIRUS_CLEAN_COMMAND', 'phpunitclean');
         }
 
-        $logger = $this->getMockBuilder(ilLogger::class)->disableOriginalConstructor()->getMock();
+        $logger = $this->createStub(ilLogger::class);
         self::$logger = $logger;
 
         $logger_factory = new class () extends ilLoggerFactory {
@@ -70,18 +70,12 @@ class VirusScannerFactoryTest extends VirusScannerBaseTestCase
             }
         };
 
-        $this->setGlobalVariable('ilias', $this->getMockBuilder(ILIAS::class)->disableOriginalConstructor()->getMock());
-        $this->setGlobalVariable(
-            'lng',
-            $this->getMockBuilder(ilLanguage::class)->disableOriginalConstructor()->getMock()
-        );
+        $this->setGlobalVariable('ilias', $this->createStub(ILIAS::class));
+        $this->setGlobalVariable('lng', $this->createStub(ilLanguage::class));
 
         $this->setGlobalVariable('ilLoggerFactory', $logger_factory);
 
-        $this->setGlobalVariable(
-            'ilErr',
-            $this->getMockBuilder(ilErrorHandling::class)->disableOriginalConstructor()->getMock()
-        );
+        $this->setGlobalVariable('ilErr', $this->createStub(ilErrorHandling::class));
     }
 
     public function testSophosScanStrategyCanBeRetrievedAccordingToGlobalSetting(): void

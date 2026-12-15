@@ -111,15 +111,15 @@ abstract class ilChatroomAbstractTaskTestBase extends ilChatroomAbstractTestBase
         int $subRoomId,
         bool $result
     ): InvocationMocker {
-        return $this->ilChatroomMock->method('isOwnerOfPrivateRoom')->with(
+        return $this->chatroom->method('isOwnerOfPrivateRoom')->with(
             $this->equalTo($userId),
             $this->equalTo($subRoomId)
         )->willReturn($result);
     }
 
-    protected function createIlChatroomUserGetUserIdMock(int $userId): InvocationMocker
+    protected function createIlChatroomUserGetUserIdMock(int $user_id): InvocationMocker
     {
-        return $this->ilChatroomUserMock->method('getUserId')->willReturn($userId);
+        return $this->chatroom_user->method('getUserId')->willReturn($user_id);
     }
 
     protected function createIlChatroomServerConnectorMock(

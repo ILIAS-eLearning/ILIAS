@@ -39,7 +39,7 @@ class PageMetricsTest extends TestCase
     {
         $this->expectException(CouldNotFindPageMetrics::class);
 
-        $database = $this->getMockBuilder(ilDBInterface::class)->getMock();
+        $database = $this->createStub(ilDBInterface::class);
         $database->method('fetchAssoc')->willReturn(null);
 
         $repo = new PageMetricsRepositoryImp($database);
@@ -48,103 +48,103 @@ class PageMetricsTest extends TestCase
 
     public function testPageMetricsCouldBeRetrievedFromRepository(): void
     {
-        $readingTimeInMinutes = 4711;
+        $reading_time_in_minutes = 4711;
         $language = 'en';
-        $pageId = 1337;
-        $contentPageId = 1337;
+        $page_id = 1337;
+        $content_page_id = 1337;
 
-        $database = $this->getMockBuilder(ilDBInterface::class)->getMock();
+        $database = $this->createStub(ilDBInterface::class);
         $database->method('fetchAssoc')->willReturn(
             [
-                'content_page_id' => $contentPageId,
-                'page_id' => $pageId,
+                'content_page_id' => $content_page_id,
+                'page_id' => $page_id,
                 'lang' => $language,
-                'reading_time' => $readingTimeInMinutes
+                'reading_time' => $reading_time_in_minutes
             ]
         );
 
         $repo = new PageMetricsRepositoryImp($database);
-        $pageMetrics = $repo->findBy($contentPageId, $pageId, $language);
+        $page_metrics = $repo->findBy($content_page_id, $page_id, $language);
 
-        $this->assertSame($readingTimeInMinutes, $pageMetrics->readingTime()->minutes());
-        $this->assertSame($language, $pageMetrics->language());
-        $this->assertSame($contentPageId, $pageMetrics->contentPageId());
-        $this->assertSame($pageId, $pageMetrics->pageId());
+        $this->assertSame($reading_time_in_minutes, $page_metrics->readingTime()->minutes());
+        $this->assertSame($language, $page_metrics->language());
+        $this->assertSame($content_page_id, $page_metrics->contentPageId());
+        $this->assertSame($page_id, $page_metrics->pageId());
     }
 
     public function testPropertiesAreAccessedWhenStoringPageMetrics(): void
     {
-        $database = $this->getMockBuilder(ilDBInterface::class)->getMock();
+        $database = $this->createStub(ilDBInterface::class);
 
-        $pageMetrics = $this->getMockBuilder(PageMetrics::class)->disableOriginalConstructor()->getMock();
-        $pageMetrics->expects($this->once())->method('contentPageId');
-        $pageMetrics->expects($this->once())->method('pageId');
-        $pageMetrics->expects($this->once())->method('language');
-        $pageMetrics->expects($this->once())->method('readingTime');
+        $page_metrics = $this->getMockBuilder(PageMetrics::class)->disableOriginalConstructor()->getMock();
+        $page_metrics->expects($this->once())->method('contentPageId');
+        $page_metrics->expects($this->once())->method('pageId');
+        $page_metrics->expects($this->once())->method('language');
+        $page_metrics->expects($this->once())->method('readingTime');
 
         $repo = new PageMetricsRepositoryImp($database);
-        $repo->store($pageMetrics);
+        $repo->store($page_metrics);
     }
 
     public function testPropertiesAreAccessedWhenDeletingPageMetrics(): void
     {
-        $database = $this->getMockBuilder(ilDBInterface::class)->getMock();
+        $database = $this->createStub(ilDBInterface::class);
 
-        $pageMetrics = $this->getMockBuilder(PageMetrics::class)->disableOriginalConstructor()->getMock();
-        $pageMetrics->expects($this->once())->method('contentPageId');
-        $pageMetrics->expects($this->once())->method('pageId');
-        $pageMetrics->expects($this->once())->method('language');
+        $page_metrics = $this->getMockBuilder(PageMetrics::class)->disableOriginalConstructor()->getMock();
+        $page_metrics->expects($this->once())->method('contentPageId');
+        $page_metrics->expects($this->once())->method('pageId');
+        $page_metrics->expects($this->once())->method('language');
 
         $repo = new PageMetricsRepositoryImp($database);
-        $repo->delete($pageMetrics);
+        $repo->delete($page_metrics);
     }
 
     public function testCommandsWorkAsExpected(): void
     {
-        $getPageMetrics = new GetPageMetricsCommand(1337, 'de');
-        $this->assertSame('de', $getPageMetrics->getLanguage());
-        $this->assertSame(1337, $getPageMetrics->getContentPageId());
+        $get_page_metrics = new GetPageMetricsCommand(1337, 'de');
+        $this->assertSame('de', $get_page_metrics->getLanguage());
+        $this->assertSame(1337, $get_page_metrics->getContentPageId());
 
-        $storePageMetrics = new StorePageMetricsCommand(1337, 'de');
-        $this->assertSame('de', $storePageMetrics->getLanguage());
-        $this->assertSame(1337, $storePageMetrics->getContentPageId());
+        $store_page_metrics = new StorePageMetricsCommand(1337, 'de');
+        $this->assertSame('de', $store_page_metrics->getLanguage());
+        $this->assertSame(1337, $store_page_metrics->getContentPageId());
     }
 
     public function testEventsWorkAsExpected(): void
     {
-        $page = $this->getMockBuilder(ilContentPagePage::class)->disableOriginalConstructor()->getMock();
+        $page = $this->createStub(ilContentPagePage::class);
 
-        $pageUpdated = new PageUpdatedEvent($page);
-        $this->assertSame($page, $pageUpdated->page());
+        $page_updated = new PageUpdatedEvent($page);
+        $this->assertSame($page, $page_updated->page());
     }
 
     public function testPageMetricsCanBeRetrievedFromService(): void
     {
-        $readingTimeInMinutes = 4711;
+        $reading_time_in_minutes = 4711;
         $language = 'fr';
-        $pageId = 1337;
-        $contentPageId = 1337;
+        $page_id = 1337;
+        $content_page_id = 1337;
 
-        $readingTime = new PageReadingTime($readingTimeInMinutes);
+        $reading_time = new PageReadingTime($reading_time_in_minutes);
 
-        $pageMetrics = $this->getMockBuilder(PageMetrics::class)->disableOriginalConstructor()->getMock();
-        $pageMetrics->method('contentPageId')->willReturn($contentPageId);
-        $pageMetrics->method('pageId')->willReturn($pageId);
-        $pageMetrics->method('language')->willReturn($language);
-        $pageMetrics->method('readingTime')->willReturn($readingTime);
+        $page_metrics = $this->createStub(PageMetrics::class);
+        $page_metrics->method('contentPageId')->willReturn($content_page_id);
+        $page_metrics->method('pageId')->willReturn($page_id);
+        $page_metrics->method('language')->willReturn($language);
+        $page_metrics->method('readingTime')->willReturn($reading_time);
 
         $repo = $this->getMockBuilder(PageMetricsRepository::class)->getMock();
-        $repo->expects($this->once())->method('findBy')->with($contentPageId, $pageId, $language)->willReturn($pageMetrics);
+        $repo->expects($this->once())->method('findBy')->with($content_page_id, $page_id, $language)->willReturn($page_metrics);
 
         $service = new PageMetricsService(
             $repo,
             new \ILIAS\Refinery\Factory(
                 new \ILIAS\Data\Factory(),
-                $this->getMockBuilder(\ilLanguage::class)->disableOriginalConstructor()->getMock(),
+                $this->createStub(\ilLanguage::class),
             )
         );
 
-        $receivedPageMetrics = $service->get(new GetPageMetricsCommand($contentPageId, $language));
-        $this->assertSame($pageMetrics, $receivedPageMetrics);
+        $received_page_metrics = $service->get(new GetPageMetricsCommand($content_page_id, $language));
+        $this->assertSame($page_metrics, $received_page_metrics);
     }
 }
