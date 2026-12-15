@@ -26,5 +26,5 @@ declare(strict_types=1);
 *
 * @package ilias-core
 */
-const ILIAS_VERSION = "10.13 2026-11-17";
-const ILIAS_VERSION_NUMERIC = "10.13";            // since version ILIAS 6 this must be always x.y: x and y are numbers
+const ILIAS_VERSION = "10.14 2026-12-15";
+const ILIAS_VERSION_NUMERIC = "10.14";            // since version ILIAS 6 this must be always x.y: x and y are numbers
