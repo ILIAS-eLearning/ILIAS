@@ -591,7 +591,7 @@ assessment#:#concatenation#:#結び付け
 assessment#:#conf_delete_pass#:#パスを本当に削除しますか?
 assessment#:#confirm_log_deletion#:#選択したログエントリを削除してもよろしいですか？削除したエントリは復元できません。
 assessment#:#confirm_sync_questions#:#変更した問題は実際のテストで使用するために作成したコピーです。オリジナルの問題も合わせて変更しますか?
-assessment#:#contained_question_types#:#Contained Question Types###06 10 2026 new variable
+assessment#:#contained_question_types#:#含まれる質問の種類
 assessment#:#coordinates#:#座標
 assessment#:#copy_and_link_to_questionpool#:#問題集へ追加
 assessment#:#copy_no_questions_selected#:#コピーするには問題のどれかひとつを選択してください。
@@ -1246,7 +1246,7 @@ assessment#:#selected_category#:#選択されたカテゴリ: %s
 assessment#:#selection#:#選択
 assessment#:#set_edit_mode#:#編集モード
 assessment#:#set_filter#:#フィルタ
-assessment#:#set_manscoring_done#:#この受講者を"採点済み受講者”としてマーク
+assessment#:#set_manscoring_done#:#"記録済み受講者”としてマーク
 assessment#:#set_manual_feedback#:#手動フィードバック
 assessment#:#shape#:#形状
 assessment#:#showSuggestedSolution#:#推奨の解答
@@ -1462,7 +1462,7 @@ assessment#:#tst_eval_total_passed_average_points#:#テスト受験者平均点
 assessment#:#tst_eval_total_passed_average_time#:#総テスト受験者の平均処理時間
 assessment#:#tst_eval_total_persons#:#受験開始者合計数
 assessment#:#tst_exam_access_code#:#アクセスコード
-assessment#:#tst_exam_access_code_invalid_message#:#The code you provided is invalid.###15 06 2026 new variable
+assessment#:#tst_exam_access_code_invalid_message#:#入力されたコードは無効です
 assessment#:#tst_exam_access_code_label#:#既に開始したテストを続けるにはアクセスコードを入力
 assessment#:#tst_exam_conditions#:#試験条件
 assessment#:#tst_exam_conditions_label#:#条件を承諾するにはチエック
@@ -1691,7 +1691,7 @@ assessment#:#tst_objective_oriented_test_pass_without_questions#:#テスト "%s"
 assessment#:#tst_objective_progress_header#:#学習目標進捗
 assessment#:#tst_objectives_progress_header#:#学習目標進捗
 assessment#:#tst_old_style_rnd_quest_set_broken#:#1個以上の接続された問題集が削除されてしまっているのでこのランダムテストは修復できない状態です。よって受験者はテストを続行することができません。
-assessment#:#tst_optional_questions_confirmation_fixed_test#:#<b>Questions for already passed learning objectives are already answered.</b><br /><br />The next questions are assigned to already passed learning objectives. Your answers from previous test attempts will carry over.<br /><br />If you continue, you can revise your answers. Doing so may change your results in the related learning objectives.<br /><br />If you do not want to revise your answers, you may go back.###15 06 2026 new variable
+assessment#:#tst_optional_questions_confirmation_fixed_test#:#<b>すでに達成した学習目標の問題にはすでに答えています。</b><br /><br />次の問題は、すでに達成した学習目標に割り当てられています。前回のテストでのあなたの回答は引き継がれます。<br /><br />続けると、回答を見直すことができます。見直すと、関連する学習目標での結果が変わる可能性があります。<br /><br />回答を見直したくない場合は、戻ることもできます。
 assessment#:#tst_optional_questions_confirmation_non_fixed_test#:#<b>すでにパスした学習目標に関係する問題はオプションです。</b><br /><br />すでにパスした学習目標に関係する問題をナビゲートしたい。<br />選択できます:<br /><br />進むにはこれらの問題を実行することができます。新しいランダム問題がこの試みで選択されていないので以前の回答からは選択されていません。この問題の実行中は学習目標結果も下方修正できます。<br /><br />この問題の実行をしないと確定すると後戻りできます。この場合に問題は評価へ考慮されません。
 assessment#:#tst_out_of_time_message#:#コノテストの処理時間上限値に達しました!
 assessment#:#tst_participant#:#受験者
@@ -2256,8 +2256,8 @@ awrn#:#user_awrn_default#:#Defaul
 awrn#:#user_awrn_hide#:#ステータスを表示しない
 awrn#:#user_awrn_show#:#ステータスを表示する
 background_tasks#:#abort#:#強制終了
-background_tasks#:#background_task_garbage_collection#:#Background Tasks GC###17 11 2026 new variable
-background_tasks#:#background_task_garbage_collection_info#:#This job cleans up stale tasks and related database tables.###17 11 2026 new variable
+background_tasks#:#background_task_garbage_collection#:#バックグラウンドタスク GC
+background_tasks#:#background_task_garbage_collection_info#:#このジョブは、古くなったタスクと関連するデータベースのテーブルをクリーンアップします。
 background_tasks#:#background_tasks#:#バックグラウンドタスク
 background_tasks#:#background_tasks_running#:#バックグラウンドタスク
 background_tasks#:#completed#:#完了しました
@@ -2931,7 +2931,7 @@ certificate#:#persistent_certificate_mode_instant#:#インスタント
 certificate#:#persistent_certificate_mode_instant_info#:#このオプションは比較的低めの並みまでのユーザインタラクションのシステム用として推奨します。複数のユーザー証明書の作成中に大きなロード時間のかかる傾向のシステムでは"Cron Job"へ切り替えるべきです。
 chatroom#:#allow_anonymous#:#匿名ログインを許可
 chatroom#:#allow_custom_usernames#:#カスタムユーザ名を許可
-chatroom#:#allow_custom_usernames_info#:#Allow users to enter their own unique session name to use within the chat room. If this option is not selected, users are automatically identified using their usernames (login) when in the chat room.###15 06 2026 new variable
+chatroom#:#allow_custom_usernames_info#:#ユーザーがチャットルーム内で使用する自分だけのユニークなセッション名を入力できるようにします。このオプションを選択しない場合、ユーザーはチャットルーム内で自動的にユーザー名（ログイン名）で識別されます。
 chatroom#:#anonymous_hint#:#アクセス許可タブに対して匿名ユーザをこのリポジトリ項目へアクセス許可するための適切な設定がされている事を確認します。
 chatroom#:#auto_scroll#:#ページの最後までスクロール
 chatroom#:#autogen_usernames#:#自動ユーザ名の作成A
@@ -2966,12 +2966,12 @@ chatroom#:#chat_https_dhparam_info#:#Diffie Hellmanパラメータの(例 生成
 chatroom#:#chat_https_key_info#:#プライベートキーへの絶対サーバパスを定義してください。(例: /etc/ssl/private/server.key).
 chatroom#:#chat_invitation#:#[INVITER_NAME] はチャットルーム[ROOM_NAME]"へ相対しています。
 chatroom#:#chat_invitation_long#:#[SALUTATION][BR][BR]チャットルーム[BR]Chat Room Title: [ROOM_NAME][BR]Invited by: [INVITER_NAME][BR]URL: [LINK][BR][BR]へ招待されました。[LINK][BR][BR]へ参加するには次のURLをフォローしてください。URL: [LINK]チャットルームへ参加するには次のURLをフォローしてください。
-chatroom#:#chat_invitation_modal_headline#:#Invitation to Chat Room###15 06 2026 new variable
-chatroom#:#chat_invitation_modal_section#:#Invite User###15 06 2026 new variable
+chatroom#:#chat_invitation_modal_headline#:#チャットルームへの招待
+chatroom#:#chat_invitation_modal_section#:#ユーザを招待
 chatroom#:#chat_invitation_nc_inv_x#:#%s チャット招待があります。
 chatroom#:#chat_invitation_nc_no_inv#:#チャット招待はありません。
 chatroom#:#chat_invitation_short#:#タイトルリンクをクリックしてチャットルームへ入室してください。
-chatroom#:#chat_invitation_username_input_label#:#Enter Username:###15 06 2026 new variable
+chatroom#:#chat_invitation_username_input_label#:#ユーザ名を入力
 chatroom#:#chat_invitations#:#チャット
 chatroom#:#chat_invite#:#招待
 chatroom#:#chat_join#:#参加
@@ -3028,7 +3028,7 @@ chatroom#:#chat_user_action_invite_public_room#:#パブリックチャットル�
 chatroom#:#chat_user_x_is_typing#:#ユーザ %s が入力中 ...
 chatroom#:#chat_users_are_typing#:#複数のユーザが入力中 ...
 chatroom#:#chat_whisper#:#ささやく
-chatroom#:#chatroom_anonymous_default#:#Anonymous ####15 06 2026 new variable
+chatroom#:#chatroom_anonymous_default#:#Anonymous
 chatroom#:#chatroom_auth#:#Authentication
 chatroom#:#chatroom_auth_btn_txt#:#Keyを生成
 chatroom#:#chatroom_auth_key#:#Authentication-Key
@@ -4830,7 +4830,7 @@ common#:#msg_no_perm_paste#:#次のオブジェクトを貼り付けるアクセ
 common#:#msg_no_perm_paste_object_in_folder#:#フォルダ %sの中のオブジェクト%sを貼り付けるアクセス権限がありません。
 common#:#msg_no_perm_perm#:#アクセス権限設定の編集アクセス権限がありません
 common#:#msg_no_perm_read#:#このアイテムアクセスへのアクセス権限がありません。
-common#:#msg_no_perm_read_item#:#アイテムへのアクセス権限がありません。
+common#:#msg_no_perm_read_item#:#アイテム '%s'へのアクセス権限がありません。
 common#:#msg_no_perm_read_lm#:#このラーニングモジュールを読み込むアクセス権限がありません。
 common#:#msg_no_perm_view_roles_of_user#:#このユーザの役割割当を見る権限がありません。
 common#:#msg_no_perm_write#:#書込みアクセス権限がありません
@@ -5383,7 +5383,7 @@ common#:#preconditions_optional_hint#:#次の前提条件<b>%s</b>の中から�
 common#:#predefined_template#:#事前定義の役割テンプレート
 common#:#preferences#:#プレファレンス
 common#:#presentation_table_more#:#詳しく見る
-common#:#presenter#:#Presenter###11 08 2026 new variable
+common#:#presenter#:#プレゼンター
 common#:#preview#:#プレビュー
 common#:#preview_create#:#プレビューを作成
 common#:#preview_delete#:#プレビューを削除
@@ -5706,7 +5706,7 @@ common#:#show_content#:#コンテンツを表示
 common#:#show_details#:#詳細を表示
 common#:#show_filter#:#フィルタを表示
 common#:#show_hidden_sections#:#詳細を表示  &raquo;
-common#:#show_less#:#Show less###07 07 2026 new variable
+common#:#show_less#:#表示を減らす
 common#:#show_list#:#リストを表示
 common#:#show_members#:#メンバーを表示
 common#:#show_more#:#詳しく表示
@@ -7295,11 +7295,11 @@ content#:#cont_verification_placeh#:#証書を挿入するにはクリックし�
 content#:#cont_verification_placehl#:#証書プレースフォルダ
 content#:#cont_version#:#バージョン
 content#:#cont_versions#:#バージョン
+content#:#cont_wcont_width_px_percidth_px_perc_info#:#(例 px または % の値)
 content#:#cont_whole_glossary#:#用語集全体
 content#:#cont_width#:#幅
 content#:#cont_width_height_info#:#表示サイズは固定サイズに設定できます。幅950 pixels高さ650 pixelはサイズ設定用の検証値です。入力値がない場合はブラウザが表示サイズを決定します。
-content#:#cont_width_px_perc#:#Width###17 11 2026 new variable
-content#:#cont_width_px_perc_info#:#(e.g. px or % value)###17 11 2026 new variable
+content#:#cont_width_px_perc#:#幅
 content#:#cont_wiki_link_dialog#:#Wiki Page (Dialog)へリンク
 content#:#cont_wiki_page#:#Wikiページ
 content#:#cont_wiki_page_link#:#Wikiページリンク
@@ -9620,7 +9620,7 @@ exc#:#exc_reminder_submit_setting#:#ユーザへ注意喚起を送信
 exc#:#exc_reminder_submit_subject#:#割当て"%s"は完了していません。
 exc#:#exc_reminders_cron#:#割当ての 注意喚起
 exc#:#exc_reminders_cron_info#:#有効にすると、3個の注意喚起がアクティブになります: 送信するユーザ、評価する指導教員、フィードバックする参加者
-exc#:#exc_reminders_cron_not_active#:#Note: Notifications will not be sent until the 'Reminders for Assignments' cron job is activated. Currently the cron job is deactivated.###06 10 2026 new variable
+exc#:#exc_reminders_cron_not_active#:#注意: 『課題のリマインダー』のcronジョブが有効になるまでは通知は送信されません。現在、cronジョブは無効になっています。
 exc#:#exc_request_deadline#:#期限を要求
 exc#:#exc_requirement#:#要件
 exc#:#exc_review_anytime#:#いつでもフィードバック
@@ -10295,7 +10295,7 @@ glo#:#glo_really_remove_from_collection#:#収集中の用語集か次の用語�
 glo#:#glo_reference#:#参照
 glo#:#glo_reference_terms#:#参照用語
 glo#:#glo_referenced_term#:#参照の用語
-glo#:#glo_remove_glossary#:##Are you sure you want to remove the following glossary from the list of auto-linked glossaries?###11 08 2026 new variable
+glo#:#glo_remove_glossary#:#以下の用語集を自動リンク用のリストから削除しても本当にいいですか？
 glo#:#glo_removed_from_collection_info#:#収集の用語集から用語が削除されました。
 glo#:#glo_reset_all_boxes#:#全ボックスをリセット
 glo#:#glo_save_and_continue#:#保存して続ける
@@ -10721,13 +10721,13 @@ itgr#:#itgr_assign_materials#:#教材を割当てる
 itgr#:#itgr_assigned_materials#:#割り当てる教材
 itgr#:#itgr_assignment#:#割り当て
 itgr#:#itgr_desc_info#:#説明はコンテナ内のグループプレゼンテーションの部分アイテムにはなりません。
-itgr#:#itgr_display#:#Display###07 07 2026 new variable
-itgr#:#itgr_display_with_title#:#With Title###07 07 2026 new variable
-itgr#:#itgr_display_with_title_and_toggleable#:#With Title, Item Group collapsible###07 07 2026 new variable
-itgr#:#itgr_display_with_title_and_toggleable_initially#:#Initial state###07 07 2026 new variable
-itgr#:#itgr_display_with_title_and_toggleable_initially_closed#:#initially closed###07 07 2026 new variable
-itgr#:#itgr_display_with_title_and_toggleable_initially_open#:#initially opened###07 07 2026 new variable
-itgr#:#itgr_display_without_title#:#Without Title###07 07 2026 new variable
+itgr#:#itgr_display#:#表示する
+itgr#:#itgr_display_with_title#:#タイトル付き
+itgr#:#itgr_display_with_title_and_toggleable#:#タイトル付き、アイテムグループ折りたたみ式
+itgr#:#itgr_display_with_title_and_toggleable_initially#:#初期状態
+itgr#:#itgr_display_with_title_and_toggleable_initially_closed#:#初期状態は閉じている
+itgr#:#itgr_display_with_title_and_toggleable_initially_open#:#初期状態はオープン
+itgr#:#itgr_display_without_title#:#タイトルなし
 itgr#:#itgr_edit#:#アイテムグループを編集
 itgr#:#itgr_expandable_closed#:#拡張可(初期値は閉じている)
 itgr#:#itgr_expandable_open#:#拡張可(初期値は開いている)
@@ -11608,7 +11608,7 @@ mail#:#mail_global_reply_to_addr#:#Reply-To
 mail#:#mail_global_reply_to_addr_info#:#希望する'Reply-To'アドレスを入力してください。
 mail#:#mail_grp_roles#:#グループ役割へメールを送信
 mail#:#mail_hint_add_placeholder_x#:#メッセージボディへプレースフォルダ '%s' を追加
-mail#:#mail_inbox_external_delivery_only_info#:#Your account is configured to receive messages at an external email address.<br>You can only see mails in this inbox if your account is configured to (also) receive them locally.###06 10 2026 new variable
+mail#:#mail_inbox_external_delivery_only_info#:#あなたのアカウントは外部のメールアドレスでメッセージを受信するように設定されています。<br>この受信トレイでメールを見るには、アカウントがローカルでも受信するように設定されている必要があります。
 mail#:#mail_incoming#:#受信メール
 mail#:#mail_incoming_both#:#ローカル受信と転送
 mail#:#mail_incoming_local#:#ローカル受信のみ
@@ -14532,9 +14532,9 @@ rbac#:#positions_override_operations#:#グローバル設定を上書き
 rbac#:#precondition_not_obligatory_alt#:#前提条件はオプションです
 rbac#:#precondition_num_obligatory#:#必須教材数
 rbac#:#precondition_num_optional_info#:#この前提条件を満足させるのに必須となる最小教材数を入力してください。
-rbac#:#precondition_number_of_required_materials_bigger_preconditions_number#:#The number of required materials must be less than the total number of preconditions.###15 06 2026 new variable
-rbac#:#precondition_number_of_required_materials_lower_compulsory_items#:#The number of required materials must be greater than the number of compulsory preconditions.###15 06 2026 new variable
-rbac#:#precondition_number_of_required_materials_lower_than_one#:#The number of required materials must be at least 1.###15 06 2026 new variable
+rbac#:#precondition_number_of_required_materials_bigger_preconditions_number#:#必要な教材数は、前提条件の合計数より少なくなる必要があります。
+rbac#:#precondition_number_of_required_materials_lower_compulsory_items#:#必要な教材数は、必須の前提条件の数より多くなる必要があります。
+rbac#:#precondition_number_of_required_materials_lower_than_one#:#必要な教材の数は少なくとも1である必要があります。
 rbac#:#precondition_obligatory#:#必須
 rbac#:#precondition_obligatory_alt#:#前提条件は記入しなければなりません
 rbac#:#precondition_obligatory_info#:#必須前提条件はアクセス用に記入しなければなりません。
