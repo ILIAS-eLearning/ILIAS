@@ -63,7 +63,7 @@ class CSSBuilder
                     $css .= ",html.il-no-tiny-bg body#tinymce.ilc_text_block_" . $tag[0]["class"] . "\n";
                 }
                 if ($tag[0]["type"] == "section") {	// sections can use a tags, if links are used
-                    $css .= ",a.ilc_" . $tag[0]["type"] . "_" . $tag[0]["class"] . "\n";
+                    $css .= ",div a.ilc_" . $tag[0]["type"] . "_" . $tag[0]["class"] . "\n";
                 }
                 if ($tag[0]["type"] == "strong") {
                     $css .= ",span.ilc_text_inline_" . $tag[0]["class"] . "\n";
