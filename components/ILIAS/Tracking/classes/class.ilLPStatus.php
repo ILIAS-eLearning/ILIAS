@@ -438,10 +438,8 @@ class ilLPStatus implements LPStatusInterface
         $db_repository = (new TrackingFactory())->db()->lpMarks()->repository();
         $db_element_factory = (new TrackingFactory())->db()->lpMarks()->element();
         $lp_mark_old = $db_repository->readEntryForUserOfObject($a_obj_id, $a_user_id);
-        $lp_mark_new = $db_element_factory->lpMark()
+        $lp_mark_new = (is_null($lp_mark_old) ? $db_element_factory->lpMark() : $lp_mark_old)
             ->withStatus($a_status)
-            ->withUserId($a_user_id)
-            ->withObjectId($a_obj_id)
             ->withStatusDirty(0);
         $a_old_status = is_null($lp_mark_old) ? self::LP_STATUS_NOT_ATTEMPTED_NUM : $lp_mark_old->getStatus();
         if (

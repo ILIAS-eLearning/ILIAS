@@ -32,15 +32,7 @@ class ilLPMarks
 {
     protected TrackingFactoryInterface $tracking_factory;
     protected LPMarkInterface $lp_mark;
-
-    protected int $obj_id;
-    protected int $usr_id;
     protected ?string $obj_type;
-
-    protected bool $completed = false;
-    protected string $comment = '';
-    protected string $mark = '';
-    protected string $status_changed = '';
 
     public function __construct(
         int $a_obj_id,
@@ -78,7 +70,7 @@ class ilLPMarks
 
     public function getMark(): string
     {
-        return $this->mark;
+        return $this->lp_mark->getMark() ?? '';
     }
 
     public function setComment(
@@ -90,7 +82,7 @@ class ilLPMarks
 
     public function getComment(): string
     {
-        return $this->comment;
+        return $this->lp_mark->getComment() ?? '';
     }
 
     public function setCompleted(
@@ -107,12 +99,12 @@ class ilLPMarks
 
     public function getStatusChanged(): string
     {
-        return $this->status_changed;
+        return $this->lp_mark->getStatusChanged();
     }
 
     public function getObjId(): int
     {
-        return $this->obj_id;
+        return $this->lp_mark->getObjectId();
     }
 
     public function update(): void
