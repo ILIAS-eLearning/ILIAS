@@ -27,6 +27,7 @@ use ILIAS\Repository\Form\FormAdapterGUI;
  *
  * @author Alexander Killing <killing@leifos.de>
  * @ilCtrl_Calls ilObjStyleSheetGUI: ilExportGUI, ilStyleCharacteristicGUI, ilContentStyleImageGUI
+ * @ilCtrl_Calls ilObjStyleSheetGUI: ilRepoStandardUploadHandlerGUI
  */
 class ilObjStyleSheetGUI extends ilObjectGUI
 {
@@ -113,10 +114,17 @@ class ilObjStyleSheetGUI extends ilObjectGUI
 
     public function executeCommand(): void
     {
-        $tabs = $this->gui_service->tabs();
         $ctrl = $this->gui_service->ctrl();
-
         $next_class = $ctrl->getNextClass($this);
+
+        if ($next_class === strtolower(ilRepoStandardUploadHandlerGUI::class)) {
+            $form = $this->getImportForm();
+            $gui = $form->getRepoStandardUploadHandlerGUI("importfile");
+            $ctrl->forwardCommand($gui);
+            return;
+        }
+
+        $tabs = $this->gui_service->tabs();
         $cmd = $ctrl->getCmd("edit");
 
         // #9440/#9489: prepareOutput will fail if not set properly
