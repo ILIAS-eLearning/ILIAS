@@ -347,7 +347,7 @@ class ilRepUtil
 
         $ref_obj = ilObjectFactory::getInstanceByRefId($a_source_id, false);
         if ($ref_obj instanceof ilObject) {
-            $lroles = $GLOBALS['rbacreview']->getRolesOfRoleFolder($a_source_id, true);
+            $lroles = $DIC->rbac()->review()->getRolesOfRoleFolder($a_source_id, true);
             foreach ($lroles as $role_id) {
                 $role = new ilObjRole($role_id);
                 $role->setParent($a_source_id);
