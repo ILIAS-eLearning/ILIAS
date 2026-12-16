@@ -683,7 +683,7 @@ class ilPortfolioPageGUI extends ilPageObjectGUI
             $this->lng->loadLanguageModule("crs");
 
             // sorting
-            if ($this->getOutputMode() !== "print") {
+            if (!in_array($this->getOutputMode(), ["offline", "print"], true)) {
                 $options = array(
                     "alpha" => $this->lng->txt("cont_mycourses_sortorder_alphabetical"),
                     "loc" => $this->lng->txt("cont_mycourses_sortorder_location")
