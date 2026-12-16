@@ -31,18 +31,20 @@ class ilMultipleChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
     {
         $this->values = [];
 
+
         $answers = $this->forms_helper->transformArray($a_value, 'answer', $this->refinery->kindlyTo()->string());
+        $imagenamehashes = $this->forms_helper->transformArray($a_value, 'imagenamehash', $this->refinery->kindlyTo()->string());
         $points = $this->forms_helper->transformPoints($a_value);
         $points_unchecked = $this->forms_helper->transformPoints($a_value, 'points_unchecked');
-        $images = $this->forms_helper->transformArray($a_value, 'imagename', $this->refinery->kindlyTo()->string());
 
         foreach ($answers as $index => $value) {
             $answer = new ASS_AnswerMultipleResponseImage($value, $points[$index] ?? 0.0, $index);
             $answer->setPointsChecked($points[$index] ?? 0.0);
             $answer->setPointsUnchecked($points_unchecked[$index] ?? 0.0);
-
-            if ($this->forms_helper->inArray($images, $index)) {
-                $answer->setImage($images[$index]);
+            if (isset($imagenamehashes[$index])) {
+                $answer->setImage(
+                    $this->retrieveImageFileNameByHash($imagenamehashes[$index])
+                );
             }
 
             $this->values[] = $answer;
@@ -80,8 +82,8 @@ class ilMultipleChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
             $this->setAlert($this->lng->txt($answers));
             return false;
         }
-        $image_names = $this->forms_helper->transformArray($data, 'imagename', $this->refinery->kindlyTo()->string());
 
+        $imagenamehashes = $this->forms_helper->transformArray($data, 'imagenamehash', $this->refinery->kindlyTo()->string());
         // check upload
         if (is_array($_FILES) && count($_FILES) && $this->getSingleline()) {
             if (!$this->hideImages) {
@@ -103,7 +105,7 @@ class ilMultipleChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
 
                                 case UPLOAD_ERR_NO_FILE:
                                     if (
-                                        !$this->forms_helper->inArray($image_names, $index)
+                                        !isset($imagenamehashes[$index])
                                         && !$this->forms_helper->inArray($answers, $index)
                                         && $this->getRequired()
                                     ) {
@@ -203,10 +205,13 @@ class ilMultipleChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
                         }
                         $tpl->setCurrentBlock('image');
                         $tpl->setVariable('SRC_IMAGE', $imagename);
-                        $tpl->setVariable('IMAGE_NAME', $value->getImage());
                         $tpl->setVariable(
                             'ALT_IMAGE',
                             ilLegacyFormElementsUtil::prepareFormOutput($value->getAnswertext())
+                        );
+                        $tpl->setVariable(
+                            'IMAGE_NAME_HASH',
+                            md5($value->getImage())
                         );
                         $tpl->setVariable("TXT_DELETE_EXISTING", $lng->txt("delete_existing_file"));
                         $tpl->setVariable("IMAGE_ROW_NUMBER", $i);

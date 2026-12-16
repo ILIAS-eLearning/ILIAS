@@ -21,6 +21,7 @@ declare(strict_types=1);
 use ILIAS\Test\TestDIC;
 use ILIAS\TestQuestionPool\Questions\GeneralQuestionPropertiesRepository;
 use ILIAS\Test\Logging\TestLogger;
+use ILIAS\Refinery\Factory as Refinery;
 
 /**
  * @deprecated 12: Use ILIAS\Test\ExportImport\TestImporter instead
@@ -33,6 +34,7 @@ class ilObjTestXMLParser extends ilSaxParser
     private readonly TestLogger $logger;
     private readonly ilTree $tree;
     private readonly ilComponentRepository $component_repository;
+    private readonly Refinery $refinery;
 
     protected ?ilObjTest $test_obj = null;
 
@@ -58,6 +60,7 @@ class ilObjTestXMLParser extends ilSaxParser
         $this->questionrepository = $local_dic['question.general_properties.repository'];
         $this->tree = $DIC['tree'];
         $this->component_repository = $DIC['component.repository'];
+        $this->refinery = $DIC['refinery'];
         parent::__construct($path_to_file, $throw_exception);
     }
 
@@ -310,16 +313,41 @@ class ilObjTestXMLParser extends ilSaxParser
         }
 
         // #21330
-        if (isset($attr['tax']) && isset($attr['taxNode'])) {
-            $mappedTaxFilter = [
+        if (isset($attr['tax'], $attr['taxNode'])) {
+            $source_pool_definition->setMappedTaxonomyFilter([
                 (int) $attr['tax'] => [
                     (int) $attr['taxNode']
                 ]
-            ];
-            $source_pool_definition->setMappedTaxonomyFilter($mappedTaxFilter);
-        } elseif (isset($attr['taxFilter']) && strlen($attr['taxFilter']) > 0) {
-            $mappedTaxFilter = unserialize($attr['taxFilter'], ['allowed_classes' => false]);
-            $source_pool_definition->setMappedTaxonomyFilter($mappedTaxFilter);
+            ]);
+            return;
+        }
+
+        if (isset($attr['taxFilter']) && trim($attr['taxFilter']) !== '') {
+            $raw_mapped_tax_filter = unserialize($attr['taxFilter'], ['allowed_classes' => false]);
+
+            // taxFilter attribute must be an array
+            if (!is_array($raw_mapped_tax_filter)) {
+                throw new ilTestException('Invalid taxFilter attribute');
+            }
+
+            $mapped_tax_filter = [];
+            if ($raw_mapped_tax_filter !== []) {
+                $mapped_tax_filter = $this->refinery->byTrying([
+                    $this->refinery->container()->mapValues(
+                        $this->refinery->kindlyTo()->listOf(
+                            $this->refinery->kindlyTo()->int()
+                        )
+                    ),
+                    $this->refinery->always([])
+                ])->transform($raw_mapped_tax_filter);
+
+                // taxFilter attribute seems to be malformed
+                if ($mapped_tax_filter !== $raw_mapped_tax_filter) {
+                    throw new ilTestException('Invalid taxFilter attribute');
+                }
+            }
+
+            $source_pool_definition->setMappedTaxonomyFilter($mapped_tax_filter);
         }
     }
 }

@@ -42,7 +42,8 @@ class ilTestEvalObjectiveOrientedGUI extends ilTestServiceGUI
                     $this->ctrl,
                     $this->tpl,
                     $this->content_style,
-                    $this->testrequest
+                    $this->testrequest,
+                    $this->access
                 );
                 $forwarder->forward();
                 break;

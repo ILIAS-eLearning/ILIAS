@@ -63,7 +63,7 @@ class ilRbacLog
         );
         $result = [];
         while ($row = $this->db->fetchAssoc($set)) {
-            $row['data'] = unserialize($row['data'], [false]);
+            $row['data'] = unserialize($row['data'], ['allowed_classes' => false]);
             $result[] = $row;
         }
         return $result;

@@ -48,7 +48,7 @@ var ilKprimChoiceWizardInputTemplate = {
 				that.handleId(this, 'name', rowindex);
 			});
 			// hidden file
-			$(this).find('input:hidden[name*="[imagename]"]').each(function() {
+			$(this).find('input:hidden[name*="[imagenamehash]"]').each(function() {
 				that.handleId(this, 'name', rowindex);
 			});
 

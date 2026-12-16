@@ -78,7 +78,6 @@ class ilAssSingleChoiceCorrectionsInputGUI extends ilSingleChoiceWizardInputGUI
 
                     $tpl->setCurrentBlock('image');
                     $tpl->setVariable('SRC_IMAGE', $imagename);
-                    $tpl->setVariable('IMAGE_NAME', $value->getImage());
                     $tpl->setVariable('ALT_IMAGE', ilLegacyFormElementsUtil::prepareFormOutput($value->getAnswertext()));
                     $tpl->parseCurrentBlock();
                 } else {

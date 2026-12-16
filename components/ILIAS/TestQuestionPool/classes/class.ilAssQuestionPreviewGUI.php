@@ -71,6 +71,8 @@ class ilAssQuestionPreviewGUI
      */
     private array $additional_cmds = [];
 
+    private AccessQuestionPageResource $access_question_page_resource;
+
     public function __construct(
         private readonly ilCtrl $ctrl,
         private readonly ilRbacSystem $rbac_system,
@@ -86,6 +88,7 @@ class ilAssQuestionPreviewGUI
         private readonly int $parent_obj_ref_id
     ) {
         $this->content_style->gui()->addCss($this->tpl, $parent_obj_ref_id);
+        $this->access_question_page_resource = new AccessQuestionPageResource($this->db);
 
         $local_dic = QuestionPoolDIC::dic();
         $this->request_data_collector = $local_dic['request_data_collector'];
@@ -340,15 +343,44 @@ class ilAssQuestionPreviewGUI
 
     public function displayMediaFullscreenCmd(): void
     {
-        $page_id = $this->request_data_collector->int('pg_id');
-        if ($page_id === 0) {
+        $feedback_id = $this->request_data_collector->int('pg_id');
+        if ($feedback_id === 0) {
             return;
         }
 
-        (new ilPageObjectGUI(
-            $this->ctrl->getCmdClass() === 'ilassgenfeedbackpagegui' ? 'qfbg' : 'qfbs',
-            $page_id
-        ))->displayMediaFullscreen();
+        if (!$this->question_obj->feedbackOBJ->checkFeedbackParent($feedback_id)) {
+            $this->tpl->setOnScreenMessage(
+                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                $this->lng->txt('obj_not_found'),
+                true
+            );
+            $this->ctrl->redirect($this, self::CMD_SHOW);
+            return;
+        }
+
+        $mob_id = $this->request_data_collector->int('mob_id');
+        $page_parent_type = strtolower($this->ctrl->getCmdClass()) === strtolower(ilAssGenFeedbackPageGUI::class)
+            ? ilAssQuestionFeedback::PAGE_OBJECT_TYPE_GENERIC_FEEDBACK
+            : ilAssQuestionFeedback::PAGE_OBJECT_TYPE_SPECIFIC_FEEDBACK;
+
+        if (
+            ilPageObject::lookupParentId($feedback_id, $page_parent_type) !== $this->question_obj->getId()
+            || !$this->access_question_page_resource->isMediaObjectUsedByPage(
+                $page_parent_type,
+                $feedback_id,
+                $mob_id
+            )
+        ) {
+            $this->tpl->setOnScreenMessage(
+                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                $this->lng->txt('obj_not_found'),
+                true
+            );
+            $this->ctrl->redirect($this, self::CMD_SHOW);
+            return;
+        }
+
+        (new ilPageObjectGUI($page_parent_type, $feedback_id))->displayMediaFullscreen();
     }
 
     private function populateToolbar(): void

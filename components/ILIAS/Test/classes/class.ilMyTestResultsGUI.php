@@ -63,13 +63,16 @@ class ilMyTestResultsGUI
                 break;
 
             case strtolower(ilAssQuestionPageGUI::class):
+                /** @var ILIAS\DI\Container $DIC */
+                global $DIC;
                 (new ilAssQuestionPageCommandForwarder(
                     $this->test_obj,
                     $this->lng,
                     $this->ctrl,
                     $this->tpl,
                     $this->content_style,
-                    $this->testrequest
+                    $this->testrequest,
+                    $DIC->access()
                 ))->forward();
                 break;
         }
