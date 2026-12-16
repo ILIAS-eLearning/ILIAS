@@ -64,7 +64,11 @@ class ilTaxAssignedItemsTableGUI extends ilTable2GUI
         parent::__construct($a_parent_obj, $a_parent_cmd);
 
         $tax_ass = new ilTaxNodeAssignment($this->comp_id, $this->obj_id, $this->item_type, $this->tax->getId());
-        $this->setData($tax_ass->getAssignmentsOfNode($this->node_id));
+        $data = $tax_ass->getAssignmentsOfNode($this->node_id);
+        $this->setData($data);
+        if ($this->node_id === 0) {
+            $this->setNoEntriesText($lng->txt("tax_select_node_for_assigned_items"));
+        }
         $this->setTitle($lng->txt("tax_assigned_items"));
 
         $this->addColumn($this->lng->txt("tax_order"));
@@ -75,7 +79,9 @@ class ilTaxAssignedItemsTableGUI extends ilTable2GUI
 
         $this->setFormAction($ilCtrl->getFormAction($a_parent_obj));
         $this->setRowTemplate("tpl.tax_ass_items_row.html", "components/ILIAS/Taxonomy");
-        $this->addCommandButton("saveAssignedItemsSorting", $lng->txt("save"));
+        if ($data !== []) {
+            $this->addCommandButton("saveAssignedItemsSorting", $lng->txt("save"));
+        }
     }
 
     public function numericOrdering(string $a_field): bool
