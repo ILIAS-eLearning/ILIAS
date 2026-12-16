@@ -138,4 +138,142 @@ class ExcPeerReviewTest extends TestCase
             ]
         ], $peer_review->removeFourByteCharactersFromValues($values));
     }
+
+    public function testFileDeletionRequestOnlyAppliesToTheOriginalResource(): void
+    {
+        $file = new \ILIAS\Exercise\PeerReview\Criteria\CriteriaFile(
+            1,
+            2,
+            3,
+            4,
+            "original-rid",
+            "submission.pdf"
+        );
+
+        $this->assertFalse($file->isMarkedForDeletion("original-rid", false));
+        $this->assertTrue($file->isMarkedForDeletion("original-rid", true));
+        $this->assertFalse($file->isMarkedForDeletion("replacement-rid", true));
+        $this->assertFalse($file->isMarkedForDeletion("", true));
+    }
+
+    public function testPeerReviewCriteriaFileProvidesUploadMetadata(): void
+    {
+        $file = new \ILIAS\Exercise\PeerReview\Criteria\CriteriaFile(
+            1,
+            2,
+            3,
+            4,
+            "existing-rid",
+            "submission.pdf",
+            1234,
+            "application/pdf"
+        );
+
+        $this->assertSame(1234, $file->getSize());
+        $this->assertSame("application/pdf", $file->getMimeType());
+    }
+
+    public function testUploadHandlerOnlyProvidesMetadataForConfiguredFiles(): void
+    {
+        $handler = (new ReflectionClass(ilRepoStandardUploadHandlerGUI::class))
+            ->newInstanceWithoutConstructor();
+        $metadata = new \ILIAS\FileUpload\Handler\BasicFileInfoResult(
+            "file_id",
+            "existing-rid",
+            "submission.pdf",
+            1234,
+            "application/pdf"
+        );
+        $existing_file_info = new ReflectionProperty(ilRepoStandardUploadHandlerGUI::class, "existing_file_info");
+        $existing_file_info->setValue($handler, ["existing-rid" => $metadata]);
+
+        $this->assertSame($metadata, $handler->getInfoResult("existing-rid"));
+        $this->assertNull($handler->getInfoResult("unknown-rid"));
+        $this->assertSame(
+            [$metadata, null],
+            $handler->getInfoForExistingFiles(["existing-rid", "unknown-rid"])
+        );
+    }
+
+    public function testPeerReviewRatingValuesAreSavedIncludingClearedRatings(): void
+    {
+        $form = $this->createMock(\ILIAS\Repository\Form\FormAdapterGUI::class);
+        $make_criterion = static function (?int $value): object {
+            return new class ($value) {
+                private ?int $value;
+                public array $saved_values = [];
+
+                public function __construct(?int $value)
+                {
+                    $this->value = $value;
+                }
+
+                public function importFromPeerReviewFormNew(\ILIAS\Repository\Form\FormAdapterGUI $form): ?int
+                {
+                    return $this->value;
+                }
+
+                public function savePeerReviewFormValue(?int $value): void
+                {
+                    $this->saved_values[] = $value;
+                }
+            };
+        };
+        $rated_criterion = $make_criterion(5);
+        $cleared_criterion = $make_criterion(null);
+        $gui = new class () extends ilExPeerReviewGUI {
+            public function __construct()
+            {
+            }
+
+            public function saveRatingValues(
+                array $criteria_items,
+                \ILIAS\Repository\Form\FormAdapterGUI $form
+            ): void {
+                $this->savePeerReviewRatingValues($criteria_items, $form);
+            }
+        };
+
+        $gui->saveRatingValues([$rated_criterion, $cleared_criterion], $form);
+
+        $this->assertSame([5], $rated_criterion->saved_values);
+        $this->assertSame([null], $cleared_criterion->saved_values);
+    }
+
+    public function testPeerReviewFieldTitlesFallBackToTranslatedCriterionTypes(): void
+    {
+        $language = $this->createMock(ilLanguage::class);
+        $language->method("txt")->willReturnMap([
+            ["exc_criteria_type_rating", "Rating"],
+            ["exc_criteria_type_text", "Text"],
+        ]);
+        $rating = new class ($language) extends ilExcCriteriaRating {
+            public function __construct(ilLanguage $language)
+            {
+                $this->lng = $language;
+            }
+
+            public function getPeerReviewTitle(): string
+            {
+                return $this->getPeerReviewFormTitle();
+            }
+        };
+        $text = new class ($language) extends ilExcCriteriaText {
+            public function __construct(ilLanguage $language)
+            {
+                $this->lng = $language;
+            }
+
+            public function getPeerReviewTitle(): string
+            {
+                return $this->getPeerReviewFormTitle();
+            }
+        };
+
+        $this->assertSame("Rating", $rating->getPeerReviewTitle());
+        $this->assertSame("Text", $text->getPeerReviewTitle());
+
+        $rating->setTitle("Peer rating");
+        $this->assertSame("Peer rating", $rating->getPeerReviewTitle());
+    }
 }

@@ -38,7 +38,7 @@ abstract class ilExcCriteria
     protected bool $required = false;
     protected int $pos = 0;
     protected ?array $def = null;
-    protected ?ilPropertyFormGUI $form = null;
+    protected ilPropertyFormGUI|\ILIAS\Repository\Form\FormAdapterGUI|null $form = null;
     protected ilExAssignment $ass;
     protected int $giver_id = 0;
     protected int $peer_id = 0;
@@ -370,11 +370,19 @@ abstract class ilExcCriteria
 
     // PEER REVIEW
 
+    protected function getPeerReviewFormTitle(): string
+    {
+        $title = $this->getTitle();
+        return $title !== ""
+            ? $title
+            : $this->lng->txt("exc_criteria_type_" . $this->getType());
+    }
+
     public function setPeerReviewContext(
         ilExAssignment $a_ass,
         int $a_giver_id,
         int $a_peer_id,
-        ?ilPropertyFormGUI $a_form = null
+        ilPropertyFormGUI|\ILIAS\Repository\Form\FormAdapterGUI|null $a_form = null
     ): void {
         $this->form = $a_form;
         $this->ass = $a_ass;

@@ -17,6 +17,7 @@
  *********************************************************************/
 
 use ILIAS\Exercise\GUIRequest;
+use ILIAS\Repository\Form\FormAdapterGUI;
 
 /**
  * Class ilExcCriteriaRating
@@ -114,6 +115,50 @@ class ilExcCriteriaRating extends ilExcCriteria
         // see updateFromAjax()
     }
 
+    public function addToPeerReviewFormNew(FormAdapterGUI $form): void
+    {
+        $value = ilRating::getRatingForUserAndObject(
+            $this->ass->getId(),
+            "ass",
+            $this->peer_id,
+            $this->getRatingSubType(),
+            $this->giver_id
+        );
+
+        $form->rating(
+            "prccc_rating_" . $this->getId(),
+            $this->getPeerReviewFormTitle(),
+            $this->getDescription(),
+            $value ?: null
+        );
+        if ($this->isRequired()) {
+            $form->required();
+        }
+    }
+
+    public function importFromPeerReviewFormNew(FormAdapterGUI $form): ?int
+    {
+        $value = $form->getData("prccc_rating_" . $this->getId());
+        return is_null($value) ? null : (int) $value;
+    }
+
+    public function savePeerReviewFormValue(?int $value): void
+    {
+        if (is_null($value) || $value === 0) {
+            $this->resetReview();
+            return;
+        }
+
+        ilRating::writeRatingForUserAndObject(
+            $this->ass->getId(),
+            "ass",
+            $this->peer_id,
+            $this->getRatingSubType(),
+            $this->giver_id,
+            $value
+        );
+    }
+
     public function updateFromAjax(): string
     {
         // save rating
@@ -136,7 +181,7 @@ class ilExcCriteriaRating extends ilExcCriteria
 
         if ($this->isRequired()) {
             if (!$this->hasValue($a_value)) {
-                if ($this->form) {
+                if ($this->form instanceof ilPropertyFormGUI) {
                     $this->form->getItemByPostVar("prccc_rating_" . $this->getId())->setAlert($lng->txt("msg_input_is_required"));
                 }
                 return false;
@@ -147,6 +192,10 @@ class ilExcCriteriaRating extends ilExcCriteria
 
     public function hasValue($a_value): bool
     {
+        if ($a_value !== null) {
+            return (bool) $a_value;
+        }
+
         return (bool) ilRating::getRatingForUserAndObject(
             $this->ass->getId(),
             "ass",

@@ -29,6 +29,24 @@ class ilExcCriteriaBool extends ilExcCriteria
         return "bool";
     }
 
+    public function addToPeerReviewFormNew(\ILIAS\Repository\Form\FormAdapterGUI $form, ?int $value = null): void
+    {
+        $form->checkbox(
+            "prccc_bool_" . $this->getId(),
+            $this->getTitle(),
+            $this->getDescription(),
+            $value === null ? null : $value > 0
+        );
+        if ($this->isRequired()) {
+            $form->required();
+        }
+    }
+
+    public function importFromPeerReviewFormNew(\ILIAS\Repository\Form\FormAdapterGUI $form): int
+    {
+        return (int) $form->getData("prccc_bool_" . $this->getId());
+    }
+
 
     // PEER REVIEW
 

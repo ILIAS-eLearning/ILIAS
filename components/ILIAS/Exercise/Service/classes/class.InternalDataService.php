@@ -128,7 +128,9 @@ class InternalDataService
         int $peer_id,
         int $criteria_id,
         string $rid,
-        string $title
+        string $title,
+        int $size = 0,
+        string $mime_type = ""
     ): CriteriaFile {
         return new CriteriaFile(
             $ass_id,
@@ -136,7 +138,9 @@ class InternalDataService
             $peer_id,
             $criteria_id,
             $rid,
-            $title
+            $title,
+            $size,
+            $mime_type
         );
     }
 

@@ -28,7 +28,9 @@ class CriteriaFile
         protected int $peer_id,
         protected int $criteria_id,
         protected string $rid,
-        protected string $title
+        protected string $title,
+        protected int $size = 0,
+        protected string $mime_type = ""
     ) {
     }
 
@@ -60,5 +62,20 @@ class CriteriaFile
     public function getTitle(): string
     {
         return $this->title;
+    }
+
+    public function getSize(): int
+    {
+        return $this->size;
+    }
+
+    public function getMimeType(): string
+    {
+        return $this->mime_type;
+    }
+
+    public function isMarkedForDeletion(string $original_rid, bool $delete_requested): bool
+    {
+        return $delete_requested && $original_rid !== "" && $this->rid === $original_rid;
     }
 }

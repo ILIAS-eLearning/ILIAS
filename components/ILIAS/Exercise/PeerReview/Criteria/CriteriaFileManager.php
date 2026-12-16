@@ -80,6 +80,22 @@ class CriteriaFileManager
         );
     }
 
+    public function addFromUploadResult(
+        \ILIAS\FileUpload\DTO\UploadResult $result,
+        int $giver_id,
+        int $peer_id,
+        int $criteria_id
+    ): string {
+        return $this->repo->addFromUploadResult(
+            $this->ass_id,
+            $result,
+            $this->stakeholder,
+            $giver_id,
+            $peer_id,
+            $criteria_id
+        );
+    }
+
     public function delete(
         int $giver_id,
         int $peer_id,

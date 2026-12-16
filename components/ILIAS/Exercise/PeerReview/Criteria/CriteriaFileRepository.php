@@ -24,6 +24,7 @@ use ILIAS\Repository\IRSS\IRSSWrapper;
 use ILIAS\ResourceStorage\Stakeholder\ResourceStakeholder;
 use ILIAS\Filesystem\Stream\FileStream;
 use ILIAS\Exercise\InternalDataService;
+use ILIAS\FileUpload\DTO\UploadResult;
 
 class CriteriaFileRepository
 {
@@ -78,7 +79,9 @@ class CriteriaFileRepository
             $peer_id,
             $citeria_id,
             $rid,
-            $info->getTitle()
+            $info->getTitle(),
+            $info->getSize(),
+            $info->getMimeType()
         );
     }
 
@@ -117,6 +120,35 @@ class CriteriaFileRepository
             $this->irss->deleteResource($old_rid, $stakeholder);
         }
 
+    }
+
+    public function addFromUploadResult(
+        int $ass_id,
+        UploadResult $result,
+        ResourceStakeholder $stakeholder,
+        int $giver_id,
+        int $peer_id,
+        int $criteria_id
+    ): string {
+        $old_rid = $this->getFileRidOfReview($ass_id, $giver_id, $peer_id, $criteria_id);
+        $rid = $this->irss->importFileFromUploadResult($result, $stakeholder);
+        if ($rid === "") {
+            return "";
+        }
+        $this->db->replace(
+            "exc_crit_file",
+            [
+                "ass_id" => ["integer", $ass_id],
+                "giver_id" => ["integer", $giver_id],
+                "peer_id" => ["integer", $peer_id],
+                "criteria_id" => ["integer", $criteria_id]
+            ],
+            ["rid" => ["text", $rid]]
+        );
+        if ($old_rid !== "" && $old_rid !== $rid) {
+            $this->irss->deleteResource($old_rid, $stakeholder);
+        }
+        return $rid;
     }
 
     public function delete(

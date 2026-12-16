@@ -29,6 +29,7 @@ class ilExcCriteriaFile extends ilExcCriteria
 {
     protected \ILIAS\Exercise\PeerReview\DomainService $peer_review;
     protected string $requested_file_hash = "";
+    protected ?string $pending_file_deletion = null;
 
     public function __construct()
     {
@@ -81,6 +82,91 @@ class ilExcCriteriaFile extends ilExcCriteria
         $this->form->addItem($files);
     }
 
+    public function addToPeerReviewFormNew(\ILIAS\Repository\Form\FormAdapterGUI $form): void
+    {
+        $existing_file = $this->getFiles()[0] ?? null;
+        $existing_files = [];
+        if ($existing_file !== null) {
+            $existing_files[] = new \ILIAS\FileUpload\Handler\BasicFileInfoResult(
+                "file_id",
+                $existing_file->getRid(),
+                $existing_file->getTitle(),
+                $existing_file->getSize(),
+                $existing_file->getMimeType()
+            );
+            $form->hidden("prccc_file_original_rid_" . $this->getId(), $existing_file->getRid());
+        }
+
+        $form->file(
+            "prccc_file_" . $this->getId(),
+            $this->getTitle(),
+            function (\ILIAS\FileUpload\FileUpload $upload, \ILIAS\FileUpload\DTO\UploadResult $result): \ILIAS\FileUpload\Handler\BasicHandlerResult {
+                if ($result->isOK()) {
+                    $rid = $this->peer_review->criteriaFile($this->ass->getId())->addFromUploadResult(
+                        $result,
+                        $this->giver_id,
+                        $this->peer_id,
+                        (int) $this->getId()
+                    );
+                } else {
+                    $rid = "";
+                }
+                $upload_succeeded = $result->isOK() && $rid !== "";
+                return new \ILIAS\FileUpload\Handler\BasicHandlerResult(
+                    "file_id",
+                    $upload_succeeded
+                        ? \ILIAS\FileUpload\Handler\HandlerResult::STATUS_OK
+                        : \ILIAS\FileUpload\Handler\HandlerResult::STATUS_FAILED,
+                    $upload_succeeded ? $rid : "",
+                    $upload_succeeded ? "" : ($result->isOK()
+                        ? "The uploaded file could not be stored."
+                        : $result->getStatus()->getMessage())
+                );
+            },
+            "file_id",
+            $this->getDescription(),
+            1,
+            existing_files: $existing_files
+        );
+        if ($this->isRequired()) {
+            $form->required();
+        }
+    }
+
+    public function importFromPeerReviewFormNew(\ILIAS\Repository\Form\FormAdapterGUI $form): ?int
+    {
+        $this->pending_file_deletion = null;
+        $existing_file = $this->getFiles()[0] ?? null;
+        $original_rid = $form->getData("prccc_file_original_rid_" . $this->getId());
+        $submitted_file_id = $form->getData("prccc_file_" . $this->getId());
+        if (
+            $existing_file !== null
+            && is_string($original_rid)
+            && $existing_file->isMarkedForDeletion(
+                $original_rid,
+                !is_string($submitted_file_id) || $submitted_file_id !== $existing_file->getRid()
+            )
+        ) {
+            $this->pending_file_deletion = $original_rid;
+        }
+
+        return null;
+    }
+
+    public function commitPendingFileDeletion(): void
+    {
+        if ($this->pending_file_deletion === null) {
+            return;
+        }
+
+        $existing_file = $this->getFiles()[0] ?? null;
+        if ($existing_file !== null && $existing_file->isMarkedForDeletion($this->pending_file_deletion, true)) {
+            $this->peer_review->criteriaFile($this->ass->getId())
+                ->delete($this->giver_id, $this->peer_id, (int) $this->getId());
+        }
+        $this->pending_file_deletion = null;
+    }
+
     /**
      * @throws ilException
      */
@@ -115,8 +201,12 @@ class ilExcCriteriaFile extends ilExcCriteria
 
         // because of deletion flag we have to also check ourselves
         if ($this->isRequired()) {
-            if (!$this->hasValue($a_value)) {
-                if ($this->form) {
+            $existing_file = $this->getFiles()[0] ?? null;
+            $will_have_file = $existing_file !== null
+                && !($this->pending_file_deletion !== null
+                    && $existing_file->isMarkedForDeletion($this->pending_file_deletion, true));
+            if (!$will_have_file) {
+                if ($this->form instanceof ilPropertyFormGUI) {
                     $this->form->getItemByPostVar("prccc_file_" . $this->getId())->setAlert($lng->txt("msg_input_is_required"));
                 }
                 return false;
