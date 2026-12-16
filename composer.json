@@ -72,7 +72,7 @@
 		"symfony/console" : "^6.0",
 		"slim/slim": "^3.11",
 		"ramsey/uuid": "^4.4.0",
-		"enshrined/svg-sanitize": "^0.22.0",
+		"enshrined/svg-sanitize": "^1.1.1",
 		"guzzlehttp/guzzle": "^7.0",
 		"simplesamlphp/simplesamlphp": "^2.3.7",
 		"seld/jsonlint": "^1.8",
@@ -470,10 +470,10 @@
 		},
 		"enshrined/svg-sanitize" : {
 			"source" : "https://github.com/darylldoyle/svg-sanitizer",
-			"used_version" : "v0.16.0",
+			"used_version" : "v1.1.1",
 			"wrapped_by" : "Services/MediaObject",
 			"added_by" : "Alex Killing <killing@leifos.de>",
-			"last_update" : "2023-10-26",
+			"last_update" : "2026-12-16",
 			"last_update_by" : "Alex Killing <killing@leifos.de>",
 			"approved-by": "see security issue 20339",
 			"approved-date": "2017-04-05"
