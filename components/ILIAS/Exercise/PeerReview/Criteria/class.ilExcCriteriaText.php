@@ -44,6 +44,35 @@ class ilExcCriteriaText extends ilExcCriteria
         return 0;
     }
 
+    public function addToPeerReviewFormNew(\ILIAS\Repository\Form\FormAdapterGUI $form, ?string $value = null): void
+    {
+        $description = $this->getDescription();
+        if ($this->getMinChars()) {
+            $description .= "\n" . $this->lng->txt("exc_peer_review_min_chars") . ": " . $this->getMinChars();
+        }
+        $form->textarea(
+            "prccc_text_" . $this->getId(),
+            $this->getPeerReviewFormTitle(),
+            $description,
+            $value
+        );
+        $min_chars = $this->getMinChars();
+        if ($min_chars > 0) {
+            $form->addConstraint(
+                fn(mixed $value): bool => $this->isMinimumLengthValid($value),
+                sprintf($this->lng->txt("exc_peer_review_chars_invalid"), $min_chars)
+            );
+        }
+        if ($this->isRequired()) {
+            $form->required();
+        }
+    }
+
+    public function importFromPeerReviewFormNew(\ILIAS\Repository\Form\FormAdapterGUI $form): ?string
+    {
+        return $form->getData("prccc_text_" . $this->getId());
+    }
+
     //
     // ASSIGNMENT EDITOR
     //
@@ -120,16 +149,22 @@ class ilExcCriteriaText extends ilExcCriteria
         }
 
         $min = $this->getMinChars();
-        if ($min) {
-            if (ilStr::strLen((string) $a_value) < $min) {
-                if ($this->form) {
-                    $mess = sprintf($lng->txt("exc_peer_review_chars_invalid"), $min);
-                    $this->form->getItemByPostVar("prccc_text_" . $this->getId())->setAlert($mess);
-                }
-                return false;
+        if ($min && !$this->isMinimumLengthValid($a_value)) {
+            if ($this->form instanceof ilPropertyFormGUI) {
+                $mess = sprintf($lng->txt("exc_peer_review_chars_invalid"), $min);
+                $this->form->getItemByPostVar("prccc_text_" . $this->getId())->setAlert($mess);
             }
+            return false;
         }
         return true;
+    }
+
+    protected function isMinimumLengthValid(mixed $value): bool
+    {
+        if (!$this->hasValue($value) && !$this->isRequired()) {
+            return true;
+        }
+        return ilStr::strLen((string) $value) >= $this->getMinChars();
     }
 
     public function hasValue($a_value): bool

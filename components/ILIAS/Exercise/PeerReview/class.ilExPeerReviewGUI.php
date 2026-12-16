@@ -23,6 +23,7 @@
  * @author Alexander Killing <killing@leifos.de>
  * @ilCtrl_Calls ilExPeerReviewGUI: ilRatingGUI, ilExSubmissionTextGUI, ilInfoScreenGUI
  * @ilCtrl_Calls ilExPeerReviewGUI: ilMessageGUI
+ * @ilCtrl_Calls ilExPeerReviewGUI: ilRepoStandardUploadHandlerGUI
  */
 class ilExPeerReviewGUI
 {
@@ -34,6 +35,7 @@ class ilExPeerReviewGUI
     protected \ILIAS\Exercise\InternalGUIService $gui;
     protected \ILIAS\Exercise\InternalDomainService $domain;
     protected ilCtrl $ctrl;
+    protected \ILIAS\HTTP\Services $http;
     protected ilTabsGUI $tabs_gui;
     protected ilLanguage $lng;
     protected ilGlobalPageTemplate $tpl;
@@ -57,6 +59,7 @@ class ilExPeerReviewGUI
         $this->gui = $service->gui();
         $this->user = $this->domain->user();
         $this->ctrl = $this->gui->ctrl();
+        $this->http = $DIC->http();
         $this->tabs_gui = $this->gui->tabs();
         $this->lng = $this->domain->lng();
         $this->tpl = $this->gui->ui()->mainTemplate();
@@ -96,6 +99,15 @@ class ilExPeerReviewGUI
         $cmd = $ilCtrl->getCmd("showpeerreviewoverview");
 
         switch ($class) {
+            case strtolower(ilRepoStandardUploadHandlerGUI::class):
+                $form = $this->initPeerReviewItemForm($this->requested_peer_id);
+                $file_field = $this->http->request()->getQueryParams()["file_field"] ?? "";
+                if (!is_string($file_field) || $file_field === "") {
+                    throw new \LogicException("Missing peer-review file field identifier.");
+                }
+                $gui = $form->getRepoStandardUploadHandlerGUI($file_field);
+                $ilCtrl->forwardCommand($gui);
+                break;
 
             case "ilratinggui":
                 $peer_review = new ilExPeerReview($this->ass);
@@ -808,7 +820,7 @@ class ilExPeerReviewGUI
     }
 
     public function editPeerReviewItemObject(
-        ?ilPropertyFormGUI $a_form = null
+        ?\ILIAS\Repository\Form\FormAdapterGUI $a_form = null
     ): void {
         $tpl = $this->tpl;
 
@@ -842,7 +854,12 @@ class ilExPeerReviewGUI
 
         $this->gui->permanentLink()->setGivenFeedbackPermanentLink();
 
-        $tpl->setContent($a_form->getHTML() . $message_html);
+        $submission_form = $this->getPeerReviewSubmissionForm($this->requested_peer_id);
+        $tpl->setContent(
+            $submission_form->getHTML()
+            . $a_form->render()
+            . $message_html
+        );
     }
 
     protected function getMessagesGUI(int $giver_id, int $peer_id): ilMessageGUI
@@ -914,13 +931,64 @@ class ilExPeerReviewGUI
 
     protected function isValidPeer(int $a_peer_id): bool
     {
+        return $this->getAssignedPeerData($a_peer_id) !== null;
+    }
+
+    protected function getAssignedPeerData(int $a_peer_id): ?array
+    {
         $peer_items = $this->submission->getPeerReview()->getPeerReviewsByGiver($this->submission->getUserId());
         foreach ($peer_items as $item) {
-            if ($item["peer_id"] == $a_peer_id) {
-                return true;
+            if ((int) $item["peer_id"] === $a_peer_id) {
+                return $item;
             }
         }
-        return false;
+        return null;
+    }
+
+    protected function getPeerReviewSubmissionForm(
+        int $a_peer_id
+    ): ilPropertyFormGUI {
+        $peer = $this->getAssignedPeerData($a_peer_id);
+        if ($peer === null) {
+            throw new \LogicException("Peer review recipient is not assigned to the current user.");
+        }
+
+        $lng = $this->lng;
+        $form = new ilPropertyFormGUI();
+        $form->setTitle($this->ass->getTitle() . ": " . $lng->txt("exc_peer_review_give"));
+
+        if (!$this->ass->hasPeerReviewPersonalized()) {
+            $peer_title = $lng->txt("id");
+            $peer_value = $peer["seq"];
+        } else {
+            $peer_title = $lng->txt("exc_peer_review_recipient");
+            $peer_value = ilUserUtil::getNamePresentation((int) $peer["peer_id"]);
+        }
+        $peer_info = new ilNonEditableValueGUI($peer_title);
+        $peer_info->setValue($peer_value);
+        $form->addItem($peer_info);
+
+        $submission = new ilExSubmission($this->ass, (int) $peer["peer_id"]);
+        $file_info = $submission->getDownloadedFilesInfoForTableGUIS();
+        $last_submission = new ilNonEditableValueGUI($file_info["last_submission"]["txt"], "", true);
+        $last_submission->setValue(
+            $file_info["last_submission"]["value"] . $this->getLateSubmissionInfo($submission)
+        );
+        $form->addItem($last_submission);
+
+        $submission_content = $this->getSubmissionContent($submission);
+        if (($submission_content === '' || $submission_content === '0')
+            && isset($file_info["files"]["download_url"])) {
+            $submission_content = '<a href="' . $file_info["files"]["download_url"] . '">' . $lng->txt("download") . '</a>';
+        } else {
+            $submission_content = $this->gui->html()->escapeCurly($submission_content);
+        }
+
+        $submission_info = new ilNonEditableValueGUI($lng->txt("exc_submission"), "", true);
+        $submission_info->setValue($submission_content);
+        $form->addItem($submission_info);
+
+        return $form;
     }
 
     protected function getSubmissionContent(
@@ -945,65 +1013,14 @@ class ilExPeerReviewGUI
      */
     protected function initPeerReviewItemForm(
         int $a_peer_id
-    ): ilPropertyFormGUI {
+    ): \ILIAS\Repository\Form\FormAdapterGUI {
         $ilCtrl = $this->ctrl;
         $lng = $this->lng;
 
-        // get peer data
-        $peer_items = $this->submission->getPeerReview()->getPeerReviewsByGiver($this->submission->getUserId());
-        $peer = [];
-        foreach ($peer_items as $item) {
-            if ($item["peer_id"] == $a_peer_id) {
-                $peer = $item;
-                break;
-            }
-        }
-
         $ilCtrl->saveParameter($this, "peer_id");
 
-        $form = new ilPropertyFormGUI();
-        $form->setFormAction($ilCtrl->getFormAction($this, "updatePeerReview"));
-
-        $form->setTitle($this->ass->getTitle() . ": " . $lng->txt("exc_peer_review_give"));
-
-        // peer info
-        if (!$this->ass->hasPeerReviewPersonalized()) {
-            $id_title = $lng->txt("id");
-            $id_value = $peer["seq"];
-        } else {
-            $id_title = $lng->txt("exc_peer_review_recipient");
-            $id_value = ilUserUtil::getNamePresentation($peer["peer_id"]);
-        }
-        $id = new ilNonEditableValueGUI($id_title);
-        $id->setValue($id_value);
-        $form->addItem($id);
-
-        // submission info
-
-        $submission = new ilExSubmission($this->ass, $peer["peer_id"]);
-        $file_info = $submission->getDownloadedFilesInfoForTableGUIS();
-
-        $last_sub = new ilNonEditableValueGUI($file_info["last_submission"]["txt"], "", true);
-        $last_sub->setValue($file_info["last_submission"]["value"] .
-            $this->getLateSubmissionInfo($submission));
-        $form->addItem($last_sub);
-
-        $sub_data = $this->getSubmissionContent($submission);
-        if (($sub_data === '' || $sub_data === '0') && isset($file_info["files"]["download_url"])) {
-            $sub_data = '<a href="' . $file_info["files"]["download_url"] . '">' . $lng->txt("download") . '</a>';
-        } else {
-            $sub_data = $this->gui->html()->escapeCurly($sub_data);
-        }
-
-        $sub = new ilNonEditableValueGUI($lng->txt("exc_submission"), "", true);
-        $sub->setValue($sub_data);
-        $form->addItem($sub);
-
-        // peer review items
-
-        $input = new ilFormSectionHeaderGUI();
-        $input->setTitle($lng->txt("exc_peer_review"));
-        $form->addItem($input);
+        $form = $this->gui->form([self::class], "updatePeerReview", $lng->txt("save"));
+        $form->section("criteria", $lng->txt("exc_peer_review"));
 
         $values = $this->submission->getPeerReview()->getPeerReviewValues($this->submission->getUserId(), $a_peer_id);
         // the values only contain text/selection values not files
@@ -1016,14 +1033,13 @@ class ilExPeerReviewGUI
             $item->setPeerReviewContext(
                 $this->ass,
                 $this->submission->getUserId(),
-                $peer["peer_id"],
-                $form
+                $a_peer_id,
+                null
             );
-            $item->addToPeerReviewForm($values[$crit_id] ?? null);
+            if (method_exists($item, "addToPeerReviewFormNew")) {
+                $item->addToPeerReviewFormNew($form, $values[$crit_id] ?? null);
+            }
         }
-
-        $form->addCommandButton("updatePeerReview", $lng->txt("save"));
-        $form->addCommandButton("editPeerReview", $lng->txt("cancel"));
 
         return $form;
     }
@@ -1073,18 +1089,22 @@ class ilExPeerReviewGUI
         $peer_id = $this->requested_peer_id;
 
         $form = $this->initPeerReviewItemForm($peer_id);
-        if ($form->checkInput()) {
+        if ($form->isValid()) {
             $valid = true;
 
             $values = array();
+            $criteria_items = [];
             foreach ($this->ass->getPeerReviewCriteriaCatalogueItems() as $item) {
+                $criteria_items[] = $item;
                 $item->setPeerReviewContext(
                     $this->ass,
                     $this->submission->getUserId(),
                     $peer_id,
                     $form
                 );
-                $value = $item->importFromPeerReviewForm();
+                $value = method_exists($item, "importFromPeerReviewFormNew")
+                    ? $item->importFromPeerReviewFormNew($form)
+                    : null;
                 if ($value !== null) {
                     $crit_id = $item->getId()
                         ? $item->getId()
@@ -1098,18 +1118,39 @@ class ilExPeerReviewGUI
 
             if ($valid) {
                 $this->submission->getPeerReview()->updatePeerReview($peer_id, $values);
+                $this->savePeerReviewRatingValues($criteria_items, $form);
+                foreach ($criteria_items as $item) {
+                    if (method_exists($item, "commitPendingFileDeletion")) {
+                        $item->commitPendingFileDeletion();
+                    }
+                }
 
                 $this->handlePeerReviewChange();
 
                 $this->tpl->setOnScreenMessage('success', $this->lng->txt("exc_peer_review_updated"), true);
-                $ilCtrl->redirect($this, "editPeerReview");
+                $ilCtrl->redirect($this, "editPeerReviewItem");
             } else {
                 $this->tpl->setOnScreenMessage('failure', $lng->txt("form_input_not_valid"));
             }
         }
 
-        $form->setValuesByPost();
         $this->editPeerReviewItemObject($form);
+    }
+
+    protected function savePeerReviewRatingValues(
+        array $criteria_items,
+        \ILIAS\Repository\Form\FormAdapterGUI $form
+    ): void {
+        foreach ($criteria_items as $item) {
+            if (
+                !method_exists($item, "importFromPeerReviewFormNew")
+                || !method_exists($item, "savePeerReviewFormValue")
+            ) {
+                continue;
+            }
+
+            $item->savePeerReviewFormValue($item->importFromPeerReviewFormNew($form));
+        }
     }
 
     protected function handlePeerReviewChange(): void

@@ -211,6 +211,26 @@ class FormAdapterGUI
         return $this;
     }
 
+    public function rating(
+        string $key,
+        string $title,
+        string $description = "",
+        ?int $value = null,
+        ?float $current_average = null
+    ): self {
+        $this->values[$key] = $value;
+        $field = $this->ui->factory()->input()->field()->rating($title, $description);
+        if (!is_null($value)) {
+            $field = $field->withValue($value);
+        }
+        $field = $field->withRequired(false);
+        if (!is_null($current_average)) {
+            $field = $field->withCurrentAverage($current_average);
+        }
+        $this->addField($key, $field);
+        return $this;
+    }
+
     public function hidden(
         string $key,
         string $value
@@ -234,6 +254,15 @@ class FormAdapterGUI
                 $field = $field->withRequired(true);
             }
             $this->replaceLastField($field);
+        }
+        return $this;
+    }
+
+    public function addConstraint(callable $is_valid, string $error_message): self
+    {
+        if ($field = $this->getLastField()) {
+            $constraint = $this->refinery->custom()->constraint($is_valid, $error_message);
+            $this->replaceLastField($field->withAdditionalTransformation($constraint));
         }
         return $this;
     }
@@ -561,13 +590,16 @@ class FormAdapterGUI
         ?int $max_files = null,
         array $mime_types = [],
         array $ctrl_path = [],
-        string $logger_id = ""
+        string $logger_id = "",
+        array $existing_files = []
     ): self {
         $this->upload_handler[$key] = new \ilRepoStandardUploadHandlerGUI(
             $result_handler,
             $id_parameter,
             $logger_id,
-            $ctrl_path
+            $ctrl_path,
+            $existing_files,
+            $key
         );
 
         foreach (["application/x-compressed", "application/x-zip-compressed"] as $zipmime) {
@@ -594,6 +626,12 @@ class FormAdapterGUI
         }
         if (count($mime_types) > 0) {
             $field = $field->withAcceptedMimeTypes($mime_types);
+        }
+        if ($existing_files !== []) {
+            $field = $field->withValue(array_map(
+                static fn(\ILIAS\FileUpload\Handler\FileInfoResult $file_info): string => $file_info->getFileIdentifier(),
+                $existing_files
+            ));
         }
 
         $this->addField(
@@ -779,6 +817,10 @@ class FormAdapterGUI
 
         if ($field instanceof \ILIAS\UI\Component\Input\Field\OptionalGroup) {
             $value = is_array($value);
+        }
+
+        if ($field instanceof \ILIAS\UI\Component\Input\Field\Rating) {
+            $value = $value instanceof \ILIAS\Data\FiveStarRatingScale ? $value->value : null;
         }
 
         return $value;

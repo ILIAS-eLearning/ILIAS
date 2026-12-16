@@ -36,12 +36,19 @@ class ilRepoStandardUploadHandlerGUI extends AbstractCtrlAwareUploadHandler
     protected ?ilLogger $log = null;
     protected Closure $result_handler;
     protected string $file_id_parameter = "";
+    protected array $existing_file_info = [];
+    protected string $field_key = "";
 
+    /**
+     * @param FileInfoResult[] $existing_files
+     */
     public function __construct(
         Closure $result_handler,
         string $file_id_parameter,
         string $logger_id = "",
-        array $ctrl_path = []
+        array $ctrl_path = [],
+        array $existing_files = [],
+        string $field_key = ""
     ) {
         global $DIC;
         $this->ctrl_path = $ctrl_path;
@@ -52,6 +59,12 @@ class ilRepoStandardUploadHandlerGUI extends AbstractCtrlAwareUploadHandler
         }
         $this->result_handler = $result_handler;
         $this->file_id_parameter = $file_id_parameter;
+        $this->field_key = $field_key;
+        foreach ($existing_files as $file_info) {
+            if ($file_info instanceof FileInfoResult) {
+                $this->existing_file_info[$file_info->getFileIdentifier()] = $file_info;
+            }
+        }
     }
 
     protected function getCtrlPath(): array
@@ -62,7 +75,9 @@ class ilRepoStandardUploadHandlerGUI extends AbstractCtrlAwareUploadHandler
     }
     public function getUploadURL(): string
     {
-        return $this->ctrl->getLinkTargetByClass($this->getCtrlPath(), self::CMD_UPLOAD);
+        return $this->addFieldKeyToUrl(
+            $this->ctrl->getLinkTargetByClass($this->getCtrlPath(), self::CMD_UPLOAD)
+        );
     }
 
 
@@ -71,7 +86,9 @@ class ilRepoStandardUploadHandlerGUI extends AbstractCtrlAwareUploadHandler
      */
     public function getExistingFileInfoURL(): string
     {
-        return $this->ctrl->getLinkTargetByClass($this->getCtrlPath(), self::CMD_INFO);
+        return $this->addFieldKeyToUrl(
+            $this->ctrl->getLinkTargetByClass($this->getCtrlPath(), self::CMD_INFO)
+        );
     }
 
 
@@ -80,7 +97,19 @@ class ilRepoStandardUploadHandlerGUI extends AbstractCtrlAwareUploadHandler
      */
     public function getFileRemovalURL(): string
     {
-        return $this->ctrl->getLinkTargetByClass($this->getCtrlPath(), self::CMD_REMOVE);
+        return $this->addFieldKeyToUrl(
+            $this->ctrl->getLinkTargetByClass($this->getCtrlPath(), self::CMD_REMOVE)
+        );
+    }
+
+    protected function addFieldKeyToUrl(string $url): string
+    {
+        if ($this->field_key === "") {
+            return $url;
+        }
+
+        $separator = str_contains($url, "?") ? "&" : "?";
+        return $url . $separator . "file_field=" . rawurlencode($this->field_key);
     }
 
     protected function debug(string $mess): void
@@ -130,12 +159,15 @@ class ilRepoStandardUploadHandlerGUI extends AbstractCtrlAwareUploadHandler
 
     public function getInfoResult(string $identifier): ?FileInfoResult
     {
-        return null;
+        return $this->existing_file_info[$identifier] ?? null;
     }
 
     public function getInfoForExistingFiles(array $file_ids): array
     {
-        return [];
+        return array_map(
+            fn(string $file_id): ?FileInfoResult => $this->getInfoResult($file_id),
+            $file_ids
+        );
     }
 
     public function getFileIdentifierParameterName(): string
