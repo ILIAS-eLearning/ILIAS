@@ -62,6 +62,9 @@ msgstr "Order Nr"
 msgid "tax_please_select_target"
 msgstr "Please select the target."
 
+msgid "tax_select_node_for_assigned_items"
+msgstr "Please select a node in the taxonomy tree to view its assigned items."
+
 msgid "tax_target_within_nodes"
 msgstr "The target must not be a sub-node of the selected items."
 

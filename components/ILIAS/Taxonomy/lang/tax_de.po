@@ -62,6 +62,9 @@ msgstr "Ordnungsnummer"
 msgid "tax_please_select_target"
 msgstr "Bitte wählen Sie ein Ziel aus!"
 
+msgid "tax_select_node_for_assigned_items"
+msgstr "Bitte wählen Sie in der Taxonomie einen Knoten aus, um dessen zugewiesene Einträge anzuzeigen."
+
 msgid "tax_target_within_nodes"
 msgstr "Das Ziel darf kein Unterknoten des ausgewählten Elements sein."
 

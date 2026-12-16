@@ -59,6 +59,9 @@ msgstr ""
 msgid "tax_please_select_target"
 msgstr ""
 
+msgid "tax_select_node_for_assigned_items"
+msgstr ""
+
 msgid "tax_target_within_nodes"
 msgstr ""
 

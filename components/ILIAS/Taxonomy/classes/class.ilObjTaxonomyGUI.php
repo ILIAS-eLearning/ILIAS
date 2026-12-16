@@ -940,8 +940,8 @@ class ilObjTaxonomyGUI extends ilObject2GUI
         $ilCtrl = $this->ctrl;
         $body = $this->request->getParsedBody();
 
-        if (is_array($body["order"])) {
-            $order = $body["order"];
+        $order = $body["order"] ?? null;
+        if (is_array($order) && $order !== []) {
             $tax_node = $this->current_tax_node;
             foreach ($order as $a_item_id => $ord_nr) {
                 $tax_ass = new ilTaxNodeAssignment(
