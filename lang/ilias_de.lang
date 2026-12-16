@@ -17107,6 +17107,7 @@ tax#:#tax_nodes#:#Knoten
 tax#:#tax_order#:#Reihenfolge
 tax#:#tax_order_nr#:#Ordnungsnummer
 tax#:#tax_please_select_target#:#Bitte wählen Sie ein Ziel aus!
+tax#:#tax_select_node_for_assigned_items#:#Bitte wählen Sie in der Taxonomie einen Knoten aus, um dessen zugewiesene Einträge anzuzeigen.
 tax#:#tax_target_within_nodes#:#Das Ziel darf kein Unterknoten des ausgewählten Elements sein.
 tax#:#tax_tax_assignment#:#Taxonomiezuordnung
 tax#:#tax_tax_deleted#:#Die Taxonomie wurde gelöscht.
