@@ -1596,7 +1596,7 @@ class ilObjMediaPoolGUI extends ilObject2GUI
         $ctrl->redirect($this, "listMedia");
     }
 
-    protected function move(?array $ids = null): void
+    public function move(?array $ids = null): void
     {
         ilSession::set("mep_move_ids", $ids ?? $this->mep_request->getItemIds());
         $this->main_tpl->setOnScreenMessage('info', $this->lng->txt("mep_move_select_insert"), true);
