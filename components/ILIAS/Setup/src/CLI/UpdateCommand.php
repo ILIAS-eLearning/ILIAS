@@ -26,6 +26,7 @@ use ILIAS\Setup\Environment;
 use ILIAS\Setup\Objective;
 use ILIAS\Setup\Objective\ObjectiveWithPreconditions;
 use ILIAS\Setup\NoConfirmationException;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -35,13 +36,12 @@ use Symfony\Component\Console\Input\InputOption;
 /**
  * Update command.
  */
+#[AsCommand(name: "update")]
 class UpdateCommand extends Command
 {
     use HasAgent;
     use HasConfigReader;
     use ObjectiveHelper;
-
-    protected static $defaultName = "update";
 
     /**
      * var Objective[]

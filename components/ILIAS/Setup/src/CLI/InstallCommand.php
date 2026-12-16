@@ -28,6 +28,7 @@ use ILIAS\Setup\Objective;
 use ILIAS\Setup\ObjectiveCollection;
 use ILIAS\Setup\Objective\ObjectiveWithPreconditions;
 use ILIAS\Setup\NoConfirmationException;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -37,6 +38,7 @@ use Symfony\Component\Console\Input\InputOption;
 /**
  * Installation command.
  */
+#[AsCommand(name: "install")]
 class InstallCommand extends Command
 {
     use HasAgent;
@@ -45,8 +47,6 @@ class InstallCommand extends Command
 
     public const IMPORT = "import";
     protected const TMP_DIR = "tmp_dir";
-
-    protected static $defaultName = "install";
 
     /**
      * var Objective[]

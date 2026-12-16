@@ -25,6 +25,7 @@ use ILIAS\Setup\AgentFinder;
 use ILIAS\Setup\ArrayEnvironment;
 use ILIAS\Setup\Environment;
 use ILIAS\Setup\NoConfirmationException;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -33,12 +34,11 @@ use Symfony\Component\Console\Input\InputOption;
 /**
  * Installation command.
  */
+#[AsCommand(name: "build")]
 class BuildCommand extends Command
 {
     use HasAgent;
     use ObjectiveHelper;
-
-    protected static $defaultName = "build";
 
     public function __construct(AgentFinder $agent_finder)
     {

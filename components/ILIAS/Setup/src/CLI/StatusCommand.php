@@ -25,6 +25,7 @@ use ILIAS\Setup\AgentFinder;
 use ILIAS\Setup\ArrayEnvironment;
 use ILIAS\Setup\Objective\Tentatively;
 use ILIAS\Setup\Metrics;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -34,12 +35,11 @@ use ILIAS\Setup\Agent;
 /**
  * Command to output status information about the installation.
  */
+#[AsCommand(name: "status")]
 class StatusCommand extends Command
 {
     use HasAgent;
     use ObjectiveHelper;
-
-    protected static $defaultName = "status";
 
     public function __construct(AgentFinder $agent_finder)
     {

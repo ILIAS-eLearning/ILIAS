@@ -20,6 +20,7 @@ declare(strict_types=1);
 
 namespace ILIAS\Cron\CLI\Commands;
 
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -28,10 +29,9 @@ use Symfony\Component\Console\Style\StyleInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use ILIAS\Cron\Job\Manager\StrictCliJobManager;
 
+#[AsCommand(name: "run-jobs")]
 class RunActiveJobsCommand extends Command
 {
-    protected static $defaultName = 'run-jobs';
-
     /** @var OutputInterface|StyleInterface */
     private $style;
 

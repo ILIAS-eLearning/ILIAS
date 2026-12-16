@@ -24,6 +24,7 @@ use ILIAS\Setup\ArrayEnvironment;
 use ILIAS\Setup\Environment;
 use ILIAS\Setup\Objective;
 use ILIAS\Setup\Objective\ObjectiveWithPreconditions;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -38,13 +39,12 @@ use InvalidArgumentException;
 /**
  * Achieves an objective
  */
+#[AsCommand(name: "achieve")]
 class AchieveCommand extends Command
 {
     use HasAgent;
     use HasConfigReader;
     use ObjectiveHelper;
-
-    protected static $defaultName = "achieve";
 
     protected array $preconditions = [];
 

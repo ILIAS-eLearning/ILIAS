@@ -26,6 +26,7 @@ use ILIAS\Setup\Environment;
 use ILIAS\Setup\Migration;
 use ILIAS\Setup\NoConfirmationException;
 use ILIAS\Setup\Objective;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -34,12 +35,11 @@ use Symfony\Component\Console\Output\OutputInterface;
 /**
  * Migration command.
  */
+#[AsCommand(name: "migrate")]
 class MigrateCommand extends Command
 {
     use HasAgent;
     use ObjectiveHelper;
-
-    protected static $defaultName = "migrate";
 
     /**
      * var Objective[]
