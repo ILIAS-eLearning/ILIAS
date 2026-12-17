@@ -374,6 +374,9 @@ msgstr "Grundfarbe"
 msgid "sty_based_on"
 msgstr "Basierend auf"
 
+msgid "sty_template_not_available"
+msgstr "Die ausgewählte Vorlage ist nicht mehr verfügbar. Bitte wählen Sie eine andere aus."
+
 msgid "sty_bg_img_info"
 msgstr "Um Bilder in die Auswahl aufzunehmen, müssen diese zunächst im Bereich „Bilder“ des Styles hochgeladen werden."
 

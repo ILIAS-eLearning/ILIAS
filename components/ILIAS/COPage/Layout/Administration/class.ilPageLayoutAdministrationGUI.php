@@ -273,21 +273,9 @@ class ilPageLayoutAdministrationGUI
 
         $ttype_input = new ilSelectInputGUI($this->lng->txt("sty_based_on"), "pgl_template");
 
-        $arr_templates = ilPageLayout::getLayouts();
-        $arr_templates1 = ilPageLayout::getLayouts(false, true);
-        foreach ($arr_templates1 as $v) {
-            $arr_templates[] = $v;
-        }
-
         $options = array();
         $options['-1'] = $this->lng->txt("none");
-
-        foreach ($arr_templates as $templ) {
-            $templ->readObject();
-            $key = $templ->getId();
-            $value = $templ->getTitle();
-            $options[$key] = $value;
-        }
+        $options += ilPageLayout::getLayoutTemplateOptions();
 
         $ttype_input->setOptions($options);
         $ttype_input->setValue(-1);
@@ -313,9 +301,37 @@ class ilPageLayoutAdministrationGUI
     {
         $form_gui = $this->initAddPageLayoutForm();
         if (!$form_gui->checkInput()) {
+            $template_value = (string) $form_gui->getInput('pgl_template');
+            if ($template_value !== "" && $template_value !== "-1") {
+                $template_options = ilPageLayout::getLayoutTemplateOptions();
+                $template_id = filter_var($template_value, FILTER_VALIDATE_INT);
+                if ($template_id === false || !array_key_exists($template_id, $template_options)) {
+                    $this->showTemplateUnavailableError($form_gui);
+                    return;
+                }
+            }
             $form_gui->setValuesByPost();
             $this->addPageLayout($form_gui);
             return;
+        }
+
+        $template_content = null;
+        $template_value = (string) $form_gui->getInput('pgl_template');
+        if ($template_value !== "-1") {
+            $template_options = ilPageLayout::getLayoutTemplateOptions();
+            $template_id = filter_var($template_value, FILTER_VALIDATE_INT);
+            if ($template_id === false || !array_key_exists($template_id, $template_options)) {
+                $this->showTemplateUnavailableError($form_gui);
+                return;
+            }
+
+            try {
+                $layout_obj = new ilPageLayout($template_id);
+                $template_content = $layout_obj->getXMLContent();
+            } catch (ilCOPageNotFoundException) {
+                $this->showTemplateUnavailableError($form_gui);
+                return;
+            }
         }
 
         //create Page-Layout-Object first
@@ -332,15 +348,23 @@ class ilPageLayoutAdministrationGUI
 
         $this->pg_content->setId($pg_object->getId());
 
-        $tmpl = $form_gui->getInput('pgl_template');
-        if ($tmpl != "-1") {
-            $layout_obj = new ilPageLayout($tmpl);
-            $this->pg_content->setXMLContent($layout_obj->getXMLContent());
+        if ($template_content !== null) {
+            $this->pg_content->setXMLContent($template_content);
         }
         $this->pg_content->create(false);
 
         $this->ctrl->setParameterByClass("ilpagelayoutgui", "obj_id", $pg_object->getId());
         $this->ctrl->redirectByClass("ilpagelayoutgui", "edit");
+    }
+
+    private function showTemplateUnavailableError(ilPropertyFormGUI $form_gui): void
+    {
+        $form_gui->setValuesByPost();
+        $template_input = $form_gui->getItemByPostVar("pgl_template");
+        if ($template_input instanceof ilFormPropertyGUI) {
+            $template_input->setAlert($this->lng->txt("sty_template_not_available"));
+        }
+        $this->addPageLayout($form_gui);
     }
 
     public function cancelCreate(): void

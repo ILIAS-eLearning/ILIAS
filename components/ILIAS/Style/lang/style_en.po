@@ -374,6 +374,9 @@ msgstr "Base Color"
 msgid "sty_based_on"
 msgstr "Based on"
 
+msgid "sty_template_not_available"
+msgstr "The selected template is no longer available. Please choose another one."
+
 msgid "sty_bg_img_info"
 msgstr "To add images to the dropdown selection please upload them in the \"Images\" section of the style first."
 

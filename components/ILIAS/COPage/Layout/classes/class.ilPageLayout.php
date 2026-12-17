@@ -334,6 +334,31 @@ class ilPageLayout
         return $arr_layouts;
     }
 
+    public static function getLayoutTemplateOptions(): array
+    {
+        global $DIC;
+
+        $ilDB = $DIC->database();
+        $query = "SELECT DISTINCT page_layout.layout_id, page_layout.title " .
+            "FROM page_layout " .
+            "INNER JOIN page_object ON page_object.page_id = page_layout.layout_id " .
+            "AND page_object.parent_type = " . $ilDB->quote("stys", "text") .
+            " AND page_object.lang = " . $ilDB->quote("-", "text") .
+            " ORDER BY page_layout.title";
+        $result = $ilDB->query($query);
+
+        $options = [];
+        while ($row = $ilDB->fetchAssoc($result)) {
+            $title = (string) $row["title"];
+            if (trim($title) === "") {
+                continue;
+            }
+            $options[(int) $row["layout_id"]] = $title;
+        }
+
+        return $options;
+    }
+
     /**
      * Get active layouts
      */
