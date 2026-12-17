@@ -371,6 +371,9 @@ msgstr ""
 msgid "sty_based_on"
 msgstr ""
 
+msgid "sty_template_not_available"
+msgstr ""
+
 msgid "sty_bg_img_info"
 msgstr ""
 
