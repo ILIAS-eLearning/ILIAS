@@ -320,7 +320,9 @@ class ilAccessibilityDocumentTableGUI extends ilAccessibilityTableGUI
             ->shy($row[$column], '#')
             ->withOnClick($modal->getShowSignal());
 
-        return $this->uiRenderer->render([$titleLink, $modal]);
+        $this->uiComponents[] = $modal;
+
+        return $this->uiRenderer->render([$titleLink]);
     }
 
     protected function formatSorting(array $row): string
