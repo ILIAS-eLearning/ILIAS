@@ -50,7 +50,7 @@ class Blog implements Component\Component
             }
         };
         $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
-            new \ILIAS\PermanentLink\StaticURLHandler();
+            new \ILIAS\Blog\PermanentLink\StaticURLHandler();
         $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
             $this,
             'blog'

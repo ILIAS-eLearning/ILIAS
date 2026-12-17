@@ -18,7 +18,7 @@
 
 declare(strict_types=1);
 
-namespace ILIAS\PermanentLink;
+namespace ILIAS\Blog\PermanentLink;
 
 use ILIAS\StaticURL\Response\Response;
 use ILIAS\StaticURL\Response\Factory;
@@ -43,7 +43,6 @@ class StaticURLHandler extends BaseHandler implements Handler
         $ctrl = $blog_service->gui()->ctrl();
         $access = $blog_service->domain()->access();
         $uri = null;
-        $blog_domain = $blog_service->domain();
 
         $id = $request->getReferenceId()?->toInt() ?? 0;
         $additional_params = $request->getAdditionalParameters() ?? [];
@@ -108,7 +107,7 @@ class StaticURLHandler extends BaseHandler implements Handler
                 }
             }
 
-            if ($uri === "" &&
+            if ($uri === null &&
                 $access->checkAccess("visible", "", $id)) {
                 $uri = $ctrl->getLinkTargetByClass([
                     \ilRepositoryGUI::class,
@@ -117,11 +116,7 @@ class StaticURLHandler extends BaseHandler implements Handler
             }
         }
         if (is_null($uri)) {
-            if ($blog_domain->user()->isAnonymous() || $blog_domain->user()->getId() == 0) {
-                return $response_factory->loginFirst();
-            } else {
-                return $response_factory->cannot();
-            }
+            return $response_factory->loginFirst();
         }
         return $response_factory->can($uri);
     }
