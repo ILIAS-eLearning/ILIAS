@@ -55,6 +55,17 @@ class ModulesTableBuilder extends CommonTableBuilder
         return $this->domain->modulesRetrieval($this->group_id);
     }
 
+    /** @return string[] */
+    public function getModuleTypes(): array
+    {
+        $module_types = [];
+        foreach ($this->getRetrieval()->getData([], null, null) as $data_row) {
+            $module_types[] = (string) $data_row['id'];
+        }
+
+        return $module_types;
+    }
+
     protected function transformRow(array $data_row): array
     {
         return [
@@ -94,7 +105,7 @@ class ModulesTableBuilder extends CommonTableBuilder
             $table = $table
                 ->singleAction('enableModuleCreation', $lng->txt('cmps_enable_creation'))
                 ->singleAction('disableModuleCreation', $lng->txt('cmps_disable_creation'))
-                ->singleAction('moveModuleToGroup', $lng->txt('move'), true);
+                ->standardAction('moveModuleToGroup', $lng->txt('move'), true);
         }
 
         return $table;

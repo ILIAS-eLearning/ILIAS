@@ -727,14 +727,28 @@ class ilObjRepositorySettingsGUI extends ilObjectGUI
         $this->ctrl->redirect($this, 'listModules');
     }
 
-    public function moveModuleToGroup(string $object_type): void
+    public function moveModuleToGroup(string|array $object_types): void
     {
         if (!$this->access->checkAccess('write', '', $this->object->getRefId())) {
             $this->ctrl->redirect($this, 'listModules');
             return;
         }
 
-        $this->ctrl->setParameter($this, 'obj_type', $object_type);
+        $source_group_id = $this->admin_gui_request->getModuleGroupId();
+        $object_types = $this->normalizeModuleTypes($object_types);
+        if ($object_types === []) {
+            $this->tpl->setOnScreenMessage('info', $this->lng->txt('no_checkbox'), true);
+            $this->redirectToModuleList($source_group_id);
+            return;
+        }
+        if (!$this->isValidModuleTypeSelection($object_types, $source_group_id)) {
+            $this->tpl->setOnScreenMessage('failure', $this->lng->txt('select_one'), true);
+            $this->redirectToModuleList($source_group_id);
+            return;
+        }
+
+        $this->ctrl->setParameter($this, 'group_id', $source_group_id);
+        $this->ctrl->setParameter($this, 'obj_type', implode(',', $object_types));
         $this->repository_gui->clearAsnyOnloadCode();
         $this->repository_gui
             ->modal($this->lng->txt('move'))
@@ -744,9 +758,22 @@ class ilObjRepositorySettingsGUI extends ilObjectGUI
 
     public function moveModule(): void
     {
-        $object_type = $this->admin_gui_request->getModuleType();
-        if (!$this->access->checkAccess('write', '', $this->object->getRefId()) || $object_type === '') {
-            $this->ctrl->redirect($this, 'listModules');
+        $source_group_id = $this->admin_gui_request->getModuleGroupId();
+        $object_types = $this->normalizeModuleTypes(
+            $this->admin_gui_request->getModuleType()
+        );
+        if (!$this->access->checkAccess('write', '', $this->object->getRefId())) {
+            $this->redirectToModuleList($source_group_id);
+            return;
+        }
+        if ($object_types === []) {
+            $this->tpl->setOnScreenMessage('info', $this->lng->txt('no_checkbox'), true);
+            $this->redirectToModuleList($source_group_id);
+            return;
+        }
+        if (!$this->isValidModuleTypeSelection($object_types, $source_group_id)) {
+            $this->tpl->setOnScreenMessage('failure', $this->lng->txt('select_one'), true);
+            $this->redirectToModuleList($source_group_id);
             return;
         }
 
@@ -761,8 +788,8 @@ class ilObjRepositorySettingsGUI extends ilObjectGUI
 
         $group_id = (int) $form->getData('target_group_id');
         $group_options = $this->getModuleMoveGroupOptions();
-        if (!array_key_exists($group_id, $group_options)) {
-            $this->ctrl->redirect($this, 'listModules');
+        if ($group_id === $source_group_id || !array_key_exists($group_id, $group_options)) {
+            $this->redirectToModuleList($source_group_id);
             return;
         }
 
@@ -774,24 +801,79 @@ class ilObjRepositorySettingsGUI extends ilObjectGUI
         $max_position = 0;
         $group_items = ilObjRepositorySettings::getNewItemGroupSubItems()[$group_id] ?? [];
         foreach ($group_items as $item_type) {
-            if ($item_type === $object_type) {
-                continue;
-            }
             $position = $this->settings->get('obj_add_new_pos_' . $item_type);
             if ((int) $this->settings->get('obj_add_new_pos_grp_' . $item_type, '0') === $group_id) {
                 $max_position = max($max_position, (int) substr((string) $position, 4));
             }
         }
 
-        $position = min(9999, $max_position + 10);
+        if ($max_position + count($object_types) > 9999) {
+            $this->tpl->setOnScreenMessage('failure', $this->lng->txt('error'), true);
+            $this->redirectToModuleList($source_group_id);
+            return;
+        }
+
         $group_position = str_pad((string) ($group_positions[$group_id] ?? 9999), 4, '0', STR_PAD_LEFT);
-        $this->settings->set(
-            'obj_add_new_pos_' . $object_type,
-            $group_position . str_pad((string) $position, 4, '0', STR_PAD_LEFT)
-        );
-        $this->settings->set('obj_add_new_pos_grp_' . $object_type, (string) $group_id);
+        foreach ($object_types as $index => $object_type) {
+            $position = $max_position + $index + 1;
+            $this->settings->set(
+                'obj_add_new_pos_' . $object_type,
+                $group_position . str_pad((string) $position, 4, '0', STR_PAD_LEFT)
+            );
+            $this->settings->set('obj_add_new_pos_grp_' . $object_type, (string) $group_id);
+        }
 
         $this->tpl->setOnScreenMessage('success', $this->lng->txt('msg_obj_modified'), true);
+        $this->redirectToModuleList($group_id);
+    }
+
+    /**
+     * @param string|array<int, string> $object_types
+     * @return string[]
+     */
+    protected function normalizeModuleTypes(string|array $object_types): array
+    {
+        if (is_string($object_types)) {
+            $object_types = explode(',', $object_types);
+        }
+
+        $normalized_types = [];
+        foreach ($object_types as $object_type) {
+            if (!is_string($object_type)) {
+                continue;
+            }
+            $object_type = trim($object_type);
+            if ($object_type !== '') {
+                $normalized_types[] = $object_type;
+            }
+        }
+
+        return array_values(array_unique($normalized_types));
+    }
+
+    /** @param string[] $object_types */
+    protected function isValidModuleTypeSelection(array $object_types, int $group_id): bool
+    {
+        if ($object_types === []) {
+            return false;
+        }
+
+        $available_types = $this->repository_gui
+            ->administration()
+            ->modulesTableBuilder($group_id, true, $this, 'listModules')
+            ->getModuleTypes();
+
+        foreach ($object_types as $object_type) {
+            if (!in_array($object_type, $available_types, true)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    protected function redirectToModuleList(int $group_id): void
+    {
         $this->ctrl->setParameter($this, 'group_id', $group_id);
         $this->ctrl->setParameter($this, 'obj_type', '');
         $this->ctrl->redirect($this, 'listModules');
