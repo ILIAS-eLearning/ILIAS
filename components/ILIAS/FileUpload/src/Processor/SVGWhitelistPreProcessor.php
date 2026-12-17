@@ -77,7 +77,7 @@ final class SVGWhitelistPreProcessor implements PreProcessor
     protected function checkStream(FileStream $stream): bool
     {
         // Check all Elements and Attributes against a whitelist
-        // Credits to https://github.com/alnorris/SVG-Sanitizer
+        // Credits to https://github.com/alnorris/ SVG-Sanitizer
         $all_elements = $dom->getElementsByTagName("*");
 
         for ($i = 0; $i < $all_elements->length; $i++) {
