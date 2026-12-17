@@ -58,6 +58,8 @@ interface Pagination extends Component, JavaScriptBindable, Triggerer
 
     /**
      * Set the amount of entries per page.
+     *
+     * @throws \InvalidArgumentException if $size is less than 1
      */
     public function withPageSize(int $size): Pagination;
 

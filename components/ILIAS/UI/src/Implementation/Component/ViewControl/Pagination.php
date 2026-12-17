@@ -121,7 +121,7 @@ class Pagination implements PaginationInterface
      */
     public function withPageSize(int $size): PaginationInterface
     {
-        //raise, if size < 1
+        $this->checkArg('size', $size > 0, 'must be at least 1.');
         $clone = clone $this;
         $clone->page_size = $size;
         return $clone;
