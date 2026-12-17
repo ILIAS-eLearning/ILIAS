@@ -31,6 +31,8 @@ use Psr\Http\Message\ServerRequestInterface;
  * ---
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   - View Controls are functinoal.
+ *   - Actions and Bulk Actions are usable but without effect.
  * ---
  */
 function base()

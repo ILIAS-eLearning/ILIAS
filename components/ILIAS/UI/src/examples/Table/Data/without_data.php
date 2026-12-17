@@ -34,6 +34,8 @@ use Generator;
  *
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   - No View Controls are shown.
+ *   - The Table is empty and shows a message that there is no data available.
  * ---
  */
 function without_data(): string

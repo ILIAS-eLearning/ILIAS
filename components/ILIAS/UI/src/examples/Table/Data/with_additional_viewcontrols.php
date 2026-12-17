@@ -18,14 +18,16 @@ use Psr\Http\Message\ServerRequestInterface;
  *
  * expected output: >
  *   ILIAS shows the rendered Table Component with
- *   - two additional Mode View Controls,
- *   - two additional Field Selection Controls,
- *   - two additional Sortation  Controls.
+ *   - two additional View Controls Mode,
+ *   - two additional Controls Field Selection,
+ *   - two additional Controls Sortation.
  *
  *   The first Field Selection Control is from the optional columns.
  *
  *   All Viewcontrols may be operated independently and reflect the chosen value(s).
  *   They do not necessarily influence the table itself.
+ * 
+ *   Note: In principle, the structure of this example should be reviewed in future releases.
  * ---
  */
 function with_additional_viewcontrols()
