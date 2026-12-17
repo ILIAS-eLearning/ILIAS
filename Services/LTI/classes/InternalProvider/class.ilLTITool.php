@@ -97,4 +97,14 @@ class ilLTITool extends ILIAS\LTI\ToolProvider\Tool
             $this->resourceLink->save();
         }
     }
+
+    /**
+     * Dynamic registration is not offered here: platforms are registered by the administration.
+     */
+    protected function onRegistration()
+    {
+        $this->logger->warning('Dynamic registration request refused.');
+        $this->reason = 'Dynamic registration is not supported.';
+        $this->onError();
+    }
 }
