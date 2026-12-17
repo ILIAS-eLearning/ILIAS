@@ -111,6 +111,15 @@ class ilLTILaunchReceiver extends Tool
     }
 
     /**
+     * Dynamic registration is only accepted with a registration URL of the administration, at its own endpoint.
+     */
+    protected function onRegistration(): void
+    {
+        $this->setReason('Dynamic registration is not accepted at this endpoint.');
+        $this->onError();
+    }
+
+    /**
      * The library has stored all there is to store when it calls this: ILIAS takes over afterwards.
      */
     protected function onLaunch(): void
