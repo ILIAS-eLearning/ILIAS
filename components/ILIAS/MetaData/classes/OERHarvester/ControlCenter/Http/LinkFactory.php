@@ -70,7 +70,12 @@ class LinkFactory implements LinkFactoryInterface
         $this->ctrl->setParameterByClass(ControlCenterGUI::class, RequestParserInterface::REF_ID_PARAM, $ref_id);
         $this->ctrl->setParameterByClass(ControlCenterGUI::class, RequestParserInterface::OBJ_ID_PARAM, $obj_id);
         $this->ctrl->setParameterByClass(ControlCenterGUI::class, RequestParserInterface::TYPE_PARAM, $type);
-        $link = $this->ctrl->getLinkTargetByClass(ControlCenterGUI::class, $cmd->value, null, true);
+        $link = rtrim(ILIAS_HTTP_PATH, '/') . '/' . ltrim($this->ctrl->getLinkTargetByClass(
+            ControlCenterGUI::class,
+            $cmd->value,
+            null,
+            true
+        ), '/');
         $this->ctrl->clearParameterByClass(ControlCenterGUI::class, RequestParserInterface::REF_ID_PARAM);
         $this->ctrl->clearParameterByClass(ControlCenterGUI::class, RequestParserInterface::OBJ_ID_PARAM);
         $this->ctrl->clearParameterByClass(ControlCenterGUI::class, RequestParserInterface::TYPE_PARAM);

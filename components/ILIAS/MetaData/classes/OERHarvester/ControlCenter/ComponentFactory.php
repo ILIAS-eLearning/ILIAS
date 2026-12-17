@@ -47,10 +47,7 @@ class ComponentFactory implements ComponentFactoryInterface
         int $obj_id,
         string $type
     ): array {
-        $view_link = $this->data_factory->uri(
-            rtrim(ILIAS_HTTP_PATH, '/') . '/' .
-            ltrim($this->link_factory->getViewLink($ref_id, $obj_id, $type), '/')
-        );
+        $view_link = $this->data_factory->uri($this->link_factory->getViewLink($ref_id, $obj_id, $type));
         $prompt = $this->ui_factory->prompt()->standard($view_link);
         $button = $this->ui_factory->button()->standard($this->getButtonLabel(), $prompt->getShowSignal());
         $message = $this->ui_factory->messageBox()->info($this->getStatusInfo($status))->withButtons([$button]);
