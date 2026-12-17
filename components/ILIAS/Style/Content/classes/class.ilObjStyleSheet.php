@@ -2355,6 +2355,7 @@ class ilObjStyleSheet extends ilObject
             $a_i = str_replace(")", "", $a_i);
             $a_name = substr($a_name, 0, $pos);
         }
+        $a_name = trim($a_name);
 
         $set = $ilDB->query("SELECT color_code FROM style_color WHERE " .
             " style_id = " . $ilDB->quote($this->getId(), "integer") . " AND " .

@@ -164,6 +164,20 @@ class ImageFileRepo
         );
     }
 
+    public function getImageStreamForStyle(
+        int $style_id,
+        string $rid,
+        string $image
+    ): FileStream {
+        if ($rid !== "") {
+            return $this->getImageStream($rid, $image);
+        }
+
+        return $this->web_files->readStream(
+            $this->dir($style_id) . "/" . $image
+        );
+    }
+
     public function addStream(
         string $rid,
         string $image,

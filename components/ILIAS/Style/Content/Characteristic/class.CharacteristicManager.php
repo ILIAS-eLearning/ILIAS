@@ -36,6 +36,7 @@ class CharacteristicManager
     protected Access\StyleAccessManager $access_manager;
     protected CharacteristicCopyPasteSessionRepo $session;
     protected int $style_id;
+    protected ImageManager $image_manager;
 
     public function __construct(
         int $style_id,
@@ -43,7 +44,8 @@ class CharacteristicManager
         CharacteristicDBRepo $char_repo,
         CharacteristicCopyPasteSessionRepo $char_copy_paste_repo,
         ColorDBRepo $color_repo,
-        ilObjUser $user
+        ilObjUser $user,
+        ImageManager $image_manager
     ) {
         $this->user = $user;
         $this->repo = $char_repo;
@@ -51,6 +53,7 @@ class CharacteristicManager
         $this->access_manager = $access_manager;
         $this->session = $char_copy_paste_repo;
         $this->style_id = $style_id;
+        $this->image_manager = $image_manager;
     }
 
     public function addCharacteristic(
@@ -353,6 +356,7 @@ class CharacteristicManager
         // todo fix using mq_id
         foreach (["", ":hover", ":before"] as $char_extension) {
             $colors = array();
+            $images = array();
             //foreach ($pars as $p => $v) {
             foreach ($this->repo->getAllParametersOfCharacteristic(
                 $from_style->getId(),
@@ -361,11 +365,18 @@ class CharacteristicManager
             ) as $param) {
                 $p = $param["parameter"];
                 $v = $param["value"];
-                if (substr($v, 0, 1) == "!") {
-                    $colors[] = substr($v, 1);
-                }
                 if ($param["mq_id"] > 0) {
                     continue;
+                }
+                if (substr($v, 0, 1) == "!") {
+                    $color_name = trim(substr($v, 1));
+                    if (preg_match('/^(.*?)\\s*\\(\\s*[+-]?\\d+\\s*\\)$/', $color_name, $matches)) {
+                        $color_name = trim($matches[1]);
+                    }
+                    $colors[$color_name] = true;
+                }
+                if (in_array($p, ["background-image", "list-style-image"]) && !str_contains($v, "/")) {
+                    $images[$v] = true;
                 }
                 $this->replaceParameter(
                     ilObjStyleSheet::_determineTag($source_style_type),
@@ -379,14 +390,20 @@ class CharacteristicManager
             }
 
             // copy colors
-            foreach ($colors as $c) {
+            foreach (array_keys($colors) as $c) {
                 if (!$this->color_repo->colorExists($this->style_id, $c)) {
-                    $this->color_repo->addColor(
-                        $this->style_id,
-                        $c,
-                        $from_style->getColorCodeForName($c)
-                    );
+                    $color_code = $this->color_repo->getColorCode($source_style_id, $c);
+                    if ($color_code !== "") {
+                        $this->color_repo->addColor(
+                            $this->style_id,
+                            $c,
+                            $color_code
+                        );
+                    }
                 }
+            }
+            foreach (array_keys($images) as $image) {
+                $this->image_manager->copyImageFromStyle($source_style_id, $image);
             }
         }
     }

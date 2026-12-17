@@ -102,6 +102,51 @@ class ImageManager
         return $this->repo->getByFilename($this->style_id, $rid, $filename);
     }
 
+    public function copyImageFromStyle(
+        int $source_style_id,
+        string $filename
+    ): void {
+        if ($source_style_id === $this->style_id) {
+            return;
+        }
+
+        $source_rid = $this->style_repo->readRid($source_style_id);
+        if ($this->repo->getByFilename($source_style_id, $source_rid, $filename) === null) {
+            return;
+        }
+
+        $source_stream = $this->repo->getImageStreamForStyle(
+            $source_style_id,
+            $source_rid,
+            $filename
+        );
+
+        $target_rid = $this->style_repo->readRid($this->style_id);
+        if ($target_rid !== "") {
+            $this->style_repo->migrateImages($this->style_id);
+        }
+        if ($this->filenameExists($filename)) {
+            return;
+        }
+
+        if ($target_rid === "") {
+            $target_rid = $this->style_repo->getOrCreateRid(
+                $this->style_id,
+                $this->stakeholder
+            );
+            $this->style_repo->migrateImages($this->style_id);
+        }
+        if ($this->filenameExists($filename)) {
+            return;
+        }
+
+        $this->repo->addStream(
+            $target_rid,
+            $filename,
+            $source_stream
+        );
+    }
+
     // resize image
     public function resizeImage(
         string $filename,
