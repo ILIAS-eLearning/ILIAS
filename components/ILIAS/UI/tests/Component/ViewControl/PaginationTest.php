@@ -267,18 +267,30 @@ EOT;
         );
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('pageSizeBelowOneProvider')]
+    public function testWithPageSizeBelowOneRaises(int $page_size): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        $this->getFactory()->pagination()->withPageSize($page_size);
+    }
+
+    public static function pageSizeBelowOneProvider(): array
+    {
+        return [
+            'zero' => [0],
+            'negative' => [-1],
+        ];
+    }
+
     public function testGetRangeOnNull(): void
     {
-        $page_size = 0;
-        $current_page = 1;
-        $range = null;
-
         $pagination = $this->getFactory()->pagination()
-            ->withCurrentPage($current_page)
-            ->withPageSize($page_size);
+            ->withTotalEntries(1)
+            ->withPageSize(1)
+            ->withCurrentPage(1);
 
         $this->assertNull($pagination->getRange());
-        $this->assertEquals($range, $pagination->getRange());
     }
 
     public function testRenderWithOnePageOnly(): void
