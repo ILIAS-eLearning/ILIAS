@@ -31,7 +31,7 @@ class ilBlogPostingConfig extends ilPageConfig
         $req = $DIC->blog()->internal()->gui()->standardRequest();
 
         $this->setEnablePCType("Map", true);
-        $this->setEnableInternalLinks($req->getRefId() > 0); // #15668
+        $this->setEnableInternalLinks($req->getRefId() > 0 && $req->getWspId() === 0); // #15668
         $this->setPreventHTMLUnmasking(false);
         $this->setEnableActivation(true);
 
