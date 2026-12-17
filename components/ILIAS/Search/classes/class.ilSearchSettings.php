@@ -190,6 +190,11 @@ class ilSearchSettings
     }
     public function setMaxHits(int $a_max_hits): void
     {
+        // An empty or zero setting is not an unlimited result set. Filtering
+        // would stop on the first hit, and pagination divides by this value.
+        if ($a_max_hits < 1) {
+            $a_max_hits = 10;
+        }
         $this->max_hits = $a_max_hits;
     }
 
