@@ -434,7 +434,13 @@ class ilBlogPostingGUI extends ilPageObjectGUI
         }
 
         $ilCtrl->setParameterByClass("ilobjbloggui", "blpg", ""); // #14363
-        $ilCtrl->redirectByClass("ilobjbloggui", "render");
+        $ilCtrl->redirectByClass(
+            [
+                ilObjBlogGUI::class,
+                \ILIAS\Blog\Editing\EditingGUI::class,
+            ],
+            ""
+        );
     }
 
     public function editTitle(?ilPropertyFormGUI $a_form = null): void
