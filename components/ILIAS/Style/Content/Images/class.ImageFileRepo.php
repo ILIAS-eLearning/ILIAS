@@ -203,7 +203,7 @@ class ImageFileRepo
     public function getByFilename(int $style_id, string $rid, string $filename): ?Image
     {
         /** @var Image $i */
-        foreach ($this->getImages($style_id, $rid) as $i) {
+        foreach ($this->getImages($style_id, $rid, true) as $i) {
             if ($i->getFilename() == $filename) {
                 return $i;
             }

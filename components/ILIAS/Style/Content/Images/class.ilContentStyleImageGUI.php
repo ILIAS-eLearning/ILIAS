@@ -223,6 +223,8 @@ class ilContentStyleImageGUI
         // width height
         $width_height = new ilWidthHeightInputGUI($lng->txt("cont_width") .
             " / " . $lng->txt("cont_height"), "width_height");
+        $width_height->setRequired(true);
+        $width_height->setSupportConstraintsProps(true);
         $width_height->setConstrainProportions(true);
         $width_height->setHeight($image->getHeight());
         $width_height->setWidth($image->getWidth());
@@ -255,7 +257,7 @@ class ilContentStyleImageGUI
                 $this->current_image,
                 (int) ($wh["width"] ?? 0),
                 (int) ($wh["height"] ?? 0),
-                (bool) ($wh["const_prop"] ?? false)
+                (bool) ($wh["constr_prop"] ?? false)
             );
 
             $this->tpl->setOnScreenMessage('success', $lng->txt("msg_obj_modified"), true);

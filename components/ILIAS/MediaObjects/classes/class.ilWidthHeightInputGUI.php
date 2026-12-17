@@ -87,6 +87,15 @@ class ilWidthHeightInputGUI extends ilFormPropertyGUI
     public function checkInput(): bool
     {
         $i = $this->getInput();
+        if ($this->getRequired()) {
+            $options = ["options" => ["min_range" => 1]];
+            foreach (["width", "height"] as $dimension) {
+                if (filter_var($i[$dimension], FILTER_VALIDATE_INT, $options) === false) {
+                    $this->setAlert($this->lng->txt("msg_input_is_required"));
+                    return false;
+                }
+            }
+        }
         $this->setWidth($i["width"] ? (int) $i["width"] : null);
         $this->setHeight($i["height"] ? (int) $i["height"] : null);
         $this->setConstrainProportions((bool) $i["constr_prop"]);
