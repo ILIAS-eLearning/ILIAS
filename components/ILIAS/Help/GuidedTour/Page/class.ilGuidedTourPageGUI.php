@@ -35,6 +35,9 @@ class ilGuidedTourPageGUI extends ilPageObjectGUI
         global $DIC;
 
         parent::__construct("gdtr", $a_id, $a_old_nr, false, $a_lang);
+        $this->setStyleId(
+            $DIC->contentStyle()->domain()->styleForObjId(0)->getEffectiveStyleId()
+        );
         $this->gt_domain = $DIC->help()->internal()->domain()->guidedTour();
     }
 
