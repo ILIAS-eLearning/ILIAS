@@ -68,7 +68,7 @@
                 <xs:element minOccurs="1" maxOccurs="1" name="WaitingListAutoFill" type="binaryChoiceInt"/>
                 <xs:element minOccurs="1" maxOccurs="1" name="CancellationEnd" type="nullOrInteger"/>
                 <xs:element minOccurs="1" maxOccurs="1" name="mailMembersType" type="xs:string"/>
-                <xs:element minOccurs="1" maxOccurs="1" ref="RegistrationAccessCode"/>
+                <xs:element minOccurs="0" maxOccurs="1" ref="RegistrationAccessCode"/>
             </xs:sequence>
             <xs:attribute name="type" type="registrationTypes" use="required"/>
             <xs:attribute name="waitingList" type="binaryChoiceString"/>
