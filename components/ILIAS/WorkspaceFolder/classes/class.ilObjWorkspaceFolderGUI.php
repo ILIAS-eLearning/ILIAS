@@ -865,7 +865,7 @@ class ilObjWorkspaceFolderGUI extends ilObject2GUI
     public function cancelDeletion()
     {
         $this->session_repo->clearClipboard();
-        parent::cancelDelete();
+        parent::cancel();
     }
 
 
