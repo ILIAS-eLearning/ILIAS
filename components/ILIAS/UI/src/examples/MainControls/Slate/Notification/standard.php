@@ -28,11 +28,15 @@ namespace ILIAS\UI\examples\MainControls\Slate\Notification;
  *   screen. Currently, devs. will not come in contact with the Component outside
  *   the Global Screen.
  *
- *   Note, there is an extended example featuring async calls in the Main Controls Meta Bar
- *   Section
+ *   Note, there is an extended example featuring async calls in the Main Controls Meta Bar Section
  *
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   ILIAS shows 5 notifications assigned under three blocks: Mail, Badge and Generic.
+ *   All notifications display titles that act as links: Inbox, Badges, Badges 2, Generic 1, Generic 2. 
+ *   Linked Titles open a not neccesary useful Link
+ *   The Badges notifications can be closed by clicking on the "x" glyph.
+ *   The top Generic notification offers an Action menu. Clicking an Action opens a link.
  * ---
  */
 function standard()
