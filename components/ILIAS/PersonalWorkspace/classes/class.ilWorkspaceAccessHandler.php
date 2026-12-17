@@ -377,7 +377,7 @@ class ilWorkspaceAccessHandler
         $ilDB = $this->db;
         $ilUser = $this->user;
         $obj_ids = [];
-        if (!$a_filter["acl_type"]) {
+        if (empty($a_filter["acl_type"])) {
             $obj_ids = $this->getPossibleSharedTargets();
         } else {
             switch ($a_filter["acl_type"]) {
