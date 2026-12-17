@@ -29,6 +29,9 @@ use ILIAS\Data\Order;
  * ---
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   - ILIAS shows a Data Table with one column.
+ *   - The Table contains five rows with the different status values.
+ *   - View Controls are not functional. Sorting by table header is not given or not funcional.
  * ---
  */
 function base()
