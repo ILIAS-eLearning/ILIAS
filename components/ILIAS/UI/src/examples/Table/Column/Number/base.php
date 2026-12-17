@@ -29,6 +29,9 @@ use ILIAS\Data\Order;
  * ---
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   - ILIAS shows a Data Table with four columns.
+ *   - The first column contains numbers without decimals, the second column contains numbers with two decimals, the third column contains numbers with a unit before the number and the fourth column contains numbers with a unit after the number.
+ *   - View Controls are not functional. Sorting by table header is not given or not funcional.
  * ---
  */
 function base()

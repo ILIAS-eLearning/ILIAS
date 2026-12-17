@@ -28,6 +28,10 @@ use ILIAS\Data\Order;
  * ---
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   - ILIAS shows a Data Table with one column. 
+ *   - The column contains two rows with a list of items each.
+ *   - The first row contains a list which is shortened with a "more" link. Clicking the link will show the full list.
+ *   - View Controls are not functional. Sorting by table header is not given or not funcional.
  * ---
  */
 function base(): string

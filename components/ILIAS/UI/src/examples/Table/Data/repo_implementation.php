@@ -29,6 +29,9 @@ use ILIAS\Data\Order;
  * ---
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   - View Control Sortation is not functional. 
+ *   - View Control Field Selection is functional.
+ *   - There are no Actions. 
  * ---
  */
 function repo_implementation()
