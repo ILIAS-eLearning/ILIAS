@@ -17,6 +17,7 @@
  *********************************************************************/
 
 use ILIAS\PersonalWorkspace\StandardGUIRequest;
+use ILIAS\UICore\Ctrl\CommandClassResolver;
 
 /**
  * Workspace deep link handler GUI
@@ -38,12 +39,14 @@ class ilSharedResourceGUI implements ilCtrlBaseClassInterface
     protected int $node_id;
     protected int $portfolio_id;
     protected StandardGUIRequest $request;
+    protected CommandClassResolver $command_class_resolver;
 
     public function __construct()
     {
         global $DIC;
 
         $this->ctrl = $DIC->ctrl();
+        $this->command_class_resolver = $DIC[CommandClassResolver::class];
         $this->tpl = $DIC->ui()->mainTemplate();
         $this->locator = $DIC["ilLocator"];
         $this->user = $DIC->user();
@@ -106,12 +109,12 @@ class ilSharedResourceGUI implements ilCtrlBaseClassInterface
 
         switch ($next_class) {
             case "ilobjbloggui":
-                $bgui = new ilObjBlogGUI($this->node_id, ilObject2GUI::WORKSPACE_NODE_ID);
+                $bgui = $this->command_class_resolver->create($ilCtrl, ilObjBlogGUI::class, $this->node_id, ilObject2GUI::WORKSPACE_NODE_ID);
                 $ilCtrl->forwardCommand($bgui);
                 break;
 
             case "ilobjfilegui":
-                $fgui = new ilObjFileGUI($this->node_id, ilObject2GUI::WORKSPACE_NODE_ID);
+                $fgui = $this->command_class_resolver->create($ilCtrl, ilObjFileGUI::class, $this->node_id, ilObject2GUI::WORKSPACE_NODE_ID);
                 $ilCtrl->forwardCommand($fgui);
                 break;
 

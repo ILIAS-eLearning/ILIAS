@@ -20,6 +20,7 @@ declare(strict_types=1);
 
 use ILIAS\Administration\AdminGUIRequest;
 use ILIAS\GlobalScreen\Services as GlobalScreen;
+use ILIAS\UICore\Ctrl\CommandClassResolver;
 
 /**
 * Class ilAdministrationGUI
@@ -76,6 +77,7 @@ class ilAdministrationGUI implements ilCtrlBaseClassInterface
     private readonly AdminGUIRequest $request;
     private readonly GlobalScreen $global_screen;
     private readonly ilLogger $logger;
+    private readonly CommandClassResolver $command_class_resolver;
 
     private int $cur_ref_id;
     private string $admin_mode = "";
@@ -97,6 +99,7 @@ class ilAdministrationGUI implements ilCtrlBaseClassInterface
         $this->obj_definition = $DIC["objDefinition"];
         $this->ctrl = $DIC->ctrl();
         $this->global_screen = $DIC->globalScreen();
+        $this->command_class_resolver = $DIC[CommandClassResolver::class];
 
         $this->lng->loadLanguageModule('administration');
         $this->lng->loadLanguageModule('benchmark');
@@ -153,6 +156,12 @@ class ilAdministrationGUI implements ilCtrlBaseClassInterface
             );
         }
 
+        // nodes of removed components are not available anymore
+        if (!$this->obj_definition->isAvailable(ilObject::_lookupType($this->cur_ref_id, true))) {
+            $this->tpl->setOnScreenMessage('failure', $this->lng->txt('permission_denied'), true);
+            $this->ctrl->redirectToURL(ilUserUtil::getStartingPointAsUrl());
+        }
+
         // check creation mode
         // determined by "new_type" parameter
         // e.g. creation of a new role, user org unit, talk template
@@ -197,26 +206,26 @@ class ilAdministrationGUI implements ilCtrlBaseClassInterface
             if (($next_class === "ilobjrolegui" || $next_class === "ilobjusergui"
                 || $next_class === "ilobjroletemplategui")) {
                 if ($this->requested_obj_id > 0) {
-                    $this->gui_obj = new $class_name(null, $this->requested_obj_id, false, false);
+                    $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, null, $this->requested_obj_id, false, false);
                     $this->gui_obj->setCreationMode(false);
                 } else {
-                    $this->gui_obj = new $class_name(null, $this->cur_ref_id, true, false);
+                    $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, null, $this->cur_ref_id, true, false);
                     $this->gui_obj->setCreationMode(true);
                 }
             } else {
                 if ($this->obj_definition->isPlugin(ilObject::_lookupType($this->cur_ref_id, true))) {
-                    $this->gui_obj = new $class_name($this->cur_ref_id);
+                    $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, $this->cur_ref_id);
                 } elseif (!$creation_mode) {
                     if (is_subclass_of($class_name, "ilObject2GUI")) {
-                        $this->gui_obj = new $class_name($this->cur_ref_id, ilObject2GUI::REPOSITORY_NODE_ID);
+                        $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, $this->cur_ref_id, ilObject2GUI::REPOSITORY_NODE_ID);
                     } else {
-                        $this->gui_obj = new $class_name(null, $this->cur_ref_id, true, false);
+                        $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, null, $this->cur_ref_id, true, false);
                     }
                 } else {
                     if (is_subclass_of($class_name, "ilObject2GUI")) {
-                        $this->gui_obj = new $class_name(null, ilObject2GUI::REPOSITORY_NODE_ID, $this->cur_ref_id);
+                        $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, null, ilObject2GUI::REPOSITORY_NODE_ID, $this->cur_ref_id);
                     } else {
-                        $this->gui_obj = new $class_name("", 0, true, false);
+                        $this->gui_obj = $this->command_class_resolver->create($this->ctrl, $class_name, "", 0, true, false);
                     }
                 }
                 $this->gui_obj->setCreationMode($creation_mode);
@@ -312,6 +321,11 @@ class ilAdministrationGUI implements ilCtrlBaseClassInterface
         $ref_id = $this->request->getRefId();
         $obj_id = ilObject::_lookupObjId($ref_id);
         $obj_type = ilObject::_lookupType($obj_id);
+        if (!$this->obj_definition->isAvailable($obj_type)) {
+            // the component providing the node has been removed
+            $this->tpl->setOnScreenMessage('failure', $this->lng->txt('permission_denied'), true);
+            $this->ctrl->redirectToURL(ilUserUtil::getStartingPointAsUrl());
+        }
         $class_name = $this->obj_definition->getClassName($obj_type);
         $class = strtolower("ilObj" . $class_name . "GUI");
         $this->ctrl->setParameterByClass($class, "ref_id", $ref_id);
