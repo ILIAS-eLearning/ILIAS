@@ -29,6 +29,8 @@ use ILIAS\Data\Order;
  * ---
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   View Controls are not functinoal to data table content – same for sorting by table headers.
+ *   Icon Column uses Icons. Glyph Column uses Glyphs. Both are rendered in the same size. Use Developer Tools to check the HTML structure.
  * ---
  */
 function base()
