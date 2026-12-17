@@ -78,6 +78,16 @@ class ilLTITool extends Tool
         }
     }
 
+    /**
+     * Dynamic registration is not offered here: platforms are registered by the administration.
+     */
+    protected function onRegistration(): void
+    {
+        $this->logger->warning('Dynamic registration request refused.');
+        $this->setReason('Dynamic registration is not supported.');
+        $this->onError();
+    }
+
     public function parsePostBody(ArrayBasedRequestWrapper $postData): array
     {
         global $DIC;
