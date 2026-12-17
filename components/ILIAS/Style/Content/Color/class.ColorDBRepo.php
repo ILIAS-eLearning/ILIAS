@@ -70,6 +70,21 @@ class ColorDBRepo
         return false;
     }
 
+    public function getColorCode(
+        int $style_id,
+        string $a_color_name
+    ): string {
+        $db = $this->db;
+
+        $set = $db->query("SELECT color_code FROM style_color WHERE " .
+            "style_id = " . $db->quote($style_id, "integer") . " AND " .
+            "color_name = " . $db->quote($a_color_name, "text"));
+        if ($rec = $db->fetchAssoc($set)) {
+            return (string) $rec["color_code"];
+        }
+        return "";
+    }
+
     public function updateColor(
         int $style_id,
         string $name,
