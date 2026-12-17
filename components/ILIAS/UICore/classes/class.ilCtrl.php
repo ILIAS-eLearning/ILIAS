@@ -25,6 +25,7 @@ use ILIAS\HTTP\Wrapper\RequestWrapper;
 use ILIAS\Filesystem\Stream\Streams;
 use Psr\Http\Message\ServerRequestInterface;
 use ILIAS\HTTP\Message\MessageFactory;
+use ILIAS\UICore\Ctrl\CommandClassResolver;
 
 /**
  * Class ilCtrl provides processing control methods. A global
@@ -60,6 +61,7 @@ class ilCtrl implements ilCtrlInterface
         protected ilCtrlSubject $subject,
         protected ilCtrlQueryParserInterface $query_parser,
         protected MessageFactory $message_factory,
+        protected CommandClassResolver $command_class_resolver,
     ) {
     }
 
@@ -92,7 +94,7 @@ class ilCtrl implements ilCtrlInterface
 
         // no null-check needed as previous isBaseClass() was true.
         $obj_name = $this->structure->getObjNameByName($a_base_class);
-        $this->forwardCommand(new $obj_name());
+        $this->forwardCommand($this->command_class_resolver->create($this, $obj_name));
     }
 
     /**
