@@ -1024,7 +1024,7 @@ class ilStyleCharacteristicGUI
     }
 
     /**
-     * Save hide status for characteristics
+     * Save the order of characteristics
      * @throws Content\ContentStyleNoPermissionException
      * @throws ilCtrlException
      */
@@ -1035,10 +1035,18 @@ class ilStyleCharacteristicGUI
 
         $ordered_ids = $this->getCharacteristicTable($this->super_type)->getData();
         if (is_array($ordered_ids) && count($ordered_ids) > 0) {
+            // dots are replaced in form field names with underscores.
+            $rows = [];
+            $retrieval = $this->domain_service->characteristicRetrieval($this->manager, $this->super_type);
+            foreach ($retrieval->getData([]) as $row) {
+                $rows[str_replace(".", "_", $row["id"])] = $row["obj"];
+            }
             $order_by_type = [];
             foreach (array_values($ordered_ids) as $position => $id) {
-                $parts = $this->getCharacteristicParts((string) $id);
-                $order_by_type[$parts[0]][$parts[2]] = ($position + 1) * 10;
+                $characteristic = $rows[str_replace(".", "_", (string) $id)] ?? null;
+                if ($characteristic !== null) {
+                    $order_by_type[$characteristic->getType()][$characteristic->getCharacteristic()] = ($position + 1) * 10;
+                }
             }
             foreach ($order_by_type as $type => $order_nrs) {
                 $this->manager->saveOrderNrs($type, $order_nrs);
