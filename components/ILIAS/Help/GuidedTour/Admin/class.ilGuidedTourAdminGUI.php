@@ -168,9 +168,9 @@ class ilGuidedTourAdminGUI // implements ilCtrlBaseClassInterface
 
         // get page object
         $page_gui = new ilGuidedTourPageGUI($step_id);
-        /*$page_gui->setStyleId(
-            $style->getEffectiveStyleId()
-        );*/
+        $this->gui->ui()->mainTemplate()->addCss(
+            ilObjStyleSheet::getContentStylePath($page_gui->getStyleId())
+        );
         $page_gui->setTemplateTargetVar("ADM_CONTENT");
         $page_gui->setFileDownloadLink("");
         $page_gui->setPresentationTitle("");
