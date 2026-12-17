@@ -157,6 +157,10 @@ trait TestrailCaseIds
             'show' => 'C49200',
             'validate' => 'C49201',
         ],
+        'Input/Field/Image' => [
+            'show' => 'C85576',
+            'validate' => 'C85577',
+        ],
         'Input/Field/Group' => [
             'show' => 'C31838',
             'validate' => 'C42351',
@@ -237,9 +241,21 @@ trait TestrailCaseIds
             'show' => 'C50004',
             'validate' => 'C50028',
         ],
-        'Legacy/Legacy' => [
+        'Layout/Page/Mail' => [
+            'show' => 'C85592',
+            'validate' => 'C85593',
+        ],
+        'Legacy/Content' => [
             'show' => 'C49998',
             'validate' => 'C50022',
+        ],
+        'Legacy/Latex Content' => [
+            'show' => 'C85596',
+            'validate' => 'C85597',
+        ],
+        'Legacy/Segment' => [
+            'show' => 'C85598',
+            'validate' => 'C85599',
         ],
         'Link/Bulky' => [
             'show' => 'C36057',
@@ -619,7 +635,7 @@ trait TestrailCaseIds
             'show' => 'C77435',
             'validate' => 'C77436'
         ],
-        'Input/Field/Color Picker' => [
+        'Input/Field/Color Select' => [
             'show' => 'C77437',
             'validate' => 'C77438'
         ],
@@ -654,6 +670,10 @@ trait TestrailCaseIds
         'Input/ViewControl/Null Control' => [
             'show' => 'C77453',
             'validate' => 'C77454'
+        ],
+        'Input/ViewControl/Mode' => [
+            'show' => 'C85590',
+            'validate' => 'C85591',
         ],
         'Launcher/Inline' => [
             'show' => 'C77455',
@@ -722,6 +742,10 @@ trait TestrailCaseIds
         'Modal/InterruptiveItem/Key Value' => [
             'show' => 'C77488',
             'validate' => 'C77489'
+        ],
+        'Navigation/Sequence/Sequence' => [
+            'show' => 'C85600',
+            'validate' => 'C85601',
         ],
         'Progress/Bar' => [
             'show' => 'C77490',
@@ -803,6 +827,46 @@ trait TestrailCaseIds
             'show' => 'C77528',
             'validate' => 'C77529'
         ],
+        'Symbol/Glyph/Drag Handle' => [
+            'show' => 'C85602',
+            'validate' => 'C85603',
+        ],
+        'Symbol/Glyph/Checked' => [
+            'show' => 'C85604',
+            'validate' => 'C85605',
+        ],
+        'Symbol/Glyph/Unchecked' => [
+            'show' => 'C85606',
+            'validate' => 'C85607',
+        ],
+        'Symbol/Glyph/X' => [
+            'show' => '',
+            'validate' => '',
+        ],
+        'Symbol/Glyph/X' => [
+            'show' => '',
+            'validate' => '',
+        ],
+        'Symbol/Glyph/X' => [
+            'show' => '',
+            'validate' => '',
+        ],
+        'Symbol/Glyph/X' => [
+            'show' => '',
+            'validate' => '',
+        ],
+        'Symbol/Glyph/X' => [
+            'show' => '',
+            'validate' => '',
+        ],
+        'Symbol/Glyph/X' => [
+            'show' => '',
+            'validate' => '',
+        ],
+        'Symbol/Glyph/X' => [
+            'show' => '',
+            'validate' => '',
+        ],
         'Table/Data' => [
             'show' => 'C77530',
             'validate' => 'C77531'
@@ -835,6 +899,10 @@ trait TestrailCaseIds
             'show' => 'C77544',
             'validate' => 'C77545'
         ],
+        'Table/Column/Breadcrumb' => [
+            'show' => 'C85608',
+            'validate' => 'C85609'
+        ],
         'Table/Column/EMail' => [
             'show' => 'C77546',
             'validate' => 'C77547'
@@ -846,10 +914,6 @@ trait TestrailCaseIds
         'Table/Column/Link' => [
             'show' => 'C77550',
             'validate' => 'C77551'
-        ],
-        'Table/Column/Link Listing' => [
-            'show' => 'C77552',
-            'validate' => 'C77553'
         ],
         'Table/Action/Standard' => [
             'show' => 'C77554',
