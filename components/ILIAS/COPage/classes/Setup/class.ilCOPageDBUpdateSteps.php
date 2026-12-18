@@ -290,4 +290,11 @@ EOT;
     {
         $this->db->modifyTableColumn('page_qst_answer', 'try', ['length' => 4]);
     }
+
+    public function step_16(): void
+    {
+        if (!$this->db->indexExistsByFields('page_history', ['hdate', 'nr'])) {
+            $this->db->addIndex('page_history', ['hdate', 'nr'], 'i3');
+        }
+    }
 }
