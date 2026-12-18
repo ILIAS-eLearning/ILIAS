@@ -288,7 +288,7 @@ msgid "assf_allowed_questiontypes"
 msgstr "Tipos de preguntas disponibles"
 
 msgid "assf_allowed_questiontypes_desc"
-msgstr "Todos los tipos de preguntas marcados estarán disponibles en esta instalación de ILIAS. Si no desea permitir la creación de un determinado tipo de pregunta en esta instalación, debe desmarcar la casilla de verificación asociada."
+msgstr "Todos los tipos de pregunta seleccionados estarán disponibles en esta instalación de ILIAS. Si no desea permitir la creación de un determinado tipo de pregunta, debe desmarcar la casilla correspondiente a ese tipo de pregunta."
 
 msgid "assf_questiontypes"
 msgstr "Configuración de preguntas"
@@ -1401,7 +1401,7 @@ msgid "deleted"
 msgstr "Eliminado"
 
 msgid "deleted_user"
-msgstr "El usuario ha sido eliminado"
+msgstr "Esta cuenta de usuario ha sido eliminada"
 
 msgid "deleted_users"
 msgstr "Usuarios eliminados"
@@ -3069,7 +3069,7 @@ msgid "lastname"
 msgstr "Apellido"
 
 msgid "latex_edit_info"
-msgstr "You can enter LaTeX code in the delimiters <code>[tex]</code> and <code>[/tex]</code>."
+msgstr "Puede introducir código LaTeX entre los delimitadores <code>[tex]</code> y <code>[/tex]</code>."
 
 msgid "laugh"
 msgstr "Risa"

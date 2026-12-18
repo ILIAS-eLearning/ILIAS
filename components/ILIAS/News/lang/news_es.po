@@ -8,74 +8,65 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
 "X-Domain: news\n"
 
-#, fuzzy
 msgid "cron_news_delete_old"
-msgstr "Delete old News Items"
+msgstr "Eliminar noticias antiguas"
 
-#, fuzzy
 msgid "cron_news_delete_old_desc"
-msgstr "Deletes news items older than the configured threshold. MediaCast news items (context_obj_type mcst) are always excluded."
+msgstr "Elimina las noticias anteriores al umbral configurado. Las noticias de MediaCast (context_obj_type mcst) siempre se excluyen."
 
-#, fuzzy
 msgid "cron_news_delete_old_result"
-msgstr "%s news item(s) deleted."
+msgstr "%s noticia(s) eliminada(s)."
 
-#, fuzzy
 msgid "cron_news_delete_old_scope"
-msgstr "Scope"
+msgstr "Alcance"
 
-#, fuzzy
 msgid "cron_news_delete_old_scope_auto"
-msgstr "Delete automatic news items"
+msgstr "Eliminar noticias automáticas"
 
-#, fuzzy
 msgid "cron_news_delete_old_scope_both"
-msgstr "Delete both automatic and manual news items"
+msgstr "Eliminar noticias automáticas y manuales"
 
-#, fuzzy
 msgid "cron_news_delete_old_scope_manual"
-msgstr "Delete manual news items"
+msgstr "Eliminar noticias manuales"
 
-#, fuzzy
 msgid "cron_news_delete_old_threshold"
-msgstr "Threshold"
+msgstr "Umbral"
 
-#, fuzzy
 msgid "cron_news_delete_old_threshold_info"
-msgstr "All news items older than the specified period will be deleted. The creation date is used as the criterion. Comments or any attached media from manually created news items will also be permanently deleted."
+msgstr "Se eliminarán todas las noticias anteriores al periodo indicado. Se usa como criterio la fecha de creación. También se eliminarán de forma permanente los comentarios y los archivos multimedia adjuntos de las noticias creadas manualmente."
 
 msgid "new_test_online"
-msgstr "El examen se ha puesto en línea."
+msgstr "La prueba ya está en línea."
 
 msgid "news_1_file_created"
-msgstr "Se ha añadido un archivo."
+msgstr "Archivo añadido."
 
 msgid "news_1_file_updated"
-msgstr "Se ha actualizado un archivo."
+msgstr "Archivo actualizado."
 
 msgid "news_1_postings"
-msgstr "Se ha añadido una publicación."
+msgstr "Publicación añadida."
 
 msgid "news_add_news"
 msgstr "Añadir noticia"
 
 msgid "news_all_items"
-msgstr "Noticias de todos los elementos favoritos"
+msgstr "Todas las noticias"
 
 msgid "news_allow_longer_periods"
 msgstr "Permitir periodos más largos"
 
 msgid "news_allow_longer_periods_info"
-msgstr "Los usuarios pueden seleccionar periodos de noticias más largos en el tablero."
+msgstr "Permitir a los usuarios seleccionar un periodo de noticias distinto y más largo, de modo que su tablero muestre más noticias de un periodo más amplio."
 
 msgid "news_allow_shorter_periods"
 msgstr "Permitir periodos más cortos"
 
 msgid "news_allow_shorter_periods_info"
-msgstr "Los usuarios pueden seleccionar periodos de noticias más cortos en el tablero."
+msgstr "Permitir a los usuarios seleccionar un periodo de noticias distinto y más corto, de modo que su tablero muestre menos noticias de un periodo más reducido."
 
 msgid "news_attached_to"
-msgstr "Adjunto a"
+msgstr "Origen"
 
 msgid "news_block_information"
 msgstr "El bloque de <b>Noticias</b> enumera todas las noticias relacionadas con sus <b>Favoritos</b>."
@@ -84,26 +75,22 @@ msgid "news_cache"
 msgstr "Caché de noticias (minutos)"
 
 msgid "news_cache_info"
-msgstr "Actualizar los bloques de noticias cada x minutos. '0' significa cada vez. Valores más altos mejoran el rendimiento, pero las noticias pueden enlazar a elementos no accesibles."
+msgstr "Actualizar los bloques de noticias cada x minutos. Un valor de '0' significa que los bloques de noticias se actualizan de inmediato. Los valores más altos mejoran el rendimiento, pero en casos excepcionales pueden hacer que las noticias enlacen a elementos que ya no son accesibles."
 
-#, fuzzy
 msgid "news_co_period"
-msgstr "News Period for Container-Objects"
+msgstr "Periodo de noticias en objetos contenedores"
 
-#, fuzzy
 msgid "news_co_period_info"
-msgstr "Select the default period for which news is displayed in container-objects. This setting can be overridden for each object individually. Select a shorter period if you experience performance problems."
+msgstr "Seleccione el periodo predeterminado durante el que se muestran las noticias en los objetos contenedores. Esta configuración se puede sobrescribir en cada objeto. Seleccione un periodo más corto si experimenta problemas de rendimiento."
 
-#, fuzzy
 msgid "news_container_object_visibility_settings"
-msgstr "Visibility Settings of News in Container-Objects"
+msgstr "Configuración de visibilidad de las noticias en objetos contenedores"
 
-#, fuzzy
 msgid "news_dashboard_visibility_settings"
-msgstr "Visibility Settings of News on Dashboard"
+msgstr "Configuración de visibilidad de las noticias en el tablero"
 
 msgid "news_default_visibility"
-msgstr "Acceso predeterminado"
+msgstr "Valor de acceso predeterminado"
 
 msgid "news_edit_news_settings"
 msgstr "Editar ajustes"
@@ -112,19 +99,19 @@ msgid "news_enable_internal_news"
 msgstr "Habilitar noticias internas"
 
 msgid "news_enable_internal_news_info"
-msgstr "Activa bloques de noticias para categorías, cursos, grupos y otros objetos. Los usuarios pueden suscribirse a las noticias y estas se presentan en el tablero."
+msgstr "Permite mostrar bloques de noticias en categorías, cursos, grupos y otros objetos. Los usuarios pueden suscribirse individualmente a las noticias de estos objetos, que también se presentan en el tablero."
 
 msgid "news_enable_internal_rss"
 msgstr "Habilitar RSS para noticias internas"
 
 msgid "news_enable_internal_rss_info"
-msgstr "Permite publicar noticias a través de RSS. Estos elementos serán accesibles fuera del sistema sin autenticación."
+msgstr "Permitir publicar noticias mediante RSS. Estas noticias serán accesibles fuera de esta instalación sin autenticación, es decir, no hará falta iniciar sesión en esta instalación para verlas."
 
 msgid "news_enable_private_feed"
-msgstr "Habilitar canal RSS privado"
+msgstr "Permitir canales RSS privados"
 
 msgid "news_enable_private_feed_info"
-msgstr "Si esta opción está habilitada, las noticias públicas y privadas pueden obtenerse mediante canales RSS personales fuera de ILIAS. La autenticación se realiza mediante contraseña."
+msgstr "Permitir obtener noticias públicas y privadas (noticias restringidas a usuarios autenticados que han iniciado sesión) mediante canales RSS personales fuera de ILIAS. El acceso a este canal de noticias requiere autenticación con contraseña."
 
 msgid "news_feed_url"
 msgstr "URL del canal"
@@ -132,58 +119,53 @@ msgstr "URL del canal"
 msgid "news_feed_url_for"
 msgstr "URL del canal para '%s'"
 
-#, fuzzy
 msgid "news_general_settings"
-msgstr "General Settings of News"
+msgstr "Configuración general de las noticias"
 
 msgid "news_get_feed_info"
-msgstr "Esta es una URL de canal de noticias personal. El canal incluye solo las noticias que el autor ha declarado como públicas. El canal no está protegido por ningún procedimiento de autenticación. Por favor, no comparta esta URL con otras personas."
+msgstr "Esta es la URL de su canal de noticias personal, que reúne todas las noticias públicas de los cursos y grupos de los que es miembro (salvo las noticias generadas automáticamente). El canal incluye solo las noticias que los autores han declarado como públicas. El canal no está protegido por ningún procedimiento de autenticación. Por favor, no comparta esta URL con otras personas."
 
 msgid "news_get_feed_title"
-msgstr "URL del canal personal"
+msgstr "URL del canal de noticias personal"
 
 msgid "news_get_feed_url"
-msgstr "Obtener URL del canal"
+msgstr "Obtener URL del canal de noticias"
 
 msgid "news_get_priv_feed_info"
-msgstr "Esta es una URL de canal de noticias privado personal. El canal incluye noticias que el autor ha declarado como públicas y privadas. Este canal está protegido por una contraseña, que se puede cambiar en 'Configuración'. Por favor, no comparta esta URL con otras personas. Por favor, reemplace -password- en esta URL con su contraseña del canal."
+msgstr "Esta es la URL de su canal de noticias privado. El canal incluye tanto las noticias públicas como las destinadas solo a 'usuarios autenticados', es decir, usuarios que han iniciado sesión en esta instalación. Este canal está protegido por una contraseña, que se puede cambiar en 'Configuración' dentro del bloque 'Noticias' de su tablero. Por favor, no comparta esta URL con otras personas. Sustituya -password- en esta URL por la contraseña que eligió como contraseña del canal."
 
 msgid "news_get_priv_feed_title"
-msgstr "URL del canal privado personal"
+msgstr "URL del canal de noticias privado"
 
-#, fuzzy
 msgid "news_hide_news_by_period"
-msgstr "Show news from the last week, month or year"
+msgstr "Mostrar noticias de la última semana, mes o año"
 
 msgid "news_hide_news_date"
 msgstr "Fecha de inicio"
 
-#, fuzzy
 msgid "news_hide_news_global"
-msgstr "Use global setting"
+msgstr "Usar configuración global"
 
-#, fuzzy
 msgid "news_hide_news_mode"
-msgstr "Time-Based News Restriction"
+msgstr "Restricción temporal de noticias"
 
-#, fuzzy
 msgid "news_hide_news_none"
-msgstr "Do not restrict news"
+msgstr "No restringir las noticias"
 
 msgid "news_hide_news_per_date"
-msgstr "Mostrar noticias después de"
+msgstr "Mostrar noticias a partir de una fecha determinada"
 
 msgid "news_inactive_private_feed_info"
-msgstr "Su canal de noticias privado está desactivado. Por favor, establezca una contraseña en la configuración."
+msgstr "Su canal de noticias privado no está activo. Para activarlo, establezca una contraseña en la configuración de este bloque de noticias."
 
 msgid "news_internal_news"
 msgstr "Noticias"
 
 msgid "news_keep_minimal_x_items"
-msgstr "Mantener elementos antiguos"
+msgstr "Conservar noticias antiguas"
 
 msgid "news_keep_minimal_x_items_info"
-msgstr "Número de elementos antiguos que se mantienen disponibles independientemente del periodo RSS definido para todo el sistema."
+msgstr "Número de noticias antiguas que se mantienen en el canal RSS independientemente del periodo RSS establecido para todo el sistema."
 
 msgid "news_media"
 msgstr "Archivo multimedia"
@@ -201,21 +183,19 @@ msgid "news_news_item_content"
 msgstr "Texto"
 
 msgid "news_news_item_def_visibility_public_info"
-msgstr "Las noticias actuales son accesibles en un canal web RSS público. No deben contener información confidencial."
+msgstr "Cualquier persona puede acceder a las noticias de un canal RSS público, es decir, sin necesidad de iniciar sesión en el sistema. Estas noticias no deben contener información confidencial."
 
 msgid "news_news_item_def_visibility_users_info"
-msgstr "Sólo los usuarios autenticados tienen acceso a las noticias actuales."
+msgstr "Solo los usuarios que han iniciado sesión en el sistema tienen acceso a las noticias."
 
 msgid "news_news_item_head"
 msgstr "Elemento de noticia"
 
-#, fuzzy
 msgid "news_news_item_no_content"
-msgstr "No Text"
+msgstr "Sin texto"
 
-#, fuzzy
 msgid "news_news_item_post"
-msgstr "Post"
+msgstr "Publicación"
 
 msgid "news_news_item_title"
 msgstr "Titular"
@@ -224,13 +204,13 @@ msgid "news_news_item_visibility"
 msgstr "Acceso"
 
 msgid "news_news_item_visibility_info"
-msgstr "Las noticias públicas pueden consultarse sin autenticación fuera de ILIAS mediante RSS. Por favor, no incluya ninguna información confidencial."
+msgstr "Las noticias públicas se pueden consultar fuera de ILIAS mediante RSS sin necesidad de iniciar sesión en el sistema. Por favor, no incluya ninguna información confidencial."
 
 msgid "news_no_news_items"
 msgstr "No hay noticias disponibles."
 
 msgid "news_not_available"
-msgstr "Noticias no disponibles"
+msgstr "Noticia no disponible"
 
 msgid "news_notifications_public"
 msgstr "Notificaciones públicas"
@@ -239,20 +219,19 @@ msgid "news_notifications_public_info"
 msgstr "Si esta opción está habilitada, las notificaciones se pueden obtener mediante canales RSS personales fuera de ILIAS. Tenga en cuenta que esto hace que las notificaciones sean accesibles sin autenticación."
 
 msgid "news_nr_of_items"
-msgstr "Número máximo de noticias por objeto"
+msgstr "Número máximo de noticias almacenadas por objeto"
 
 msgid "news_nr_of_items_info"
-msgstr "Número de noticias que se mantienen en la base de datos para un objeto (por ejemplo, un archivo o un módulo de aprendizaje). Tenga en cuenta que los objetos contenedores (por ejemplo, categorías, cursos) pueden listar más elementos, ya que agregan noticias de los subobjetos."
+msgstr "Número de noticias que se almacenan para un objeto (p. ej., un archivo o un módulo de aprendizaje). Tenga en cuenta que los objetos contenedores (p. ej., categorías, cursos) pueden mostrar más noticias, ya que agregan las noticias de sus subobjetos."
 
-#, fuzzy
 msgid "news_old_period"
-msgstr "Value for '%s': %s"
+msgstr "Valor de '%s': %s"
 
 msgid "news_pd_period"
 msgstr "Periodo de noticias del panel de control"
 
 msgid "news_pd_period_info"
-msgstr "Define el periodo de tiempo utilizado para las noticias en el panel de control. Seleccione valores más bajos si experimenta problemas de rendimiento."
+msgstr "Determine durante cuánto tiempo (semana, mes o año) se mostrarán las noticias en el tablero. Seleccione un periodo más corto si experimenta problemas de rendimiento."
 
 msgid "news_period_1_month"
 msgstr "Último mes"
@@ -270,10 +249,16 @@ msgid "news_public_feed"
 msgstr "Canal RSS adicional"
 
 msgid "news_public_feed_info"
-msgstr "Si esta opción está activada, se proporcionará un botón de canal RSS independiente."
+msgstr "Ofrecer un canal RSS con las noticias de este objeto. Se puede acceder a él desde el menú ▼."
+
+msgid "news_public_feed_info_frm"
+msgstr "Ofrecer un canal RSS con los últimos mensajes. La URL del canal está disponible en el menú ▼ del bloque 'Últimos mensajes'."
+
+msgid "news_public_feed_info_container"
+msgstr "Ofrecer un canal RSS con las noticias de este objeto. La URL del canal está disponible en el menú ▼ del bloque de noticias."
 
 msgid "news_really_delete_news"
-msgstr "¿Realmente desea eliminar esta noticia?"
+msgstr "¿Está seguro de que desea eliminar esta noticia?"
 
 msgid "news_rss"
 msgstr "RSS"
@@ -282,7 +267,7 @@ msgid "news_rss_period"
 msgstr "Periodo de RSS"
 
 msgid "news_rss_title_format"
-msgstr "Formato del título de las entradas RSS"
+msgstr "Formato del título RSS"
 
 msgid "news_rss_title_format_news_obj"
 msgstr "Titular de noticia (Título del objeto)"
@@ -294,13 +279,13 @@ msgid "news_settings"
 msgstr "Ajustes de noticias"
 
 msgid "news_sorry_not_accessible_anymore"
-msgstr "Lo sentimos, este elemento ya no está accesible."
+msgstr "Lo sentimos, esta noticia ya no está accesible."
 
 msgid "news_time_period"
 msgstr "Periodo de tiempo"
 
 msgid "news_timline_add_entries_info"
-msgstr "Todavía no hay noticias disponibles. Haga clic en \"Añadir\" para crear entradas de noticias."
+msgstr "Todavía no hay noticias disponibles. Haga clic en \"Añadir noticia\" para crear una noticia nueva."
 
 msgid "news_timline_no_entries"
 msgstr "No se han encontrado noticias."
@@ -318,13 +303,13 @@ msgid "news_x_files_updated"
 msgstr "Se han actualizado %s archivos."
 
 msgid "news_x_postings"
-msgstr "Se han añadido %s publicaciones."
+msgstr "%s publicaciones nuevas."
 
 msgid "passwd_equals_ilpasswd"
-msgstr "Por favor, introduzca una contraseña diferente a su contraseña de ILIAS."
+msgstr "Por motivos de seguridad, introduzca una contraseña diferente a su contraseña de ILIAS."
 
 msgid "priv_feed_disabled"
-msgstr "Canal de noticias privado desactivado."
+msgstr "Su canal de noticias privado se ha desactivado."
 
 msgid "priv_feed_settings"
-msgstr "Ajustes del canal de noticias privado"
+msgstr "Configuración del canal de noticias privado"

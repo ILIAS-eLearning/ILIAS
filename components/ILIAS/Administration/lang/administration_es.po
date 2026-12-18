@@ -769,10 +769,10 @@ msgid "tree_corrupt"
 msgstr "¡El árbol está corrupto! Consulte el registro de escaneo para más detalles."
 
 msgid "user_criteria"
-msgstr "Criterios únicos de usuario"
+msgstr "Característica única de usuario"
 
 msgid "user_criteria_desc"
-msgstr "Criterios únicos de usuario que se utilizan para la importación/exportación de resultados de pruebas. Esto es necesario para identificar usuarios idénticos en distintos sistemas ILIAS."
+msgstr "Característica única de usuario que se utiliza para la importación/exportación de resultados de pruebas. Es necesaria para identificar usuarios idénticos en distintos sistemas ILIAS."
 
 msgid "usr_loginname_history_info"
 msgstr "El usuario cambió su nombre de acceso por última vez el %s. El nombre de acceso anterior era: %s."
