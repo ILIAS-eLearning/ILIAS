@@ -419,11 +419,11 @@ class ilWACPath
     }
 
     /**
-     * Returns a clean (everything behind ? is removed and rawurldecoded path
+     * Returns a clean path (everything behind ? is removed)
      */
     public function getCleanURLdecodedPath(): string
     {
-        return rawurldecode($this->getPathWithoutQuery());
+        return $this->getPathWithoutQuery();
     }
 
     public function setPath(string $path): void

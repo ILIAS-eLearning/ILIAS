@@ -116,7 +116,10 @@ class ilWebAccessChecker
             $clean_path = $this->getPathObject()->getCleanURLdecodedPath();
             $path = realpath($clean_path);
             $data_dir = realpath(CLIENT_WEB_DIR);
-            if (!str_starts_with($path, $data_dir)) {
+            if ($path === false
+                || $data_dir === false
+                || !str_starts_with($path, $data_dir . DIRECTORY_SEPARATOR)
+            ) {
                 return false;
             }
             if (dirname($path) === $data_dir && is_file($path)) {

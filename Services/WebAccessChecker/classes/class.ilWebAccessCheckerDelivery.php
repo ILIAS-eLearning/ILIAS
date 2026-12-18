@@ -186,6 +186,7 @@ class ilWebAccessCheckerDelivery
             $path_to_file = $token->resolveStream(); // FileStream
         } else {
             $path_to_file = $path->getCleanURLdecodedPath();
+            $this->assertPathIsInDataDirectory($path_to_file);
         }
 
         $ilFileDelivery = new Delivery($path_to_file, $this->http);
@@ -195,6 +196,25 @@ class ilWebAccessCheckerDelivery
             $ilFileDelivery->stream();
         } else {
             $ilFileDelivery->deliver();
+        }
+    }
+
+    /**
+     * Resources of the ResourceStorageService are resolved by their own token and are therefore
+     * not covered here, everything else must be located inside the data directory.
+     * @throws ilWACException
+     */
+    private function assertPathIsInDataDirectory(string $path_to_file): void
+    {
+        $real_path_to_file = realpath($path_to_file);
+        $real_data_dir = realpath('./' . ilWACPath::DIR_DATA);
+
+        if ($real_path_to_file === false
+            || $real_data_dir === false
+            || !str_starts_with($real_path_to_file, $real_data_dir . DIRECTORY_SEPARATOR)
+            || !is_file($real_path_to_file)
+        ) {
+            throw new ilWACException(ilWACException::NOT_FOUND);
         }
     }
 }
