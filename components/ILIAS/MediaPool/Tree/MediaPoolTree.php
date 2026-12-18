@@ -29,6 +29,18 @@ class MediaPoolTree extends \ilTree
         $this->setTableNames("mep_tree", "mep_item");
     }
 
+    public function fetchNodeData(array $a_row): array
+    {
+        if (($a_row["type"] ?? '') === "fold") {
+            $data = $a_row;
+            $data["desc"] = (string) ($a_row["description"] ?? '');
+
+            return $data;
+        }
+
+        return parent::fetchNodeData($a_row);
+    }
+
     public function insertInMepTree(
         int $a_obj_id,
         ?int $a_parent = null

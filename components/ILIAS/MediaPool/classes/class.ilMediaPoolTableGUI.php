@@ -106,7 +106,7 @@ class ilMediaPoolTableGUI extends ilTable2GUI
         $lng->loadLanguageModule("mep");
 
         $this->media_pool = $a_media_pool;
-        $this->tree = ilObjMediaPool::_getPoolTree($this->media_pool->getId());
+        $this->tree = $this->media_pool->getPoolTree();
         $this->folder_par = $a_folder_par;
         $this->pool_repo = new MediaPoolRepository();
 
