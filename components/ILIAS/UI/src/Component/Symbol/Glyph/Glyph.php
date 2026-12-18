@@ -93,6 +93,9 @@ interface Glyph extends Symbol
     public const COPY = 'copy';
     public const QR_CODE = 'qrCode';
     public const SHARE = 'share';
+    public const SELECT = 'select';
+    public const UNSELECT = 'unselect';
+    public const CLEAR = 'clear';
 
     /**
      * Override the default label text with a more specific one
