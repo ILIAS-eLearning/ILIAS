@@ -108,10 +108,10 @@ const presentation = (function () {
         if (displayDuration === '' || displayDuration === 'NaN') {
           displayDuration = 5000;
         }
-        // const randomStart = tabContainer.dataset.copgTabsRandomStart;
+        const randomStart = tabContainer.dataset.copgTabsRandomStart === '1';
         const slides = tabContainer.querySelectorAll('& > div');
         const totalSlides = slides.length;
-        let currentIndex = 0;
+        let currentIndex = randomStart ? Math.floor(Math.random() * totalSlides) : 0;
 
         // fix height of container
         adjustHeight(tabContainer);
