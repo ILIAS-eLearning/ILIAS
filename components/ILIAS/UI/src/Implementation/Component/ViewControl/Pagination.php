@@ -26,7 +26,6 @@ use ILIAS\UI\Implementation\Component\ComponentHelper;
 use ILIAS\UI\Implementation\Component\SignalGeneratorInterface;
 use ILIAS\UI\Implementation\Component\Triggerer;
 use ILIAS\UI\Implementation\Component\JavaScriptBindable;
-
 use ILIAS\Data\Range;
 
 class Pagination implements PaginationInterface
@@ -121,7 +120,7 @@ class Pagination implements PaginationInterface
      */
     public function withPageSize(int $size): PaginationInterface
     {
-        //raise, if size < 1
+        $this->checkArg('size', $size > 0, 'must be at least 1.');
         $clone = clone $this;
         $clone->page_size = $size;
         return $clone;
