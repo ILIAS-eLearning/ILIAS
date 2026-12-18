@@ -16,6 +16,7 @@
  *
  *********************************************************************/
 
+use ILIAS\Portfolio\Settings\SettingsGUI;
 use ILIAS\Portfolio\StandardGUIRequest;
 
 /**
@@ -254,7 +255,7 @@ class ilPortfolioRepositoryGUI
             //	... settings
             $action[] = $f->button()->shy(
                 $lng->txt("settings"),
-                $ctrl->getLinkTargetByClass($prtf_path, "edit")
+                $ctrl->getLinkTargetByClass(array_merge($prtf_path, [SettingsGUI::class]), "edit")
             );
             //	... sharing
             $action[] = $f->button()->shy(
