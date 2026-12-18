@@ -932,6 +932,15 @@ class ilContainerGUI extends ilObjectGUI implements ilDesktopItemHandling
         }
     }
 
+    protected function addHeaderAction(): void
+    {
+        if ($this->ctrl->getNextClass($this) === strtolower(ilPermissionGUI::class)) {
+            return;
+        }
+
+        parent::addHeaderAction();
+    }
+
     //*****************
     // COMMON METHODS (may be overwritten in derived classes
     // if special handling is necessary)
