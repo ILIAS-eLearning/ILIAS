@@ -26,6 +26,7 @@ use ILIAS\TestQuestionPool\ExportImport\Foundation\Import\ImportSession;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Import\StageResult;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Serialize\XmlDeserializer;
 use ILIAS\UI\Component\Input\Container\Form\Form;
+use ILIAS\UI\Component\Panel\Standard as StandardPanel;
 use ILIAS\UI\Factory as UIFactory;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerInterface;
@@ -78,34 +79,58 @@ class QuestionSelectionStage implements ImportStage
 
     public function process(ImportSession $session): StageResult
     {
-        if ($session->selectableQuestionIds() !== []) {
-            $options = [];
-            foreach ($session->selectableQuestionIds() as $question) {
-                $options[$question] = (string) $question;
-            }
-
-            $data = $this->buildSelectQuestionsForm($options)
-                ->withRequest($this->request)
-                ->getData();
-
-            if (is_array($data) && is_array($data['selected_questions'])) {
-                if ($session->isLegacyImport()) {
-                    return StageResult::completedSuccessfully(
-                        $session->withSelectedQuestionIdsLegacy($data['selected_questions'])
-                    );
-                }
-
-                return StageResult::completedSuccessfully(
-                    $session->withSelectedQuestionIds(
-                        array_map(
-                            'intval',
-                            $data['selected_questions']
-                        )
-                    )
-                );
-            }
+        $question_ids = $this->readSubmittedQuestionIds($session);
+        if ($question_ids !== null) {
+            return StageResult::completedSuccessfully(
+                $this->withSelectedQuestionIds($session, $question_ids)
+            );
         }
 
+        return $this->requestQuestionSelection($session);
+    }
+
+    /**
+     * @return list<int|string>|null null if no valid selection has been submitted yet
+     */
+    private function readSubmittedQuestionIds(ImportSession $session): ?array
+    {
+        $selectable_question_ids = $session->selectableQuestionIds();
+        if ($selectable_question_ids === []) {
+            return null;
+        }
+
+        $data = $this->buildSelectQuestionsForm(
+            array_combine(
+                $selectable_question_ids,
+                array_map('strval', $selectable_question_ids)
+            )
+        )->withRequest($this->request)->getData();
+
+        if (
+            !is_array($data)
+            || !isset($data['selected_questions'])
+            || !is_array($data['selected_questions'])
+        ) {
+            return null;
+        }
+
+        return $data['selected_questions'];
+    }
+
+    /**
+     * @param list<int|string> $selected_question_ids
+     */
+    private function withSelectedQuestionIds(ImportSession $session, array $selected_question_ids): ImportSession
+    {
+        if ($session->isLegacyImport()) {
+            return $session->withSelectedQuestionIdsLegacy(array_map('strval', $selected_question_ids));
+        }
+
+        return $session->withSelectedQuestionIds(array_map('intval', $selected_question_ids));
+    }
+
+    private function requestQuestionSelection(ImportSession $session): StageResult
+    {
         $options = $session->isLegacyImport()
             ? $this->readQuestionsFromQTI($session)
             : $this->readQuestions($session);
@@ -115,20 +140,15 @@ class QuestionSelectionStage implements ImportStage
             return StageResult::error($session, $this->lng->txt('qpl_import_no_items'));
         }
 
-        $panel = $this->ui_factory->panel()->standard(
-            $this->title,
-            [
-                $this->ui_factory->legacy()->content($this->lng->txt('qpl_import_verify_found_questions')),
-                $this->buildSelectQuestionsForm($options)
-            ]
-        );
-
         return StageResult::requiresUserInteraction(
             $session->withSelectableQuestionIds(array_keys($options)),
-            [$panel]
+            [$this->buildSelectQuestionsPanel($options)]
         );
     }
 
+    /**
+     * @return array<int|string, string> question id => label
+     */
     private function readQuestions(ImportSession $session): array
     {
         $options = [];
@@ -151,12 +171,12 @@ class QuestionSelectionStage implements ImportStage
         );
         $deserializer->process();
 
-        $count = count($options);
-
         return $options;
     }
 
     /**
+     * @return array<string, string> QTI item ident => label
+     *
      * @deprecated This method is only used for legacy imports and will be removed with further ILIAS versions.
      */
     private function readQuestionsFromQTI(ImportSession $session): array
@@ -177,6 +197,23 @@ class QuestionSelectionStage implements ImportStage
         return $options;
     }
 
+    /**
+     * @param array<int|string, string> $options
+     */
+    private function buildSelectQuestionsPanel(array $options): StandardPanel
+    {
+        return $this->ui_factory->panel()->standard(
+            $this->title,
+            [
+                $this->ui_factory->legacy()->content($this->lng->txt('qpl_import_verify_found_questions')),
+                $this->buildSelectQuestionsForm($options)
+            ]
+        );
+    }
+
+    /**
+     * @param array<int|string, string> $options
+     */
     private function buildSelectQuestionsForm(array $options): Form
     {
         $input = $this->ui_factory->input()->field()->multiSelect(
