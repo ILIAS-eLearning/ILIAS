@@ -36,7 +36,7 @@ msgid "grouping_change_assignment"
 msgstr "Cambiar asignación"
 
 msgid "grp_activate_notification"
-msgstr "Activar notificación"
+msgstr "Suscribirse al resumen diario de noticias"
 
 msgid "grp_activation_online_info"
 msgstr "Ponga el grupo en línea para que sea visible y esté disponible para los miembros del grupo. Si no, solo los administradores del grupo y los roles con permiso \"Editar configuración\" tendrán acceso al mismo."
@@ -141,7 +141,7 @@ msgid "grp_custom_user_fields_table_title"
 msgstr "Datos de usuario relevantes de este grupo"
 
 msgid "grp_deactivate_notification"
-msgstr "Desactivar notificación"
+msgstr "Cancelar la suscripción al resumen diario de noticias"
 
 msgid "grp_enable_map"
 msgstr "Activar mapa del grupo"
