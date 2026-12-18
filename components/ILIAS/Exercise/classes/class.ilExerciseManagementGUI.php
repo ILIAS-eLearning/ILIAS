@@ -40,6 +40,8 @@ use ILIAS\FileUpload\Handler\BasicHandlerResult;
  */
 class ilExerciseManagementGUI
 {
+    private const MAX_GRADE_REMARK_LENGTH = 4000;
+
     public const VIEW_ASSIGNMENT = 1;
     public const VIEW_PARTICIPANT = 2;
     public const VIEW_GRADES = 3;
@@ -568,7 +570,7 @@ class ilExerciseManagementGUI
 
         foreach ($this->requested_learning_comments as $k => $v) {
             $marks_obj = new ilLPMarks($this->exercise->getId(), (int) $k);
-            $marks_obj->setComment($v);
+            $marks_obj->setComment(ilStr::subStr((string) $v, 0, self::MAX_GRADE_REMARK_LENGTH));
             $marks_obj->update();
         }
         foreach ($this->requested_marks as $k => $v) {
@@ -643,7 +645,8 @@ class ilExerciseManagementGUI
                 "remark",
                 $this->lng->txt("trac_comment"),
                 "",
-                (string) ilLPMarks::_lookupComment($user_id, $this->exercise->getId())
+                (string) ilLPMarks::_lookupComment($user_id, $this->exercise->getId()),
+                self::MAX_GRADE_REMARK_LENGTH
             );
     }
 
@@ -660,7 +663,9 @@ class ilExerciseManagementGUI
         }
 
         $marks_obj = new ilLPMarks($this->exercise->getId(), $user_id);
-        $marks_obj->setComment($form->getData("remark"));
+        $marks_obj->setComment(
+            ilStr::subStr($form->getData("remark"), 0, self::MAX_GRADE_REMARK_LENGTH)
+        );
         $marks_obj->update();
         $this->sendGradesModalRedirect();
     }
