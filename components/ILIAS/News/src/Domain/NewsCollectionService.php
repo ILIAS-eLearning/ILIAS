@@ -38,7 +38,8 @@ class NewsCollectionService
         private readonly NewsCache $cache,
         private readonly UserContextResolver $user_context_resolver,
         private readonly \ilObjectDataCache $object_data,
-        private readonly \ilRbacSystem $rbac
+        private readonly \ilRbacSystem $rbac,
+        private readonly NewsStartDateResolver $start_date_resolver
     ) {
     }
 
@@ -130,7 +131,7 @@ class NewsCollectionService
         }
 
         // 4. Add start dates to criteria
-        $criteria = $this->appendStartDateFilter($hits, $criteria);
+        $criteria = $criteria->withStartDates($this->start_date_resolver->resolve($hits));
 
         // 5. Perform access checks [DPL 3]
         $aggregated = $this->filterByAccess($hits, $criteria, $user_id);
@@ -206,32 +207,6 @@ class NewsCollectionService
             }
         }
         return $filtered;
-    }
-
-    /**
-     * @param NewsContext[] $contexts
-     */
-    private function appendStartDateFilter(array $contexts, NewsCriteria $criteria): NewsCriteria
-    {
-        $date_filter = [];
-
-        foreach ($contexts as $context) {
-            if (
-                !in_array($context->getObjType(), ['grp', 'crs']) ||
-                !\ilBlockSetting::_lookup('news', 'hide_news_per_date', 0, $context->getObjId())
-            ) {
-                continue;
-            }
-
-            $hide_date = \ilBlockSetting::_lookup('news', 'hide_news_date', 0, $context->getObjId());
-            if (empty($hide_date)) {
-                continue;
-            }
-
-            $date_filter[$context->getObjId()] = new \DateTimeImmutable($hide_date);
-        }
-
-        return $criteria->withStartDates($date_filter);
     }
 
     /**
