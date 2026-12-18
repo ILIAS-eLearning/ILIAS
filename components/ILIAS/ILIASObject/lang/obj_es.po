@@ -252,10 +252,10 @@ msgid "obj_tool_setting_use_news"
 msgstr "Noticias"
 
 msgid "obj_tool_setting_use_news_info"
-msgstr "Uso del bloque de noticias y/o de la vista de línea de tiempo. Los usuarios pueden suscribirse para recibir notificaciones si el bloque de noticias o la línea de tiempo están activados."
+msgstr "Muestra la subpestaña «Ajustes de noticias», donde se configuran la «Línea de tiempo» y el bloque «Noticias» de la pestaña «Contenido». Si alguno de los dos está activado, los usuarios podrán suscribirse a un correo con el resumen diario de noticias desde el menú de acciones ▼."
 
 msgid "obj_tool_setting_use_news_open_settings"
-msgstr "Abrir configuración del bloque de noticias y la línea de tiempo"
+msgstr "Abrir ajustes de noticias"
 
 msgid "obj_user_decides_notification"
 msgstr "Los miembros deben activar manualmente las notificaciones"

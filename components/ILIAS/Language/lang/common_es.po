@@ -1602,10 +1602,10 @@ msgid "enable_comments_export"
 msgstr "Activar exportación de comentarios"
 
 msgid "enable_course_group_notifications"
-msgstr "Correo diario con noticias de grupos y cursos"
+msgstr "Correo con el resumen diario de noticias de grupos y cursos"
 
 msgid "enable_course_group_notifications_desc"
-msgstr "Si se activa, los participantes pueden suscribirse a un resumen diario de noticias."
+msgstr "Permite a los miembros de cursos y grupos que ofrecen noticias suscribirse a un resumen diario de noticias."
 
 msgid "enable_custom_icons"
 msgstr "Activar iconos personalizados"
@@ -1974,7 +1974,7 @@ msgid "file_confirm_delete_versions"
 msgstr "¿Está seguro de que desea eliminar la(s) siguiente(s) versión(es) de archivo?"
 
 msgid "file_created"
-msgstr "El archivo ha sido añadido."
+msgstr "Archivo añadido."
 
 msgid "file_edit"
 msgstr "Editar información del archivo"

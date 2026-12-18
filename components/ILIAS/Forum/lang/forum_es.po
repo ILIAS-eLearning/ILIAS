@@ -403,13 +403,13 @@ msgid "frm_noti_message"
 msgstr "Mensaje:"
 
 msgid "frm_noti_new_post"
-msgstr "se ha creado una nueva publicación en el foro \"%1$s\"."
+msgstr "hay una nueva publicación en el foro \"%1$s\"."
 
 msgid "frm_noti_obj_crs"
-msgstr "curso"
+msgstr "Curso"
 
 msgid "frm_noti_obj_grp"
-msgstr "grupo"
+msgstr "Grupo"
 
 msgid "frm_noti_subject_act_post"
 msgstr "Activar publicación en el foro \"%1$s\"%2$s, hilo \"%3$s\""
