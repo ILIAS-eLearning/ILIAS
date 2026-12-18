@@ -20,13 +20,14 @@ declare(strict_types=1);
 
 use ILIAS\Database\Integrity\Integrity;
 use ILIAS\Database\PDO\FieldDefinition\ForeignKeyConstraints;
+use ILIAS\Database\Connection;
 
 /**
  * Interface ilDBInterface
  * @author Oskar Truffer <ot@studer-raimann.ch>
  * @author Fabian Schmid <fs@studer-raimann.ch>
  */
-interface ilDBInterface
+interface ilDBInterface extends Connection
 {
     public function doesCollationSupportMB4Strings(): bool;
 

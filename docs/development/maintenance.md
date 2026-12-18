@@ -823,6 +823,19 @@ of ILIAS. The file contains the following fields:
 
 [//]: # (END ItemGroup)
 
+[//]: # (BEGIN KeyValueStorage)
+
+* **KeyValueStorage**
+    * Authority to Sign off on Conceptual Changes: [mjansen](https://docu.ilias.de/go/usr/8784), [fschmid](https://docu.ilias.de/go/usr/21087)
+    * Authority to Sign off on Code Changes: [mjansen](https://docu.ilias.de/go/usr/8784), [fschmid](https://docu.ilias.de/go/usr/21087)
+    * Authority to Curate Test Cases: [mjansen](https://docu.ilias.de/go/usr/8784), [fschmid](https://docu.ilias.de/go/usr/21087)
+    * Authority to (De-)Assign Authorities: [mjansen (Databay AG)](https://docu.ilias.de/go/usr/8784), [fschmid](https://docu.ilias.de/go/usr/21087)
+    * Assignee for Security Reports: [mjansen](https://docu.ilias.de/go/usr/8784), [fschmid](https://docu.ilias.de/go/usr/21087)
+    * Assignee for Security Issues: [mjansen](https://docu.ilias.de/go/usr/8784), [fschmid](https://docu.ilias.de/go/usr/21087)
+    * Unit-specific Guidelines, Rules, and Regulations: [LINK MISSING]('')
+
+[//]: # (END KeyValueStorage)
+
 [//]: # (BEGIN LanguageHandling)
 
 * **Language Handling**

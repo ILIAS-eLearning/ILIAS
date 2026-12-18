@@ -32,31 +32,30 @@ class Authentication implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        // currently this is will be a session storage because we cannot store
-        // data on the client, see https://mantis.ilias.de/view.php?id=38503.
-        // @todo: this should be implemented by some proper key-value storage (or service).
-        $implement[UI\Storage::class] = static fn() =>
-            new class () implements UI\Storage {
-                public function offsetExists(mixed $offset): bool
-                {
-                    return \ilSession::has($offset);
-                }
-                public function offsetGet(mixed $offset): mixed
-                {
-                    return \ilSession::get($offset);
-                }
-                public function offsetSet(mixed $offset, mixed $value): void
-                {
-                    if (!is_string($offset)) {
-                        throw new \InvalidArgumentException('Offset needs to be of type string.');
-                    }
-                    \ilSession::set($offset, $value);
-                }
-                public function offsetUnset(mixed $offset): void
-                {
-                    \ilSession::clear($offset);
-                }
-            };
+        // PHP 8.3 has no lazy proxy, and the auth session does not exist while
+        // components are built. The session is resolved on the first query.
+        $define[] = Authentication\Domain\AuthenticatedUser::class;
+
+        $implement[Authentication\Domain\AuthenticatedUser::class] = static fn() =>
+            new Authentication\Infrastructure\SessionAuthenticatedUser(
+                new Authentication\Infrastructure\DeferredAuthSession()
+            );
+
+        $define[] = Authentication\Domain\AuthenticatedSubjectResolver::class;
+
+        $implement[Authentication\Domain\AuthenticatedSubjectResolver::class] = static fn() =>
+            new Authentication\KeyValueStorage\SessionAuthenticatedSubjectResolver(
+                $use[Authentication\Domain\AuthenticatedUser::class],
+                $internal[Authentication\KeyValueStorage\AuthenticatedUserSubjectProvider::class]
+            );
+
+        $internal[Authentication\KeyValueStorage\AuthenticatedUserSubjectProvider::class] = static fn() =>
+            new Authentication\KeyValueStorage\AuthenticatedUserSubjectProvider();
+        $contribute[KeyValueStorage\Subject\SubjectProvider::class] = static fn() =>
+            $internal[Authentication\KeyValueStorage\AuthenticatedUserSubjectProvider::class];
+
+        $implement[KeyValueStorage\SessionRepository::class] = static fn() =>
+            new Authentication\KeyValueStorage\SessionRepository();
 
         $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
             new \ilAuthenticationSetupAgent(
