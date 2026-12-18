@@ -96,6 +96,37 @@ class assSingleChoiceGUITest extends assBaseTestCase
         $this->assertTrue($gui->getObject()->isSingleline());
     }
 
+    public function testSavingAnswersWithAnUnknownImageHashKeepsTheAnswerWithoutImage(): void
+    {
+        $gui = $this->buildGuiWithRequest([
+            'choice' => [
+                'answer' => ['Answer A'],
+                'points' => ['1'], 'answer_id' => ['-1'],
+                'imagenamehash' => [0 => md5('../../../../other.php')]
+            ]
+        ]);
+        $gui->setObject($this->buildQuestionWithoutHtmlPurification());
+        $gui->getObject()->setIsSingleline(true);
+
+        $gui->writeAnswerSpecificPostData($this->createMock(ilPropertyFormGUI::class));
+
+        $answers = $gui->getObject()->getAnswers();
+        $this->assertCount(1, $answers);
+        $this->assertSame('Answer A', $answers[0]->getAnswertext());
+        $this->assertNull($answers[0]->getImage());
+    }
+
+    private function buildQuestionWithoutHtmlPurification(): assSingleChoice
+    {
+        $purifier = $this->createMock(ilHtmlPurifierInterface::class);
+        $purifier->method('purify')->willReturnArgument(0);
+        $question = $this->getMockBuilder(assSingleChoice::class)
+            ->onlyMethods(['getHtmlQuestionContentPurifier'])
+            ->getMock();
+        $question->method('getHtmlQuestionContentPurifier')->willReturn($purifier);
+        return $question;
+    }
+
     private function buildGuiWithRequest(array $post): assSingleChoiceGUI
     {
         $request = $this->createMock(RequestDataCollector::class);
