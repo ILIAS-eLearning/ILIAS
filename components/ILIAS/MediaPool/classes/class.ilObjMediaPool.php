@@ -32,6 +32,7 @@ class ilObjMediaPool extends ilObject implements ilAdvancedMetaDataSubItems
     protected ilTree $mep_tree;
     protected ExportFactoryInterface $export_factory;
     protected DataFactory $data_factory;
+    protected \ILIAS\MediaPool\InternalDomainService $domain_service;
     public bool $for_translation = false;
 
     public function __construct(
@@ -42,6 +43,7 @@ class ilObjMediaPool extends ilObject implements ilAdvancedMetaDataSubItems
 
         $this->export_factory = new ExportFactory();
         $this->data_factory = new DataFactory();
+        $this->domain_service = $DIC->mediaPool()->internal()->domain();
         $this->db = $DIC->database();
         $this->lng = $DIC->language();
         // this also calls read() method! (if $a_id is set)
@@ -103,25 +105,12 @@ class ilObjMediaPool extends ilObject implements ilAdvancedMetaDataSubItems
             $this->setDefaultHeight($rec["default_height"]);
             $this->setForTranslation($rec["for_translation"]);
         }
-        $this->mep_tree = self::_getPoolTree($this->getId());
-    }
-
-
-    /**
-     * @param int $a_obj_id media pool id
-     */
-    public static function _getPoolTree(int $a_obj_id): ilTree
-    {
-        $tree = new ilTree($a_obj_id);
-        $tree->setTreeTablePK("mep_id");
-        $tree->setTableNames("mep_tree", "mep_item");
-
-        return $tree;
+        $this->mep_tree = $this->domain_service->tree($this->getId());
     }
 
     public function getPoolTree(): ilTree
     {
-        return self::_getPoolTree($this->getId());
+        return $this->domain_service->tree($this->getId());
     }
 
     public function create(): int
@@ -147,9 +136,7 @@ class ilObjMediaPool extends ilObject implements ilAdvancedMetaDataSubItems
     public function createMepTree(): void
     {
         // create media pool tree
-        $this->mep_tree = new ilTree($this->getId());
-        $this->mep_tree->setTreeTablePK("mep_id");
-        $this->mep_tree->setTableNames('mep_tree', 'mep_item');
+        $this->mep_tree = $this->domain_service->tree($this->getId());
         $this->mep_tree->addTree($this->getId(), 1);
     }
 
