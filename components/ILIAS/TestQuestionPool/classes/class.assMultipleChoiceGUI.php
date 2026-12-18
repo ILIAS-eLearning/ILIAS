@@ -769,19 +769,6 @@ class assMultipleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScorin
             $file_org_name = $_FILES['choice']['name']['image'][$index] ?? '';
             $file_temp_name = $_FILES['choice']['tmp_name']['image'][$index] ?? '';
 
-            if ($file_temp_name !== '') {
-                // check suffix
-                $parts = explode('.', $file_org_name);
-                $suffix = strtolower(array_pop($parts));
-                if (in_array($suffix, ['jpg', 'jpeg', 'png', 'gif'])) {
-                    // upload image
-                    $filename = $this->object->buildHashedImageFilename($file_org_name);
-                    if ($this->object->updateImageFile($filename, $file_temp_name) === 0) {
-                        $picturefile = $filename;
-                    }
-                }
-            }
-
             $this->object->addAnswer(
                 $answertext,
                 (float) str_replace(',', '.', $choice['points'][$index]),
