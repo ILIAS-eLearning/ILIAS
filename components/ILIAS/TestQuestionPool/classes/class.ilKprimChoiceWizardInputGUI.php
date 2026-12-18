@@ -83,7 +83,6 @@ class ilKprimChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
         $answer_type = $this->str('answer_type');
         $a_value = $this->cleanupAnswerText($a_value, $answer_type === 'multiLine');
         $answers = $this->forms_helper->transformArray($a_value, 'answer', $this->refinery->kindlyTo()->string());
-        $imagename = $this->forms_helper->transformArray($a_value, 'imagename', $this->refinery->kindlyTo()->string());
         $correctness = $this->forms_helper->transformArray($a_value, 'correctness', $this->refinery->kindlyTo()->bool());
 
         foreach ($answers as $index => $value) {
@@ -101,10 +100,6 @@ class ilKprimChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
             $answer->setThumbPrefix($this->qstObject->getThumbPrefix());
             $answer->setImageFsDir($this->qstObject->getImagePath());
             $answer->setImageWebDir($this->qstObject->getImagePathWeb());
-
-            if ($this->forms_helper->inArray($imagename, $index)) {
-                $answer->setImageFile($imagename[$index]);
-            }
 
             if (isset($correctness[$index])) {
                 $answer->setCorrectness($correctness[$index]);
