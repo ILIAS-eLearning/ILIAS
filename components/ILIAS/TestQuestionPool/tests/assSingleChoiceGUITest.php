@@ -16,6 +16,9 @@
  *
  *********************************************************************/
 
+use ILIAS\TestQuestionPool\QuestionPoolDIC;
+use ILIAS\TestQuestionPool\RequestDataCollector;
+
 /**
 * Unit tests for single choice questions
 *
@@ -58,5 +61,64 @@ class assSingleChoiceGUITest extends assBaseTestCase
         $instance = new assSingleChoiceGUI();
 
         $this->assertInstanceOf(assSingleChoiceGUI::class, $instance);
+    }
+
+    public function testSwitchToMultilineAnswersWithoutImagesIsSaved(): void
+    {
+        $tpl = $this->createMock(ilGlobalPageTemplate::class);
+        $tpl->expects($this->never())->method('setOnScreenMessage');
+        $this->setGlobalVariable('tpl', $tpl);
+
+        $gui = $this->buildGuiWithRequest(['types' => '1', 'thumb_size' => '150', 'choice' => ['answer' => ['Answer A']]]);
+        $gui->writeQuestionSpecificPostData($this->createMock(ilPropertyFormGUI::class));
+
+        $this->assertFalse($gui->getObject()->isSingleline());
+    }
+
+    public function testSwitchToMultilineAnswersWithImagesKeepsSinglelineAnswers(): void
+    {
+        $tpl = $this->createMock(ilGlobalPageTemplate::class);
+        $tpl->expects($this->once())
+            ->method('setOnScreenMessage')
+            ->with('info', 'Test', true);
+        $this->setGlobalVariable('tpl', $tpl);
+
+        $gui = $this->buildGuiWithRequest([
+            'types' => '1',
+            'thumb_size' => '150',
+            'choice' => [
+                'answer' => ['Answer A'],
+                'imagenamehash' => [0 => md5('image.png')]
+            ]
+        ]);
+        $gui->writeQuestionSpecificPostData($this->createMock(ilPropertyFormGUI::class));
+
+        $this->assertTrue($gui->getObject()->isSingleline());
+    }
+
+    private function buildGuiWithRequest(array $post): assSingleChoiceGUI
+    {
+        $request = $this->createMock(RequestDataCollector::class);
+        $request->method('int')->willReturnCallback(
+            static fn(string $key): int => (int) ($post[$key] ?? 0)
+        );
+        $request->method('string')->willReturnCallback(
+            static fn(string $key): string => (string) ($post[$key] ?? '')
+        );
+        $request->method('bool')->willReturn(false);
+        $request->method('raw')->willReturnCallback(
+            static fn(string $key): mixed => $post[$key] ?? null
+        );
+
+        QuestionPoolDIC::$dic = null;
+        QuestionPoolDIC::dic()['request_data_collector'] = static fn(): RequestDataCollector => $request;
+
+        return new assSingleChoiceGUI();
+    }
+
+    protected function tearDown(): void
+    {
+        QuestionPoolDIC::$dic = null;
+        parent::tearDown();
     }
 }
