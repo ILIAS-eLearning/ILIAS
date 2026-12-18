@@ -611,7 +611,10 @@ class ilCOPageHTMLExport
         }
         if (is_file($source_file)) {
             if (!is_null($this->export_collector)) {
-                $this->export_collector->addFile($source_file, $file_dir . "/" . $file_obj->getFileName());
+                $this->export_collector->addFile(
+                    $source_file,
+                    "files/file_" . $a_file_id . "/" . $file_obj->getFileName()
+                );
             } else {
                 ilFileUtils::makeDir($file_dir);
                 copy($source_file, $file_dir . "/" . $file_obj->getFileName());
@@ -637,7 +640,10 @@ class ilCOPageHTMLExport
                     $file_dir . "/" . ilFileUtils::getASCIIFilename($a_file_name)
                 );
             } else {
-                $this->export_collector->addFile($a_source_file, $file_dir . "/" . ilFileUtils::getASCIIFilename($a_file_name));
+                $this->export_collector->addFile(
+                    $a_source_file,
+                    "files/file_" . $a_file_id . "/" . ilFileUtils::getASCIIFilename($a_file_name)
+                );
             }
         }
     }
