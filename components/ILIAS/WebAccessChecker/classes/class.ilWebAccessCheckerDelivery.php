@@ -190,6 +190,16 @@ class ilWebAccessCheckerDelivery
         }
 
         $real_path_to_file = realpath(__DIR__ . '/../../../../public/' . $path_to_file);
+        if ($path->getModuleType() !== 'rs') {
+            $data_dir = realpath(__DIR__ . '/../../../../public/' . ilWACPath::DIR_DATA);
+            if ($real_path_to_file === false
+                || $data_dir === false
+                || !str_starts_with($real_path_to_file, $data_dir . DIRECTORY_SEPARATOR)
+                || !is_file($real_path_to_file)
+            ) {
+                throw new ilWACException(ilWACException::NOT_FOUND);
+            }
+        }
 
         $ilFileDelivery = new Delivery($real_path_to_file, $this->http);
         $ilFileDelivery->setCache(true);

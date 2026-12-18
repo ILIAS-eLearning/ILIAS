@@ -420,8 +420,7 @@ class ilWACPath
      */
     public function getCleanURLdecodedPath(): string
     {
-        $string = $this->getPathWithoutQuery();
-        return rawurldecode($string);
+        return $this->getPathWithoutQuery();
     }
 
     public function setPath(string $path): void
