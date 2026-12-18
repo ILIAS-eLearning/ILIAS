@@ -920,7 +920,7 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         $image_filename
     ): assAnswerMatchingTerm {
         if ($image_tempfilename === '') {
-            return true;
+            return $term_or_definition;
         }
 
         $image_filename = str_replace(' ', '_', $image_filename);
@@ -937,7 +937,7 @@ class assMatchingQuestion extends assQuestion implements ilObjQuestionScoringAdj
             $imagepath . $image_filename
         )
         ) {
-            return false;
+            return $term_or_definition;
         }
 
         // create thumbnail file

@@ -114,8 +114,9 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
                     $term = $this->object->updateImageFile(
                         $term,
                         $uploads[$upload_tmp_name]->getPath(),
-                        $this->object->getEncryptedFilename(
-                            $uploads[$upload_tmp_name]->getName()
+                        $this->object->buildHashedImageFilename(
+                            $uploads[$upload_tmp_name]->getName(),
+                            true
                         )
                     );
                 }
@@ -146,8 +147,9 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
                     $definition = $this->object->updateImageFile(
                         $definition,
                         $uploads[$upload_tmp_name]->getPath(),
-                        $this->object->getEncryptedFilename(
-                            $uploads[$upload_tmp_name]->getName()
+                        $this->object->buildHashedImageFilename(
+                            $uploads[$upload_tmp_name]->getName(),
+                            true
                         )
                     );
                 }
