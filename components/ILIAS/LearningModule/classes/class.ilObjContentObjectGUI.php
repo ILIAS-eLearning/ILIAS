@@ -2235,7 +2235,10 @@ class ilObjContentObjectGUI extends ilObjectGUI
             } else {
                 $ctrl->redirectByClass("ilLMPresentationGUI", "resume");
             }
-        } elseif ($ilAccess->checkAccess("visible", "", $a_target)) {
+        } elseif (
+            $ilAccess->checkAccess("visible", "", $a_target)
+            && ilObjContentObjectAccess::isInfoEnabled(ilObject::_lookupObjId((int) $a_target))
+        ) {
             $ctrl->setParameterByClass("ilLMPresentationGUI", "ref_id", $a_target);
             $ctrl->redirectByClass("ilLMPresentationGUI", "infoScreen");
         } elseif ($ilAccess->checkAccess("read", "", ROOT_FOLDER_ID)) {
