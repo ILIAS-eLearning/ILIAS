@@ -709,7 +709,8 @@ class assMultipleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScorin
 
         $types = $this->request_data_collector->int('types');
         $this->object->setMultilineAnswerSetting($types);
-        if ($types === 1) {
+        $choice = $this->request_data_collector->raw('choice');
+        if (isset($choice['imagenamehash']) && $types === 1) {
             $this->object->setIsSingleline(true);
             $this->tpl->setOnScreenMessage('info', $this->lng->txt('info_answer_type_change'), true);
         } else {
