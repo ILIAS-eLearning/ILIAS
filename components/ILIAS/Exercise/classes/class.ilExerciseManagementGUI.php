@@ -40,6 +40,8 @@ use ILIAS\FileUpload\Handler\BasicHandlerResult;
  */
 class ilExerciseManagementGUI
 {
+    private const MAX_COMMENT_LENGTH = 4000;
+
     public const VIEW_ASSIGNMENT = 1;
     public const VIEW_PARTICIPANT = 2;
     public const VIEW_GRADES = 3;
@@ -571,7 +573,7 @@ class ilExerciseManagementGUI
 
         foreach ($this->requested_learning_comments as $k => $v) {
             $marks_obj = new ilLPMarks($this->exercise->getId(), (int) $k);
-            $marks_obj->setComment($v);
+            $marks_obj->setComment(mb_substr($v, 0, self::MAX_COMMENT_LENGTH));
             $marks_obj->update();
         }
         foreach ($this->requested_marks as $k => $v) {
