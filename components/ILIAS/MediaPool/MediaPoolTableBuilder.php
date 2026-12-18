@@ -50,7 +50,7 @@ class MediaPoolTableBuilder extends CommonTableBuilder
         string $parent_cmd,
         protected ?string $filter_title = null
     ) {
-        $this->tree = \ilObjMediaPool::_getPoolTree($media_pool->getId());
+        $this->tree = $this->domain->tree($media_pool->getId());
         $request = $this->gui->standardRequest();
         $current_folder = $this->domain->clipboard()->getFolder();
         $requested_folder = $request->getFolderId($folder_par);
