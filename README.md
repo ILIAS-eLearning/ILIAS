@@ -25,7 +25,7 @@ You may even join us at one of our regular [ILIAS Conferences](https://www.ilias
 
 ### Development
 
-Information on our software development processes and guidelines and ways to contribute can be found the the [development section](docs/development) of our documentation.
+Information on our software development processes and guidelines and ways to contribute can be found in the [development section](docs/development) of our documentation.
 
 
 ### ILIAS Root Directory
