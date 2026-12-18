@@ -407,13 +407,6 @@ class ilNewsForContextBlockGUI extends ilBlockGUI
         }*/
     }
 
-    public function getOverview(): string
-    {
-        $lng = $this->lng;
-
-        return '<div class="small">' . (count($this->getData())) . " " . $lng->txt("news_news_items") . "</div>";
-    }
-
     public function showNews(): string
     {
         $ui_renderer = $this->ui->renderer();
