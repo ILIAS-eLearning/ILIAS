@@ -110,7 +110,7 @@ class ilNotificationPushHandler extends ilNotificationHandler
 
             $user_key = $this->base64UrlDecode($subscription->getP256dh());
             $pre_key = $this->hash(
-                openssl_pkey_derive($this->publicVapidToPEM($user_key), $this->private_key, 256),
+                openssl_pkey_derive($this->publicVapidToPEM($user_key), $this->private_key),
                 $this->base64UrlDecode($subscription->getAuth())
             );
             $key = $this->hash($this->hash($user_key . $local_key, $pre_key, 32, 'WebPush: info'), $salt);
