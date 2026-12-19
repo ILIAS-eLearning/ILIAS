@@ -18,6 +18,7 @@
 
 use ILIAS\PersonalWorkspace\StandardGUIRequest;
 use ILIAS\GlobalScreen\ScreenContext\ContextServices;
+use ILIAS\UICore\Ctrl\CommandClassResolver;
 
 /**
  * GUI class for personal workspace
@@ -47,6 +48,7 @@ class ilPersonalWorkspaceGUI
     protected int $node_id; // [int]
     protected ContextServices $tool_context;
     protected StandardGUIRequest $std_request;
+    protected CommandClassResolver $command_class_resolver;
 
     public function __construct()
     {
@@ -54,6 +56,7 @@ class ilPersonalWorkspaceGUI
         global $DIC;
 
         $this->ctrl = $DIC->ctrl();
+        $this->command_class_resolver = $DIC[CommandClassResolver::class];
         $this->lng = $DIC->language();
         $this->help = $DIC["ilHelp"];
         $this->obj_definition = $DIC["objDefinition"];
@@ -138,10 +141,10 @@ class ilPersonalWorkspaceGUI
         $class_path = $ilCtrl->lookupClassPath($next_class);
         $class_name = $ilCtrl->getClassForClasspath($class_path);
         if ($this->std_request->getNewType()) {
-            $gui = new $class_name(0, ilObject2GUI::WORKSPACE_NODE_ID, $this->node_id);
+            $gui = $this->command_class_resolver->create($ilCtrl, $class_name, 0, ilObject2GUI::WORKSPACE_NODE_ID, $this->node_id);
             $gui->setCreationMode();
         } else {
-            $gui = new $class_name($this->node_id, ilObject2GUI::WORKSPACE_NODE_ID, false);
+            $gui = $this->command_class_resolver->create($ilCtrl, $class_name, $this->node_id, ilObject2GUI::WORKSPACE_NODE_ID, 0);
         }
         $ilCtrl->forwardCommand($gui);
 
