@@ -36,7 +36,7 @@ class SettingsTest extends TestCase
 
     public function testConstruct(): void
     {
-        $this->assertInstanceOf(Settings::class, new Settings($this->mock(SelectSetting::class)));
+        $this->assertInstanceOf(Settings::class, new Settings($this->stub(SelectSetting::class)));
     }
 
     public function testEnabled(): void
@@ -76,8 +76,8 @@ class SettingsTest extends TestCase
 
     private function assertSelect(string $method, string $key, string $type): void
     {
-        $setting = $this->mock(Setting::class);
-        $convert = $this->mock(Convert::class);
+        $setting = $this->stub(Setting::class);
+        $convert = $this->stub(Convert::class);
 
         $marshal = $this->mockMethod(Marshal::class, $type, [], $convert);
 

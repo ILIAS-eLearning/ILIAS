@@ -55,36 +55,36 @@ abstract class ilRTEBaseTestCase extends TestCase
 
     protected function setMocks(): void
     {
-        $tpl_mock = $this->createMock(ilGlobalTemplateInterface::class);
-        $this->setGlobalVariable('tpl', $tpl_mock);
+        $template = $this->createStub(ilGlobalTemplateInterface::class);
+        $this->setGlobalVariable('tpl', $template);
 
         $lng = $this
-            ->getMockBuilder(ilLanguage::class)
+            ->getStubBuilder(ilLanguage::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['txt', 'getInstalledLanguages', 'loadLanguageModule'])
-            ->getMock();
+            ->getStub();
         $this->setGlobalVariable('lng', $lng);
 
         $this->setGlobalVariable(
             'ilCtrl',
-            $this->getMockBuilder(ilCtrlInterface::class)->disableOriginalConstructor()->getMock()
+            $this->getStubBuilder(ilCtrlInterface::class)->disableOriginalConstructor()->getStub()
         );
 
         $this->setGlobalVariable(
             'ilClientIniFile',
-            $this->getMockBuilder(ilIniFile::class)->disableOriginalConstructor()->getMock()
+            $this->getStubBuilder(ilIniFile::class)->disableOriginalConstructor()->getStub()
         );
 
         $this->setGlobalVariable(
             'ilUser',
-            $this->getMockBuilder(ilObjUser::class)->disableOriginalConstructor()->getMock()
+            $this->getStubBuilder(ilObjUser::class)->disableOriginalConstructor()->getStub()
         );
 
         $http = $this
-            ->getMockBuilder(HttpServiceImpl::class)
+            ->getStubBuilder(HttpServiceImpl::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['agent'])
-            ->getMock();
+            ->getStub();
         $http
             ->method('agent')
             ->willReturn(new AgentDetermination());

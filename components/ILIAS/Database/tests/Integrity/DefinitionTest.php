@@ -31,7 +31,7 @@ class DefinitionTest extends TestCase
 {
     public function testConstruct(): void
     {
-        $association = $this->getMockBuilder(Association::class)->disableOriginalConstructor()->getMock();
+        $association = $this->getStubBuilder(Association::class)->disableOriginalConstructor()->getStub();
         $instance = new Definition([$association]);
         $this->assertInstanceOf(Definition::class, $instance);
     }
@@ -46,10 +46,10 @@ class DefinitionTest extends TestCase
     public function testTableName(): void
     {
         $tableName = 'hej';
-        $field = $this->getMockBuilder(Field::class)->disableOriginalConstructor()->getMock();
+        $field = $this->getStubBuilder(Field::class)->disableOriginalConstructor()->getStub();
         $field->method('tableName')->willReturn($tableName);
 
-        $association = $this->getMockBuilder(Association::class)->disableOriginalConstructor()->getMock();
+        $association = $this->getStubBuilder(Association::class)->disableOriginalConstructor()->getStub();
         $association->method('field')->willReturn($field);
 
         $instance = new Definition([$association]);
@@ -59,7 +59,7 @@ class DefinitionTest extends TestCase
 
     public function testAssociations(): void
     {
-        $association = $this->getMockBuilder(Association::class)->disableOriginalConstructor()->getMock();
+        $association = $this->getStubBuilder(Association::class)->disableOriginalConstructor()->getStub();
         $instance = new Definition([$association]);
 
         $this->assertEquals([$association], $instance->associations());
@@ -67,7 +67,7 @@ class DefinitionTest extends TestCase
 
     public function testDefaultIgnoreValues(): void
     {
-        $association = $this->getMockBuilder(Association::class)->disableOriginalConstructor()->getMock();
+        $association = $this->getStubBuilder(Association::class)->disableOriginalConstructor()->getStub();
         $instance = new Definition([$association]);
 
         $this->assertSame([], $instance->ignoreValues());
@@ -77,9 +77,9 @@ class DefinitionTest extends TestCase
     {
         $ignoredValues = ['lorem', 'ipsum'];
 
-        $association = $this->getMockBuilder(Association::class)->disableOriginalConstructor()->getMock();
+        $association = $this->getStubBuilder(Association::class)->disableOriginalConstructor()->getStub();
 
-        $ignore = $this->getMockBuilder(Ignore::class)->disableOriginalConstructor()->getMock();
+        $ignore = $this->getStubBuilder(Ignore::class)->disableOriginalConstructor()->getStub();
         $ignore->method('values')->willReturn($ignoredValues);
 
         $instance = new Definition([$association], $ignore);
@@ -90,10 +90,10 @@ class DefinitionTest extends TestCase
     public function testReferenceTableName(): void
     {
         $tableName = 'hej';
-        $field = $this->getMockBuilder(Field::class)->disableOriginalConstructor()->getMock();
+        $field = $this->getStubBuilder(Field::class)->disableOriginalConstructor()->getStub();
         $field->method('tableName')->willReturn($tableName);
 
-        $association = $this->getMockBuilder(Association::class)->disableOriginalConstructor()->getMock();
+        $association = $this->getStubBuilder(Association::class)->disableOriginalConstructor()->getStub();
         $association->method('referenceField')->willReturn($field);
 
         $instance = new Definition([$association]);

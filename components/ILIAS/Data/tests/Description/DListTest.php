@@ -37,9 +37,9 @@ class DListTest extends TestCase
 
     public function setUp(): void
     {
-        $this->v = $this->createMock(Description::class);
+        $this->v = $this->createStub(Description::class);
         $this->l = new DList(
-            $this->createMock(\ILIAS\Data\Text\SimpleDocumentMarkdown::class),
+            $this->createStub(\ILIAS\Data\Text\SimpleDocumentMarkdown::class),
             $this->v
         );
     }
@@ -73,6 +73,11 @@ class DListTest extends TestCase
     {
         $data = ["a","b"];
 
+        $this->v = $this->createMock(Description::class);
+        $this->l = new DList(
+            $this->createStub(\ILIAS\Data\Text\SimpleDocumentMarkdown::class),
+            $this->v
+        );
         $values = ["c", "d"];
         $this->v->expects($this->exactly(2))
             ->method("getPrimitiveRepresentation")

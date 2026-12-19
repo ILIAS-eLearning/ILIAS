@@ -29,6 +29,11 @@ trait ContainerMock
         return $this->getMockBuilder($class)->disableOriginalConstructor()->getMock();
     }
 
+    private function stub(string $class)
+    {
+        return $this->getStubBuilder($class)->disableOriginalConstructor()->getStub();
+    }
+
     private function mockMethod(string $class, string $method, array $args, $return, $times = null)
     {
         $times ??= $this->once();
@@ -55,19 +60,38 @@ trait ContainerMock
      */
     private function mockTree(string $class, array $tree)
     {
-        $r = new ReflectionClass($class);
         $mock = $this->mock($class);
-        foreach ($tree as $name => $value) {
-            $type = (string) $r->getMethod($name)->getReturnType();
-            $type = $type === 'self' ? $class : $type;
-            $type = preg_replace('/^\?/', '', $type);
-            $mock->method($name)->willReturn(
-                class_exists($type) || interface_exists($type) ?
-                (is_array($value) ? $this->mockTree($type, $value) : $value) :
-                $value
-            );
-        }
+        $this->configureTree($mock, $class, $tree);
 
         return $mock;
+    }
+
+    /**
+     * @param array<string, mixed> $tree
+     */
+    private function stubTree(string $class, array $tree)
+    {
+        $stub = $this->stub($class);
+        $this->configureTree($stub, $class, $tree);
+
+        return $stub;
+    }
+
+    /**
+     * @param array<string, mixed> $tree
+     */
+    private function configureTree(object $double, string $class, array $tree): void
+    {
+        $reflection = new ReflectionClass($class);
+        foreach ($tree as $name => $value) {
+            $type = (string) $reflection->getMethod($name)->getReturnType();
+            $type = $type === 'self' ? $class : $type;
+            $type = preg_replace('/^\?/', '', $type);
+            $double->method($name)->willReturn(
+                class_exists($type) || interface_exists($type)
+                    ? (is_array($value) ? $this->stubTree($type, $value) : $value)
+                    : $value
+            );
+        }
     }
 }
