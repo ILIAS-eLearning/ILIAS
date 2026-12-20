@@ -734,7 +734,7 @@ class assMultipleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScorin
 
         $types = (int) ($_POST['types'] ?? '0');
         $this->object->setMultilineAnswerSetting($types);
-        if ($types === 1) {
+        if (isset($_POST['choice']['imagenamehash']) && $types === 1) {
             $this->object->setIsSingleline(true);
             $this->tpl->setOnScreenMessage('info', $this->lng->txt('info_answer_type_change'), true);
         } else {
@@ -782,7 +782,7 @@ class assMultipleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScorin
         foreach ($choice['answer'] as $index => $answertext) {
             $answertext = htmlentities($answertext);
             $picturefile = isset($choice['imagenamehash'][$index])
-                ? $picturefiles[$choice['imagenamehash'][$index]]
+                ? $picturefiles[$choice['imagenamehash'][$index]] ?? null
                 : null;
             $file_org_name = $_FILES['choice']['name']['image'][$index] ?? '';
             $file_temp_name = $_FILES['choice']['tmp_name']['image'][$index] ?? '';

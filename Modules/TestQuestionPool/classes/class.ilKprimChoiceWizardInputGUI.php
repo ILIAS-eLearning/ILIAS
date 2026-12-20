@@ -358,7 +358,7 @@ class ilKprimChoiceWizardInputGUI extends ilSingleChoiceWizardInputGUI
 
                                 case UPLOAD_ERR_NO_FILE:
                                     if ($this->getRequired() && !$this->isIgnoreMissingUploadsEnabled()) {
-                                        $has_image = isset($foundvalues['imagename'][$index]) ? true : false;
+                                        $has_image = isset($foundvalues['imagenamehash'][$index]) ? true : false;
                                         if (!$has_image && (!strlen($foundvalues['answer'][$index]))) {
                                             $this->setAlert($this->lng->txt("form_msg_file_no_upload"));
                                             return false;
