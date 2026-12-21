@@ -17107,6 +17107,7 @@ tax#:#tax_nodes#:#Węzły
 tax#:#tax_order#:#Kolejność
 tax#:#tax_order_nr#:#Numer porządkowy
 tax#:#tax_please_select_target#:#Wybierz element docelowy!
+tax#:#tax_select_node_for_assigned_items#:#Please select a node in the taxonomy tree to view its assigned items.###21 12 2026 new variable
 tax#:#tax_target_within_nodes#:#Element docelowy nie może być podwęzłem wybranego elementu.
 tax#:#tax_tax_assignment#:#Przydział klasyfikacji
 tax#:#tax_tax_deleted#:#Usunięto klasyfikację.

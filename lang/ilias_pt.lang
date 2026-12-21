@@ -17092,6 +17092,7 @@ tax#:#tax_nodes#:#Nós
 tax#:#tax_order#:#Ordem
 tax#:#tax_order_nr#:#N.º ordem
 tax#:#tax_please_select_target#:#Selecione o destino.
+tax#:#tax_select_node_for_assigned_items#:#Please select a node in the taxonomy tree to view its assigned items.###21 12 2026 new variable
 tax#:#tax_target_within_nodes#:#The target must not be a subnode of the selected items.
 tax#:#tax_tax_assignment#:#Atribuição de taxonomia
 tax#:#tax_tax_deleted#:#A taxonomia foi apagada.
