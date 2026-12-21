@@ -7314,6 +7314,7 @@ INSERT INTO `il_db_steps` VALUES ('ILIAS\\COPage\\Setup\\ilCOPageDBUpdateSteps',
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\COPage\\Setup\\ilCOPageDBUpdateSteps',13,'2025-07-18 06:53:06.497670','2025-07-18 06:53:06.498699');
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\COPage\\Setup\\ilCOPageDBUpdateSteps',14,'2025-07-18 06:53:06.498949','2025-07-18 06:53:06.500011');
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\COPage\\Setup\\ilCOPageDBUpdateSteps',15,'2026-10-06 14:23:22.237012','2026-10-06 14:23:22.241196');
+INSERT INTO `il_db_steps` VALUES ('ILIAS\\COPage\\Setup\\ilCOPageDBUpdateSteps',16,'2026-12-21 10:54:29.466018','2026-12-21 10:54:29.470195');
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\COPage\\Setup\\ilCOPageHotfix9DBUpdateSteps',1,'2025-07-18 06:53:07.303785','2025-07-18 06:53:07.306634');
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\Course\\Setup\\UpdateStepsV12',1,'2026-11-02 11:16:54.663449','2026-11-02 11:16:54.666992');
 INSERT INTO `il_db_steps` VALUES ('ILIAS\\Dashboard\\Setup\\ilDashboardUpdateSteps',1,'2023-12-12 16:39:38.799015','2023-12-12 16:39:38.800401');
@@ -10268,7 +10269,7 @@ INSERT INTO `il_object_def` VALUES ('wbdv','WebDAV','components/ILIAS/WebDAV','c
 INSERT INTO `il_object_def` VALUES ('wbrs','WebResourceAdministration','components/ILIAS/WebResource','components/ILIAS/WebResource/classes',0,0,'sys',0,0,0,1,1,0,0,NULL,0,0,1,0,1,0,0,0,0);
 INSERT INTO `il_object_def` VALUES ('webr','LinkResource','components/ILIAS/WebResource','components/ILIAS/WebResource/classes',1,0,'0',0,1,1,1,0,0,100,NULL,120,1,1,1,0,0,0,0,1);
 INSERT INTO `il_object_def` VALUES ('wfld','WorkspaceFolder','components/ILIAS/WorkspaceFolder','components/ILIAS/WorkspaceFolder/classes',1,1,'0',0,0,0,0,0,0,300,NULL,300,0,0,1,0,0,0,0,0);
-INSERT INTO `il_object_def` VALUES ('wiki','Wiki','components/ILIAS/Wiki','components/ILIAS/Wiki/classes',1,1,NULL,0,1,1,1,0,0,115,NULL,140,1,1,0,0,0,0,1,1);
+INSERT INTO `il_object_def` VALUES ('wiki','Wiki','components/ILIAS/Wiki','components/ILIAS/Wiki/classes',1,1,'db',0,1,1,1,0,0,115,NULL,140,1,1,0,0,0,0,1,1);
 INSERT INTO `il_object_def` VALUES ('wiks','WikiSettings','components/ILIAS/Wiki','components/ILIAS/Wiki/classes',0,0,'sys',0,0,0,1,1,0,0,NULL,0,0,1,0,1,0,0,0,0);
 INSERT INTO `il_object_def` VALUES ('wsrt','WorkspaceRootFolder','components/ILIAS/WorkspaceRootFolder','components/ILIAS/WorkspaceRootFolder/classes',0,0,'0',0,0,0,0,1,0,0,NULL,0,0,0,1,0,0,0,0,0);
 
@@ -14413,7 +14414,7 @@ INSERT INTO `object_data` VALUES (34,'typ','lm','Learning module Object',-1,'200
 INSERT INTO `object_data` VALUES (35,'typ','notf','Note Folder Object',-1,'2002-12-21 00:04:00','2002-12-21 00:04:00','',NULL,NULL);
 INSERT INTO `object_data` VALUES (36,'typ','note','Note Object',-1,'2002-12-21 00:04:00','2002-12-21 00:04:00','',NULL,NULL);
 INSERT INTO `object_data` VALUES (37,'typ','frm','Forum object',-1,'2002-07-15 15:54:22','2003-08-15 12:36:40','',NULL,NULL);
-INSERT INTO `object_data` VALUES (70,'lng','en','installed',-1,NULL,'2026-12-15 14:46:52','',NULL,NULL);
+INSERT INTO `object_data` VALUES (70,'lng','en','installed',-1,NULL,'2026-12-21 10:54:30','',NULL,NULL);
 INSERT INTO `object_data` VALUES (71,'lng','de','not_installed',6,'2003-08-15 10:25:19','2015-12-22 16:29:24','',NULL,NULL);
 INSERT INTO `object_data` VALUES (72,'lng','es','not_installed',6,'2003-08-15 10:25:19','2003-08-15 10:25:19','',NULL,NULL);
 INSERT INTO `object_data` VALUES (73,'lng','it','not_installed',6,'2003-08-15 10:25:19','2003-08-15 10:25:19','',NULL,NULL);
@@ -15155,7 +15156,8 @@ CREATE TABLE `page_history` (
   `lang` varchar(2) NOT NULL DEFAULT '-',
   PRIMARY KEY (`page_id`,`parent_type`,`hdate`,`lang`),
   KEY `i1_idx` (`page_id`),
-  KEY `i2_idx` (`parent_id`,`parent_type`,`hdate`)
+  KEY `i2_idx` (`parent_id`,`parent_type`,`hdate`),
+  KEY `i3_idx` (`hdate`,`nr`)
 ) ;
 
 --
@@ -26382,5 +26384,5 @@ CREATE TABLE `xmlvalue_seq` (
 
 
 
--- Dump completed on 2026-12-15 15:47:32
+-- Dump completed on 2026-12-21 11:54:38
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
