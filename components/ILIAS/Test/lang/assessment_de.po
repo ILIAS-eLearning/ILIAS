@@ -3414,13 +3414,13 @@ msgid "tst_instant_feedback_answer_generic"
 msgstr "Rückmeldung zu richtiger bzw. falscher Antwort"
 
 msgid "tst_instant_feedback_answer_generic_desc"
-msgstr "Je nachdem, ob die gegebene Antwort vollständig richtig oder nicht vollständig richtig ist, wird eine unterschiedliche Rückmeldung angezeigt. Beide Rückmeldungen müssen bei der Frage im Reiter „Rückmeldung" hinterlegt werden. Ob diese Rückmeldung automatisch angezeigt wird oder erst nach manuellem Anfordern, kann weiter unten eingestellt werden."
+msgstr "Je nachdem, ob die gegebene Antwort vollständig richtig oder nicht vollständig richtig ist, wird eine unterschiedliche Rückmeldung angezeigt. Beide Rückmeldungen müssen bei der Frage im Reiter „Rückmeldung“ hinterlegt werden. Ob diese Rückmeldung automatisch angezeigt wird oder erst nach manuellem Anfordern, kann weiter unten eingestellt werden."
 
 msgid "tst_instant_feedback_answer_specific"
 msgstr "Spezifische Rückmeldung je Antwort"
 
 msgid "tst_instant_feedback_answer_specific_desc"
-msgstr "Für jede beantwortete Antwortoption wird die jeweils hinterlegte spezifische Rückmeldung angezeigt. Diese Rückmeldungen müssen bei der Frage im Reiter „Rückmeldung" hinterlegt werden. Ob diese Rückmeldung automatisch angezeigt wird oder erst nach manuellem Anfordern, kann weiter unten eingestellt werden."
+msgstr "Für jede beantwortete Antwortoption wird die jeweils hinterlegte spezifische Rückmeldung angezeigt. Diese Rückmeldungen müssen bei der Frage im Reiter „Rückmeldung“ hinterlegt werden. Ob diese Rückmeldung automatisch angezeigt wird oder erst nach manuellem Anfordern, kann weiter unten eingestellt werden."
 
 msgid "tst_instant_feedback_contents"
 msgstr "Inhalte der Rückmeldung"
@@ -4374,7 +4374,7 @@ msgid "tst_show_solution_feedback"
 msgstr "Rückmeldungen"
 
 msgid "tst_show_solution_feedback_desc"
-msgstr "Teilnehmern wird eine Rückmeldung zu ihren gegebenen Antworten angezeigt. Dafür müssen Rückmeldungen zu den einzelnen Fragen hinterlegt und die Optionen „Eigenes Testergebnis einsehen" und anschließend „Detaillierte Testergebnisse zugänglich machen" (siehe oben) aktiviert sein. Manuelle Rückmeldungen werden nur angezeigt, wenn die Frage für den jeweiligen Teilnehmer als „Bewertet" markiert wurde."
+msgstr "Teilnehmern wird eine Rückmeldung zu ihren gegebenen Antworten angezeigt. Dafür müssen Rückmeldungen zu den einzelnen Fragen hinterlegt und die Optionen „Eigenes Testergebnis einsehen“ und anschließend „Detaillierte Testergebnisse zugänglich machen“ (siehe oben) aktiviert sein. Manuelle Rückmeldungen werden nur angezeigt, wenn die Frage für den jeweiligen Teilnehmer als „Bewertet“ markiert wurde."
 
 msgid "tst_show_solution_printview"
 msgstr "Druckbare Liste der Antworten"
