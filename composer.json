@@ -62,7 +62,7 @@
 		"league/flysystem": "^3.28.0",
 		"monolog/monolog": "^3.9",
 		"mustache/mustache": "^3.0",
-		"phpmailer/phpmailer": "^6.9",
+		"phpmailer/phpmailer": "^7.5",
 		"phpoffice/phpspreadsheet": "^3.5",
 		"pimple/pimple" : "^3.0",
 		"ramsey/uuid": "^4.7",
