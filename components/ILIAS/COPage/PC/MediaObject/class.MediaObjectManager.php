@@ -138,9 +138,9 @@ class MediaObjectManager
                 $new_id = $a_mapping[$old_id];
                 if ($a_reuse_existing_by_import) {
                     // this should work, if the lm has been imported in a translation installation and re-exported
-                    $import_id = \ilObject::_lookupImportId($new_id);
+                    $import_id = \ilObject::_lookupImportId((int) $new_id);
                     $imp = explode("_", $import_id);
-                    if ($imp[1] == IL_INST_ID && $imp[2] == "mob" && \ilObject::_lookupType((int) ($imp[3] ?? 0)) == "mob") {
+                    if (($imp[1] ?? "") == IL_INST_ID && ($imp[2] ?? "") == "mob" && \ilObject::_lookupType((int) ($imp[3] ?? 0)) == "mob") {
                         $new_id = $imp[3];
                     }
                 }
