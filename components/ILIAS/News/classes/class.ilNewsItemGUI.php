@@ -208,7 +208,7 @@ class ilNewsItemGUI
         $text_input = new ilTextInputGUI($lng->txt("news_news_item_title"), "news_title");
         $text_input->setInfo("");
         $text_input->setRequired(true);
-        $text_input->setMaxLength(200);
+        $text_input->setMaxLength(ilNewsItem::TITLE_MAX_LENGTH);
         $form->addItem($text_input);
 
         // Property Content
