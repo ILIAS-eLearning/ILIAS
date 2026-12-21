@@ -201,7 +201,8 @@ class assNumeric extends assQuestion implements ilObjQuestionScoringAdjustable, 
 
     public function validateSolutionSubmit(): bool
     {
-        if ($this->getRawSolutionSubmit() !== '' && $this->getSolutionSubmit() === null) {
+        $solution = $this->getSolutionSubmit();
+        if ($solution !== '' && !$this->isValidSolutionSubmit($solution)) {
             $this->tpl->setOnScreenMessage('failure', $this->lng->txt('err_no_numeric_value'), true);
             return false;
         }
@@ -209,26 +210,18 @@ class assNumeric extends assQuestion implements ilObjQuestionScoringAdjustable, 
         return true;
     }
 
-    protected function getSolutionSubmit(): ?float
+    protected function getSolutionSubmit(): string
     {
-        $numeric_result = $this->getRawSolutionSubmit();
-        return is_numeric($numeric_result) ? (float) $numeric_result : null;
+        return trim(str_replace(',', '.', $this->questionpool_request->string('numeric_result')));
     }
 
-    private function getRawSolutionSubmit(): string
-    {
-        return $this->questionpool_request->string('numeric_result');
-    }
-
-    public function isValidSolutionSubmit($numeric_solution): bool
+    public function isValidSolutionSubmit(string $numeric_solution): bool
     {
         $math = new EvalMath();
         $math->suppress_errors = true;
         $result = $math->evaluate($numeric_solution);
 
-        return !(
-            ($result === false || $result === true) && strlen($numeric_solution) > 0
-        );
+        return !is_bool($result) || $numeric_solution === '';
     }
 
     public function saveWorkingData(
@@ -248,15 +241,15 @@ class assNumeric extends assQuestion implements ilObjQuestionScoringAdjustable, 
                 }
 
                 if ($update === -1) {
-                    if ($answer !== null) {
+                    if ($answer !== '') {
                         $this->saveCurrentSolution($active_id, $pass, $answer, null, $authorized);
                     }
                     return;
                 }
 
-                $answer === null
-                    ? $this->removeSolutionRecordById($update)
-                    : $this->updateCurrentSolution($update, $answer, null, $authorized);
+                $answer !== ''
+                    ? $this->updateCurrentSolution($update, $answer, null, $authorized)
+                    : $this->removeSolutionRecordById($update);
             }
         );
 

@@ -105,15 +105,7 @@ class assNumericGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjust
             $lower = $form->getItemByPostVar('lowerlimit');
             $upper = $form->getItemByPostVar('upperlimit');
 
-            $to_float_trafo = $this->refinery->byTrying([
-                $this->refinery->kindlyTo()->float(),
-                $this->refinery->always(0.0)
-            ]);
-
-            if (!$this->checkRange(
-                $to_float_trafo->transform($lower->getValue()),
-                $to_float_trafo->transform($upper->getValue())
-            )) {
+            if (!$this->checkRange((string) $lower->getValue(), (string) $upper->getValue())) {
                 global $DIC;
                 $lower->setAlert($DIC->language()->txt('qpl_numeric_lower_needs_valid_lower_alert'));
                 $upper->setAlert($DIC->language()->txt('qpl_numeric_upper_needs_valid_upper_alert'));
@@ -132,7 +124,7 @@ class assNumericGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjust
         return $errors;
     }
 
-    public function checkRange(float $lower, float $upper): bool
+    public function checkRange(string $lower, string $upper): bool
     {
         $eval = new EvalMath();
         $eval->suppress_errors = true;
@@ -325,8 +317,8 @@ class assNumericGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjust
 
     public function writeAnswerSpecificPostData(ilPropertyFormGUI $form): void
     {
-        $this->object->setLowerLimit($this->request_data_collector->float('lowerlimit'));
-        $this->object->setUpperLimit($this->request_data_collector->float('upperlimit'));
+        $this->object->setLowerLimit($this->request_data_collector->string('lowerlimit'));
+        $this->object->setUpperLimit($this->request_data_collector->string('upperlimit'));
         $this->object->setPoints($this->request_data_collector->float('points'));
     }
 
@@ -480,7 +472,7 @@ class assNumericGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjust
     public function saveCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         $this->object->setPoints((float) str_replace(',', '.', $form->getInput('points')));
-        $this->object->setLowerLimit((float) str_replace(',', '.', $form->getInput('lowerlimit')));
-        $this->object->setUpperLimit((float) str_replace(',', '.', $form->getInput('upperlimit')));
+        $this->object->setLowerLimit((string) $form->getInput('lowerlimit'));
+        $this->object->setUpperLimit((string) $form->getInput('upperlimit'));
     }
 }
