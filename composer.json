@@ -67,7 +67,7 @@
 		"monolog/monolog": "^3.10",
 		"mustache/mustache": "^3.0",
 		"phiki/phiki": "^2.0",
-		"phpmailer/phpmailer": "^6.8",
+		"phpmailer/phpmailer": "^7.5",
 		"phpoffice/phpspreadsheet": "^5.3",
 		"pimple/pimple": "^3.6.0",
 		"psr/http-message": "^2.0",
