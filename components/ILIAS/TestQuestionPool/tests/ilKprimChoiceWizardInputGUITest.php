@@ -38,6 +38,10 @@ class ilKprimChoiceWizardInputGUITest extends assBaseTestCase
         $this->addGlobal_uiFactory();
         $this->addGlobal_uiRenderer();
         $this->addGlobal_uiUploadLimitResolver();
+        $this->setGlobalVariable(
+            'refinery',
+            new \ILIAS\Refinery\Factory(new \ILIAS\Data\Factory(), $this->createMock(ilLanguage::class))
+        );
 
         $this->object = new ilKprimChoiceWizardInputGUI();
     }
@@ -45,5 +49,41 @@ class ilKprimChoiceWizardInputGUITest extends assBaseTestCase
     public function testConstruct(): void
     {
         $this->assertInstanceOf(ilKprimChoiceWizardInputGUI::class, $this->object);
+    }
+
+    public function testSetValueTakesTheImageOnlyFromTheImageHash(): void
+    {
+        $this->object->setQuestionObject($this->buildQuestionWithAnswerImage('stored.png'));
+
+        $this->object->setValue([
+            'answer' => ['Answer A', 'Answer B'],
+            'imagenamehash' => [0 => md5('stored.png')],
+            'imagename' => [0 => 'injected.php', 1 => 'injected.php']
+        ]);
+
+        $this->assertSame('stored.png', $this->object->getValues()[0]->getImageFile());
+        $this->assertNull($this->object->getValues()[1]->getImageFile());
+    }
+
+    public function testSetValueWithAnUnknownImageHashKeepsTheAnswerWithoutImage(): void
+    {
+        $this->object->setQuestionObject($this->buildQuestionWithAnswerImage('stored.png'));
+
+        $this->object->setValue([
+            'answer' => ['Answer A'],
+            'imagenamehash' => [0 => md5('../../../../other.php')]
+        ]);
+
+        $this->assertSame('Answer A', $this->object->getValues()[0]->getAnswertext());
+        $this->assertNull($this->object->getValues()[0]->getImageFile());
+    }
+
+    private function buildQuestionWithAnswerImage(string $image): assKprimChoice
+    {
+        $answer = new ilAssKprimChoiceAnswer();
+        $answer->setImageFile($image);
+        $question = $this->createMock(assKprimChoice::class);
+        $question->method('getAnswers')->willReturn([$answer]);
+        return $question;
     }
 }

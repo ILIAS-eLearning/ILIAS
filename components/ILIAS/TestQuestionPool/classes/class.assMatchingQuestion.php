@@ -225,65 +225,52 @@ class assMatchingQuestion extends assQuestion implements ilObjAnswerScoringAdjus
     private function updateTermImageInDB(
         assAnswerMatchingTerm $term
     ): void {
-        $existing_terms = $this->db->fetchAll(
-            $this->db->query(
-                "SELECT term_id FROM qpl_a_mterm WHERE ident = {$term->getIdentifier()}"
-            )
-        );
-        if (count($existing_terms) === 1) {
-            $this->db->update(
-                'qpl_a_mterm',
-                [
-                    'picture' => [ilDBConstants::T_TEXT, $term->getPicture()]
-                ],
-                [
-                    'term_id' => [ilDBConstants::T_INTEGER, $existing_terms[0]['term_id']]
-                ]
-            );
-            return;
-        }
-
-        $this->db->insert(
-            'qpl_a_mterm',
-            [
-                'term_id' => [ilDBConstants::T_INTEGER, $this->db->nextId('qpl_a_mterm')],
-                'question_fi' => [ilDBConstants::T_INTEGER, $this->getId()],
-                'picture' => [ilDBConstants::T_TEXT, $term->getPicture()],
-                'term' => [ilDBConstants::T_TEXT, $term->getText()],
-                'ident' => [ilDBConstants::T_INTEGER, $term->getIdentifier()]
-            ]
-        );
+        $this->updateImageInDB('qpl_a_mterm', 'term_id', 'term', $term);
     }
 
     private function updateDefinitionImageInDB(
         assAnswerMatchingDefinition $definition
     ): void {
-        $existing_definitions = $this->db->fetchAll(
-            $this->db->query(
-                "SELECT def_id FROM qpl_a_mdef WHERE ident = {$definition->getIdentifier()}"
-            )
+        $this->updateImageInDB('qpl_a_mdef', 'def_id', 'definition', $definition);
+    }
+
+    private function updateImageInDB(
+        string $table,
+        string $id_column,
+        string $text_column,
+        assAnswerMatchingTerm $term_or_definition
+    ): void {
+        if ($this->getId() < 1) {
+            return;
+        }
+
+        $existing = $this->db->queryF(
+            "SELECT {$id_column} FROM {$table} WHERE question_fi = %s AND ident = %s",
+            [ilDBConstants::T_INTEGER, ilDBConstants::T_INTEGER],
+            [$this->getId(), $term_or_definition->getIdentifier()]
         );
-        if (count($existing_definitions) === 1) {
+        if ($this->db->numRows($existing) > 0) {
             $this->db->update(
-                'qpl_a_mdef',
+                $table,
                 [
-                    'picture' => [ilDBConstants::T_TEXT, $definition->getPicture()]
+                    'picture' => [ilDBConstants::T_TEXT, $term_or_definition->getPicture()]
                 ],
                 [
-                    'def_id' => [ilDBConstants::T_INTEGER, $existing_definitions[0]['def_id']]
+                    'question_fi' => [ilDBConstants::T_INTEGER, $this->getId()],
+                    'ident' => [ilDBConstants::T_INTEGER, $term_or_definition->getIdentifier()]
                 ]
             );
             return;
         }
 
         $this->db->insert(
-            'qpl_a_mdef',
+            $table,
             [
-                'def_id' => [ilDBConstants::T_INTEGER, $this->db->nextId('qpl_a_mterm')],
+                $id_column => [ilDBConstants::T_INTEGER, $this->db->nextId($table)],
                 'question_fi' => [ilDBConstants::T_INTEGER, $this->getId()],
-                'picture' => [ilDBConstants::T_TEXT, $definition->getPicture()],
-                'definition' => [ilDBConstants::T_TEXT, $definition->getText()],
-                'ident' => [ilDBConstants::T_INTEGER, $definition->getIdentifier()]
+                'picture' => [ilDBConstants::T_TEXT, $term_or_definition->getPicture()],
+                $text_column => [ilDBConstants::T_TEXT, $term_or_definition->getText()],
+                'ident' => [ilDBConstants::T_INTEGER, $term_or_definition->getIdentifier()]
             ]
         );
     }
@@ -936,7 +923,7 @@ class assMatchingQuestion extends assQuestion implements ilObjAnswerScoringAdjus
         $image_filename
     ): assAnswerMatchingTerm {
         if ($image_tempfilename === '') {
-            return true;
+            return $term_or_definition;
         }
 
         $image_filename = str_replace(' ', '_', $image_filename);
@@ -953,7 +940,7 @@ class assMatchingQuestion extends assQuestion implements ilObjAnswerScoringAdjus
             $imagepath . $image_filename
         )
         ) {
-            return false;
+            return $term_or_definition;
         }
 
         // create thumbnail file
