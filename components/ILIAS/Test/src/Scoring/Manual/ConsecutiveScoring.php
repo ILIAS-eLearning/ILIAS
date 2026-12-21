@@ -108,18 +108,16 @@ class ConsecutiveScoring
             return \ilObjTest::buildExamId($usr_active_id, $attempt, $this->object->getId());
         }
         $importname = $user->getImportname();
-        $user_id = $user->getUserId();
-        if ($user_id === ANONYMOUS_USER_ID && $importname !== null && $importname !== '') {
+        if (($user->isAnonymous() && $importname !== null && $importname !== '')
+            || $user->getLogin() === '') {
             return $user->getDisplayName($this->lng);
         }
 
-        $user_id = (string) $user_id;
-        $user = $this->object->getUserData([$user_id])[$user_id];
         return sprintf(
             "%s %s [%s]",
-            $user["firstname"],
-            $user["lastname"],
-            $user["login"]
+            $user->getFirstname(),
+            $user->getLastname(),
+            $user->getLogin()
         );
     }
 
