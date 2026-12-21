@@ -52,7 +52,7 @@ class ilAssQuestionFeedbackPageObjectCommandForwarder extends ilAssQuestionAbstr
         }
 
         if (
-            ilPageObject::lookupParentId(
+            $DIC->copage()->internal()->domain()->page()->lookupParentId(
                 (int) $this->request->raw('feedback_id'),
                 (string) $this->request->raw('feedback_type')
             ) !== $questionOBJ->getId()

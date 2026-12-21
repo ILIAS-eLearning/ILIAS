@@ -18,6 +18,8 @@
 
 declare(strict_types=1);
 
+use ILIAS\COPage\Page\PageManagerInterface;
+
 class AccessQuestionPageResource
 {
     private const FILE_USAGE_TYPES = [
@@ -28,7 +30,8 @@ class AccessQuestionPageResource
     ];
 
     public function __construct(
-        private readonly ilDBInterface $db
+        private readonly ilDBInterface $db,
+        private readonly PageManagerInterface $page_manager
     ) {
     }
 
@@ -127,7 +130,7 @@ class AccessQuestionPageResource
             return null;
         }
 
-        $parent_id = ilPageObject::lookupParentId($usage_id, $type_parts[0]);
+        $parent_id = $this->page_manager->lookupParentId($usage_id, $type_parts[0]);
 
         return $parent_id > 0 ? $parent_id : null;
     }
