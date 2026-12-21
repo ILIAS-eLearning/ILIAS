@@ -116,7 +116,10 @@ class ilObjQuestionPoolGUI extends ilObjectGUI implements ilCtrlBaseClassInterfa
         $this->type = 'qpl';
 
         $this->db = $DIC['ilDB'];
-        $this->access_question_page_resource = new AccessQuestionPageResource($this->db);
+        $this->access_question_page_resource = new AccessQuestionPageResource(
+            $this->db,
+            $DIC->copage()->internal()->domain()->page()
+        );
         $this->log = $DIC['ilLog'];
         $this->help = $DIC['ilHelp'];
         $this->global_screen = $DIC['global_screen'];

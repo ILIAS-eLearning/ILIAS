@@ -19,6 +19,7 @@
 declare(strict_types=1);
 
 use ILIAS\TestQuestionPool\QuestionPoolDIC;
+use ILIAS\COPage\Page\PageManagerInterface;
 use ILIAS\UI\Factory as UIFactory;
 use ILIAS\Refinery\Random\Group as RandomGroup;
 use ILIAS\Refinery\Random\Seed\RandomSeed;
@@ -71,6 +72,7 @@ class ilAssQuestionPreviewGUI
      */
     private array $additional_cmds = [];
 
+    private PageManagerInterface $page_manager;
     private AccessQuestionPageResource $access_question_page_resource;
 
     public function __construct(
@@ -91,7 +93,10 @@ class ilAssQuestionPreviewGUI
 
         $local_dic = QuestionPoolDIC::dic();
         $this->request_data_collector = $local_dic['request_data_collector'];
-        $this->access_question_page_resource = new AccessQuestionPageResource($this->db);
+        /** @var ILIAS\DI\Container $DIC */
+        global $DIC;
+        $this->page_manager = $DIC->copage()->internal()->domain()->page();
+        $this->access_question_page_resource = new AccessQuestionPageResource($this->db, $this->page_manager);
     }
 
     public function setInfoMessage(string $message): void
@@ -365,7 +370,7 @@ class ilAssQuestionPreviewGUI
             : ilAssQuestionFeedback::PAGE_OBJECT_TYPE_SPECIFIC_FEEDBACK;
 
         if (
-            ilPageObject::lookupParentId($feedback_id, $page_parent_type) !== $this->question_obj->getId()
+            $this->page_manager->lookupParentId($feedback_id, $page_parent_type) !== $this->question_obj->getId()
             || !$this->access_question_page_resource->isMediaObjectUsedByPage(
                 $page_parent_type,
                 $feedback_id,

@@ -18,6 +18,7 @@
 
 declare(strict_types=1);
 
+use ILIAS\COPage\Page\PageManagerInterface;
 use ILIAS\Data\Factory as DataFactory;
 use ILIAS\Filesystem\Util\Archive\Archives;
 use ILIAS\GlobalScreen\Services as GlobalScreen;
@@ -177,6 +178,7 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
     protected ilComponentRepository $component_repository;
     protected ilComponentFactory $component_factory;
     protected ilDBInterface $db;
+    protected PageManagerInterface $page_manager;
     protected AccessQuestionPageResource $access_question_page_resource;
     protected ilUIService $ui_service;
     private ContentStyle $content_style;
@@ -226,7 +228,8 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
         $this->ui_service = $DIC->uiService();
         $this->error = $DIC['ilErr'];
         $this->db = $DIC['ilDB'];
-        $this->access_question_page_resource = new AccessQuestionPageResource($this->db);
+        $this->page_manager = $DIC->copage()->internal()->domain()->page();
+        $this->access_question_page_resource = new AccessQuestionPageResource($this->db, $this->page_manager);
         $this->help = $DIC['ilHelp'];
         $this->global_screen = $DIC['global_screen'];
         $this->obj_data_cache = $DIC['ilObjDataCache'];
@@ -1341,7 +1344,7 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
 
         if (
             !assQuestion::instantiateQuestionGUI($question_id)->getObject()->feedbackOBJ->checkFeedbackParent($feedback_id)
-            || ilPageObject::lookupParentId($feedback_id, $feedback_type) !== $question_id
+            || $this->page_manager->lookupParentId($feedback_id, $feedback_type) !== $question_id
         ) {
             $this->redirectAfterAuthoringQuestionNotFound();
             return;
