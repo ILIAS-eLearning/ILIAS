@@ -666,9 +666,7 @@ class assSingleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringA
 
         foreach ($choice['answer'] as $index => $answertext) {
             $answertext = htmlentities($answertext);
-            $picturefile = isset($choice['imagenamehash'][$index])
-                ? $picturefiles[$choice['imagenamehash'][$index]] ?? null
-                : null;
+            $picturefile = $picturefiles[$choice['imagenamehash'][$index] ?? ''] ?? null;
             $file_org_name = $_FILES['choice']['name']['image'][$index] ?? '';
             $file_temp_name = $_FILES['choice']['tmp_name']['image'][$index] ?? '';
 
