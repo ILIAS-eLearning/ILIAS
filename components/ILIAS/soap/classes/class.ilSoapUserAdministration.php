@@ -35,9 +35,6 @@ class ilSoapUserAdministration extends ilSoapAdministration
     #[AllowSuperglobalWrite('the SOAP entry point has no cookies of its own; the client id has to be visible to initIlias().', 12)]
     public function login(string $client, string $username, string $password)
     {
-        unset($_COOKIE[session_name()]);
-        $_COOKIE['ilClientId'] = $client;
-
         try {
             $this->initIlias();
         } catch (Exception $e) {
