@@ -85,6 +85,7 @@ class ilMatchingWizardInputGUITest extends assBaseTestCase
             'answer' => $answers
         ]);
         $no_files = array_fill(0, count($answers), '');
+        // @phpstan-ignore ilias.superglobalWrite.v12 (ilMatchingWizardInputGUI::checkInput() reads the uploads from $_FILES, not from the HTTP service)
         $_FILES['definitions'] = [
             'name' => ['image' => $no_files],
             'tmp_name' => ['image' => $no_files],
