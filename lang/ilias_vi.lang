@@ -17205,6 +17205,7 @@ tax#:#tax_nodes#:#Nodes###28 08 2012 new variable
 tax#:#tax_order#:#Order###28 08 2012 new variable
 tax#:#tax_order_nr#:#Order Nr###28 08 2012 new variable
 tax#:#tax_please_select_target#:#Please select the target.###28 08 2012 new variable
+tax#:#tax_select_node_for_assigned_items#:#Please select a node in the taxonomy tree to view its assigned items.###21 12 2026 new variable
 tax#:#tax_target_within_nodes#:#The target must not be a subnode of the selected items.###28 08 2012 new variable
 tax#:#tax_tax_assignment#:#Taxonomy Assignment###31 08 2017 new variable
 tax#:#tax_tax_deleted#:#The taxonomy has been deleted.###28 08 2012 new variable

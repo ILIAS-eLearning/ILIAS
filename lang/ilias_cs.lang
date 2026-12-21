@@ -17203,6 +17203,7 @@ tax#:#tax_nodes#:#Uzly
 tax#:#tax_order#:#Objednat
 tax#:#tax_order_nr#:#Objednávka
 tax#:#tax_please_select_target#:#Č. objednávky
+tax#:#tax_select_node_for_assigned_items#:#Please select a node in the taxonomy tree to view its assigned items.###21 12 2026 new variable
 tax#:#tax_target_within_nodes#:#Cílem nesmí být poduzel vybraných položek.
 tax#:#tax_tax_assignment#:#Přiřazení taxonomie
 tax#:#tax_tax_deleted#:#Taxonomie byla zrušena.

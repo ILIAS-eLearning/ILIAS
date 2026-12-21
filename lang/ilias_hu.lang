@@ -17203,6 +17203,7 @@ tax#:#tax_nodes#:#Csomópontok
 tax#:#tax_order#:#Sorrend
 tax#:#tax_order_nr#:#Sorszám
 tax#:#tax_please_select_target#:#Válassza ki a célt.
+tax#:#tax_select_node_for_assigned_items#:#Please select a node in the taxonomy tree to view its assigned items.###21 12 2026 new variable
 tax#:#tax_target_within_nodes#:#A cél nem lehet a kijelölt elemek alcsomópontja.
 tax#:#tax_tax_assignment#:#Taxonómia hozzárendelési
 tax#:#tax_tax_deleted#:#A taxonómiát törölte

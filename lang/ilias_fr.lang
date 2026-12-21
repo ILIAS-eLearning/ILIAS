@@ -17188,6 +17188,7 @@ tax#:#tax_nodes#:#Noeuds
 tax#:#tax_order#:#Position
 tax#:#tax_order_nr#:#Position N°
 tax#:#tax_please_select_target#:#Veuillez sélectionner une cible.
+tax#:#tax_select_node_for_assigned_items#:#Please select a node in the taxonomy tree to view its assigned items.###21 12 2026 new variable
 tax#:#tax_target_within_nodes#:#La cible ne peut pas être un enfant des noeuds sélectionnés.
 tax#:#tax_tax_assignment#:#Affectation de taxonomie
 tax#:#tax_tax_deleted#:#La taxinomie a été supprimée.
