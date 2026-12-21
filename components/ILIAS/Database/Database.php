@@ -21,6 +21,8 @@ declare(strict_types=1);
 namespace ILIAS;
 
 use ILIAS\Component\Component;
+use ILIAS\Database\Connection;
+use ILIAS\Database\LazyConnection;
 use ILIAS\Setup\Agent;
 use ILIAS\Refinery\Factory;
 
@@ -36,6 +38,11 @@ class Database implements Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
+        $provide[Connection::class] = static fn(): Connection =>
+            new LazyConnection(
+                static fn(): \ilDBInterface => $GLOBALS['DIC']->database()
+            );
+
         $contribute[Agent::class] = static fn(): \ilDatabaseSetupAgent =>
             new \ilDatabaseSetupAgent(
                 $pull[Factory::class]
