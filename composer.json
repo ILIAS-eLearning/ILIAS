@@ -63,7 +63,7 @@
 		"filp/whoops": "^2.15.4",
 		"cweagans/composer-patches": "^1.7",
 		"ezyang/htmlpurifier": "^4.17",
-		"phpmailer/phpmailer": "^6.8",
+		"phpmailer/phpmailer": "^7.5",
 		"guzzlehttp/psr7": "^2.6.1",
 		"league/flysystem": "^3.0",
 		"sabre/dav": "^4.5",
