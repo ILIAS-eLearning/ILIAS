@@ -22,9 +22,12 @@ require_once(__DIR__ . "/../../../../../../vendor/composer/vendor/autoload.php")
 require_once(__DIR__ . "/../../Base.php");
 
 use ILIAS\UI\Component as C;
+use ILIAS\UI\Component\Launcher\Launcher;
 use ILIAS\UI\Implementation\Component as I;
+use ILIAS\Data\Result;
 use ILIAS\Data\URI;
 use ILIAS\Refinery\Factory as Refinery;
+use Psr\Http\Message\ServerRequestInterface;
 
 class LauncherInlineTest extends ILIAS_UI_TestBase
 {
@@ -264,5 +267,44 @@ EXP;
             $this->brutallyTrimSignals($this->brutallyTrimHTML($expected)),
             $this->brutallyTrimSignals($this->brutallyTrimHTML($actual))
         );
+    }
+
+    public function testLauncherInlineWithRequest(): void
+    {
+        $input_factory = $this->getInputFactory();
+        $group = $input_factory->group([$input_factory->checkbox('Understood', 'ok')]);
+        $evaluation = static fn(Result $result, Launcher $launcher) => true;
+        $launcher = $this->getLauncher()->withInputs($group, $evaluation);
+
+        $get = $this->createMock(ServerRequestInterface::class);
+        $get->method('getMethod')->willReturn('GET');
+        $this->assertSame($launcher, $launcher->withRequest($get));
+
+        $post = $this->createMock(ServerRequestInterface::class);
+        $post->method('getMethod')->willReturn('POST');
+        $post->method('getParsedBody')->willReturn([]);
+        $this->assertNotSame($launcher, $launcher->withRequest($post));
+
+        $without_inputs = $this->getLauncher();
+        $this->assertSame($without_inputs, $without_inputs->withRequest($post));
+    }
+
+    public function testLauncherInlineGetResult(): void
+    {
+        $input_factory = $this->getInputFactory();
+        $group = $input_factory->group([$input_factory->checkbox('Understood', 'ok')]);
+        $evaluation = static fn(Result $result, Launcher $launcher) => true;
+        $launcher = $this->getLauncher()->withInputs($group, $evaluation);
+
+        $get = $this->createMock(ServerRequestInterface::class);
+        $get->method('getMethod')->willReturn('GET');
+        $this->assertNull($launcher->withRequest($get)->getResult());
+
+        $post = $this->createMock(ServerRequestInterface::class);
+        $post->method('getMethod')->willReturn('POST');
+        $post->method('getParsedBody')->willReturn([]);
+        $this->assertInstanceOf(Result::class, $launcher->withRequest($post)->getResult());
+
+        $this->assertNull($this->getLauncher()->withRequest($post)->getResult());
     }
 }

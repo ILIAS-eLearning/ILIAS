@@ -133,23 +133,22 @@ class Inline implements C\Launcher\Inline
 
     public function withRequest(ServerRequestInterface $request): self
     {
+        if (!$this->modal instanceof Modal\RoundTrip || $request->getMethod() !== 'POST') {
+            return $this;
+        }
+
         $clone = clone $this;
         $clone->request = $request;
-
-        if ($request->getMethod() === 'POST') {
-            $clone->modal = $clone->modal->withRequest($request);
-        }
+        $clone->modal = $clone->modal->withRequest($request);
 
         return $clone;
     }
 
     public function getResult(): ?Result
     {
-        if ($this->request === null) {
-            return null;
-        }
-
-        return $this->modal?->getForm()?->getInputGroup()?->getContent();
+        return $this->request?->getMethod() === 'POST'
+            ? $this->modal?->getForm()?->getInputGroup()?->getContent()
+            : null;
     }
 
     public function getModal(): ?Modal\Roundtrip
