@@ -16,6 +16,9 @@
  *
  *********************************************************************/
 
+use ILIAS\TestQuestionPool\QuestionPoolDIC;
+use ILIAS\TestQuestionPool\RequestDataCollector;
+
 /**
 * Unit tests for single choice questions
 *
@@ -58,5 +61,95 @@ class assMultipleChoiceGUITest extends assBaseTestCase
         $instance = new assMultipleChoiceGUI();
 
         $this->assertInstanceOf(assMultipleChoiceGUI::class, $instance);
+    }
+
+    public function testSwitchToMultilineAnswersWithoutImagesIsSaved(): void
+    {
+        $tpl = $this->createMock(ilGlobalPageTemplate::class);
+        $tpl->expects($this->never())->method('setOnScreenMessage');
+        $this->setGlobalVariable('tpl', $tpl);
+
+        $gui = $this->buildGuiWithRequest(['types' => '1', 'thumb_size' => '150', 'choice' => ['answer' => ['Answer A']]]);
+        $gui->writeQuestionSpecificPostData($this->createMock(ilPropertyFormGUI::class));
+
+        $this->assertFalse($gui->getObject()->isSingleline());
+    }
+
+    public function testSwitchToMultilineAnswersWithImagesKeepsSinglelineAnswers(): void
+    {
+        $tpl = $this->createMock(ilGlobalPageTemplate::class);
+        $tpl->expects($this->once())
+            ->method('setOnScreenMessage')
+            ->with('info', 'Test', true);
+        $this->setGlobalVariable('tpl', $tpl);
+
+        $gui = $this->buildGuiWithRequest([
+            'types' => '1',
+            'thumb_size' => '150',
+            'choice' => [
+                'answer' => ['Answer A'],
+                'imagenamehash' => [0 => md5('image.png')]
+            ]
+        ]);
+        $gui->writeQuestionSpecificPostData($this->createMock(ilPropertyFormGUI::class));
+
+        $this->assertTrue($gui->getObject()->isSingleline());
+    }
+
+    public function testSavingAnswersWithAnUnknownImageHashKeepsTheAnswerWithoutImage(): void
+    {
+        $gui = $this->buildGuiWithRequest([
+            'choice' => [
+                'answer' => ['Answer A'],
+                'points' => ['1'], 'points_unchecked' => ['0'], 'answer_id' => ['-1'],
+                'imagenamehash' => [0 => md5('../../../../other.php')]
+            ]
+        ]);
+        $gui->setObject($this->buildQuestionWithoutHtmlPurification());
+        $gui->getObject()->setIsSingleline(true);
+
+        $gui->writeAnswerSpecificPostData($this->createMock(ilPropertyFormGUI::class));
+
+        $answers = $gui->getObject()->getAnswers();
+        $this->assertCount(1, $answers);
+        $this->assertSame('Answer A', $answers[0]->getAnswertext());
+        $this->assertNull($answers[0]->getImage());
+    }
+
+    private function buildQuestionWithoutHtmlPurification(): assMultipleChoice
+    {
+        $purifier = $this->createMock(ilHtmlPurifierInterface::class);
+        $purifier->method('purify')->willReturnArgument(0);
+        $question = $this->getMockBuilder(assMultipleChoice::class)
+            ->onlyMethods(['getHtmlQuestionContentPurifier'])
+            ->getMock();
+        $question->method('getHtmlQuestionContentPurifier')->willReturn($purifier);
+        return $question;
+    }
+
+    private function buildGuiWithRequest(array $post): assMultipleChoiceGUI
+    {
+        $request = $this->createMock(RequestDataCollector::class);
+        $request->method('int')->willReturnCallback(
+            static fn(string $key): int => (int) ($post[$key] ?? 0)
+        );
+        $request->method('string')->willReturnCallback(
+            static fn(string $key): string => (string) ($post[$key] ?? '')
+        );
+        $request->method('bool')->willReturn(false);
+        $request->method('raw')->willReturnCallback(
+            static fn(string $key): mixed => $post[$key] ?? null
+        );
+
+        QuestionPoolDIC::$dic = null;
+        QuestionPoolDIC::dic()['request_data_collector'] = static fn(): RequestDataCollector => $request;
+
+        return new assMultipleChoiceGUI();
+    }
+
+    protected function tearDown(): void
+    {
+        QuestionPoolDIC::$dic = null;
+        parent::tearDown();
     }
 }

@@ -38,14 +38,68 @@ class ilMatchingWizardInputGUITest extends assBaseTestCase
         $this->addGlobal_uiFactory();
         $this->addGlobal_uiRenderer();
         $this->addGlobal_uiUploadLimitResolver();
+        $lng = $this->createMock(ilLanguage::class);
+        $lng->method('txt')->willReturnArgument(0);
+        $this->setGlobalVariable('lng', $lng);
+        $this->setGlobalVariable('refinery', new \ILIAS\Refinery\Factory(new \ILIAS\Data\Factory(), $lng));
 
         $this->object = new ilMatchingWizardInputGUI(
-            ilMatchingWizardInputGUI::TYPE_DEFINITIONS
+            ilMatchingWizardInputGUI::TYPE_DEFINITIONS,
+            'definitions'
         );
+        $this->object->setRequired(true);
+    }
+
+    protected function tearDown(): void
+    {
+        unset($_FILES['definitions']);
+        parent::tearDown();
     }
 
     public function testConstruct(): void
     {
         $this->assertInstanceOf(ilMatchingWizardInputGUI::class, $this->object);
+    }
+
+    public function testCheckInputAcceptsARowWithoutTextThatHasAStoredImage(): void
+    {
+        $this->object->setQuestionObject($this->buildQuestionWithDefinitionImage(11, 'stored.png'));
+        $this->submitRowsWithoutUploads([11, 22], ['', 'Definition B']);
+
+        $this->assertTrue($this->object->checkInput());
+    }
+
+    public function testCheckInputRejectsARowWithoutTextAndWithoutImage(): void
+    {
+        $this->object->setQuestionObject($this->buildQuestionWithDefinitionImage(11, 'stored.png'));
+        $this->submitRowsWithoutUploads([11, 22], ['Definition A', '']);
+
+        $this->assertFalse($this->object->checkInput());
+        $this->assertSame('msg_input_is_required', $this->object->getAlert());
+    }
+
+    private function submitRowsWithoutUploads(array $identifiers, array $answers): void
+    {
+        $this->object->setRequestParam('definitions', [
+            'identifier' => $identifiers,
+            'answer' => $answers
+        ]);
+        $no_files = array_fill(0, count($answers), '');
+        $_FILES['definitions'] = [
+            'name' => ['image' => $no_files],
+            'tmp_name' => ['image' => $no_files],
+            'error' => ['image' => array_fill(0, count($answers), UPLOAD_ERR_NO_FILE)]
+        ];
+    }
+
+    private function buildQuestionWithDefinitionImage(int $identifier, string $image): assMatchingQuestion
+    {
+        $question = $this->createMock(assMatchingQuestion::class);
+        $question->method('getDefinitionWithIdentifier')->willReturnCallback(
+            static fn($requested): ?assAnswerMatchingDefinition => (int) $requested === $identifier
+                ? new assAnswerMatchingDefinition('', $image, $identifier)
+                : new assAnswerMatchingDefinition('', '', (int) $requested)
+        );
+        return $question;
     }
 }
