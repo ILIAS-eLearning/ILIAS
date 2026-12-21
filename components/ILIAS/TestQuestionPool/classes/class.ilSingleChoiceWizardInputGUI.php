@@ -261,6 +261,8 @@ class ilSingleChoiceWizardInputGUI extends ilTextInputGUI
                 return $answer->getImage();
             }
         }
+
+        return null;
     }
 
     public function checkInput(): bool

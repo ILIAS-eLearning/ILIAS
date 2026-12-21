@@ -202,10 +202,9 @@ class ilMatchingWizardInputGUI extends ilTextInputGUI
         $identifiers = $this->forms_helper->transformArray($data, 'identifier', $this->refinery->kindlyTo()->int());
         $answers = $this->forms_helper->transformArray($data, 'answer', $this->refinery->kindlyTo()->string());
         foreach ($answers as $index => $value) {
-            $identifier = $identifiers[$index];
             if (
                 $value === ''
-                && $this->getImageName($identifier) === ''
+                && $this->getImageName($identifiers[$index] ?? 0) === ''
                 && empty($_FILES[$this->getPostVar()]['tmp_name']['image'][$index])
             ) {
                 $this->setAlert($this->lng->txt('msg_input_is_required'));
@@ -232,7 +231,7 @@ class ilMatchingWizardInputGUI extends ilTextInputGUI
 
                             case UPLOAD_ERR_NO_FILE:
                                 if (
-                                    !$this->getImageName($identifier) === ''
+                                    $this->getImageName($identifiers[$index] ?? 0) === ''
                                     && !$this->forms_helper->inArray($answers, $index)
                                     && $this->getRequired()
                                 ) {
