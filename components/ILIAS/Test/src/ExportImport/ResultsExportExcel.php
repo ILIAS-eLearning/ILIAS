@@ -117,7 +117,7 @@ class ResultsExportExcel implements Exporter
 
     public function write(): ?string
     {
-        $path = \ilFileUtils::ilTempnam() . $this->filename;
+        $path = \ilFileUtils::ilTempnam() . $this->getFilenameForTempFile();
 
         $this->worksheet->setFormat(\ilExcel::FORMAT_XML);
         $extension = '.' . strtolower(\ilExcel::FORMAT_XML);
@@ -127,6 +127,15 @@ class ResultsExportExcel implements Exporter
 
         $this->worksheet->writeToFile($path);
         return $path;
+    }
+
+    /**
+     * The test title is part of the filename and may contain path separators (e.g. "/"),
+     * which would point to a non-existing directory inside the temp folder.
+     */
+    private function getFilenameForTempFile(): string
+    {
+        return str_replace(['/', '\\', "\0"], '_', $this->filename);
     }
 
     /**

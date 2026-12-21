@@ -35,4 +35,38 @@ class ResultsExportExcelTest extends \ilTestBaseTestCase
         );
         $this->assertInstanceOf(ResultsExportExcel::class, $excel_export);
     }
+
+    /**
+     * @dataProvider filenameProvider
+     */
+    public function testFilenameForTempFileContainsNoPathSeparators(string $filename, string $expected): void
+    {
+        $excel_export = new ResultsExportExcel(
+            $this->createMock(\ilLanguage::class),
+            $this->createMock(\ilObjUser::class),
+            $this->getTestObjMock(),
+            $this->createMock(GeneralQuestionPropertiesRepository::class),
+            $filename
+        );
+
+        $result = self::callMethod($excel_export, 'getFilenameForTempFile');
+
+        $this->assertSame($expected, $result);
+        $this->assertStringNotContainsString('/', $result);
+        $this->assertStringNotContainsString('\\', $result);
+    }
+
+    public static function filenameProvider(): array
+    {
+        return [
+            'plain title' => ['Test_Results', 'Test_Results'],
+            'slash in title' => [
+                'Sonderzeichen /_Bewerteter Durchlauf_Ergebnisse',
+                'Sonderzeichen __Bewerteter Durchlauf_Ergebnisse'
+            ],
+            'backslash in title' => ['A\\B_Results', 'A_B_Results'],
+            'multiple separators' => ['A/B/C', 'A_B_C'],
+            'null byte' => ["A\0B", 'A_B'],
+        ];
+    }
 }
