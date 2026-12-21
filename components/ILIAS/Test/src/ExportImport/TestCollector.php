@@ -36,8 +36,9 @@ use ILIAS\Test\Questions\Properties\Repository as QuestionsRepository;
 use ILIAS\Test\Results\Data\Repository as ResultsRepository;
 use ILIAS\Test\Settings\GlobalSettings\UserIdentifiers;
 use ILIAS\Test\TestManScoringDoneHelper;
-use ILIAS\TestQuestionPool\ExportImport\Export\CollectsQuestions;
+use ILIAS\TestQuestionPool\ExportImport\Export\QuestionDataReader;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Envelopes\Id;
+use ILIAS\TestQuestionPool\Questions\GeneralQuestionProperties;
 use ILIAS\TestQuestionPool\Questions\GeneralQuestionPropertiesRepository;
 
 /**
@@ -45,14 +46,14 @@ use ILIAS\TestQuestionPool\Questions\GeneralQuestionPropertiesRepository;
  */
 class TestCollector
 {
-    use CollectsQuestions;
-
     private readonly TestManScoringDoneHelper $manual_scoring;
 
     /** @var array<int, Properties> $questions */
     private ?array $questions = null;
     private ?\ilObjTest $test = null;
     private ?array $participants = null;
+    /** @var list<\ilAssQuestionSkillAssignment>|null */
+    private ?array $skill_assignments = null;
 
 
     public function __construct(
@@ -60,6 +61,7 @@ class TestCollector
         private readonly ResultsRepository $results_repository,
         private readonly QuestionsRepository $questions_repository,
         private readonly GeneralQuestionPropertiesRepository $general_questions_repository,
+        private readonly QuestionDataReader $question_data,
         private readonly \ilDBInterface $db,
         private readonly \ilTree $tree,
         private readonly Language $lng,
@@ -68,11 +70,6 @@ class TestCollector
         private readonly ObjectId $object_id
     ) {
         $this->manual_scoring = new TestManScoringDoneHelper($this->db);
-    }
-
-    private function database(): \ilDBInterface
-    {
-        return $this->db;
     }
 
     public function getObjectId(): ObjectId
@@ -131,6 +128,9 @@ class TestCollector
         Questions
     */
 
+    /**
+     * @return array<int, GeneralQuestionProperties>
+     */
     public function getQuestionProperties(): array
     {
         return array_map(
@@ -148,11 +148,22 @@ class TestCollector
     }
 
     /**
+     * @return list<\ilAssQuestionSkillAssignment>
+     */
+    public function getSkillAssignments(): array
+    {
+        return $this->skill_assignments ??= $this->question_data->skillAssignments(
+            $this->object_id,
+            $this->getQuestionProperties()
+        );
+    }
+
+    /**
      * @return list<\ilTestSkillLevelThreshold>
      */
     public function getSkillLevelThresholds(): array
     {
-        $threshold_list = new \ilTestSkillLevelThresholdList($this->database());
+        $threshold_list = new \ilTestSkillLevelThresholdList($this->db);
         $threshold_list->setTestId($this->getTestId());
         $threshold_list->loadFromDb();
 

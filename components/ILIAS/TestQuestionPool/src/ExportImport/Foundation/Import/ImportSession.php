@@ -45,6 +45,7 @@ final class ImportSession
      */
     private array $selected_question_ids_legacy = [];
     private ?int $pool_obj_id = null;
+    private ?int $target_pool_obj_id = null;
     private ?int $test_obj_id = null;
     private ?int $test_ref_id = null;
     /** @var array<array-key, mixed>|null */
@@ -236,6 +237,30 @@ final class ImportSession
         return $this->pool_obj_id;
     }
 
+    /**
+     * Import the selected questions into this existing question pool instead of creating a new one.
+     */
+    public function withTargetPoolObjId(int $target_pool_obj_id): self
+    {
+        $clone = clone $this;
+        $clone->target_pool_obj_id = $target_pool_obj_id;
+        return $clone;
+    }
+
+    public function hasTargetPoolObjId(): bool
+    {
+        return $this->target_pool_obj_id !== null;
+    }
+
+    public function targetPoolObjId(): int
+    {
+        if ($this->target_pool_obj_id === null) {
+            throw new \LogicException('Target pool object id is not set');
+        }
+
+        return $this->target_pool_obj_id;
+    }
+
     public function withTestObjId(int $test_obj_id): self
     {
         $clone = clone $this;
@@ -372,6 +397,7 @@ final class ImportSession
         $session->selected_question_ids = $data['selected_question_ids'] ?? [];
         $session->selected_question_ids_legacy = $data['selected_question_ids_legacy'] ?? [];
         $session->pool_obj_id = $data['pool_obj_id'] ?? null;
+        $session->target_pool_obj_id = $data['target_pool_obj_id'] ?? null;
         $session->test_obj_id = $data['test_obj_id'] ?? null;
         $session->test_ref_id = $data['test_ref_id'] ?? null;
         $session->user_mappings = $data['user_mappings'] ?? null;
@@ -394,6 +420,7 @@ final class ImportSession
             'selected_question_ids' => $this->selected_question_ids,
             'selected_question_ids_legacy' => $this->selected_question_ids_legacy,
             'pool_obj_id' => $this->pool_obj_id,
+            'target_pool_obj_id' => $this->target_pool_obj_id,
             'test_obj_id' => $this->test_obj_id,
             'test_ref_id' => $this->test_ref_id,
             'user_mappings' => $this->user_mappings,

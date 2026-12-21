@@ -26,6 +26,7 @@ use ILIAS\Data\UUID\Factory;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Serialize\Deserializer;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Transformations;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Import\ImportSession;
+use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Envelopes\Id;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Processors\IdMappingProcessor;
 use ILIAS\TestQuestionPool\ExportImport\TransformationsBuilder;
 use TestQuestionPool\ExportImport\Normalize\Processors\CollectQuestionImages;
@@ -65,13 +66,11 @@ class QuestionPoolImporter
         $deserializer->addHandler(
             'general',
             function (array $objects) use ($transformations, $mapping, $parent_id, &$session): void {
-                $new_pool_id = $this->importQuestionPool(
-                    array_pop($objects),
-                    $transformations,
-                    $mapping,
-                    $parent_id
-                );
-                $session = $session->withPoolObjId($new_pool_id);
+                $normalized = array_pop($objects);
+                $pool_obj_id = $session->hasTargetPoolObjId()
+                    ? $this->mapToTargetPool($normalized, $transformations, $mapping, $session->targetPoolObjId())
+                    : $this->importQuestionPool($normalized, $transformations, $mapping, $parent_id);
+                $session = $session->withPoolObjId($pool_obj_id);
             }
         );
 
@@ -143,10 +142,43 @@ class QuestionPoolImporter
         $pool_object->putInTree($parent_id->toInt());
         $pool_object->setPermissions($parent_id->toInt());
 
-        $mapping->addMapping('components/ILIAS/TestQuestionPool', 'qpl', (string) $old_pool_id, (string) $new_pool_id);
-        $mapping->addMapping('components/ILIAS/TestQuestionPool', 'object', (string) $old_pool_id, (string) $new_pool_id);
+        $this->mapPool($mapping, $old_pool_id, $new_pool_id);
         $mapping->addMapping('components/ILIAS/MetaData', 'md', "{$old_pool_id}:0:qpl", "{$new_pool_id}:0:qpl");
 
         return $new_pool_id;
+    }
+
+    private function mapToTargetPool(
+        array $normalized,
+        Transformations $transformations,
+        \ilImportMapping $mapping,
+        int $target_pool_id
+    ): int {
+        $this->mapPool(
+            $mapping,
+            $this->readPoolObjectId($normalized, $transformations),
+            $target_pool_id
+        );
+
+        return $target_pool_id;
+    }
+
+    private function mapPool(\ilImportMapping $mapping, int $old_pool_id, int $new_pool_id): void
+    {
+        $mapping->addMapping('components/ILIAS/TestQuestionPool', 'qpl', (string) $old_pool_id, (string) $new_pool_id);
+        $mapping->addMapping('components/ILIAS/TestQuestionPool', 'object', (string) $old_pool_id, (string) $new_pool_id);
+    }
+
+    /**
+     * Unpacks the id envelope directly, because denormalizing it would report the unmapped id as unresolved.s
+     */
+    private function readPoolObjectId(array $normalized, Transformations $transformations): int
+    {
+        $obj_id = Id::pack($normalized['obj_id'], $transformations)->getId();
+        if (!is_int($obj_id)) {
+            throw new \RuntimeException('Question pool export has no object id');
+        }
+
+        return $obj_id;
     }
 }

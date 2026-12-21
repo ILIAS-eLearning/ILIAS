@@ -101,7 +101,7 @@ trait XmlExporterBridge
 
         $context = $this->context_holder->create(
             $target,
-            $this->export_handler->consumer()->exportConfig()->collection(),
+            $this->exp->getExportConfigs(),
             $option
         );
 
