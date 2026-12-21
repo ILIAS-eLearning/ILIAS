@@ -537,7 +537,7 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
     protected function generateResultInputHTML(string $result_key, string $result_value, bool $forsolution): string
     {
         if ($forsolution) {
-            return  '<span class="ilc_qinput_TextInput solutionbox">'
+            return  '<span class="ilc_qinput_TextInput">'
                 . ilLegacyFormElementsUtil::prepareFormOutput($result_value)
                 . '</span>';
         }

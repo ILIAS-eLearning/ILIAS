@@ -1315,33 +1315,18 @@ JS;
         return $question_text;
     }
 
-    /**
-     * @param $gaptemplate
-     * @param $solutiontext
-     */
-    private function populateSolutiontextToGapTpl($gaptemplate, $gap, $solutiontext): void
+    private function populateSolutiontextToGapTpl(ilTemplate $gap_template, assClozeGap $gap, string $solutiontext): void
     {
-        if ($this->isRenderPurposePrintPdf()) {
-            $gaptemplate->setCurrentBlock('gap_span');
-            $gaptemplate->setVariable('SPAN_SOLUTION', $solutiontext);
-        } elseif ($gap->getType() == assClozeGap::TYPE_SELECT) {
-            $gaptemplate->setCurrentBlock('gap_select');
-            $gaptemplate->setVariable('SELECT_SOLUTION', $solutiontext);
+        if ($gap->isSelectGap() && !$this->isRenderPurposePrintPdf()) {
+            $gap_template->setCurrentBlock('gap_select');
+            $gap_template->setVariable('SELECT_SOLUTION', $solutiontext);
         } else {
-            $gap_size = $gap->getGapSize() > 0 ? $gap->getGapSize() : $this->object->getFixedTextLength();
-
-            if ($gap_size > 0) {
-                $gaptemplate->setCurrentBlock('gap_size');
-                $gaptemplate->setVariable("GAP_SIZE", $gap_size);
-                $gaptemplate->parseCurrentBlock();
-            }
-
-            $gaptemplate->setCurrentBlock('gap_input');
-            $gaptemplate->setVariable('INPUT_SOLUTION', $solutiontext);
+            $gap_template->setCurrentBlock('gap_span');
+            $gap_template->setVariable('SPAN_SOLUTION', $solutiontext);
         }
 
 
-        $gaptemplate->parseCurrentBlock();
+        $gap_template->parseCurrentBlock();
     }
 
     protected function hasAddAnswerAction($relevantAnswers, $questionIndex): bool
