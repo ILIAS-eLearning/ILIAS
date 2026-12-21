@@ -20,6 +20,24 @@ msgstr ""
 msgid "5stars"
 msgstr ""
 
+msgid "copy"
+msgstr ""
+
+msgid "copy_to_clipboard"
+msgstr ""
+
+msgid "copy_to_clipboard_aria"
+msgstr ""
+
+msgid "copy_to_clipboard_failure"
+msgstr ""
+
+msgid "copy_to_clipboard_footer"
+msgstr ""
+
+msgid "copy_to_clipboard_success"
+msgstr ""
+
 msgid "datatable_close_warning"
 msgstr ""
 
@@ -101,6 +119,21 @@ msgstr ""
 msgid "label_sortation"
 msgstr ""
 
+msgid "open_web_share_api"
+msgstr ""
+
+msgid "open_web_share_api_aria"
+msgstr ""
+
+msgid "open_web_share_api_failure"
+msgstr ""
+
+msgid "open_web_share_api_footer"
+msgstr ""
+
+msgid "open_web_share_api_success"
+msgstr ""
+
 msgid "order_option_alphabetical_ascending"
 msgstr ""
 
@@ -134,6 +167,9 @@ msgstr ""
 msgid "presentation_table_expand"
 msgstr ""
 
+msgid "prompt_request_error"
+msgstr ""
+
 msgid "rating_average"
 msgstr ""
 
@@ -141,6 +177,15 @@ msgid "reset_stars"
 msgstr ""
 
 msgid "select_node"
+msgstr ""
+
+msgid "share"
+msgstr ""
+
+msgid "show_qr_code"
+msgstr ""
+
+msgid "show_qr_code_aria"
 msgstr ""
 
 msgid "table_posinput_col_title"
@@ -243,6 +288,9 @@ msgid "ui_transcription"
 msgstr ""
 
 msgid "unselect_node"
+msgstr ""
+
+msgid "use_qr_code"
 msgstr ""
 
 msgid "vc_sort"

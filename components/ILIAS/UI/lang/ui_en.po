@@ -126,7 +126,7 @@ msgid "open_web_share_api"
 msgstr "Share"
 
 msgid "open_web_share_api_aria"
-msgstr "Share using the browsers native API"
+msgstr "Share using the browser's native API"
 
 msgid "open_web_share_api_failure"
 msgstr "Could not share with browser API"
