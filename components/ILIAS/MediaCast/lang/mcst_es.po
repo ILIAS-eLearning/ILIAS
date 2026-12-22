@@ -108,10 +108,10 @@ msgid "mcst_import"
 msgstr "Importar Mediacast"
 
 msgid "mcst_incl_files_in_rss"
-msgstr "Incluir archivos multimedia como adjunto"
+msgstr "Archivos multimedia adjuntos"
 
 msgid "mcst_incl_files_in_rss_info"
-msgstr "Si está habilitado, los archivos multimedia se incluyen como archivos adjuntos en el canal RSS. De lo contrario, el canal solo notifica a los suscriptores sobre los nuevos elementos."
+msgstr "Incluye los archivos multimedia como adjuntos en el canal RSS. Si no, el canal solo avisa a los suscriptores de los elementos nuevos."
 
 msgid "mcst_input_either_file_or_url"
 msgstr "Por favor, especifique un archivo o una URL. Si proporciona un archivo, tenga en cuenta el tamaño máximo de archivo de carga permitido."

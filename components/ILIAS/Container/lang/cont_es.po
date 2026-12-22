@@ -72,19 +72,19 @@ msgid "cont_news_timeline"
 msgstr "Cronología de noticias"
 
 msgid "cont_news_timeline_auto_entries"
-msgstr "Incluir entradas automáticas"
+msgstr "Incluir noticias generadas automáticamente"
 
 msgid "cont_news_timeline_auto_entries_info"
-msgstr "Incluir todas las noticias que se crean automáticamente, p. ej., mensajes del foro, archivos nuevos, etc."
+msgstr "ILIAS incluye en la línea de tiempo las noticias generadas automáticamente, por ejemplo cuando se publican mensajes en foros o se añaden archivos nuevos."
 
 msgid "cont_news_timeline_info"
-msgstr "Activa la pestaña de Cronología de noticias"
+msgstr "Muestra la pestaña «Línea de tiempo», en la que se listan las noticias. Los miembros podrán suscribirse a un correo con el resumen diario de noticias."
 
 msgid "cont_news_timeline_landing_page"
-msgstr "Página de inicio"
+msgstr "Línea de tiempo como página de inicio"
 
 msgid "cont_news_timeline_landing_page_info"
-msgstr "La página de la línea de tiempo será la página de inicio."
+msgstr "Al abrir este objeto, los usuarios irán directamente a la pestaña «Línea de tiempo»."
 
 msgid "cont_news_timeline_tab"
 msgstr "Línea de tiempo"

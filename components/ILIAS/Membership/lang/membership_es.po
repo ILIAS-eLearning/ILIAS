@@ -12,13 +12,13 @@ msgid "mem_error_preconditions"
 msgstr "El registro no es posible, ya que al menos un ajuste lo impide."
 
 msgid "mem_force_notification"
-msgstr "Notificación por correo electrónico"
+msgstr "Resumen diario de noticias"
 
 msgid "mem_force_notification_mode_all_sub_blocked"
-msgstr "Los miembros pueden desactivar las notificaciones"
+msgstr "Los miembros pueden cancelar la suscripción"
 
 msgid "mem_force_notification_mode_blocked"
-msgstr "Los miembros serán notificados automáticamente"
+msgstr "Los miembros se suscriben automáticamente al correo con el resumen diario de noticias"
 
 msgid "mem_force_notification_mode_self"
-msgstr "Los miembros deben activar manualmente la notificación"
+msgstr "Los miembros deben suscribirse manualmente al resumen diario de noticias"

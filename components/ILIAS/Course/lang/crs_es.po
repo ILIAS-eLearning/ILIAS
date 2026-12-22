@@ -27,7 +27,7 @@ msgid "crs_access"
 msgstr "Acceso"
 
 msgid "crs_activate_notification"
-msgstr "Activar notificación"
+msgstr "Suscribirse al resumen diario de noticias"
 
 msgid "crs_activation"
 msgstr "Activación"
@@ -237,7 +237,7 @@ msgid "crs_dates"
 msgstr "Fechas"
 
 msgid "crs_deactivate_notification"
-msgstr "Desactivar notificación"
+msgstr "Cancelar la suscripción al resumen diario de noticias"
 
 msgid "crs_delete_objectve_sure"
 msgstr "¿Está seguro de que desea eliminar los objetivos seleccionados?"
@@ -381,10 +381,10 @@ msgid "crs_info_start"
 msgstr "Por favor, trabaje en todos los elementos del curso indicados a continuación.<br />Una vez que haya procesado todos los objetos marcados, se activarán nuevos elementos del curso."
 
 msgid "crs_intro_course_group_notification_for"
-msgstr "este es el resumen de noticias de sus cursos y grupos que tienen una notificación activa."
+msgstr "este es su resumen diario de noticias de sus cursos y grupos."
 
 msgid "crs_intro_course_group_notification_index"
-msgstr "Hay noticias para el periodo del %1$s al %2$s para los siguientes cursos y grupos:"
+msgstr "Este resumen incluye las noticias del periodo del %1$s al %2$s de los siguientes cursos y grupos en los que tiene activa la suscripción al resumen de noticias:"
 
 msgid "crs_item_presetting_info"
 msgstr "Elija esta opción para ofrecer a los alumnos tiempos de edición sugeridos."
@@ -1281,7 +1281,7 @@ msgid "crs_structure"
 msgstr "Estructura del curso"
 
 msgid "crs_subject_course_group_notification"
-msgstr "Correo diario de %s"
+msgstr "Resumen diario de noticias de %s"
 
 msgid "crs_subscribe_member"
 msgstr "Su registro para el curso \"%s\""
