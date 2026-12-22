@@ -115,6 +115,9 @@ class GlyphTest extends ILIAS_UI_TestBase
         G\Glyph::COPY => "glyphicon glyphicon-copy",
         G\Glyph::QR_CODE => "glyphicon glyphicon-qrcode",
         G\Glyph::SHARE => "glyphicon glyphicon-share",
+        G\Glyph::SELECT => 'glyphicon glyphicon-select',
+        G\Glyph::UNSELECT => 'glyphicon glyphicon-unselect',
+        G\Glyph::CLEAR => 'glyphicon glyphicon-clear',
     );
 
     public static array $aria_labels = array(
@@ -185,6 +188,9 @@ class GlyphTest extends ILIAS_UI_TestBase
         G\Glyph::COPY => "copy",
         G\Glyph::QR_CODE => "show_qr_code",
         G\Glyph::SHARE => "share",
+        G\Glyph::SELECT => 'select',
+        G\Glyph::UNSELECT => 'unselect',
+        G\Glyph::CLEAR => 'clear',
     );
 
     #[\PHPUnit\Framework\Attributes\DataProvider('getGlyphTypeProvider')]
