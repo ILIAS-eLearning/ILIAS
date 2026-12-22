@@ -29,6 +29,8 @@ class ilSearchSettings
     public const int OPERATOR_AND = 1;
     public const int OPERATOR_OR = 2;
 
+    public const int DEFAULT_MAX_HITS = 10;
+
     protected static ?ilSearchSettings $instance = null;
 
     protected int $default_operator = self::OPERATOR_AND;
@@ -51,7 +53,7 @@ class ilSearchSettings
 
     protected ?ILIAS $ilias = null;
     protected ilSetting $setting;
-    private int $max_hits = 10;
+    private int $max_hits = self::DEFAULT_MAX_HITS;
 
     public function __construct()
     {
@@ -190,6 +192,11 @@ class ilSearchSettings
     }
     public function setMaxHits(int $a_max_hits): void
     {
+        // An empty or zero setting is not an unlimited result set. Filtering
+        // would stop on the first hit, and pagination divides by this value.
+        if ($a_max_hits < 1) {
+            $a_max_hits = self::DEFAULT_MAX_HITS;
+        }
         $this->max_hits = $a_max_hits;
     }
 
@@ -373,7 +380,7 @@ class ilSearchSettings
 
     protected function __read()
     {
-        $this->setMaxHits((int) $this->setting->get('search_max_hits', '10'));
+        $this->setMaxHits((int) $this->setting->get('search_max_hits', (string) self::DEFAULT_MAX_HITS));
         $this->enableLucene((bool) $this->setting->get('search_lucene', '0'));
         $this->setDefaultOperator((int) $this->setting->get('lucene_default_operator', (string) self::OPERATOR_AND));
         $this->setFragmentSize((int) $this->setting->get('lucene_fragment_size', "50"));
