@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * This file is part of ILIAS, a powerful learning management system
  * published by ILIAS open source e-Learning e.V.
@@ -17,6 +15,8 @@ declare(strict_types=1);
  * https://github.com/ILIAS-eLearning
  *
  *********************************************************************/
+
+declare(strict_types=1);
 
 //require_once "components/ILIAS/MetaData/classes/class.ilMDLanguageItem.php";
 /** @defgroup ModulesScormAicc Modules/ScormAicc
@@ -1111,12 +1111,10 @@ class ilObjSAHSLearningModule extends ilObject
      * This is called by the certificate generator if [SCORM_POINTS] is
      * inserted.
      */
-    public function getPointsInPercent(): ?float
+    public function getPointsInPercent(int $user_id): ?float
     {
-        global $DIC;
-        $ilUser = $DIC->user();
         if (strcmp($this->getSubType(), "scorm2004") == 0) {
-            $res = ilObjSCORM2004LearningModule::_getUniqueScaledScoreForUser($this->getId(), $ilUser->getId());
+            $res = ilObjSCORM2004LearningModule::_getUniqueScaledScoreForUser($this->getId(), $user_id);
             if (!is_null($res)) {
                 return $res * 100.0;
             }
@@ -1132,13 +1130,10 @@ class ilObjSAHSLearningModule extends ilObject
      * This is called by the certificate generator if [SCORM_POINTS_MAX] is
      * inserted.
      */
-    public function getMaxPoints(): ?float
+    public function getMaxPoints(int $user_id): ?float
     {
-        global $DIC;
-        $ilUser = $DIC->user();
-
         if (strcmp($this->getSubType(), 'scorm2004') == 0) {
-            $res = ilObjSCORM2004LearningModule::_getMaxScoreForUser($this->getId(), $ilUser->getId());
+            $res = ilObjSCORM2004LearningModule::_getMaxScoreForUser($this->getId(), $user_id);
             return $res;
         }
 
