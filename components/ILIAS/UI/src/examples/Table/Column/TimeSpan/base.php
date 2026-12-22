@@ -29,6 +29,8 @@ use ILIAS\Data\Order;
  * ---
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   - ILIAS shows a Data Table with two columns. The columns contain time spans.
+ *   - There are no View Controls or sorting by table header.
  * ---
  */
 function base()

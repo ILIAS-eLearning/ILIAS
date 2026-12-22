@@ -29,6 +29,9 @@ use ILIAS\Data\Order;
  * ---
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   - ILIAS shows a Data Table with two columns. The columns contains two differnt date formats. The first column uses the German Long format, the second column uses the German Short format.
+ *   - The Table contains one row with the current date and time.
+ *   - View Controls are not functional. Sorting by table header is not given or not funcional.
  * ---
  */
 function base()
