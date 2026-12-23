@@ -64,7 +64,7 @@ class StandardTest extends TestCase
 
     public function testPrivateuse(): void
     {
-        $privateuse = $this->getMockBuilder(PrivateUse::class)->disableOriginalConstructor()->getMock();
+        $privateuse = $this->getStubBuilder(PrivateUse::class)->disableOriginalConstructor()->getStub();
         $privateuse->method('value')->willReturn('hej');
 
         $this->assertEquals($privateuse, (new Standard('ho', null, null, null, null, null, $privateuse))->privateuse());
@@ -72,7 +72,7 @@ class StandardTest extends TestCase
 
     public function testValue(): void
     {
-        $privateuse = $this->getMockBuilder(PrivateUse::class)->disableOriginalConstructor()->getMock();
+        $privateuse = $this->getStubBuilder(PrivateUse::class)->disableOriginalConstructor()->getStub();
         $privateuse->method('value')->willReturn('hej');
 
         $this->assertEquals('hej', (new Standard('hej', null, null, null, null, null, null))->value());

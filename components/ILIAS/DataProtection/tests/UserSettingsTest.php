@@ -36,13 +36,13 @@ class UserSettingsTest extends TestCase
 
     public function testConstruct(): void
     {
-        $this->assertInstanceOf(UserSettings::class, new UserSettings($this->mock(SelectSetting::class)));
+        $this->assertInstanceOf(UserSettings::class, new UserSettings($this->stub(SelectSetting::class)));
     }
 
     public function testWithdrawalRequested(): void
     {
-        $setting = $this->mock(Setting::class);
-        $convert = $this->mock(Convert::class);
+        $setting = $this->stub(Setting::class);
+        $convert = $this->stub(Convert::class);
 
         $marshal = $this->mockMethod(Marshal::class, 'boolean', [], $convert);
 
@@ -58,10 +58,10 @@ class UserSettingsTest extends TestCase
 
     public function testAgreeDate(): void
     {
-        $setting = $this->mock(Setting::class);
-        $convert = $this->mock(Convert::class);
+        $setting = $this->stub(Setting::class);
+        $convert = $this->stub(Convert::class);
 
-        $date = $this->mock(Convert::class);
+        $date = $this->stub(Convert::class);
 
         $marshal = $this->mockMethod(Marshal::class, 'nullable', [$date], $convert);
         $marshal->expects($this->once())->method('dateTime')->willReturn($date);

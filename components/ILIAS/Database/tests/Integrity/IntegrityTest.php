@@ -33,28 +33,28 @@ class IntegrityTest extends TestCase
 {
     public function testConstruct(): void
     {
-        $db = $this->getMockBuilder(ilDBInterface::class)->getMock();
+        $db = $this->getStubBuilder(ilDBInterface::class)->getStub();
         $integrity = new Integrity($db);
         $this->assertInstanceOf(Integrity::class, $integrity);
     }
 
     public function testCheck(): void
     {
-        $statement = $this->getMockBuilder(ilDBStatement::class)->getMock();
+        $statement = $this->getStubBuilder(ilDBStatement::class)->getStub();
 
         $db = $this->getMockBuilder(ilDBInterface::class)->getMock();
         $db->expects($this->once())->method('query')->willReturn($statement);
         $db->expects($this->once())->method('fetchAssoc')->with($statement)->willReturn(['violations' => '17']);
 
-        $field = $this->getMockBuilder(Field::class)->disableOriginalConstructor()->getMock();
+        $field = $this->getStubBuilder(Field::class)->disableOriginalConstructor()->getStub();
         $field->method('fieldName')->willReturn('hej');
 
-        $referenceField = $this->getMockBuilder(Field::class)->disableOriginalConstructor()->getMock();
-        $referenceField->method('fieldName')->willReturn('ho');
+        $reference_field = $this->getStubBuilder(Field::class)->disableOriginalConstructor()->getStub();
+        $reference_field->method('fieldName')->willReturn('ho');
 
-        $association = $this->getMockBuilder(Association::class)->disableOriginalConstructor()->getMock();
+        $association = $this->getStubBuilder(Association::class)->disableOriginalConstructor()->getStub();
         $association->method('field')->willReturn($field);
-        $association->method('referenceField')->willReturn($referenceField);
+        $association->method('referenceField')->willReturn($reference_field);
 
         $definition = $this->getMockBuilder(Definition::class)->disableOriginalConstructor()->getMock();
         $definition->expects($this->once())->method('associations')->willReturn([$association]);

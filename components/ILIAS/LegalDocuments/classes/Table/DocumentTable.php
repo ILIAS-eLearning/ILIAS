@@ -58,6 +58,7 @@ class DocumentTable implements OrderingRetrieval
     private readonly Ordering $table;
     private readonly Renderer $ui_renderer;
     private readonly ilObjUser $user;
+    private readonly ?string $http_path;
     private readonly \DateTimeZone $usr_timezone;
 
     /** @var Component[] */
@@ -74,7 +75,8 @@ class DocumentTable implements OrderingRetrieval
         ?Factory $data_factory = null,
         ?ilCtrlInterface $ctrl = null,
         ?Renderer $ui_renderer = null,
-        ?ilObjUser $user = null
+        ?ilObjUser $user = null,
+        ?string $http_path = null
     ) {
         global $DIC;
         $this->request = $request ?: $DIC->http()->request();
@@ -82,6 +84,7 @@ class DocumentTable implements OrderingRetrieval
         $this->ctrl = $ctrl ?: $DIC->ctrl();
         $this->ui_renderer = $ui_renderer ?: $DIC->ui()->renderer();
         $this->user = $user ?: $DIC->user();
+        $this->http_path = $http_path;
         $this->usr_timezone = new \DateTimeZone($this->user->getTimeZone());
 
         $this->table = $this->buildTable();
@@ -210,7 +213,7 @@ class DocumentTable implements OrderingRetrieval
     private function buildTableAction(string $cmd, string $title, bool $multi = false): Single|Multi
     {
         $uri = $this->data_factory->uri(
-            ILIAS_HTTP_PATH . '/' . $this->ctrl->getLinkTarget($this->gui, $cmd)
+            ($this->http_path ?? ILIAS_HTTP_PATH) . '/' . $this->ctrl->getLinkTarget($this->gui, $cmd)
         );
 
         /**

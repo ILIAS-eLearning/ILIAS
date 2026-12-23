@@ -41,7 +41,7 @@ class FactoryTest extends TestCase
     public function setUp(): void
     {
         $this->f = new Factory();
-        $this->md = $this->createMock(\ILIAS\Data\Text\SimpleDocumentMarkdown::class);
+        $this->md = $this->createStub(\ILIAS\Data\Text\SimpleDocumentMarkdown::class);
     }
 
     public function testInt(): void

@@ -172,7 +172,7 @@ class OpenGraphMetadataTest extends TestCase
 
     protected function getMockedResource(string $html): Resource
     {
-        $mock_resource = $this->createMock(Resource::class);
+        $mock_resource = $this->createStub(Resource::class);
         $mock_resource->method('toHtml')->willReturn($html);
         $mock_resource->method('getTags')->willReturnCallback(
             static function () use ($mock_resource): Generator {
@@ -185,7 +185,7 @@ class OpenGraphMetadataTest extends TestCase
 
     protected function getMockedImage(string $html): Image
     {
-        $mock_image = $this->createMock(Image::class);
+        $mock_image = $this->createStub(Image::class);
         $mock_image->method('toHtml')->willReturn($html);
         $mock_image->method('getTags')->willReturnCallback(
             static function () use ($mock_image): Generator {
@@ -198,7 +198,7 @@ class OpenGraphMetadataTest extends TestCase
 
     protected function getMockedUrl(string $url): URI
     {
-        $mock_url = $this->createMock(URI::class);
+        $mock_url = $this->createStub(URI::class);
         $mock_url->method('__toString')->willReturn($url);
 
         return $mock_url;

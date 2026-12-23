@@ -180,12 +180,12 @@ final class HttpPathBuilderTest extends TestCase
     private function getSettingsMock(
         string $wsdl_path,
         string $allowed_hosts
-    ): ilSetting&\PHPUnit\Framework\MockObject\MockObject {
+    ): ilSetting&\PHPUnit\Framework\MockObject\Stub {
         $settings = $this
-            ->getMockBuilder(ilSetting::class)
+            ->getStubBuilder(ilSetting::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['get'])
-            ->getMock();
+            ->getStub();
         $settings->method('get')->willReturnCallback(
             static fn(string $key, ?string $default = null): ?string => match ($key) {
                 'soap_wsdl_path' => $wsdl_path,
@@ -197,25 +197,25 @@ final class HttpPathBuilderTest extends TestCase
         return $settings;
     }
 
-    private function getHttpsMock(): ilHttps&\PHPUnit\Framework\MockObject\MockObject
+    private function getHttpsMock(): ilHttps&\PHPUnit\Framework\MockObject\Stub
     {
         $https = $this
-            ->getMockBuilder(ilHTTPS::class)
+            ->getStubBuilder(ilHTTPS::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['isDetected'])
-            ->getMock();
+            ->getStub();
         $https->method('isDetected')->willReturn(true);
 
         return $https;
     }
 
-    private function getIniMock(string $http_path): ilIniFile&\PHPUnit\Framework\MockObject\MockObject
+    private function getIniMock(string $http_path): ilIniFile&\PHPUnit\Framework\MockObject\Stub
     {
         $ini = $this
-            ->getMockBuilder(ilIniFile::class)
+            ->getStubBuilder(ilIniFile::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['readVariable'])
-            ->getMock();
+            ->getStub();
         $ini->method('readVariable')->willReturnCallback(
             static fn(string $group, string $variable): string => match ($variable) {
                 'http_path' => $http_path,

@@ -51,7 +51,7 @@ class ilDatabaseUpdateStepsMetricsCollectedObjectiveTest extends TestCase
     protected function setUp(): void
     {
         $this->steps = new Test_ilDatabaseUpdateSteps2();
-        $this->storage = $this->createMock(Storage::class);
+        $this->storage = $this->createStub(Storage::class);
     }
 
     public function testObjectCreation(): ilDatabaseUpdateStepsMetricsCollectedObjective
