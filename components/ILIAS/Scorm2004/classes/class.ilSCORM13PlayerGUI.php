@@ -1384,7 +1384,8 @@ class ilSCORM13PlayerGUI
             array($this->packageId, $sco_id, $this->userId)
         );
         //        $ilLog->write("DEBUG SQL" . $row);
-        return $ilDB->fetchAssoc($res);
+        // No tracking data stored for this SCO and user yet.
+        return $ilDB->fetchAssoc($res) ?? [];
     }
 
     private function logTmpName(): string
