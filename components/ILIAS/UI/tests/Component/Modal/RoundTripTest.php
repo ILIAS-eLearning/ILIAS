@@ -87,7 +87,7 @@ class RoundTripTest extends ModalBase
       <div class="modal-content">
          <div class="modal-header">
             <form><button formmethod="dialog" class="close" aria-label="close"><span aria-hidden="true">&times;</span></button></form>
-            <h1 class="modal-title">Title</h1>
+            <div class="modal-title h1" role="heading" aria-level="1">Title</div>
          </div>
          <div class="modal-body">Content</div>
          <div class="modal-footer">

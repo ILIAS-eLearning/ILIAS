@@ -119,7 +119,7 @@ class InterruptiveTest extends ModalBase
 			<div class="modal-content">
 				<div class="modal-header">
 					<button formmethod="dialog" class="close" aria-label="cancel"><span aria-hidden="true">&times;</span></button>
-					<h1 class="modal-title">Title</h1>
+					<div class="modal-title h1" role="heading" aria-level="1">Title</div>
 				</div>
 				<div class="modal-body">
 					<div class="alert alert-warning c-modal--interruptive__message" role="alert">Message</div>

@@ -41,7 +41,7 @@ class WrapperTest extends FileTestBase
     <dialog class="c-modal il-modal-roundtrip" tabindex="-1" id="id_1">
         <div class="modal-dialog" role="document" data-replace-marker="component">
             <div class="modal-content">
-                <div class="modal-header"><form><button formmethod="dialog" class="close" aria-label="close"><span aria-hidden="true">&times;</span></button></form><h1 class="modal-title">' . $expected_title . ' </h1></div>
+                <div class="modal-header"><form><button formmethod="dialog" class="close" aria-label="close"><span aria-hidden="true">&times;</span></button></form><div class="modal-title h1" role="heading" aria-level="1">' . $expected_title . ' </div></div>
                 <div class="modal-body">
                     <form id="id_2" class="c-form c-form--horizontal" enctype="multipart/form-data" action="' . $expected_url . '" method="post">File Field Input</form>
                 </div>

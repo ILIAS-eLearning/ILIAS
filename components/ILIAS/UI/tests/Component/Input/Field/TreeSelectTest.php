@@ -271,7 +271,7 @@ HTML;
                         <button data-action="close" type="button" class="close" aria-label="close">
                             <span aria-hidden="true">&times;</span>
                         </button>
-                            <h1 class="modal-title">$tree_select_label</h1>
+                            <div class="modal-title h1" role="heading" aria-level="1">$tree_select_label</div>
                         </div>
                         <div class="modal-body">
                             <template>$this->breadcrumbs_html</template>

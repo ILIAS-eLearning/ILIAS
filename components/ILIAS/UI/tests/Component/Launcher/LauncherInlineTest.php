@@ -232,7 +232,7 @@ class LauncherInlineTest extends ILIAS_UI_TestBase
                 <div class="modal-content">
                     <div class="modal-header">
                         <form><button formmethod="dialog" class="close" aria-label="close"><span aria-hidden="true">&times;</span></button></form>
-                        <h1 class="modal-title">different label</h1>
+                        <div class="modal-title h1" role="heading" aria-level="1">different label</div>
                     </div>
                     <div class="modal-body">$msg_html
                         <form id="id_3" class="c-form c-form--horizontal" enctype="multipart/form-data" action="http://localhost/ilias.php" method="post">

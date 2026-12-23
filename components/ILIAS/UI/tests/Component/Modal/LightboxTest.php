@@ -93,7 +93,7 @@ class LightboxTest extends ModalBase
 		<div class="modal-content il-modal-lightbox-page">
 			<div class="modal-header">
 				<form><button formmethod="dialog" class="close" aria-label="close"><span aria-hidden="true"></span></button></form>
-				<h1 class="modal-title">title</h1>
+				<div class="modal-title h1" role="heading" aria-level="1">title</div>
 			</div>
 			<div class="modal-body">
 				<div id="id_1_carousel" class="carousel slide" data-ride="carousel" data-interval="false">
@@ -122,7 +122,7 @@ EOT;
 		<div class="modal-content il-modal-lightbox-page">
 			<div class="modal-header">
 				<form><button formmethod="dialog" class="close" aria-label="close"><span aria-hidden="true"></span></button></form>
-				<h1 class="modal-title">title</h1>
+				<div class="modal-title h1" role="heading" aria-level="1">title</div>
 			</div>
 			<div class="modal-body">
 				<div id="id_1_carousel" class="carousel slide" data-ride="carousel" data-interval="false">
@@ -156,7 +156,7 @@ EOT;
 		<div class="modal-content il-modal-lightbox-page">
 			<div class="modal-header">
 				<form><button formmethod="dialog" class="close" aria-label="close"><span aria-hidden="true"></span></button></form>
-				<h1 class="modal-title">title</h1>
+				<div class="modal-title h1" role="heading" aria-level="1">title</div>
 			</div>
 			<div class="modal-body">
 				<div id="id_1_carousel" class="carousel slide" data-ride="carousel" data-interval="false">
@@ -208,7 +208,7 @@ EOT;
 		<div class="modal-content il-modal-lightbox-page">
 			<div class="modal-header">
 				<form><button formmethod="dialog" class="close" aria-label="close"><span aria-hidden="true"></span></button></form>
-				<h1 class="modal-title">foo</h1>
+				<div class="modal-title h1" role="heading" aria-level="1">foo</div>
 			</div>
 			<div class="modal-body">
 				<div id="id_1_carousel" class="carousel slide" data-ride="carousel" data-interval="false">
