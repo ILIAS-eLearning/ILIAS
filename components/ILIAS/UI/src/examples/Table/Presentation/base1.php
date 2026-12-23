@@ -163,7 +163,7 @@ function environment()
         $icon = $ui_factory->symbol()->icon()->custom('assets/images/standard/icon_ques.svg', '');
 
         $ret = '<div class="example_block stats">';
-        $ret .= '<h5>' . $ui_renderer->render($icon) . ' ' . $answers['type'] . '</h5>';
+        $ret .= '<h4>' . $ui_renderer->render($icon) . ' ' . $answers['type'] . '</h4>';
         $ret .= '<span class="c-stats--title">Beantwortet:</span> '
             . $answers['stats']['total'] . '<br>'
             . '<span class="c-stats--title">Übersprungen:</span> '
