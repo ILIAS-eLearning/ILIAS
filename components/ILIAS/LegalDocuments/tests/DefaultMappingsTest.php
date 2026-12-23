@@ -27,6 +27,7 @@ use ILIAS\LegalDocuments\Condition\Definition\UserCountryDefinition;
 use ILIAS\LegalDocuments\Condition\Definition\UserLanguageDefinition;
 use ILIAS\LegalDocuments\Condition\Definition\RoleDefinition;
 use ILIAS\DI\RBACServices;
+use ILIAS\DI\UIServices;
 use ilRbacReview;
 use ilGlobalTemplateInterface;
 use ILIAS\UI\Factory as UI;
@@ -50,10 +51,10 @@ class DefaultMappingsTest extends TestCase
     public function testConditionDefinitions(): void
     {
         $container = $this->mockTree(Container::class, [
-            'ui' => [
+            'ui' => $this->stubTree(UIServices::class, [
                 'factory' => $this->stub(UI::class),
                 'mainTemplate' => $this->stub(ilGlobalTemplateInterface::class),
-            ],
+            ]),
             'language' => $this->mockMethod(ilLanguage::class, 'getInstalledLanguages', [], []),
             'rbac' => $this->mockMethod(RBACServices::class, 'review', [], $this->stub(ilRbacReview::class)),
         ]);

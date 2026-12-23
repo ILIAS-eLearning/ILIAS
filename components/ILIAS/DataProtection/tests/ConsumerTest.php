@@ -22,6 +22,7 @@ namespace ILIAS\DataProtection\test;
 
 use ilCtrl;
 use ILIAS\Refinery\ByTrying;
+use ILIAS\Refinery\Factory as Refinery;
 use ilSetting;
 use ilObjectDataCache;
 use ILIAS\DI\Container;
@@ -54,7 +55,7 @@ class ConsumerTest extends TestCase
 
         $container = $this->mockTree(Container::class, [
             'settings' => $settings,
-            'refinery' => ['byTrying' => $by_trying],
+            'refinery' => $this->stubTree(Refinery::class, ['byTrying' => $by_trying]),
         ]);
         $container->expects($this->once())->method('offsetGet')->with('ilObjDataCache')->willReturn($this->stub(ilObjectDataCache::class));
 
@@ -85,7 +86,7 @@ class ConsumerTest extends TestCase
 
         $container = $this->mockTree(Container::class, [
             'settings' => $settings,
-            'refinery' => ['byTrying' => $by_trying],
+            'refinery' => $this->stubTree(Refinery::class, ['byTrying' => $by_trying]),
             'ctrl' => $this->stub(ilCtrl::class),
         ]);
         $container->expects($this->once())->method('offsetGet')->with('ilObjDataCache')->willReturn($this->stub(ilObjectDataCache::class));
@@ -120,7 +121,7 @@ class ConsumerTest extends TestCase
 
         $container = $this->mockTree(Container::class, [
             'settings' => $settings,
-            'refinery' => ['byTrying' => $by_trying],
+            'refinery' => $this->stubTree(Refinery::class, ['byTrying' => $by_trying]),
             'ctrl' => $this->stub(ilCtrl::class),
         ]);
         $container->expects($this->once())->method('offsetGet')->with('ilObjDataCache')->willReturn($this->stub(ilObjectDataCache::class));

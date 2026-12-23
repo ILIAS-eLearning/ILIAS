@@ -91,10 +91,6 @@ class ProvideDocumentTest extends TestCase
 
     public function testTableEditable(): void
     {
-        if (!defined('ILIAS_HTTP_PATH')) {
-            define('ILIAS_HTTP_PATH', 'http://localhost');
-        }
-
         $dummy_gui = new stdClass();
 
         $uri = 'http://myIlias/ilias.php?baseClass=iladministrationgui&cmdNode=2g.qo.gq&cmdClass=ilLegalDocumentsAdministrationGUI&cmd=documents&ref_id=50';
@@ -111,7 +107,10 @@ class ProvideDocumentTest extends TestCase
         ]);
 
         $instance = new ProvideDocument('foo', $this->stub(DocumentRepository::class), new SelectionMap(), [], $container);
-        $this->assertInstanceOf(DocumentTable::class, $instance->table($dummy_gui, $this->stub(EditLinks::class)));
+        $this->assertInstanceOf(
+            DocumentTable::class,
+            $instance->table($dummy_gui, $this->stub(EditLinks::class), 'http://localhost')
+        );
     }
 
     public function testChooseDocumentFor(): void

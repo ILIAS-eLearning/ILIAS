@@ -23,7 +23,9 @@ namespace ILIAS\LegalDocuments\test\ConsumerToolbox;
 use ILIAS\Refinery\Constraint;
 use ILIAS\LegalDocuments\ConsumerToolbox\Convert;
 use ILIAS\Refinery\ByTrying;
+use ILIAS\Refinery\Custom\Group as Custom;
 use ILIAS\Refinery\In\Group as In;
+use ILIAS\Refinery\KindlyTo\Group as KindlyTo;
 use ILIAS\Refinery\Transformation;
 use ILIAS\LegalDocuments\test\ContainerMock;
 use ILIAS\Refinery\Factory as Refinery;
@@ -66,8 +68,8 @@ class MarshalTest extends TestCase
         $to = $this->stub(Transformation::class);
 
         $refinery = $this->mockTree(Refinery::class, [
-            'custom' => ['transformation' => $custom],
-            'kindlyTo' => ['string' => $to, 'bool' => $bool],
+            'custom' => $this->stubTree(Custom::class, ['transformation' => $custom]),
+            'kindlyTo' => $this->stubTree(KindlyTo::class, ['string' => $to, 'bool' => $bool]),
         ]);
         $refinery->expects($this->once())->method('byTrying')->with([$bool, $custom])->willReturn($from);
 
@@ -90,7 +92,7 @@ class MarshalTest extends TestCase
         $series = $this->stub(Transformation::class);
 
         $refinery = $this->mockTree(Refinery::class, [
-            'kindlyTo' => ['null' => $nice_null],
+            'kindlyTo' => $this->stubTree(KindlyTo::class, ['null' => $nice_null]),
             'in' => $this->mockMethod(In::class, 'series', [[$null, $always]], $series),
             'always' => $always,
             'null' => $null,

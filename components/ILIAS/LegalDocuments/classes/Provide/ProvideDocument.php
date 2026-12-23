@@ -59,7 +59,7 @@ class ProvideDocument
     ) {
     }
 
-    public function table(object $gui, ?EditLinks $edit_links = null): DocumentTable
+    public function table(object $gui, ?EditLinks $edit_links = null, ?string $http_path = null): DocumentTable
     {
         return new DocumentTable(
             fn($criterion) => $this->toCondition($criterion)->asComponent(),
@@ -76,7 +76,8 @@ class ProvideDocument
             new Factory(),
             $this->container->ctrl(),
             $this->container->ui()->renderer(),
-            $this->container->user()
+            $this->container->user(),
+            $http_path
         );
     }
 

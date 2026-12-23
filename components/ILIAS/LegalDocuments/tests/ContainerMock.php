@@ -20,6 +20,7 @@ declare(strict_types=1);
 
 namespace ILIAS\LegalDocuments\test;
 
+use Closure;
 use ReflectionClass;
 
 trait ContainerMock
@@ -61,7 +62,7 @@ trait ContainerMock
     private function mockTree(string $class, array $tree)
     {
         $mock = $this->mock($class);
-        $this->configureTree($mock, $class, $tree);
+        $this->configureTree($mock, $class, $tree, $this->mockTree(...));
 
         return $mock;
     }
@@ -72,15 +73,16 @@ trait ContainerMock
     private function stubTree(string $class, array $tree)
     {
         $stub = $this->stub($class);
-        $this->configureTree($stub, $class, $tree);
+        $this->configureTree($stub, $class, $tree, $this->stubTree(...));
 
         return $stub;
     }
 
     /**
      * @param array<string, mixed> $tree
+     * @param Closure(string, array<string, mixed>): object $create_child
      */
-    private function configureTree(object $double, string $class, array $tree): void
+    private function configureTree(object $double, string $class, array $tree, Closure $create_child): void
     {
         $reflection = new ReflectionClass($class);
         foreach ($tree as $name => $value) {
@@ -89,7 +91,7 @@ trait ContainerMock
             $type = preg_replace('/^\?/', '', $type);
             $double->method($name)->willReturn(
                 class_exists($type) || interface_exists($type)
-                    ? (is_array($value) ? $this->stubTree($type, $value) : $value)
+                    ? (is_array($value) ? $create_child($type, $value) : $value)
                     : $value
             );
         }
