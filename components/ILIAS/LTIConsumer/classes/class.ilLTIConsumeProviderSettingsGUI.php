@@ -96,6 +96,7 @@ class ilLTIConsumeProviderSettingsGUI
             $DIC->ctrl()->redirect($this, self::CMD_SHOW_SETTINGS);
         }
 
+        $form->setValuesByPost();
         $this->showSettingsCmd($form);
     }
 

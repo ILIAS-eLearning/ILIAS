@@ -225,6 +225,13 @@ class ilLTIConsumerAdministrationGUI
             $DIC->ctrl()->redirect($this, self::CMD_SHOW_GLOBAL_PROVIDER);
         }
 
+        if ($provider->getId() > 0) {
+            // Keep the reference to the edited provider, otherwise the next save would create a new one.
+            $DIC->ctrl()->setParameter($this, 'provider_id', $provider->getId());
+            $form->setFormAction($DIC->ctrl()->getFormAction($this));
+        }
+
+        $form->setValuesByPost();
         $this->showGlobalProviderFormCmd($form);
     }
 
@@ -508,6 +515,13 @@ class ilLTIConsumerAdministrationGUI
             $DIC->ctrl()->redirect($this, self::CMD_SHOW_USER_PROVIDER);
         }
 
+        if ($provider->getId() > 0) {
+            // Keep the reference to the edited provider, otherwise the next save would create a new one.
+            $DIC->ctrl()->setParameter($this, 'provider_id', $provider->getId());
+            $form->setFormAction($DIC->ctrl()->getFormAction($this));
+        }
+
+        $form->setValuesByPost();
         $this->showUserProviderFormCmd($form);
     }
 

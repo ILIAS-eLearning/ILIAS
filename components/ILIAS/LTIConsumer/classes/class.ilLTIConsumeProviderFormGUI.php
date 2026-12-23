@@ -139,6 +139,19 @@ class ilLTIConsumeProviderFormGUI extends ilPropertyFormGUI
         return $html;
     }
 
+    public function setValuesByPost(): void
+    {
+        // Disabled inputs are not submitted by the browser, so their value would be emptied.
+        $hints = $this->getItemByPostVar('lti13_hints');
+        $hints_value = $hints instanceof ilTextAreaInputGUI ? $hints->getValue() : '';
+
+        parent::setValuesByPost();
+
+        if ($hints instanceof ilTextAreaInputGUI) {
+            $hints->setValue($hints_value);
+        }
+    }
+
     public function initForm(string $formaction, string $saveCmd, string $cancelCmd): void
     {
         global $DIC;
