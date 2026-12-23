@@ -139,4 +139,60 @@ class ilStudyProgrammeSettingsRepositoryTest extends \PHPUnit\Framework\TestCase
         $repo->delete($set);
         $repo->get(-1);
     }
+
+    public static function restartPeriodProvider(): array
+    {
+        return [
+            'no restart' => [null, ilStudyProgrammeSettings::NO_RESTART],
+            'restart one day before expiry' => [1, 1]
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('restartPeriodProvider')]
+    public function testPRGRepoStoresRestartPeriod(?int $restart_period, int $expected): void
+    {
+        $settings = new ilStudyProgrammeSettings(
+            47477,
+            new ilStudyProgrammeTypeSettings(ilStudyProgrammeSettings::DEFAULT_SUBTYPE),
+            new ilStudyProgrammeAssessmentSettings(
+                ilStudyProgrammeSettings::DEFAULT_POINTS,
+                ilStudyProgrammeSettings::STATUS_ACTIVE
+            ),
+            new ilStudyProgrammeDeadlineSettings(null, null),
+            new ilStudyProgrammeValidityOfAchievedQualificationSettings(2, null, $restart_period, false),
+            new ilStudyProgrammeAutoMailSettings(false, null, null)
+        );
+        $settings = $settings
+            ->setLPMode(ilStudyProgrammeSettings::MODE_UNDEFINED)
+            ->setLastChange(new DateTime());
+
+        $this->db->method('query')->willReturn($this->createMock(ilDBStatement::class));
+        $this->db->method('fetchAssoc')->willReturn(['obj_id' => 47477]);
+
+        $stored = null;
+        $this->db
+            ->expects($this->once())
+            ->method('update')
+            ->willReturnCallback(function (string $table, array $values) use (&$stored): int {
+                $stored = $values['vq_restart_period'][1];
+                return 1;
+            });
+
+        (new ilStudyProgrammeSettingsDBRepository($this->db, $this->tps))->update($settings);
+        ilStudyProgrammeSettingsDBRepository::clearCache();
+
+        $this->assertSame($expected, $stored);
+    }
+
+    public function testPRGRepoReassignmentIgnoresProgrammesWithoutRestartPeriod(): void
+    {
+        $this->db
+            ->expects($this->once())
+            ->method('query')
+            ->with($this->stringEndsWith(' AND vq_restart_period > 0'))
+            ->willReturn($this->createMock(ilDBStatement::class));
+
+        $repo = new ilStudyProgrammeSettingsDBRepository($this->db, $this->tps);
+        $this->assertSame([], $repo->getProgrammeIdsWithReassignmentForExpiringValidity());
+    }
 }
