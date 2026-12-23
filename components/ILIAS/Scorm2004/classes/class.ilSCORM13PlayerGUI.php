@@ -2100,7 +2100,8 @@ class ilSCORM13PlayerGUI
 
         //create summary
         if ($logdata->action === "SUMMARY") {
-            $this->createSummary($tmp_content);
+            // The tmp file is empty if nothing was logged since the last summary.
+            $this->createSummary($tmp_content ?? []);
         }
 
         fwrite($fh_txt, $logtpl->get());
