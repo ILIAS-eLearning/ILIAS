@@ -141,7 +141,7 @@ class ilStudyProgrammeSettingsDBRepository implements ilStudyProgrammeSettingsRe
 
         $rp = $settings->getValidityOfQualificationSettings()->getRestartPeriod();
         if (is_null($rp)) {
-            $rp = 0;
+            $rp = ilStudyProgrammeSettings::NO_RESTART;
         }
 
         $this->updateDB(
@@ -582,7 +582,8 @@ class ilStudyProgrammeSettingsDBRepository implements ilStudyProgrammeSettingsRe
 
     /**
      * Programme must be active
-     * and have a setting to reassign users when validity expires
+     * and have a setting to reassign users when validity expires.
+     * Programmes without reassignment may still be stored with a period of 0.
      * @return array <int id, int days_offset>
      */
     public function getProgrammeIdsWithReassignmentForExpiringValidity(): array
@@ -592,7 +593,7 @@ class ilStudyProgrammeSettingsDBRepository implements ilStudyProgrammeSettingsRe
             . self::FIELD_VQ_RESTART_PERIOD
             . ' FROM ' . self::TABLE . PHP_EOL
             . ' WHERE ' . self::FIELD_STATUS . ' = ' . ilStudyProgrammeSettings::STATUS_ACTIVE
-            . ' AND ' . self::FIELD_VQ_RESTART_PERIOD . ' >= 0';
+            . ' AND ' . self::FIELD_VQ_RESTART_PERIOD . ' > 0';
 
         $return = [];
         $res = $this->db->query($query);
