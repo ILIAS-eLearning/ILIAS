@@ -1795,31 +1795,39 @@ class ilSCORM13PlayerGUI
 
         $fh_txt = fopen($filename . ".html", 'a') or die("can't open txt file");
         $fh_csv = fopen($filename . ".csv", 'a') or die("can't open csv file");
-        $fh_tmp = fopen($tmp_name, 'r') or die("can't open tmp file");
+        $fh_tmp = fopen($tmp_name, 'c+') or die("can't open tmp file");
+        // The tmp file is shared by all users of the package: lock the whole read-modify-write cycle.
+        flock($fh_tmp, LOCK_EX) or die("can't lock tmp file");
 
         //init tmp file
-        if (filesize($tmp_name) > 0) {
-            $tmp_content = unserialize(fread($fh_tmp, filesize($tmp_name)));//Check Options - This may causes security issues if the serialized classess arent specified.
-        } else {
-            $tmp_content = null;
+        $tmp_raw = (string) stream_get_contents($fh_tmp);
+        $tmp_content = null;
+        if ($tmp_raw !== '') {
+            // A damaged debug file must not block logging: use what is readable or start over.
+            $tmp_decoded = @unserialize($tmp_raw, ['allowed_classes' => false]);
+            if (is_array($tmp_decoded)) {
+                $tmp_content = $tmp_decoded;
+            }
         }
-
-        fclose($fh_tmp);
 
         $timestamp = date("d.m.Y H:i", time());
 
         if ($logdata->action != "SUMMARY") {
-            //reopen for writing
-            $fh_tmp2 = fopen($tmp_name, 'w') or die("can't open tmp file");
-
             //write tmp
             $tmp_content[$logdata->scoid][$logdata->key]['value'] = $logdata->value;
             $tmp_content[$logdata->scoid][$logdata->key]['status'] = $logdata->result;
             $tmp_content[$logdata->scoid][$logdata->key]['action'] = $logdata->action;
 
-            fwrite($fh_tmp2, serialize($tmp_content));
-            fclose($fh_tmp2);
+            rewind($fh_tmp);
+            ftruncate($fh_tmp, 0);
+            fwrite($fh_tmp, serialize($tmp_content));
+            fflush($fh_tmp);
+        }
 
+        flock($fh_tmp, LOCK_UN);
+        fclose($fh_tmp);
+
+        if ($logdata->action != "SUMMARY") {
             $errorcode = (int) $logdata->errorcode;
             $fixedFailure = false;
             $toleratedFailure = false;
