@@ -97,6 +97,8 @@ class ilObjStudyProgrammeReferenceListGUI extends ilObjStudyProgrammeListGUI
     ): void {
         $this->ref_ref_id = $ref_id;
         $this->ref_obj_id = $obj_id;
+        $this->reference_ref_id = $ref_id;
+        $this->reference_obj_id = $obj_id;
 
         $target_obj_id = ilContainerReference::_lookupTargetId($obj_id);
 
@@ -192,8 +194,6 @@ class ilObjStudyProgrammeReferenceListGUI extends ilObjStudyProgrammeListGUI
         } else {
             $this->setAdditionalInformation(null);
         }
-
-        $this->reference_ref_id = $a_ref_id;
 
         return ilObjectListGUI::getListItemHTML(
             $a_ref_id,
