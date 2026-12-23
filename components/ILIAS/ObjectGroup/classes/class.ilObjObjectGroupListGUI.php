@@ -96,6 +96,11 @@ class ilObjObjectGroupListGUI extends ilObjectListGUI
         string $onclick = ''
     ): void {
         if ($cmd === 'addOrAssignObject') {
+            // no modal, if the user cannot create any object type in the parent container
+            if ($this->add_new_object_modal === null) {
+                return;
+            }
+
             $this->current_actions[] = $this->ui->factory()->button()->shy(
                 $this->lng->txt('obgr_create_and_assign_object'),
                 '#'
