@@ -62,21 +62,30 @@ class ilFileServicesSettings
         return (int) ($r->ref_id ?? 0);
     }
 
+    private function isAccessControlAvailable(): bool
+    {
+        global $DIC;
+        return $DIC->isDependencyAvailable('rbac') && isset($DIC["rbacsystem"]);
+    }
+
     private function determineByPass(): bool
     {
         global $DIC;
-        return $DIC->isDependencyAvailable('rbac')
-            && isset($DIC["rbacsystem"])
-            && $DIC->rbac()->system()->checkAccess(
-                'upload_blacklisted_files',
-                $this->file_admin_ref_id
-            );
+        return $DIC->rbac()->system()->checkAccess(
+            'upload_blacklisted_files',
+            $this->file_admin_ref_id
+        );
     }
 
     public function isByPassAllowedForCurrentUser(): bool
     {
         if ($this->bypass !== null) {
             return $this->bypass;
+        }
+        // the filesystem asks before the access control is initialised: this answer must not
+        // be kept for the rest of the request, see https://mantis.ilias.de/view.php?id=48945
+        if (!$this->isAccessControlAvailable()) {
+            return false;
         }
         return $this->bypass = $this->determineByPass();
     }
