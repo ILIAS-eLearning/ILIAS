@@ -719,9 +719,16 @@ class ilFileUtils
             self::rRenameSuffix($a_dir, trim($def), "sec");
         }
 
-        $def_arr = explode(",", SUFFIX_REPL_ADDITIONAL);
-        foreach ($def_arr as $def) {
-            self::rRenameSuffix($a_dir, trim($def), "sec");
+        // the prohibited suffixes apply to everyone, the negative list does not apply to users
+        // holding the bypass permission, see https://mantis.ilias.de/view.php?id=48945
+        global $DIC;
+        $settings = $DIC->fileServiceSettings();
+        $suffixes = $settings->getProhibited();
+        if (!$settings->isByPassAllowedForCurrentUser()) {
+            $suffixes = array_merge($suffixes, $settings->getWhiteListNegative());
+        }
+        foreach (array_unique($suffixes) as $suffix) {
+            self::rRenameSuffix($a_dir, $suffix, "sec");
         }
     }
 
