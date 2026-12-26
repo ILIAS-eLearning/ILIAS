@@ -120,7 +120,6 @@ class ilLearningHistoryGUI
     }
 
     /**
-     * @param string $output
      * @throws \ILIAS\HTTP\Response\Sender\ResponseSendingException
      */
     protected function send(string $output): void

@@ -42,7 +42,6 @@ class ilMailMemberSearchGUI implements ilCtrlSecurityInterface
 
     /**
      * @param ilObjGroupGUI|ilObjCourseGUI|ilMembershipGUI $gui
-     * @param ilAbstractMailMemberRoles                    $objMailMemberRoles
      */
     public function __construct(
         private readonly object $gui,

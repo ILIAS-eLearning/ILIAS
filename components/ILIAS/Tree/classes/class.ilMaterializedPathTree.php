@@ -56,7 +56,6 @@ class ilMaterializedPathTree implements ilTreeImplementation
 
     /**
      * Get subtree ids
-     * @param int $a_node_id
      * @return int[]
      */
     public function getSubTreeIds(int $a_node_id): array
@@ -156,10 +155,6 @@ class ilMaterializedPathTree implements ilTreeImplementation
 
     /**
      * Get subtree query
-     * @param array $a_node
-     * @param array $a_types
-     * @param bool  $a_force_join_reference
-     * @param array $a_fields
      * @return string query
      */
     public function getSubTreeQuery(
@@ -490,9 +485,6 @@ class ilMaterializedPathTree implements ilTreeImplementation
         }
     }
 
-    /**
-     * @param int $a_endnode_id
-     */
     public function getSubtreeInfo(int $a_endnode_id): array
     {
         if ($this->getTree()->__isMainTree() && $this->getTree()->getTreeId() == 1) {

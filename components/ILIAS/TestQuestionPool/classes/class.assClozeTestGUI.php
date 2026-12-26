@@ -1026,8 +1026,6 @@ JS;
 
     /**
      * @param assClozeGap $gap
-     * @param $gap_index
-     * @param $gap_combinations
      */
     protected function getBestSolutionText($gap, $gap_index, $gap_combinations): string
     {
@@ -1205,7 +1203,6 @@ JS;
     /**
      * Returns an html string containing a question specific representation of the answers so far
      * given in the test for use in the right column in the scoring adjustment user interface.
-     * @param array $relevant_answers
      */
     public function getAggregatedAnswersView(array $relevant_answers): string
     {
@@ -1306,10 +1303,6 @@ JS;
         return $question_text;
     }
 
-    /**
-     * @param $gaptemplate
-     * @param $solutiontext
-     */
     private function populateSolutiontextToGapTpl($gaptemplate, $gap, $solutiontext): void
     {
         if ($this->isRenderPurposePrintPdf()) {
@@ -1574,9 +1567,6 @@ JS;
         }
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function saveCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         foreach ($this->object->getGaps() as $gapIndex => $gap) {

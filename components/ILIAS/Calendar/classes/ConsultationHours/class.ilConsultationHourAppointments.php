@@ -151,7 +151,6 @@ class ilConsultationHourAppointments
 
     /**
      * Set consultation hour manager for current user
-     * @param string $a_user_name
      */
     public static function setManager(string $a_user_name): bool
     {

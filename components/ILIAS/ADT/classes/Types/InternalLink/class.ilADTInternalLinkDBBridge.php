@@ -27,7 +27,6 @@ class ilADTInternalLinkDBBridge extends ilADTDBBridge
 {
     /**
      * check valid type
-     * @param ilADT $a_adt
      */
     protected function isValidADT(ilADT $a_adt): bool
     {
@@ -36,7 +35,6 @@ class ilADTInternalLinkDBBridge extends ilADTDBBridge
 
     /**
      * read record
-     * @param array $a_row
      */
     public function readRecord(array $a_row): void
     {
@@ -45,7 +43,6 @@ class ilADTInternalLinkDBBridge extends ilADTDBBridge
 
     /**
      * prepare insert
-     * @param array $a_fields
      */
     public function prepareInsert(array &$a_fields): void
     {

@@ -42,8 +42,6 @@ interface ilCtrlContextInterface
 
     /**
      * Sets the command mode of the current context.
-     *
-     * @param string $mode
      */
     public function setCmdMode(string $mode): ilCtrlContextInterface;
 
@@ -54,8 +52,6 @@ interface ilCtrlContextInterface
 
     /**
      * Sets the baseclass of the current context.
-     *
-     * @param string $base_class
      */
     public function setBaseClass(string $base_class): ilCtrlContextInterface;
 
@@ -66,8 +62,6 @@ interface ilCtrlContextInterface
 
     /**
      * Sets the target script of this context (usually ilias.php).
-     *
-     * @param string $target_script
      */
     public function setTargetScript(string $target_script): ilCtrlContextInterface;
 
@@ -78,8 +72,6 @@ interface ilCtrlContextInterface
 
     /**
      * Sets the current contexts command class.
-     *
-     * @param string|null $cmd_class
      */
     public function setCmdClass(?string $cmd_class): ilCtrlContextInterface;
 
@@ -91,8 +83,6 @@ interface ilCtrlContextInterface
     /**
      * Sets the command which the current command- or baseclass
      * should perform.
-     *
-     * @param string|null $cmd
      */
     public function setCmd(?string $cmd): self;
 
@@ -104,8 +94,6 @@ interface ilCtrlContextInterface
 
     /**
      * Sets the object type of the current context.
-     *
-     * @param string $obj_type
      */
     public function setObjType(string $obj_type): ilCtrlContextInterface;
 
@@ -116,8 +104,6 @@ interface ilCtrlContextInterface
 
     /**
      * Sets the object id of the current context.
-     *
-     * @param int $obj_id
      */
     public function setObjId(int $obj_id): ilCtrlContextInterface;
 

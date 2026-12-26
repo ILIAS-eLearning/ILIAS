@@ -32,14 +32,7 @@ interface ilAccessibilityCriterionType
      */
     public function hasUniqueNature(): bool;
 
-    /**
-     * @param ilObjUser                       $user
-     * @param ilAccessibilityCriterionConfig $config
-     */
     public function evaluate(ilObjUser $user, ilAccessibilityCriterionConfig $config): bool;
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function ui(ilLanguage $lng): ilAccessibilityCriterionTypeGUI;
 }

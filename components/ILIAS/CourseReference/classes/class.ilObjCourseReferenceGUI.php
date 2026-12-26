@@ -145,9 +145,6 @@ class ilObjCourseReferenceGUI extends ilContainerReferenceGUI
         return $form;
     }
 
-    /**
-     * @param \ilPropertyFormGUI $form
-     */
     protected function loadPropertiesFromSettingsForm(ilPropertyFormGUI $form): bool
     {
         $ok = true;

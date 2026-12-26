@@ -47,12 +47,7 @@ class ilMMSubitemFormGUI
 
     /**
      * ilMMSubitemFormGUI constructor.
-     * @param ilCtrl                  $ctrl
-     * @param Factory                 $ui_fa
-     * @param Renderer                $ui_re
      * @param ilLanguage              $lng
-     * @param ilMMItemFacadeInterface $item_facade
-     * @param ilMMItemRepository      $repository
      */
     public function __construct(
         protected ilCtrl $ctrl,
@@ -240,9 +235,6 @@ class ilMMSubitemFormGUI
         return $this->form;
     }
 
-    /**
-     * @param Closure $f
-     */
     private function getTypeGroups(Closure $f): array
     {
         $type_groups = [];

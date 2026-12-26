@@ -37,7 +37,6 @@ class ilMStShowUserCoursesTableGUI extends ilTable2GUI
     protected \ILIAS\UI\Renderer $ui_ren;
 
     /**
-     * @param ilMStShowUserCoursesGUI $parent_obj
      * @param string                  $parent_cmd
      */
     public function __construct(ilMStShowUserCoursesGUI $parent_obj, $parent_cmd = ilMStShowUserCoursesGUI::CMD_INDEX)

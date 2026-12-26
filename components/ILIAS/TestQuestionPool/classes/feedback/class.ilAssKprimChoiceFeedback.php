@@ -32,7 +32,6 @@ class ilAssKprimChoiceFeedback extends ilAssConfigurableMultiOptionQuestionFeedb
     }
 
     /**
-     * @param int $index
      * @param ilAssKprimChoiceAnswer $answer
      */
     protected function buildAnswerOptionLabel(int $index, $answer): string

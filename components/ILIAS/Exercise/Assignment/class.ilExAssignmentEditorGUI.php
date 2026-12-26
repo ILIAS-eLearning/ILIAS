@@ -640,7 +640,6 @@ class ilExAssignmentEditorGUI
 
     /**
      * Custom form validation
-     * @param ilPropertyFormGUI $a_form
      * @throws ilExcUnknownAssignmentTypeException
      */
     protected function processForm(ilPropertyFormGUI $a_form): ?array
@@ -1569,9 +1568,6 @@ class ilExAssignmentEditorGUI
         }
     }
 
-    /**
-     * @param ilPropertyFormGUI $a_form
-     */
     protected function processPeerReviewForm(
         ilPropertyFormGUI $a_form
     ): ?array {

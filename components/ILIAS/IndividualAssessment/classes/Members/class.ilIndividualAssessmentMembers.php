@@ -269,9 +269,6 @@ class ilIndividualAssessmentMembers implements Iterator, Countable
 
     /**
      * Store the data to a persistent medium
-     *
-     * @param	ilIndividualAssessmentMembersStorage	$storage
-     * @param	IndividualAssessmentAccessHandler	$access_handler
      */
     public function updateStorageAndRBAC(
         ilIndividualAssessmentMembersStorage $storage,

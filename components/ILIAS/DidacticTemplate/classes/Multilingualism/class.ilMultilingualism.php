@@ -290,7 +290,6 @@ class ilMultilingualism
 
     /**
      * xml import
-     * @param SimpleXMLElement $root
      */
     public function fromXML(SimpleXMLElement $root): void
     {

@@ -470,7 +470,6 @@ class ilCalendarUtil
     /**
      * Parse current user setting into date/time format
      * @param ?int $a_add_time 1=hh:mm, 2=hh:mm:ss
-     * @param bool $a_for_parsing
      */
     public static function getUserDateFormat(int $a_add_time = 0, bool $a_for_parsing = false): string
     {
@@ -520,7 +519,6 @@ class ilCalendarUtil
 
     /**
      * Parse (incoming) string to date/time object
-     * @param string $date
      * @param bool   $add_time 1=hh:mm, 2=hh:mm:ss
      * @param bool   $a_use_generic_format
      * @return array date, warnings, errors
@@ -574,7 +572,6 @@ class ilCalendarUtil
     /**
      * Try to parse incoming value to date object
      * @param string|ilDateTime $value
-     * @param int               $add_time
      * @return ilDateTime|ilDate
      */
     public static function parseIncomingDate($value, bool $add_time = false): ?ilDateTime

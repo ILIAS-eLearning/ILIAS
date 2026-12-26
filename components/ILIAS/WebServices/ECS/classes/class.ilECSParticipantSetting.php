@@ -95,8 +95,6 @@ class ilECSParticipantSetting
 
     /**
      * Get instance by server id and mid
-     * @param int $a_server_id
-     * @param int $mid
      */
     public static function getInstance(int $a_server_id, int $mid): ilECSParticipantSetting
     {

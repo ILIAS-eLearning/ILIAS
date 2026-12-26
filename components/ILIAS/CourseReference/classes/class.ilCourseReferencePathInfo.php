@@ -90,10 +90,6 @@ class ilCourseReferencePathInfo
         $this->logger->info('has parent course: ' . $this->has_parent_course);
     }
 
-    /**
-     * @param int $ref_id
-     * @param int $target_ref_id
-     */
     public static function getInstanceByRefId(int $ref_id, int $target_ref_id = 0): \ilCourseReferencePathInfo
     {
         if (!array_key_exists($ref_id, self::$instances)) {
@@ -104,7 +100,6 @@ class ilCourseReferencePathInfo
 
 
     /**
-     * @param int $course_ref_id
      * @param int[] $participants
      */
     public static function isReferenceMemberUpdateConfirmationRequired(int $course_ref_id, array $participants): bool

@@ -78,9 +78,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         return $this->items;
     }
 
-    /**
-     * @param array $items
-     */
     public function setItems(array $items): void
     {
         if ($items === []) {
@@ -328,9 +325,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         return !$this->isAnyItemCompleted();
     }
 
-    /**
-     * @param string $subtype
-     */
     public function getSubtypeLabel(string $subtype): string
     {
         return match ($subtype) {
@@ -436,17 +430,11 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         );
     }
 
-    /**
-     * @param array $data
-     */
     public function applyAdditionalFormData(array $data): void
     {
         $this->setItems(array_filter(array_map('intval', $data[0] ?? [])));
     }
 
-    /**
-     * @param int $condition_id
-     */
     protected function createConditionData(int $condition_id): void
     {
         $this->getDatabase()->insert(self::SETTINGS_TABLE, [
@@ -462,9 +450,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         }
     }
 
-    /**
-     * @param int $condition_id
-     */
     protected function editConditionData(int $condition_id): void
     {
         $this->getDatabase()->update(self::SETTINGS_TABLE, [

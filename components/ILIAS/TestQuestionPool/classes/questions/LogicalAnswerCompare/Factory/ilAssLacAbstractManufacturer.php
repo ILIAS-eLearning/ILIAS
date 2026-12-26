@@ -27,7 +27,6 @@ abstract class ilAssLacAbstractManufacturer implements ilAssLacManufacturerInter
 {
     /**
      * Matches a delivered string with a the pattern returned by getPattern implemented in the explicit Manufacturer
-     * @param string $subject
      *@throws ilAssLacUnableToParseCondition
      * @see ManufacturerInterface::getPattern()
      */

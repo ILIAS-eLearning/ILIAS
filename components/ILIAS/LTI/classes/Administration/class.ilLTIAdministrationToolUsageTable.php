@@ -142,8 +142,6 @@ readonly class ilLTIAdministrationToolUsageTable implements DataRetrieval
 
     /**
      * Translates the filter of the table into the one of the usage query.
-     *
-     * @param mixed $filter_data
      */
     private function buildFilter(mixed $filter_data): array
     {

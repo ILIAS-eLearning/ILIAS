@@ -247,7 +247,6 @@ class ilAccessibilityDocumentGUI implements ilAccessibilityControllerEnabled
     }
 
     /**
-     * @param array $documents
      * @throws UnexpectedValueException
      */
     protected function getFirstDocumentFromList(array $documents): ilAccessibilityDocument

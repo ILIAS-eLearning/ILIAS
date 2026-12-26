@@ -42,8 +42,6 @@ abstract class ilCtrlAbstractPath implements ilCtrlPathInterface
 
     /**
      * ilCtrlAbstractPath Constructor
-     *
-     * @param ilCtrlStructureInterface $structure
      */
     public function __construct(ilCtrlStructureInterface $structure)
     {
@@ -168,9 +166,6 @@ abstract class ilCtrlAbstractPath implements ilCtrlPathInterface
     /**
      * Returns the path to a class within the given contexts current path
      * that has a relation to the given target.
-     *
-     * @param ilCtrlContextInterface $context
-     * @param string                 $target_class
      */
     protected function getPathToRelatedClassInContext(ilCtrlContextInterface $context, string $target_class): ?string
     {
@@ -193,9 +188,6 @@ abstract class ilCtrlAbstractPath implements ilCtrlPathInterface
     /**
      * Returns whether the given target class is a child of the
      * other given class.
-     *
-     * @param string $child_class
-     * @param string $parent_class
      */
     protected function isClassChildOf(string $child_class, string $parent_class): bool
     {
@@ -210,9 +202,6 @@ abstract class ilCtrlAbstractPath implements ilCtrlPathInterface
     /**
      * Returns whether the given target class is a parent of the
      * other given class.
-     *
-     * @param string $parent_class
-     * @param string $child_class
      */
     protected function isClassParentOf(string $parent_class, string $child_class): bool
     {
@@ -226,9 +215,6 @@ abstract class ilCtrlAbstractPath implements ilCtrlPathInterface
 
     /**
      * Helper function to add CIDs to a given path.
-     *
-     * @param string      $cid
-     * @param string|null $path
      */
     protected function appendCid(string $cid, ?string $path = null): string
     {

@@ -41,7 +41,6 @@ interface ilAssLacManufacturerInterface
 
     /**
      * Matches a delivered string with a the pattern returned by getPattern implemented in the explicit Manufacturer
-     * @param string $subject
      *@see ManufacturerInterface::getPattern()
      */
     public function match(string $subject): array;

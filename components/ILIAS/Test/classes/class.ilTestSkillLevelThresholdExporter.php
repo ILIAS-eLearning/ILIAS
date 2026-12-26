@@ -54,9 +54,6 @@ class ilTestSkillLevelThresholdExporter
         return $this->xmlWriter;
     }
 
-    /**
-     * @param ilXmlWriter $xmlWriter
-     */
     public function setXmlWriter(ilXmlWriter $xmlWriter)
     {
         $this->xmlWriter = $xmlWriter;

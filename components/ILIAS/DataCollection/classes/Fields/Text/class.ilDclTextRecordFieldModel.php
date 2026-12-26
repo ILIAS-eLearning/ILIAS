@@ -103,9 +103,6 @@ class ilDclTextRecordFieldModel extends ilDclBaseRecordFieldModel
     }
 
     /**
-     * @param ilExcel $excel
-     * @param int     $row
-     * @param int     $col
      * @return array|int|string
      */
     public function getValueFromExcel(ilExcel $excel, int $row, int $col)

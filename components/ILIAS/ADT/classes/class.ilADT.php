@@ -79,13 +79,11 @@ abstract class ilADT
 
     /**
      * Check if definition is valid for ADT
-     * @param ilADTDefinition $a_def
      */
     abstract protected function isValidDefinition(ilADTDefinition $a_def): bool;
 
     /**
      * Set definition
-     * @param ilADTDefinition $a_def
      * @throws ilException
      */
     protected function setDefinition(ilADTDefinition $a_def): void
@@ -122,13 +120,11 @@ abstract class ilADT
 
     /**
      * Check if given ADT equals self
-     * @param ilADT $a_adt
      */
     abstract public function equals(ilADT $a_adt): ?bool;
 
     /**
      * Check if given ADT is larger than self
-     * @param ilADT $a_adt
      * @return bool
      */
     abstract public function isLarger(ilADT $a_adt): ?bool;
@@ -146,14 +142,12 @@ abstract class ilADT
 
     /**
      * Check if given ADT is smaller than self
-     * @param ilADT $a_adt
      * @return bool | null
      */
     abstract public function isSmaller(ilADT $a_adt): ?bool;
 
     /**
      * Check if given ADT is smaller or equal than self
-     * @param ilADT $a_adt
      * @return bool | null
      */
     public function isSmallerOrEqual(ilADT $a_adt): ?bool
@@ -169,8 +163,6 @@ abstract class ilADT
 
     /**
      * Check if self is inbetween given ADTs (exclusive)
-     * @param ilADT $a_adt_from
-     * @param ilADT $a_adt_to
      * @return bool | null
      */
     public function isInbetween(ilADT $a_adt_from, ilADT $a_adt_to): ?bool
@@ -189,8 +181,6 @@ abstract class ilADT
 
     /**
      * Check if self is inbetween given ADTs (inclusive)
-     * @param ilADT $a_adt_from
-     * @param ilADT $a_adt_to
      * @return bool
      */
     public function isInbetweenOrEqual(ilADT $a_adt_from, ilADT $a_adt_to): ?bool
@@ -253,7 +243,6 @@ abstract class ilADT
 
     /**
      * Translate error-code to human-readable message
-     * @param string $a_code
      * @throws Exception
      */
     public function translateErrorCode(string $a_code): string

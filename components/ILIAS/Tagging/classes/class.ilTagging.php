@@ -333,7 +333,6 @@ class ilTagging
     /**
      * Count all tags for repository objects
      * @param int[] $a_obj_ids
-     * @param bool  $a_all_users
      * @return int[] key is object id
      */
     public static function _countTags(
@@ -413,7 +412,6 @@ class ilTagging
 
     /**
      * Find all objects with given tag
-     * @param ?int $a_user_id
      * @return int[]
      */
     public static function _findObjectsByTag(
@@ -448,8 +446,6 @@ class ilTagging
 
     /**
      * Get tags for given object ids
-     * @param array $a_obj_ids
-     * @param ?int $a_user_id
      */
     public static function _getListTagsForObjects(
         array $a_obj_ids,

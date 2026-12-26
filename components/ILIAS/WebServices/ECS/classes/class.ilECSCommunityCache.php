@@ -38,8 +38,6 @@ class ilECSCommunityCache
 
     /**
      * Singleton constructor
-     * @param int $server_id
-     * @param int $community_id
      */
     protected function __construct(int $server_id, int $community_id)
     {
@@ -55,8 +53,6 @@ class ilECSCommunityCache
 
     /**
      * Get instance
-     * @param int $a_server_id
-     * @param int $a_community_id
      */
     public static function getInstance(int $a_server_id, int $a_community_id): ilECSCommunityCache
     {
@@ -168,8 +164,6 @@ class ilECSCommunityCache
 
     /**
      * @todo move function into CommunityCacheRepository
-     *
-     * @param int $a_server_id
      */
     public function deleteByServerId(int $a_server_id): bool
     {

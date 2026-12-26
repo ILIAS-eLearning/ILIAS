@@ -27,8 +27,6 @@ interface ilAssLacCompositeInterface
 {
     /**
      * Adds an CompositeInterface object to the node array which represents the condition tree structure
-     *
-     * @param ilAssLacCompositeInterface $node
      */
     public function addNode(ilAssLacCompositeInterface $node);
 

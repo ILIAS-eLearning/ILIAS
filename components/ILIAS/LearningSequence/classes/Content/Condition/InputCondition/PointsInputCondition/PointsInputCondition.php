@@ -364,8 +364,6 @@ final class PointsInputCondition extends AbstractCondition implements
 
     /**
      * Sets the points required to enter this step.
-     *
-     * @param int $points
      */
     public function setPoints(int $points): void
     {
@@ -456,8 +454,6 @@ final class PointsInputCondition extends AbstractCondition implements
 
     /**
      * Returns the points from a configured source object.
-     *
-     * @param int $ref_id
      */
     private function getPointsFromItem(int $ref_id): int
     {
@@ -520,8 +516,6 @@ final class PointsInputCondition extends AbstractCondition implements
 
     /**
      * Returns the condition ID for the PointsOutputCondition of a configured source object.
-     *
-     * @param int $ref_id
      */
     private function getOutputConditionIdForItem(int $ref_id): ?int
     {

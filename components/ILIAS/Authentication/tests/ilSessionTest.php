@@ -53,7 +53,6 @@ class ilSessionTest extends TestCase
     }
 
     /**
-     * @param string $name
      * @param mixed  $value
      */
     protected function setGlobalVariable(string $name, $value): void

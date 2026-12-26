@@ -62,7 +62,6 @@ class ilWorkspaceTree extends ilTree
 
     /**
      * Create workspace reference for object
-     * @param int $a_object_id
      * @return int node id
      */
     public function createReference(int $a_object_id): int
@@ -81,7 +80,6 @@ class ilWorkspaceTree extends ilTree
 
     /**
      * Get object id for node id
-     * @param int $a_node_id
      * @return int object id
      */
     public function lookupObjectId(int $a_node_id): int
@@ -100,7 +98,6 @@ class ilWorkspaceTree extends ilTree
     /**
      * Get node id for object id
      * As we do not allow references in workspace this should not be ambigious
-     * @param int $a_obj_id
      * @return int node id
      */
     public function lookupNodeId(int $a_obj_id): int
@@ -117,7 +114,6 @@ class ilWorkspaceTree extends ilTree
 
     /**
      * Get owner for node id
-     * @param int $a_node_id
      * @return int object id
      */
     public function lookupOwner(int $a_node_id): int
@@ -136,8 +132,6 @@ class ilWorkspaceTree extends ilTree
     /**
      * Add object to tree
      *
-     * @param int $a_parent_node_id
-     * @param int $a_object_id
      * @return int node id
      */
     public function insertObject(
@@ -208,7 +202,6 @@ class ilWorkspaceTree extends ilTree
 
     /**
      * Create personal workspace tree for user
-     * @param int $a_user_id
      */
     public function createTreeForUser(int $a_user_id): void
     {

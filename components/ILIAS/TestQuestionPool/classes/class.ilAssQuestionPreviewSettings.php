@@ -92,9 +92,6 @@ class ilAssQuestionPreviewSettings
         return $this->reachedPointsEnabled;
     }
 
-    /**
-     * @param bool $reachedPointsEnabled
-     */
     public function setReachedPointsEnabled(bool $reachedPointsEnabled): void
     {
         $this->reachedPointsEnabled = $reachedPointsEnabled;

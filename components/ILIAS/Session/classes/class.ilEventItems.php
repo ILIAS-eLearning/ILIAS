@@ -172,7 +172,6 @@ class ilEventItems
     }
 
     /**
-     * @param int $item_ref_id
      * @return int[]
      */
     public static function getEventsForItemOrderedByStartingTime(int $item_ref_id): array

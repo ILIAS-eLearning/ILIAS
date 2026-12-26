@@ -31,7 +31,6 @@ class ParticipantRepository
     }
 
     /**
-     * @param int $test_id
      * @param array<string, mixed> $filter
      */
     public function countParticipants(int $test_id, ?array $filter): int

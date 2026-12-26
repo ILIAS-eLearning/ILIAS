@@ -36,7 +36,6 @@ interface hasContent
     public function withContentWrapper(Closure $content_wrapper): hasContent;
 
     /**
-     * @param Component $ui_component
      * @deprecated Use withContentWrapper instead
      */
     public function withContent(Component $ui_component): hasContent;

@@ -49,9 +49,6 @@ class SerializerFactory
         return self::$plugin_instance;
     }
 
-    /**
-     * @param string $serialized_identification
-     */
     public function fromSerializedIdentification(string $serialized_identification): SerializerInterface
     {
         $plugin = $this->plugin();

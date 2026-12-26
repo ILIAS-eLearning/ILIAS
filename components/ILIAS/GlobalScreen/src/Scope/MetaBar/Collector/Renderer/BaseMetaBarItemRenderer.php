@@ -29,9 +29,6 @@ use ILIAS\UI\Component\Component;
  */
 class BaseMetaBarItemRenderer extends AbstractMetaBarItemRenderer implements MetaBarItemRenderer
 {
-    /**
-     * @param isItem $item
-     */
     protected function getSpecificComponentForItem(isItem $item): Component
     {
         return $this->ui->factory()->legacy()->content("no renderer found");

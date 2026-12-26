@@ -889,7 +889,6 @@ class ilInfoScreenGUI
     }
 
     /**
-     * @param ilTemplate $a_tpl
      * @throws ilDateTimeException
      */
     public function showLearningProgress(ilTemplate $a_tpl): void

@@ -24,18 +24,9 @@
  */
 interface ilTestRandomSourcePoolDefinitionQuestionCollectionProvider
 {
-    /**
-     * @param ilTestRandomQuestionSetSourcePoolDefinitionList $source_pool_definition_list
-     */
     public function getSrcPoolDefListRelatedQuestCombinationCollection(ilTestRandomQuestionSetSourcePoolDefinitionList $source_pool_definition_list): ilTestRandomQuestionSetQuestionCollection;
 
-    /**
-     * @param ilTestRandomQuestionSetSourcePoolDefinitionList $source_pool_definition_list
-     */
     public function getSrcPoolDefListRelatedQuestUniqueCollection(ilTestRandomQuestionSetSourcePoolDefinitionList $source_pool_definition_list): ilTestRandomQuestionSetQuestionCollection;
 
-    /**
-     * @param ilTestRandomQuestionSetSourcePoolDefinition $definition
-     */
     public function getSrcPoolDefRelatedQuestCollection(ilTestRandomQuestionSetSourcePoolDefinition $definition): ilTestRandomQuestionSetQuestionCollection;
 }

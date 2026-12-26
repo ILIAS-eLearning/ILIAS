@@ -83,9 +83,6 @@ abstract class ActiveRecord
         return $this->{$primary_fieldname};
     }
 
-    /**
-     * @param $value
-     */
     public function setPrimaryFieldValue($value): void
     {
         $primary_fieldname = arFieldCache::getPrimaryFieldName($this);
@@ -159,8 +156,6 @@ abstract class ActiveRecord
     }
 
     /**
-     * @param $field_name
-     * @param $value
      * @return string|mixed
      * @noinspection NullPointerExceptionInspection
      */
@@ -174,7 +169,6 @@ abstract class ActiveRecord
     }
 
     /**
-     * @param $field_name
      * @return null
      */
     public function sleep($field_name)
@@ -183,8 +177,6 @@ abstract class ActiveRecord
     }
 
     /**
-     * @param $field_name
-     * @param $field_value
      * @return null
      */
     public function wakeUp($field_name, $field_value)
@@ -243,10 +235,6 @@ abstract class ActiveRecord
         return $this->installDatabase();
     }
 
-    /**
-     * @param $old_name
-     * @param $new_name
-     */
     final public static function renameDBField(string $old_name, string $new_name): bool
     {
         return self::getCalledClass()->getArConnector()->renameField(self::getCalledClass(), $old_name, $new_name);
@@ -257,9 +245,6 @@ abstract class ActiveRecord
         return self::getCalledClass()->getArConnector()->checkTableExists(self::getCalledClass());
     }
 
-    /**
-     * @param $field_name
-     */
     final public static function fieldExists(string $field_name): bool
     {
         return self::getCalledClass()->getArConnector()->checkFieldExists(self::getCalledClass(), $field_name);
@@ -435,9 +420,6 @@ abstract class ActiveRecord
         return $activeRecordList;
     }
 
-    /**
-     * @param       $primary_key
-     */
     public static function find($primary_key, array $add_constructor_args = []): ?\ActiveRecord
     {
         /**
@@ -466,7 +448,6 @@ abstract class ActiveRecord
 
     /**
      * Tries to find the object and throws an Exception if object is not found, instead of returning null
-     * @param $primary_key
      * @throws arException
      */
     public static function findOrFail($primary_key, array $add_constructor_args = []): \ActiveRecord
@@ -480,7 +461,6 @@ abstract class ActiveRecord
     }
 
     /**
-     * @param       $primary_key
      * @description Returns an existing Object with given primary-key or a new Instance with given primary-key set but not yet created
      * @return \ActiveRecord|object|void
      */
@@ -501,7 +481,6 @@ abstract class ActiveRecord
     }
 
     /**
-     * @param      $where
      * @param null $operator
      */
     public static function where($where, $operator = null): \ActiveRecordList
@@ -513,8 +492,6 @@ abstract class ActiveRecord
     }
 
     /**
-     * @param              $on_this
-     * @param              $on_external
      * @return $this
      */
     public static function innerjoinAR(
@@ -536,9 +513,6 @@ abstract class ActiveRecord
     }
 
     /**
-     * @param        $tablename
-     * @param        $on_this
-     * @param        $on_external
      * @return $this
      */
     public static function innerjoin(
@@ -555,9 +529,6 @@ abstract class ActiveRecord
     }
 
     /**
-     * @param        $tablename
-     * @param        $on_this
-     * @param        $on_external
      * @return $this
      */
     public static function leftjoin(
@@ -573,9 +544,6 @@ abstract class ActiveRecord
         return $activeRecordList->leftjoin($tablename, $on_this, $on_external, $fields, $operator, $both_external);
     }
 
-    /**
-     * @param        $orderBy
-     */
     public static function orderBy(string $orderBy, string $orderDirection = 'ASC'): \ActiveRecordList
     {
         $activeRecordList = new ActiveRecordList(self::getCalledClass());
@@ -592,10 +560,6 @@ abstract class ActiveRecord
         return $activeRecordList;
     }
 
-    /**
-     * @param $start
-     * @param $end
-     */
     public static function limit(int $start, int $end): \ActiveRecordList
     {
         $activeRecordList = new ActiveRecordList(self::getCalledClass());
@@ -692,8 +656,6 @@ abstract class ActiveRecord
     // Magic Methods & Helpers
     //
     /**
-     * @param $name
-     * @param $arguments
      * @return mixed
      * @noinspection PhpInconsistentReturnPointsInspection since this a dynamic call
      */

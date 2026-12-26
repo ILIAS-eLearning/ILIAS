@@ -32,8 +32,6 @@ class Factory
 
     /**
      * Crawler exceptions for each type of problem that can occur while parsing the entries.
-     * @param int $type
-     * @param string $info
      */
     public function exception(int $type = -1, string $info = ""): CrawlerException
     {

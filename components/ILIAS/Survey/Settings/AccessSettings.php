@@ -34,7 +34,6 @@ class AccessSettings
     /**
      * @param int $start_date (unix ts)
      * @param int $end_date (unix ts)
-     * @param bool $access_by_codes
      */
     public function __construct(
         int $start_date,

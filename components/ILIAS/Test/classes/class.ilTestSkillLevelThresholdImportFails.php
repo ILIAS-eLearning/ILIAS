@@ -35,7 +35,6 @@ class ilTestSkillLevelThresholdImportFails
 
     /**
      * ilTestSkillLevelThresholdImportFails constructor.
-     * @param $parentObjId
      */
     public function __construct($parentObjId)
     {
@@ -72,9 +71,6 @@ class ilTestSkillLevelThresholdImportFails
         return null;
     }
 
-    /**
-     * @param ilAssQuestionAssignedSkillList $skillList
-     */
     public function registerFailedImports(ilAssQuestionAssignedSkillList $skillList)
     {
         $this->getSettings()->set($this->buildSettingsKey(), serialize($skillList));
@@ -92,9 +88,6 @@ class ilTestSkillLevelThresholdImportFails
         return $this->getFailedImports() !== null;
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function getFailedImportsMessage(ilLanguage $lng): string
     {
         $msg = $lng->txt('tst_failed_imp_skl_thresholds');

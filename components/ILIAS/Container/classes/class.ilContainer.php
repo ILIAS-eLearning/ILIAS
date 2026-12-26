@@ -316,7 +316,6 @@ class ilContainer extends ilObject
     }
 
     /**
-     * @param int $a_id
      * @return array<string, string>
      */
     public static function _getContainerSettings(int $a_id): array
@@ -499,12 +498,6 @@ class ilContainer extends ilObject
     }
 
     /**
-     * @param string $session_id
-     * @param string $client_id
-     * @param string $new_type
-     * @param int    $ref_id
-     * @param int    $clone_source
-     * @param array  $options
      * @param bool   $soap_call force soap
      * @param int    $a_submode submode 1 => copy all, 2 => copy content
      */

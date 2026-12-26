@@ -43,8 +43,6 @@ final class PHP implements ilFileDeliveryType
 
     /**
      * PHP constructor.
-     *
-     * @param Services $httpService
      */
     public function __construct(protected Services $httpService)
     {

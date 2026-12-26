@@ -46,7 +46,6 @@ abstract class ilDclBaseFieldRepresentation
 
     /**
      * Add filter input to TableGUI
-     * @param ilTable2GUI $table
      * @return null
      */
     public function addFilterInputFieldToTable(ilTable2GUI $table)
@@ -99,8 +98,6 @@ abstract class ilDclBaseFieldRepresentation
 
     /**
      * Sets basic settings on field-input
-     * @param ilFormPropertyGUI $input
-     * @param ilDclBaseFieldModel $field
      */
     protected function setupInputField(ilFormPropertyGUI $input, ilDclBaseFieldModel $field): void
     {

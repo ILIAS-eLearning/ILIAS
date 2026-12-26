@@ -76,8 +76,6 @@ class ilOrgUnitPathStorage extends ActiveRecord
     /**
      * Format comma seperated ref_ids into comma seperated string representation (also filters out deleted orgunits).
      * Return "-" if $string is empty
-     * @param int    $user_id
-     * @param string $separator
      * @param bool   $using_tmp_table second implementation
      * @return string   comma seperated string representations of format: [OrgUnit Title] - [OrgUnits corresponding Level 1 Title]
      */
@@ -119,7 +117,6 @@ class ilOrgUnitPathStorage extends ActiveRecord
 
     /**
      * Get ref id path array
-     * @param bool $sort_by_title
      */
     public static function getTextRepresentationOfOrgUnits(bool $sort_by_title = true): array
     {

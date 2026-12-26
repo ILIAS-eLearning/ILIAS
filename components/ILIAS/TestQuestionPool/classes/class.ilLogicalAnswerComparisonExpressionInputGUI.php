@@ -61,7 +61,6 @@ class ilLogicalAnswerComparisonExpressionInputGUI extends ilAnswerWizardInputGUI
     }
 
     /**
-     * @param $lng
      * @return mixed
      */
     protected function getTextInputLabel($lng)
@@ -70,7 +69,6 @@ class ilLogicalAnswerComparisonExpressionInputGUI extends ilAnswerWizardInputGUI
     }
 
     /**
-     * @param $lng
      * @return mixed
      */
     protected function getPointsInputLabel($lng)

@@ -44,9 +44,6 @@ abstract class ilAdvancedMDClaimingPlugin extends ilPlugin
     }
 
     /**
-     * @param string   $a_title
-     * @param string   $a_description
-     * @param bool     $a_active
      * @param string[] $a_obj_types
      */
     public static function createDBRecord(
@@ -92,7 +89,6 @@ abstract class ilAdvancedMDClaimingPlugin extends ilPlugin
 
     /**
      * Save object type assignments for record
-     * @param int      $a_record_id
      * @param string[] $a_obj_types
      */
     protected static function saveRecordObjTypes(int $a_record_id, array $a_obj_types): void
@@ -122,10 +118,6 @@ abstract class ilAdvancedMDClaimingPlugin extends ilPlugin
 
     /**
      * Update record db entry
-     * @param int      $a_record_id
-     * @param string   $a_title
-     * @param string   $a_description
-     * @param bool     $a_active
      * @param string[] $a_obj_types
      */
     public static function updateDBRecord(

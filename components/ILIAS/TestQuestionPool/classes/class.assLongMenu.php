@@ -205,10 +205,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
         return true;
     }
 
-    /**
-     * @param $answers
-     * @param $answer_options
-     */
     private function correctAnswerDoesNotExistInAnswerOptions($answers, $answer_options): bool
     {
         foreach ($answers[0] as $key => $answer) {
@@ -682,9 +678,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
         $this->clearFolder(false);
     }
 
-    /**
-     * @param ilAssSelfAssessmentMigrator $migrator
-     */
     protected function lmMigrateQuestionTypeSpecificContent(ilAssSelfAssessmentMigrator $migrator): void
     {
         $this->setLongMenuTextValue($migrator->migrateToLmContent($this->getLongMenuTextValue()));

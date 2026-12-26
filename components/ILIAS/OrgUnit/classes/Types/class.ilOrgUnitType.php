@@ -464,7 +464,6 @@ class ilOrgUnitType
 
     /**
      * Deassign a given AdvancedMD record from this type.
-     * @param int $a_record_id
      * @throws ilOrgUnitTypePluginException
      */
     public function deassignAdvancedMdRecord(int $a_record_id): void

@@ -144,7 +144,6 @@ class WidgetManager
 
     /**
      * Get data
-     * @param string $filter
      * @return array array of data objects
      * @throws \ilWACException
      */

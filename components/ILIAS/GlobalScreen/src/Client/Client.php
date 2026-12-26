@@ -30,7 +30,6 @@ class Client
 {
     /**
      * Client constructor.
-     * @param ClientSettings $settings
      */
     public function __construct(private ClientSettings $settings)
     {

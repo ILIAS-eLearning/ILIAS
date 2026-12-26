@@ -33,7 +33,6 @@ interface isItem extends isGlobalScreenItem
     /**
      * Pass a callable which can decide whether your element is visible for
      * the current user
-     * @param callable $is_visible
      * @return isItem|isChild
      */
     public function withVisibilityCallable(callable $is_visible): isItem;
@@ -72,21 +71,12 @@ interface isItem extends isGlobalScreenItem
      */
     public function getPosition(): int;
 
-    /**
-     * @param int $position
-     */
     public function withPosition(int $position): isItem;
 
     public function isAlwaysAvailable(): bool;
 
-    /**
-     * @param bool $always_active
-     */
     public function withAlwaysAvailable(bool $always_active): isItem;
 
-    /**
-     * @param TypeInformation $information
-     */
     public function setTypeInformation(TypeInformation $information): isItem;
 
     public function getTypeInformation(): ?TypeInformation;

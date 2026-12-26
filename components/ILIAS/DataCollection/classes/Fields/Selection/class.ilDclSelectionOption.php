@@ -176,9 +176,6 @@ class ilDclSelectionOption extends ActiveRecord
         return $return;
     }
 
-    /**
-     * @param ilDclSelectionOption $original_option
-     */
     public function cloneOption(ilDclSelectionOption $original_option): void
     {
         $this->setValue($original_option->getValue());

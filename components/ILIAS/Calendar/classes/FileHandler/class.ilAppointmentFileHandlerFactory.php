@@ -25,7 +25,6 @@ declare(strict_types=1);
 class ilAppointmentFileHandlerFactory extends ilCalendarAppointmentBaseFactory
 {
     /**
-     * @param array $a_appointment
      * @todo get rid of appointment array. Refactor to new appointment object
      */
     public static function getInstance(array $a_appointment): ilAppointmentFileHandler

@@ -26,9 +26,6 @@ namespace ILIAS\GlobalScreen\Scope\MainMenu\Factory;
  */
 interface hasTitle
 {
-    /**
-     * @param string $title
-     */
     public function withTitle(string $title): hasTitle;
 
     public function getTitle(): string;

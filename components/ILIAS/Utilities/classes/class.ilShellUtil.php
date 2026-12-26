@@ -189,7 +189,6 @@ class ilShellUtil
     /**
      * execute convert command
      *
-     * @param string $args
      * @static
      *
      */

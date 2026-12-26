@@ -28,8 +28,5 @@ use Closure;
  */
 interface Filterable
 {
-    /**
-     * @param Closure $c
-     */
     public function filter(Closure $c): void;
 }

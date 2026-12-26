@@ -105,9 +105,6 @@ class SettingsFormGUI
         return $valid;
     }
 
-    /**
-     * @param \ilPropertyFormGUI $form
-     */
     protected function getTutorIdsFromForm(\ilPropertyFormGUI $form): array
     {
         $rbacsystem = $this->rbacsystem;
@@ -124,9 +121,6 @@ class SettingsFormGUI
         return $tut_ids;
     }
 
-    /**
-     * @param \ilPropertyFormGUI $form
-     */
     protected function getTutorResIdsFromForm(\ilPropertyFormGUI $form): array
     {
         $rbacsystem = $this->rbacsystem;

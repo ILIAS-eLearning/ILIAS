@@ -48,7 +48,6 @@ interface ilLPStatusPluginInterface
 
     /**
      * Get current status for given user
-     * @param int $a_user_id
      */
     public function getLPStatusForUser(int $a_user_id): int;
 }

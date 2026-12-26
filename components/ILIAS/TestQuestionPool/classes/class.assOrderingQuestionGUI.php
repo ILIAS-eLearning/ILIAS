@@ -721,18 +721,12 @@ class assOrderingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
         return array_values($answers);
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function prepareReprintableCorrectionsForm(ilPropertyFormGUI $form): void
     {
         $orderingInput = $form->getItemByPostVar(assOrderingQuestion::ORDERING_ELEMENT_FORM_FIELD_POSTVAR);
         $orderingInput->prepareReprintable($this->object);
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function populateCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         $points = new ilNumberInputGUI($this->lng->txt("points"), "points");
@@ -757,9 +751,6 @@ class assOrderingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
         $form->addItem($orderingElementInput);
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function saveCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         $this->object->setPoints((float) str_replace(',', '.', $form->getInput('points')));

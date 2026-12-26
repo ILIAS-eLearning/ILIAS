@@ -29,7 +29,6 @@ class ilDclBooleanFieldRepresentation extends ilDclBaseFieldRepresentation
     }
 
     /**
-     * @param ilTable2GUI $table
      * @return array|string|null
      * @throws Exception
      */

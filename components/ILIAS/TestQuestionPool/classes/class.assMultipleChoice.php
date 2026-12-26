@@ -676,9 +676,6 @@ class assMultipleChoice extends assQuestion implements ilObjAnswerScoringAdjusta
         $this->answers = $answers;
     }
 
-    /**
-     * @param ilAssSelfAssessmentMigrator $migrator
-     */
     protected function lmMigrateQuestionTypeSpecificContent(ilAssSelfAssessmentMigrator $migrator): void
     {
         foreach ($this->getAnswers() as $answer) {

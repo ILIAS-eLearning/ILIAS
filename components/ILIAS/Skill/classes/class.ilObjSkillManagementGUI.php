@@ -42,9 +42,6 @@ class ilObjSkillManagementGUI extends ilObjectGUI
 
     /**
      * @param string|array $a_data
-     * @param int          $a_id
-     * @param bool         $a_call_by_reference
-     * @param bool         $a_prepare_output
      */
     public function __construct(
         $a_data,

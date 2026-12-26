@@ -34,9 +34,6 @@ class ilOrgUnitSimpleUserImport extends ilOrgUnitImporter
         $this->assignmentRepo = $dic["repo.UserAssignments"];
     }
 
-    /**
-     * @param $file_path
-     */
     public function simpleUserImport($file_path)
     {
         $this->stats = array('created' => 0, 'removed' => 0);
@@ -54,9 +51,6 @@ class ilOrgUnitSimpleUserImport extends ilOrgUnitImporter
         }
     }
 
-    /**
-     * @param SimpleXMLElement $a
-     */
     public function simpleUserImportElement(SimpleXMLElement $a)
     {
         $attributes = $a->attributes();
@@ -114,8 +108,6 @@ class ilOrgUnitSimpleUserImport extends ilOrgUnitImporter
     }
 
     /**
-     * @param $id
-     * @param $type
      * @return bool
      */
     private function buildUserId($id, $type)

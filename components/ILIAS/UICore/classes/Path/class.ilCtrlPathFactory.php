@@ -32,8 +32,6 @@ class ilCtrlPathFactory implements ilCtrlPathFactoryInterface
 
     /**
      * ilCtrlPathFactory Constructor
-     *
-     * @param ilCtrlStructureInterface $structure
      */
     public function __construct(ilCtrlStructureInterface $structure)
     {

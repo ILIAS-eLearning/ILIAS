@@ -67,7 +67,6 @@ final class IliasDBEmployeeTalkRepository implements EmployeeTalkRepository
     }
 
     /**
-     * @param int   $user
      * @param int[] $employees
      * @return EmployeeTalk[]
      */
@@ -87,8 +86,6 @@ final class IliasDBEmployeeTalkRepository implements EmployeeTalkRepository
     }
 
     /**
-     * @param int $employee
-     * @param int $owner
      * @return EmployeeTalk[]
      */
     public function findTalksBetweenEmployeeAndOwner(int $employee, int $owner): array
@@ -158,7 +155,6 @@ final class IliasDBEmployeeTalkRepository implements EmployeeTalkRepository
     }
 
     /**
-     * @param int $iliasUserId
      * @return EmployeeTalk[]
      */
     public function findByEmployee(int $iliasUserId): array
@@ -173,7 +169,6 @@ final class IliasDBEmployeeTalkRepository implements EmployeeTalkRepository
     }
 
     /**
-     * @param string $seriesId
      * @return EmployeeTalk[]
      */
     public function findBySeries(string $seriesId): array

@@ -151,9 +151,6 @@ class ilDclTableViewFieldSetting extends ActiveRecord
         return $this->field;
     }
 
-    /**
-     * @param $field
-     */
     public function setField(string $field): void
     {
         $this->field = $field;
@@ -392,8 +389,6 @@ class ilDclTableViewFieldSetting extends ActiveRecord
     }
 
     /**
-     * @param $tableview_id
-     * @param $field_id
      * @return ActiveRecord|self
      */
     public static function getInstance(int $tableview_id, int $field_id): ActiveRecord

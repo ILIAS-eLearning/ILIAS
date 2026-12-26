@@ -66,7 +66,6 @@ class ilTreeTrashQueries
     }
 
     /**
-     * @param int $deleted_node
      * @return int $rep_ref_id
      * @throws \ilRepositoryException
      */
@@ -85,7 +84,6 @@ class ilTreeTrashQueries
     }
 
     /**
-     * @param int $ref_id
      * @return string[]
      */
     public function getTrashedNodeTypesForContainer(int $ref_id): array
@@ -105,9 +103,6 @@ class ilTreeTrashQueries
         return $obj_types;
     }
 
-    /**
-     * @param int $ref_id
-     */
     public function getNumberOfTrashedNodesForTrashedContainer(int $ref_id): int
     {
         $res = $this->db->query($this->tree->getTrashSubTreeQuery($ref_id, ['child']));
@@ -176,7 +171,6 @@ class ilTreeTrashQueries
 
     /**
      * Unfortunately not supported by mysql 5
-     * @param int $ref_id
      * @throws ilDatabaseException
      * @deprecated
      */

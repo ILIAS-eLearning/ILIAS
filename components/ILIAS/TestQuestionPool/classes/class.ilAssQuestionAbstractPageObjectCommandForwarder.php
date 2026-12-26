@@ -35,10 +35,6 @@ abstract class ilAssQuestionAbstractPageObjectCommandForwarder
      * Constructor
      *
      * @access public
-     * @param assQuestion $questionOBJ
-     * @param ilCtrl $ctrl
-     * @param ilTabsGUI $tabs
-     * @param ilLanguage $lng
      */
     public function __construct(
         protected assQuestion $questionOBJ,

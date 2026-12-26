@@ -206,7 +206,6 @@ class ilObjLearningSequenceConditionConfigurationGUI implements ilCtrlSecurityIn
     }
 
     /**
-     * @param AbstractCondition $condition
      * @throws ReflectionException
      * @throws ilCtrlException
      * @throws ilException

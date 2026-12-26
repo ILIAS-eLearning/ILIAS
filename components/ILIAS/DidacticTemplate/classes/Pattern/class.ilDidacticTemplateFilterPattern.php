@@ -122,7 +122,6 @@ abstract class ilDidacticTemplateFilterPattern
 
     /**
      * Get xml representation of pattern
-     * @param ilXmlWriter $writer
      */
     abstract public function toXml(ilXmlWriter $writer): void;
 

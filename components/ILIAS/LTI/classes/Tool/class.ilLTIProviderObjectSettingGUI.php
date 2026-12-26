@@ -63,8 +63,6 @@ class ilLTIProviderObjectSettingGUI
     /**
      * An object without local roles gets LTI roles of its own, when the administration has created the
      * global LTI role.
-     *
-     * @param array $role_ids
      */
     public function setCustomRolesForSelection(array $role_ids): void
     {
@@ -243,12 +241,6 @@ class ilLTIProviderObjectSettingGUI
         }
     }
 
-    /**
-     * @param string $title
-     * @param string $description
-     * @param string $type
-     * @param array $operations
-     */
     private function createLocalRole(string $title, string $description, string $type, array $operations): void
     {
         $role = new ilObjRole();

@@ -177,9 +177,6 @@ final class ilLTIAdvantageToolDeepLinking extends Tool
         ilLTIResponse::html($page);
     }
 
-    /**
-     * @param array $ref_ids
-     */
     private static function buildForm(string $token, array $ref_ids, bool $multiple): Form
     {
         global $DIC;

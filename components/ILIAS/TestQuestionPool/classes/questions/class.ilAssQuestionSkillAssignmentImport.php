@@ -139,9 +139,6 @@ class ilAssQuestionSkillAssignmentImport
         return $this->evalMode;
     }
 
-    /**
-     * @param $evalMode
-     */
     public function setEvalMode($evalMode): void
     {
         $this->evalMode = $evalMode;

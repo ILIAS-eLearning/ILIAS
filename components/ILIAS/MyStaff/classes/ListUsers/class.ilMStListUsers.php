@@ -33,7 +33,6 @@ class ilMStListUsers
 
     /**
      * ilMStListUsers constructor.
-     * @param Container $dic
      */
     public function __construct(Container $dic)
     {

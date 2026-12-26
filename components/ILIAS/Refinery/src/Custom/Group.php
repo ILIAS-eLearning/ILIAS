@@ -36,7 +36,6 @@ class Group
     }
 
     /**
-     * @param callable $callable
      * @param string|callable $error
      */
     public function constraint(callable $callable, $error): ConstraintInterface

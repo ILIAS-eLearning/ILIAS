@@ -49,9 +49,6 @@ class ilAssLacConditionParserException extends ilAssLacException implements ilAs
         return $this->column;
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function getFormAlert(ilLanguage $lng): string
     {
         return sprintf(

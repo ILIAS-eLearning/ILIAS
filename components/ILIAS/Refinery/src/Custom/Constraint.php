@@ -47,10 +47,7 @@ class Constraint implements ConstraintInterface
      *        values are provide.
      *      - the $value for which the error message should be build.
      *
-     * @param callable $is_ok
      * @param string|callable $error
-     * @param Data\Factory $data_factory
-     * @param \ILIAS\Language\Language $lng
      */
     public function __construct(callable $is_ok, $error, Data\Factory $data_factory, \ILIAS\Language\Language $lng)
     {

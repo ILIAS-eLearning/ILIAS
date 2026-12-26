@@ -26,7 +26,6 @@ class ilObjGroupReferenceGUI extends ilContainerReferenceGUI
 {
     /**
      * ilObjGroupReferenceGUI constructor.
-     * @param $a_data
      * @param int $a_id
      * @param bool $a_call_by_reference
      * @param bool $a_prepare_output

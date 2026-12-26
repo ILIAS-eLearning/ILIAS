@@ -45,9 +45,6 @@ class DecoratedPagePartProvider implements PagePartProvider
 
     /**
      * DecoratedPagePartProvider constructor.
-     * @param PagePartProvider $original
-     * @param Closure          $deco
-     * @param string           $purpose
      */
     public function __construct(private readonly PagePartProvider $original, private Closure $deco, private readonly string $purpose)
     {

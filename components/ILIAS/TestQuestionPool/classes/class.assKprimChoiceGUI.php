@@ -29,9 +29,6 @@ class assKprimChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringAd
     private bool $rebuild_thumbnails = false;
     private ?ilPropertyFormGUI $edit_form = null;
 
-    /**
-     * @param $qId
-     */
     public function __construct($qId = -1)
     {
         parent::__construct();
@@ -236,9 +233,6 @@ class assKprimChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringAd
         return $form;
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function writeQuestionSpecificPostData(ilPropertyFormGUI $form): void
     {
         $old_answer_type = $this->object->getAnswerType();
@@ -290,9 +284,6 @@ class assKprimChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringAd
         return $form;
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function writeAnswerSpecificPostData(ilPropertyFormGUI $form): void
     {
         $answers = $this->handleAnswerTextsSubmit(
@@ -865,10 +856,6 @@ class assKprimChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringAd
     }
 
     /**
-     * @param $parentGui
-     * @param $parentCmd
-     * @param $relevantAnswers
-     * @param $questionIndex
      * @return ilKprimChoiceAnswerFreqStatTableGUI
      */
     public function getAnswerFrequencyTableGUI($parentGui, $parentCmd, $relevantAnswers, $questionIndex): ilAnswerFrequencyStatisticTableGUI
@@ -910,9 +897,6 @@ class assKprimChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringAd
         $form->addItem($kprimAnswers);
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function saveCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         $this->object->setPoints(

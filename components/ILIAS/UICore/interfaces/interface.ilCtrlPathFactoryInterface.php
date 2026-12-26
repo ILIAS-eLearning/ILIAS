@@ -27,15 +27,12 @@ interface ilCtrlPathFactoryInterface
     /**
      * Returns the corresponding ilCtrlPath by the provided target type.
      *
-     * @param ilCtrlContextInterface $context
      * @param string[]|string        $target
      */
     public function find(ilCtrlContextInterface $context, $target): ilCtrlPathInterface;
 
     /**
      * Returns an instance of an existing ilCtrlPath.
-     *
-     * @param string $cid_path
      */
     public function existing(string $cid_path): ilCtrlPathInterface;
 

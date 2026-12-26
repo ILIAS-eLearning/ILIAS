@@ -31,9 +31,6 @@ class ilExAssTypePortfolio implements ilExAssignmentTypeInterface
 
     /**
      * Constructor
-     *
-     * @param ilSetting|null $a_setting
-     * @param ilLanguage|null $a_lng
      */
     public function __construct(?ilSetting $a_setting = null, ?ilLanguage $a_lng = null)
     {

@@ -162,7 +162,6 @@ class ilSecuritySettingsChecker
     /**
      * @param string                 $clear_text_password The validated clear text password
      * @param array|ilObjUser|string $user                Could be an instance of ilObjUser, the users' loginname as string, or an array containing the users' loginname and id
-     * @param string|null            $error_language_variable
      */
     public static function isPasswordValidForUserContext(
         string $clear_text_password,

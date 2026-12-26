@@ -438,7 +438,6 @@ class ilExerciseManagementCollectFilesJob extends AbstractJob
     /**
      * write assignment data to excel file
      * @todo Refactoring needed, long method...
-     * @param int $assignment_id
      * @throws ilDatabaseException
      * @throws ilExerciseException
      * @throws ilObjectNotFoundException

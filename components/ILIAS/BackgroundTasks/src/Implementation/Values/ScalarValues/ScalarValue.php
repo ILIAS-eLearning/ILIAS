@@ -81,7 +81,6 @@ class ScalarValue extends AbstractValue
     }
 
     /**
-     * @param $value
      * @throws InvalidArgumentException
      */
     public function setValue($value): void

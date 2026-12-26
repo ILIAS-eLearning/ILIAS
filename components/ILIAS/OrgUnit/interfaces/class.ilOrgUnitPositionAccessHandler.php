@@ -25,7 +25,6 @@ interface ilOrgUnitPositionAccessHandler
 {
     /**
      * @param int[]  $user_ids           List of ILIAS-User-IDs which shall be filtered
-     * @param string $permission
      * @return int[] Filtered List of ILIAS-User-IDs
      * @throws \ilOrgUnitAccessException when a unknown permission is used. See the list of
      *                                   available permissions in interface
@@ -36,8 +35,6 @@ interface ilOrgUnitPositionAccessHandler
 
     /**
      * @param int[]  $user_ids           List of ILIAS-User-IDs which shall be filtered
-     * @param int    $for_user_id
-     * @param string $permission
      * @return int[] Filtered List of ILIAS-User-IDs
      * @throws \ilOrgUnitAccessException when a unknown permission is used. See the list of
      *                                   available permissions in interface
@@ -51,7 +48,6 @@ interface ilOrgUnitPositionAccessHandler
     ): array;
 
     /**
-     * @param string $permission
      * @param int[]  $on_user_ids List of ILIAS-User-IDs
      * @see getAvailablePositionRelatedPermissions for available permissions
      */
@@ -59,27 +55,20 @@ interface ilOrgUnitPositionAccessHandler
 
     /**
      * @param int    $which_user_id Permission check for this ILIAS-User-ID
-     * @param string $permission
      * @param int[]  $on_user_ids   List of ILIAS-User-IDs
      * @see getAvailablePositionRelatedPermissions for available permissions
      */
     public function isUserBasedOnPositionsAllowedTo(int $which_user_id, string $permission, array $on_user_ids): bool;
 
     /**
-     * @param string $pos_perm
      * @param int    $ref_id Reference-ID of the desired Object in the tree
      * @see getAvailablePositionRelatedPermissions for available permissions
      */
     public function checkPositionAccess(string $pos_perm, int $ref_id): bool;
 
-    /**
-     * @param int $ref_id
-     */
     public function hasCurrentUserAnyPositionAccess(int $ref_id): bool;
 
     /**
-     * @param string $pos_perm
-     * @param int    $ref_id
      * @param int[]  $user_ids
      * @return int[]
      * @see getAvailablePositionRelatedPermissions for available permissions
@@ -87,9 +76,6 @@ interface ilOrgUnitPositionAccessHandler
     public function filterUserIdsByPositionOfCurrentUser(string $pos_perm, int $ref_id, array $user_ids): array;
 
     /**
-     * @param int    $user_id
-     * @param string $pos_perm
-     * @param int    $ref_id
      * @param int[]  $user_ids
      * @return int[]
      * @see getAvailablePositionRelatedPermissions for available permissions

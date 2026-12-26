@@ -28,7 +28,6 @@ abstract class AbstractOriginalPagePartProvider
 {
     /**
      * AbstractOriginalPagePartProvider constructor.
-     * @param PagePartProvider $original
      */
     public function __construct(protected PagePartProvider $original)
     {

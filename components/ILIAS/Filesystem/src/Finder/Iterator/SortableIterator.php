@@ -40,7 +40,6 @@ class SortableIterator implements \IteratorAggregate
     /**
      * @param \Traversable<non-empty-string, Metadata>                               $iterator
      * @param int|callable(Metadata, Metadata): int|Closure(Metadata, Metadata): int $sort
-     * @param bool                                                                   $reverseOrder
      * @throws \InvalidArgumentException
      */
     public function __construct(

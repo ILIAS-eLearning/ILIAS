@@ -170,9 +170,7 @@ class Renderer extends AbstractComponentRenderer
 
     /**
      * Filters items by provided class, and renders only those.
-     * @param string            $class_name
      * @param InterruptiveItem  $items
-     * @param RendererInterface $default_renderer
      */
     protected function renderInterruptiveItemsByClass(
         string $class_name,

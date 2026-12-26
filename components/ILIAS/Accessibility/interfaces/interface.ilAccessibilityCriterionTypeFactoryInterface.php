@@ -29,8 +29,6 @@ interface ilAccessibilityCriterionTypeFactoryInterface
     public function hasOnlyOneCriterion(): bool;
 
     /**
-     * @param string $typeIdent
-     * @param bool   $useFallback
      * @throws ilAccessibilityCriterionTypeNotFoundException
      */
     public function findByTypeIdent(string $typeIdent, bool $useFallback = false): ilAccessibilityCriterionType;

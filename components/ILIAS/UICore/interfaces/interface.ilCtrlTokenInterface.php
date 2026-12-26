@@ -25,8 +25,6 @@ interface ilCtrlTokenInterface
 {
     /**
      * Compares the given token to the stored one of the given user.
-     *
-     * @param string $token
      */
     public function verifyWith(string $token): bool;
 

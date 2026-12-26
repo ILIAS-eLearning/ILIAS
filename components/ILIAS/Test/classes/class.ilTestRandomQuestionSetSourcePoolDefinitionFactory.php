@@ -36,10 +36,6 @@ class ilTestRandomQuestionSetSourcePoolDefinitionFactory
      */
     private $testOBJ = null;
 
-    /**
-     * @param ilDBInterface $db
-     * @param ilObjTest $testOBJ
-     */
     public function __construct(ilDBInterface $db, ilObjTest $testOBJ)
     {
         $this->db = $db;

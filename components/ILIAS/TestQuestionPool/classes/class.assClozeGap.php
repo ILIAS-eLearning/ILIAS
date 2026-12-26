@@ -374,7 +374,6 @@ class assClozeGap implements ToNormalized, FromNormalized
     }
 
     /**
-     * @param Transformation $shuffler
      * @param null | array $combinations
      */
     public function getBestSolutionOutput(Transformation $shuffler, $combinations = null): string

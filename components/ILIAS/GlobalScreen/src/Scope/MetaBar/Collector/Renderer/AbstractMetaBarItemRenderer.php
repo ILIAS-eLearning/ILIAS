@@ -51,9 +51,6 @@ abstract class AbstractMetaBarItemRenderer implements MetaBarItemRenderer
         $this->ui = $DIC->ui();
     }
 
-    /**
-     * @param string $uri_string
-     */
     protected function getURI(string $uri_string): URI
     {
         if (str_starts_with($uri_string, 'http')) {

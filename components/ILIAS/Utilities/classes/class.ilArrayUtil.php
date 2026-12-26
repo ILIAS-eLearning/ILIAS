@@ -171,7 +171,6 @@ class ilArrayUtil
     }
 
     /**
-     * @param array    $array
      * @param callable $cmp_function
      */
     private static function mergesort(array &$array, ?callable $cmp_function = null): void

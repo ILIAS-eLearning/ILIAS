@@ -54,9 +54,6 @@ abstract class ilChatroomGUIHandler
     protected Refinery $refinery;
     protected ILIAS\FileDelivery\Services $file_delivery;
 
-    /**
-     * @param ilChatroomObjectGUI $gui
-     */
     public function __construct(protected ilChatroomObjectGUI $gui)
     {
         /** @var $DIC \ILIAS\DI\Container */

@@ -26,10 +26,6 @@ final class ilObjTalkTemplateAdministration extends ilContainer
     protected static int $root_id = -1;
 
 
-    /**
-     * @param int  $a_id
-     * @param bool $a_call_by_reference
-     */
     public function __construct(int $a_id = 0, bool $a_call_by_reference = true)
     {
         $this->type = "tala";

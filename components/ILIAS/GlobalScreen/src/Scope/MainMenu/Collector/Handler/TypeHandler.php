@@ -35,20 +35,12 @@ interface TypeHandler
      */
     public function matchesForType(): string;
 
-    /**
-     * @param isItem $item
-     */
     public function enrichItem(isItem $item): isItem;
 
     /**
-     * @param IdentificationInterface $identification
      * @return FormInput[]
      */
     public function getAdditionalFieldsForSubForm(IdentificationInterface $identification): array;
 
-    /**
-     * @param IdentificationInterface $identification
-     * @param array                   $data
-     */
     public function saveFormFields(IdentificationInterface $identification, array $data): bool;
 }

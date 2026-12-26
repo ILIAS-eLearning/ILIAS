@@ -52,9 +52,6 @@ class ilStudyProgrammeMailMemberSearchTableGUI extends ilTable2GUI
         $this->addCommandButton('cancel', $this->lng->txt('cancel'));
     }
 
-    /**
-     * @param array $a_set
-     */
     protected function fillRow(array $a_set): void
     {
         foreach ($a_set as $key => $value) {

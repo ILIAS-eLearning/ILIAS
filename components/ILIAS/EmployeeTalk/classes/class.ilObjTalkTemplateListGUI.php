@@ -49,14 +49,12 @@ final class ilObjTalkTemplateListGUI extends ilObjectListGUI
 
     /**
      * no social commands needed in orgunits.
-     * @param bool $header_actions
      */
     public function insertCommonSocialCommands(bool $header_actions = false): void
     {
     }
 
     /**
-     * @param string $cmd
      * @throws ilCtrlException
      */
     public function getCommandLink(string $cmd): string

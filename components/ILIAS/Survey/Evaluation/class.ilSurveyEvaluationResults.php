@@ -125,9 +125,6 @@ class ilSurveyEvaluationResults
         return $this->arithmetic_mean;
     }
 
-    /**
-     * @param string|array $a_value
-     */
     public function setMedian(string|array $a_value): void
     {
         $this->median = is_array($a_value)

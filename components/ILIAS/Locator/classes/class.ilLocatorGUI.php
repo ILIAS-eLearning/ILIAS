@@ -89,7 +89,6 @@ class ilLocatorGUI
     }
 
     /**
-     * @param int $a_ref_id
      * @throws ilCtrlException
      */
     public function addRepositoryItems(int $a_ref_id = 0): void

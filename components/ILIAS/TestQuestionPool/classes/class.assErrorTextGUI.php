@@ -154,9 +154,6 @@ class assErrorTextGUI extends assQuestionGUI implements ilGuiQuestionScoringAdju
         return $errors;
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function populateAnswerSpecificFormPart(ilPropertyFormGUI $form): ilPropertyFormGUI
     {
         $header = new ilFormSectionHeaderGUI();
@@ -469,7 +466,6 @@ class assErrorTextGUI extends assQuestionGUI implements ilGuiQuestionScoringAdju
     /**
      * Returns an html string containing a question specific representation of the answers so far
      * given in the test for use in the right column in the scoring adjustment user interface.
-     * @param array $relevant_answers
      */
     public function getAggregatedAnswersView(array $relevant_answers): string
     {
@@ -542,9 +538,6 @@ class assErrorTextGUI extends assQuestionGUI implements ilGuiQuestionScoringAdju
         $form->addItem($points_wrong);
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function saveCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         $existing_errordata = $this->object->getErrorData();

@@ -66,8 +66,6 @@ class ilAssLacConditionParser
     /**
      * Parses the delivered condition and creates a composite tree Structure
      *
-     * @param $condition
-     *
      * @see CompositeBuilder::create()
      */
     public function parse($condition): ilAssLacAbstractComposite

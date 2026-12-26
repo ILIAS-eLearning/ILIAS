@@ -43,8 +43,6 @@ abstract class ilMathBaseAdapterTestCase extends TestCase
      * In PHPUnit 8 the ScalarComparators uses a strict string comparison, so numbers with a different amount of trailing
      * 0 decimals are not equal anymore
      * @see \SebastianBergmann\Comparator\ScalarComparator
-     * @param string $expected
-     * @param string $actual
      */
     private function assertEqualNumbers(string $expected, string $actual): void
     {

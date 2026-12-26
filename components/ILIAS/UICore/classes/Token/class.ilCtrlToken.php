@@ -35,8 +35,6 @@ class ilCtrlToken implements ilCtrlTokenInterface
 
     /**
      * ilCtrlToken Constructor
-     *
-     * @param string $token
      */
     public function __construct(string $token)
     {

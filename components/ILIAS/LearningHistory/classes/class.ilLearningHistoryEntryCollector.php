@@ -34,7 +34,6 @@ class ilLearningHistoryEntryCollector
      * @param ?int   $from    unix timestamp
      * @param ?int   $to      unix timestamp
      * @param ?int   $user_id user id
-     * @param ?array $classes
      * @return ilLearningHistoryEntry[]
      */
     public function getEntries(

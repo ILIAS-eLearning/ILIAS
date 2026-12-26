@@ -33,9 +33,6 @@ class ilAssQuestionProcessLockerFile extends ilAssQuestionProcessLocker
      */
     protected $lockFileHandles = [];
 
-    /**
-     * @param ilAssQuestionProcessLockFileStorage $lockFileStorage
-     */
     public function __construct(
         private ilAssQuestionProcessLockFileStorage $lockFileStorage,
         private ilLogger|TestLogger $logger

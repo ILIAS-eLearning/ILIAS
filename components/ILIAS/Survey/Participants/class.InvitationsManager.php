@@ -46,7 +46,6 @@ class InvitationsManager
      * Remove invitation
      *
      * @param int $survey_id Survey ID not object ID!
-     * @param int $user_id
      */
     public function remove(
         int $survey_id,
@@ -66,7 +65,6 @@ class InvitationsManager
      * Add invitation
      *
      * @param int $survey_id Survey ID not object ID!
-     * @param int $user_id
      */
     public function add(
         int $survey_id,

@@ -162,7 +162,6 @@ abstract class ilADTSearchBridge
 
     /**
      * Add form field to parent element
-     * @param ilFormPropertyGUI $a_field
      */
     protected function addToParentElement(ilFormPropertyGUI $a_field): void
     {
@@ -179,7 +178,6 @@ abstract class ilADTSearchBridge
 
     /**
      * Add sub-element
-     * @param string $a_add
      */
     protected function addToElementId(string $a_add): string
     {

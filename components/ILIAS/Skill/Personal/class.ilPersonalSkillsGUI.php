@@ -297,9 +297,6 @@ class ilPersonalSkillsGUI
         return $this->trigger_user_filter;
     }
 
-    /**
-     * @param string $trigger_user_filter
-     */
     public function setTriggerUserFilter(string $trigger_user_filter): void
     {
         $this->trigger_user_filter = $trigger_user_filter;
@@ -1859,7 +1856,6 @@ class ilPersonalSkillsGUI
     }
 
     /**
-     * @param array $a_levels
      * @param array|string $a_activated_levels
      */
     public function getScaleBar(array $a_levels, $a_activated_levels): string

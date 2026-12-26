@@ -69,7 +69,6 @@ final class ilLTIAdvantagePlatformServiceRequest
      * The tool an access token of ILIAS was given to, when the token grants one of the scopes and the tool is
      * still available. Of the tokens ILIAS signs, only access tokens carry a scope.
      *
-     * @param array $scopes
      * @throws ilException when ILIAS has no key
      * @throws RandomException
      */
@@ -138,8 +137,6 @@ final class ilLTIAdvantagePlatformServiceRequest
     }
 
     /**
-     * @param array $data
-     * @param array $headers
      * @return array the HTTP status, the headers and the body of the response
      */
     public static function respond(string $media_type, array $data, array $headers = [], int $status = 200): array
@@ -151,7 +148,6 @@ final class ilLTIAdvantagePlatformServiceRequest
      * One page of a list when the tool asks for a limit, with the link to the next page, as the services
      * page their lists.
      *
-     * @param array $items
      * @param array $query the query parameters, which the link to the next page keeps
      * @return array the items of the page and the headers of the response
      */

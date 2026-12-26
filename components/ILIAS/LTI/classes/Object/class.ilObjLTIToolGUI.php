@@ -815,7 +815,6 @@ class ilObjLTIToolGUI extends ilObject2GUI
      * Each LTI version has its own form, because they authenticate the tool differently. The control on
      * top switches between them.
      *
-     * @param Form|null $form
      * @throws ilCtrlException
      */
     private function buildOwnTool(?Form $form): array

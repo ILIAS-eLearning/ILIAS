@@ -64,7 +64,6 @@ class RequestDataCollector implements RequestDataCollectorInterface
 
     /**
      * @param array<string> $http_names An array of keys used as structure for the HTTP name (e.g. ['terms', 'image'] for $_FILES['terms']['image'])
-     * @param int $index
      */
     public function getUploadFilename(array $http_names, int $index): ?string
     {

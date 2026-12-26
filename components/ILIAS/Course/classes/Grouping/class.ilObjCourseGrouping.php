@@ -421,7 +421,6 @@ class ilObjCourseGrouping
     }
 
     /**
-     * @param $a_course_id
      * @return int[]
      */
     public static function _getGroupings(int $a_course_id): array

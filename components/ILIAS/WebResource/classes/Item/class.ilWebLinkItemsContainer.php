@@ -31,7 +31,6 @@ class ilWebLinkItemsContainer extends ilWebLinkBaseItemsContainer
     protected array $items;
 
     /**
-     * @param int               $webr_id
      * @param ilWebLinkItem[]   $items
      */
     public function __construct(int $webr_id, array $items = [])

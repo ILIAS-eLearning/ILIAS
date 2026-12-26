@@ -31,16 +31,10 @@ use ILIAS\GlobalScreen\Scope\MainMenu\Factory\isItem;
  */
 interface isToolItem extends isItem, hasTitle, hasSymbol
 {
-    /**
-     * @param bool $initially_hidden
-     */
     public function withInitiallyHidden(bool $initially_hidden): isToolItem;
 
     public function isInitiallyHidden(): bool;
 
-    /**
-     * @param Closure $close_callback
-     */
     public function withCloseCallback(Closure $close_callback): isToolItem;
 
     public function getCloseCallback(): Closure;

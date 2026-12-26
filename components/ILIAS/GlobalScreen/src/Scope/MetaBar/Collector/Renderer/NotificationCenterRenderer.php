@@ -76,7 +76,6 @@ class NotificationCenterRenderer extends AbstractMetaBarItemRenderer implements 
      * Attaches on load code for communicating back, that the notification
      * center has been opened. This allows to take measures needed to be
      * handled, if the notifications in the center have been consulted.
-     * @param Combined $center
      * @return JavaScriptBindable|Combined
      */
     protected function attachJSShowEvent(Combined $center): Combined
@@ -97,7 +96,6 @@ class NotificationCenterRenderer extends AbstractMetaBarItemRenderer implements 
     /**
      * Attaches on load code for re-rendering the notification center. This allows to update the center with asynchronous
      * notifications.
-     * @param Combined $center
      * @return JavaScriptBindable|Combined
      */
     protected function attachJSRerenderEvent(Combined $center): Combined

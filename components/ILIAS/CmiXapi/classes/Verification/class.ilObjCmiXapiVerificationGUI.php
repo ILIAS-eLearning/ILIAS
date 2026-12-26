@@ -172,7 +172,6 @@ class ilObjCmiXapiVerificationGUI extends ilObject2GUI
     }
 
     /**
-     * @param string     $key
      * @param mixed|null $default
      */
     protected function getRequestValue(string $key, mixed $default = null): mixed

@@ -359,10 +359,6 @@ class ilObjLTIAdministrationGUI extends ilObjectGUI implements ilCtrlSecurityInt
         return $factory->dropdown()->standard($items)->withLabel($this->lng->txt($label));
     }
 
-    /**
-     * @param Form $form
-     * @param bool $advantage
-     */
     private function withDeprecationInfo(Form $form, bool $advantage): array
     {
         global $DIC;

@@ -192,9 +192,6 @@ abstract class ilObjPortfolioBase extends ilObject2
 
     /**
      * Clone basic settings
-     *
-     * @param ilObjPortfolioBase $a_source
-     * @param ilObjPortfolioBase $a_target
      */
     protected static function cloneBasics(
         ilObjPortfolioBase $a_source,

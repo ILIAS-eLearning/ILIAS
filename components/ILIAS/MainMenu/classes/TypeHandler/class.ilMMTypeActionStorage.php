@@ -57,9 +57,6 @@ class ilMMTypeActionStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @param string $identification
-     */
     public function setIdentification(string $identification): ilMMTypeActionStorage
     {
         $this->identification = $identification;
@@ -74,9 +71,6 @@ class ilMMTypeActionStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @param string $action
-     */
     public function setAction(string $action): ilMMTypeActionStorage
     {
         $this->action = $action;
@@ -91,9 +85,6 @@ class ilMMTypeActionStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @param bool $external
-     */
     public function setExternal(bool $external): ilMMTypeActionStorage
     {
         $this->external = $external;

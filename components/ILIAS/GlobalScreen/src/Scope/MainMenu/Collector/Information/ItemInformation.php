@@ -32,19 +32,10 @@ use ILIAS\GlobalScreen\Scope\MainMenu\Factory\isItem;
  */
 interface ItemInformation
 {
-    /**
-     * @param isItem $item
-     */
     public function isItemActive(isItem $item): bool;
 
-    /**
-     * @param isItem $item
-     */
     public function customPosition(isItem $item): isItem;
 
-    /**
-     * @param hasTitle $item
-     */
     public function customTranslationForUser(hasTitle $item): hasTitle;
 
     /**
@@ -52,8 +43,5 @@ interface ItemInformation
      */
     public function getParent(isItem $item): IdentificationInterface;
 
-    /**
-     * @param hasSymbol $item
-     */
     public function customSymbol(hasSymbol $item): hasSymbol;
 }

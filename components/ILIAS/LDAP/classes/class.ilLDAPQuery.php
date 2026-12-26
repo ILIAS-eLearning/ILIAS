@@ -271,7 +271,6 @@ class ilLDAPQuery
 
     /**
      * Read all users partial by alphabet
-     * @param string $dn
      */
     private function runReadAllUsersPartial(string $dn): ilLDAPResult
     {

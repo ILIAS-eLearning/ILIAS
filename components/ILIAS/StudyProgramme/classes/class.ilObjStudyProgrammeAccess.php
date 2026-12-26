@@ -91,12 +91,6 @@ class ilObjStudyProgrammeAccess extends ilObjectAccess implements ilConditionHan
         );
     }
 
-    /**
-     * @param int    $a_trigger_obj_id
-     * @param string $a_operator
-     * @param string $a_value
-     * @param int    $a_usr_id
-     */
     public static function checkCondition(
         int $a_trigger_obj_id,
         string $a_operator,

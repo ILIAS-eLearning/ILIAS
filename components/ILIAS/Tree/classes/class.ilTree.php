@@ -468,7 +468,6 @@ class ilTree
     }
 
     /**
-     * @param int $a_node
      * @return int[]
      */
     public function getChildIds(int $a_node): array
@@ -771,7 +770,6 @@ class ilTree
 
     /**
      * Get all ids of subnodes
-     * @param int $a_ref_id
      * @return int[]
      */
     public function getSubTreeIds(int $a_ref_id): array
@@ -1899,8 +1897,6 @@ class ilTree
     }
 
     /**
-     * @param array $lft_childs
-     * @param array $parent_childs
      * @throws ilInvalidTreeStructureException
      * @deprecated since 4.4.0
      */

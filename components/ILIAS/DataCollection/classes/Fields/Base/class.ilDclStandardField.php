@@ -342,9 +342,6 @@ class ilDclStandardField extends ilDclBaseFieldModel
         }
     }
 
-    /**
-     * @param $records
-     */
     public function afterClone($records)
     {
     }

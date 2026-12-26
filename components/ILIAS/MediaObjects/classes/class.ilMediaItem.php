@@ -116,7 +116,6 @@ class ilMediaItem
     /**
      * returns the best supported image type by this PHP build
      *
-     * @param string $a_desired_type
      * @return string supported image type ("jpg" | "gif" | "png" | "")
      * @static
      */
@@ -407,8 +406,6 @@ class ilMediaItem
 
     /**
      * read media item with specific purpose and mobId
-     * @param int    $a_mobId
-     * @param string $a_purpose
      * @return ?ilMediaItem[]
      */
     public static function _getMediaItemsOfMObId(

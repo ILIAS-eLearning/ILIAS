@@ -44,7 +44,6 @@ class Notification extends Item implements INotification, IJavaScriptBindable
 
     /**
      * @param Shy|Link\Standard|string $title
-     * @param Icon $icon
      */
     public function __construct($title, Icon $icon)
     {

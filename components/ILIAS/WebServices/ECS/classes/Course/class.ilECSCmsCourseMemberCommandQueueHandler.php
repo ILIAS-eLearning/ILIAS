@@ -490,8 +490,6 @@ class ilECSCmsCourseMemberCommandQueueHandler implements ilECSCommandQueueHandle
      * Wrapper method to Lookup an user id by a login string.
      *
      * Returns null if $login is null, empty or no user can be found with the given name.
-     *
-     * @param string|null $login
      */
     private function lookupUserIdByLogin(?string $login): ?int
     {

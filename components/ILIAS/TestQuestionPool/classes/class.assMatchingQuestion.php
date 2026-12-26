@@ -856,7 +856,6 @@ class assMatchingQuestion extends assQuestion implements ilObjAnswerScoringAdjus
     }
 
     /**
-     * @param array $valuePairs
      * @return array $indexedValues
      */
     public function fetchIndexedValuesFromValuePairs(array $valuePairs): array

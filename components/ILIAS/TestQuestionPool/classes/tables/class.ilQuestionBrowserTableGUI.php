@@ -177,9 +177,6 @@ class ilQuestionBrowserTableGUI extends ilTable2GUI
         return $this->questionCommentingEnabled;
     }
 
-    /**
-     * @param bool $questionCommentingEnabled
-     */
     public function setQuestionCommentingEnabled(bool $questionCommentingEnabled): void
     {
         $this->questionCommentingEnabled = $questionCommentingEnabled;
@@ -523,9 +520,6 @@ class ilQuestionBrowserTableGUI extends ilTable2GUI
         return $this->writeAccess;
     }
 
-    /**
-     * @param string $a_field
-     */
     public function numericOrdering(string $a_field): bool
     {
         if (in_array($a_field, ['points', 'created', 'tstamp', 'comments'])) {

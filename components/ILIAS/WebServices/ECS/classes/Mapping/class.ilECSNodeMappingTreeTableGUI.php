@@ -73,7 +73,6 @@ class ilECSNodeMappingTreeTableGUI extends ilTable2GUI
 
     /**
      * Fill row
-     * @param array $a_set
      */
     protected function fillRow(array $a_set): void
     {

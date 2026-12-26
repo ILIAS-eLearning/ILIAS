@@ -39,8 +39,6 @@ class ilDclTableViewGUI
 
     /**
      * Constructor
-     * @param ilDclTableListGUI $a_parent_obj
-     * @param int               $table_id
      */
     public function __construct(ilDclTableListGUI $a_parent_obj, int $table_id = 0)
     {

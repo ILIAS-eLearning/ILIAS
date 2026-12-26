@@ -76,7 +76,6 @@ final class Delivery
 
     /**
      * @param string|FileStream   $path_to_file
-     * @param Services $http
      */
     public function __construct($input, private Services $http)
     {

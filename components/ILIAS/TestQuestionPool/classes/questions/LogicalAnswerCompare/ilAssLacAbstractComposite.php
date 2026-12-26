@@ -32,8 +32,6 @@ abstract class ilAssLacAbstractComposite implements ilAssLacCompositeInterface
 
     /**
      * Adds an ilAssLacCompositeInterface object to the node array which represents the condition tree structure
-     *
-     * @param ilAssLacCompositeInterface $node
      */
     public function addNode(ilAssLacCompositeInterface $node): void
     {

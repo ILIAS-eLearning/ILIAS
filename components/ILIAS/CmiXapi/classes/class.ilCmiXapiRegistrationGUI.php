@@ -77,9 +77,6 @@ class ilCmiXapiRegistrationGUI
         $this->dic->ctrl()->redirectByClass(ilObjCmiXapiGUI::class, ilObjCmiXapiGUI::CMD_INFO_SCREEN);
     }
 
-    /**
-     * @param ilPropertyFormGUI|null $form
-     */
     protected function showFormCmd(?ilPropertyFormGUI $form = null): void
     {
         if ($form === null) {

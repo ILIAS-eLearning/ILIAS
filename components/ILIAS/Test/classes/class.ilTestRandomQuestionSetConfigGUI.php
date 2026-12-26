@@ -903,9 +903,6 @@ class ilTestRandomQuestionSetConfigGUI
         return $this->configStateMessageHandler->getSyncInfoMessage();
     }
 
-    /**
-     * @param $message
-     */
     protected function populateOnScreenMessage($message)
     {
         $this->tpl->setCurrentBlock('mess');

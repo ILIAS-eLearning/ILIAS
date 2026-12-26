@@ -82,7 +82,6 @@ interface Container extends Component
      *
      * Please see the description of withDedicatedName() on Field/Input for more details.
      *
-     * @param string $dedicated_name
      * @return $this
      */
     public function withDedicatedName(string $dedicated_name): self;

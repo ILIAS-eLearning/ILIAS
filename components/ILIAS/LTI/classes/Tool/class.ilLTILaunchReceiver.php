@@ -161,9 +161,6 @@ class ilLTILaunchReceiver extends Tool
 
     /**
      * The first step of an LTI Advantage launch: ILIAS sends the browser back to the platform for the id_token.
-     *
-     * @param array $requestParameters
-     * @param array $authParameters
      */
     protected function onInitiateLogin(array $requestParameters, array &$authParameters): void
     {

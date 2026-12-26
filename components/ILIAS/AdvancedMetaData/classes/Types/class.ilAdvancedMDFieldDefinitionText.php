@@ -146,9 +146,6 @@ class ilAdvancedMDFieldDefinitionText extends ilAdvancedMDFieldDefinitionGroupBa
 
     /**
      * Add input elements to definition form
-     * @param ilPropertyFormGUI $a_form
-     * @param bool              $a_disabled
-     * @param string            $language
      */
     protected function addCustomFieldToDefinitionForm(
         ilPropertyFormGUI $a_form,
@@ -193,8 +190,6 @@ class ilAdvancedMDFieldDefinitionText extends ilAdvancedMDFieldDefinitionGroupBa
 
     /**
      * Import custom post values from definition form
-     * @param ilPropertyFormGUI $a_form
-     * @param string            $language
      */
     public function importCustomDefinitionFormPostValues(ilPropertyFormGUI $a_form, string $language = ''): void
     {
@@ -243,9 +238,6 @@ class ilAdvancedMDFieldDefinitionText extends ilAdvancedMDFieldDefinitionGroupBa
         return implode(self::XML_SEPARATOR_TRANSLATIONS, $serialized_values);
     }
 
-    /**
-     * @param string $a_cdata
-     */
     public function importValueFromXML(string $a_cdata): void
     {
         // an import from release < 7

@@ -88,9 +88,6 @@ class ilTestParticipantScoring
         return $this->activeId;
     }
 
-    /**
-     * @param int $activeId
-     */
     public function setActiveId(int $activeId)
     {
         $this->activeId = $activeId;
@@ -101,9 +98,6 @@ class ilTestParticipantScoring
         return $this->scoredPass;
     }
 
-    /**
-     * @param int $scoredPass
-     */
     public function setScoredPass(int $scoredPass)
     {
         $this->scoredPass = $scoredPass;
@@ -114,9 +108,6 @@ class ilTestParticipantScoring
         return $this->answeredQuestions;
     }
 
-    /**
-     * @param int $answeredQuestions
-     */
     public function setAnsweredQuestions(int $answeredQuestions)
     {
         $this->answeredQuestions = $answeredQuestions;
@@ -127,9 +118,6 @@ class ilTestParticipantScoring
         return $this->totalQuestions;
     }
 
-    /**
-     * @param int $totalQuestions
-     */
     public function setTotalQuestions(int $totalQuestions)
     {
         $this->totalQuestions = $totalQuestions;
@@ -140,9 +128,6 @@ class ilTestParticipantScoring
         return $this->reachedPoints;
     }
 
-    /**
-     * @param float $reachedPoints
-     */
     public function setReachedPoints(float $reachedPoints)
     {
         $this->reachedPoints = $reachedPoints;
@@ -153,9 +138,6 @@ class ilTestParticipantScoring
         return $this->maxPoints;
     }
 
-    /**
-     * @param float $maxPoints
-     */
     public function setMaxPoints(float $maxPoints)
     {
         $this->maxPoints = $maxPoints;
@@ -166,9 +148,6 @@ class ilTestParticipantScoring
         return $this->passed;
     }
 
-    /**
-     * @param bool $passed
-     */
     public function setPassed(bool $passed)
     {
         $this->passed = $passed;
@@ -179,9 +158,6 @@ class ilTestParticipantScoring
         return $this->finalMark;
     }
 
-    /**
-     * @param string $finalMark
-     */
     public function setFinalMark(string $finalMark)
     {
         $this->finalMark = $finalMark;

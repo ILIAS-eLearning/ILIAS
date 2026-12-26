@@ -48,8 +48,6 @@ class Services
 
     /**
      * Services constructor.
-     * @param ProviderFactory $provider_factory
-     * @param string          $resource_version
      */
     public function __construct(
         private ProviderFactory $provider_factory,

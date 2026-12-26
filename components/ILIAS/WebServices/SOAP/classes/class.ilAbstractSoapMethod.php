@@ -55,7 +55,6 @@ abstract class ilAbstractSoapMethod extends ilSoapAdministration implements ilSo
      * This method wraps around ilSoapAdministration::initAuth() and ilSoapAdministration::initILIAS()
      * which are both required in order to handle the request.
      *
-     * @param string $session_id
      * @throws ilSoapPluginException
      */
     protected function initIliasAndCheckSession(string $session_id): void
@@ -69,7 +68,6 @@ abstract class ilAbstractSoapMethod extends ilSoapAdministration implements ilSo
     /**
      * Check that all input parameters are present when executing the soap method
      *
-     * @param array $params
      * @throws ilSoapPluginException
      */
     protected function checkParameters(array $params): void
@@ -86,7 +84,6 @@ abstract class ilAbstractSoapMethod extends ilSoapAdministration implements ilSo
      * Overwrites the __raiseError method and transforms any raised errors into ilPluginExceptions.
      * Note: These exceptions will be caught by the plugin slot and and the exception message
      * is returned to the SOAP caller.
-     * @param string $a_message
      * @param string|int $a_code
      * @return void
      * @throws ilSoapPluginException

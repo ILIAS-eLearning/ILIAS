@@ -929,7 +929,6 @@ class ilNestedSetTree implements ilTreeImplementation
     }
 
     /**
-     * @param int $a_endnode_id
      * @return array<int, array{lft: int, rgt: int, child: int, type: string}>
      */
     public function getSubtreeInfo(int $a_endnode_id): array

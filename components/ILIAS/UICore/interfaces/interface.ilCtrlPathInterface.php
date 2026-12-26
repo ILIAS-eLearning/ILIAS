@@ -46,8 +46,6 @@ interface ilCtrlPathInterface
 
     /**
      * Returns the next CID that must be processed.
-     *
-     * @param string $current_class
      */
     public function getNextCid(string $current_class): ?string;
 

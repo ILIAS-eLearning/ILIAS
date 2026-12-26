@@ -85,9 +85,6 @@ class ilOrgUnitUserRepository
         return $this;
     }
 
-    /**
-     * @param array $arr_user_id
-     */
     public function getOrgUnitUsers(array $arr_user_id): array
     {
         $this->orgu_users = $this->loadUsersByUserIds($arr_user_id);
@@ -103,9 +100,6 @@ class ilOrgUnitUserRepository
         return $this->orgu_users;
     }
 
-    /**
-     * @param int $user_id
-     */
     public function getOrgUnitUser(int $user_id): ?ilOrgUnitUser
     {
         $this->orgu_users = $this->loadUsersByUserIds([$user_id]);
@@ -121,9 +115,6 @@ class ilOrgUnitUserRepository
         return $this->orgu_users[0];
     }
 
-    /**
-     * @param array $user_ids
-     */
     public function loadSuperiors(array $user_ids): void
     {
         global $DIC;
@@ -143,9 +134,6 @@ class ilOrgUnitUserRepository
         }
     }
 
-    /**
-     * @param array $user_ids
-     */
     public function getEmailAdressesOfSuperiors(array $user_ids): array
     {
         global $DIC;
@@ -160,9 +148,6 @@ class ilOrgUnitUserRepository
         return $arr_email_sup;
     }
 
-    /**
-     * @param array $user_ids
-     */
     protected function getSuperiorsSql(array $user_ids): string
     {
         global $DIC;
@@ -198,9 +183,6 @@ class ilOrgUnitUserRepository
         }
     }
 
-    /**
-     * @param $user_ids
-     */
     private function loadUsersByUserIds(array $user_ids): array
     {
         $users = array();

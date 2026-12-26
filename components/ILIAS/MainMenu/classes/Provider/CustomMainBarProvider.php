@@ -103,10 +103,6 @@ class CustomMainBarProvider extends AbstractStaticMainMenuProvider implements St
         return $items;
     }
 
-    /**
-     * @param ilMMCustomItemStorage $storage
-     * @param bool                  $register
-     */
     public function getSingleCustomItem(ilMMCustomItemStorage $storage, bool $register = false): isItem
     {
         $identification = $this->globalScreen()->identification()->core($this)->identifier($storage->getIdentifier());
@@ -234,9 +230,6 @@ class CustomMainBarProvider extends AbstractStaticMainMenuProvider implements St
         return $c;
     }
 
-    /**
-     * @param string $type
-     */
     private function translateType(string $type): string
     {
         $last_part = substr(strrchr($type, "\\"), 1);
@@ -245,9 +238,6 @@ class CustomMainBarProvider extends AbstractStaticMainMenuProvider implements St
         return $this->dic->language()->txt("type_" . strtolower($last_part));
     }
 
-    /**
-     * @param string $type
-     */
     private function translateByline(string $type): string
     {
         $last_part = substr(strrchr($type, "\\"), 1);

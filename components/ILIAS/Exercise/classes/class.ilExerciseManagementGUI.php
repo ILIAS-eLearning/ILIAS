@@ -99,9 +99,6 @@ class ilExerciseManagementGUI
 
     /**
      * Constructor
-     *
-     * @param InternalService $service
-     * @param ilExAssignment|null       $a_ass
      */
     public function __construct(InternalService $service, ?ilExAssignment $a_ass = null)
     {

@@ -199,8 +199,6 @@ class ilLTIRelease
      * every LTI version, both the short names and the full URIs. As in earlier releases, the institution
      * roles and the sub-roles count too: faculty and instructors are tutors, students and learners are
      * members, and area managers and managers are admins.
-     *
-     * @param User $user
      */
     public function getLocalRoles(User $user): array
     {

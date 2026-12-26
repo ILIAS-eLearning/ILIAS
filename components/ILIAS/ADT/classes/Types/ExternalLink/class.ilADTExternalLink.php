@@ -25,9 +25,6 @@ class ilADTExternalLink extends ilADT
     protected ?string $value;
     protected ?string $title;
 
-    /**
-     * @param ilADTDefinition $a_def
-     */
     protected function isValidDefinition(ilADTDefinition $a_def): bool
     {
         return $a_def instanceof ilADTExternalLinkDefinition;
@@ -45,7 +42,6 @@ class ilADTExternalLink extends ilADT
 
     /**
      * Set title
-     * @param string|null $a_title
      */
     public function setTitle(?string $a_title = null): void
     {
@@ -65,7 +61,6 @@ class ilADTExternalLink extends ilADT
 
     /**
      * Set url
-     * @param string|null $a_value
      */
     public function setUrl(?string $a_value = null): void
     {
@@ -84,7 +79,6 @@ class ilADTExternalLink extends ilADT
     }
 
     /**
-     * @param ilADT $a_adt
      * @return bool
      */
     public function equals(ilADT $a_adt): ?bool

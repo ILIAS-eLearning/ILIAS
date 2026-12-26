@@ -691,7 +691,6 @@ class ilRegistrationSettingsGUI
 
     /**
      * @param string[] $roles
-     * @param string $url
      */
     private function parseRoleList(array $roles, string $url): string
     {

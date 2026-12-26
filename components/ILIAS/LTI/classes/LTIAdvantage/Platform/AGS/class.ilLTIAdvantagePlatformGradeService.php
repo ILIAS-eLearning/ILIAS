@@ -181,7 +181,6 @@ final class ilLTIAdvantagePlatformGradeService
     /**
      * The tool of the access token, which has to report grades.
      *
-     * @param array $scopes
      * @throws ilException when ILIAS has no key
      * @throws RandomException
      */
@@ -196,7 +195,6 @@ final class ilLTIAdvantagePlatformGradeService
     }
 
     /**
-     * @param array $line_item
      * @return array the HTTP status, the headers and the body of the response
      */
     private function respondLineItem(array $line_item, int $status = 200): array
@@ -215,9 +213,6 @@ final class ilLTIAdvantagePlatformGradeService
         ];
     }
 
-    /**
-     * @param array $line_item
-     */
     private function describeLineItem(array $line_item): array
     {
         return array_filter([
@@ -266,7 +261,6 @@ final class ilLTIAdvantagePlatformGradeService
      * The objects whose launches tell the users of a line item the tool created: the one of its resource
      * link, or all objects of the tool in the context when it has none.
      *
-     * @param array $line_item
      * @return ilObjLTITool[]
      */
     private function getLineItemObjects(array $line_item, ilLTITool $tool): array
@@ -295,7 +289,6 @@ final class ilLTIAdvantagePlatformGradeService
     /**
      * The line items of the tool in the context, its objects first, filtered as the service defines.
      *
-     * @param array $query
      * @return array the HTTP status, the headers and the body of the response
      */
     private function listLineItems(int $context_ref_id, ilLTITool $tool, array $query): array
@@ -364,7 +357,6 @@ final class ilLTIAdvantagePlatformGradeService
     }
 
     /**
-     * @param array $line_item
      * @return array the HTTP status, the headers and the body of the response
      */
     private function changeLineItem(array $line_item, ilLTITool $tool, string $body): array
@@ -386,8 +378,6 @@ final class ilLTIAdvantagePlatformGradeService
     /**
      * The line item with the fields the tool sent. A resource link has to be one of the objects of the tool.
      *
-     * @param array $line_item
-     * @param array $data
      * @param ilObjLTITool[] $objects
      */
     private function withChanges(array $line_item, array $data, array $objects): array
@@ -458,7 +448,6 @@ final class ilLTIAdvantagePlatformGradeService
     }
 
     /**
-     * @param array $line_item
      * @return array the HTTP status, the headers and the body of the response
      */
     private function removeLineItem(array $line_item): array
@@ -492,7 +481,6 @@ final class ilLTIAdvantagePlatformGradeService
      *
      * @param int $grade_obj_id the id the scores of the line item are kept under
      * @param ilObjLTITool[] $objects the objects whose launches tell the users
-     * @param array $query
      * @return array the HTTP status, the headers and the body of the response
      */
     private function listResults(string $line_item_url, int $grade_obj_id, float $score_maximum, array $objects, array $query): array
@@ -563,7 +551,6 @@ final class ilLTIAdvantagePlatformGradeService
     /**
      * The scores of a line item the tool created are only kept.
      *
-     * @param array $line_item
      * @return array the HTTP status, the headers and the body of the response
      */
     private function postLineItemScore(array $line_item, ilLTITool $tool, string $body): array

@@ -182,7 +182,6 @@ class ilExport
      * @param int    $a_obj_id   object id
      * @param string $a_type     export type ("xml", "html", ...), default "xml"
      * @param string $a_obj_type object type (optional, if not given, type is looked up)
-     * @param string $a_entity
      * @return string export directory
      */
     public static function _getExportDirectory(
@@ -227,9 +226,7 @@ class ilExport
 
     /**
      * @depricated
-     * @param int          $a_obj_id
      * @param string|array $a_export_types
-     * @param string       $a_obj_type
      */
     public static function _getExportFiles(int $a_obj_id, $a_export_types = "", string $a_obj_type = ""): array
     {
@@ -521,7 +518,6 @@ class ilExport
      * @depricated
      * Process exporter
      * @param string $a_comp           e.g. "components/ILIAS/Forum"
-     * @param string $a_class
      * @param string $a_entity         e.g. "frm"
      * @param string $a_target_release e.g. "5.1.0"
      * @param string $a_id             id of entity (e.g. object id)

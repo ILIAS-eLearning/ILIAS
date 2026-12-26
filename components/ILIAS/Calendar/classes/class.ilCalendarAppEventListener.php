@@ -155,7 +155,6 @@ class ilCalendarAppEventListener implements ilAppEventListener
 
     /**
      * Create appointments
-     * @param ilObject
      * @param ilCalendarAppointmentTemplate[]
      */
     public static function createAppointments(ilObject $a_obj, array $a_appointments): void

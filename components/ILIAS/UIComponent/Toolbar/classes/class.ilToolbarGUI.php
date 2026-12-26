@@ -173,7 +173,6 @@ class ilToolbarGUI
 
     /**
      * Add button instance
-     * @param ilButtonBase $a_button
      */
     public function addButtonInstance(ilButtonBase $a_button): void
     {

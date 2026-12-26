@@ -361,7 +361,6 @@ class ilAnswerWizardInputGUI extends ilTextInputGUI
     }
 
     /**
-     * @param $lng
      * @return mixed
      */
     protected function getTextInputLabel($lng)
@@ -370,7 +369,6 @@ class ilAnswerWizardInputGUI extends ilTextInputGUI
     }
 
     /**
-     * @param $lng
      * @return mixed
      */
     protected function getPointsInputLabel($lng)

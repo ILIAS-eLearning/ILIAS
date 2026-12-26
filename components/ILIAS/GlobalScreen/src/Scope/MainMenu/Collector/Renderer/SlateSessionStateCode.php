@@ -31,9 +31,6 @@ trait SlateSessionStateCode
 {
     use Hasher;
 
-    /**
-     * @param Slate $slate
-     */
     public function addOnloadCode(Slate $slate, isItem $item): Slate
     {
         return $slate;

@@ -82,7 +82,6 @@ class ilLDAPAttributeToUser
 
     /**
      * Set auth mode for new users.
-     * @param string $a_authmode
      */
     public function setNewUserAuthMode(string $a_authmode): void
     {
@@ -110,7 +109,6 @@ class ilLDAPAttributeToUser
 
     /**
      * Check if mode is active
-     * @param int $a_mode
      */
     public function isModeActive(int $a_mode): bool
     {
@@ -136,9 +134,6 @@ class ilLDAPAttributeToUser
 
     /**
      * Parse role assignments for update of user account.
-     * @param int $a_usr_id
-     * @param string $a_external_account
-     * @param array $user
      */
     protected function parseRoleAssignmentsForUpdate(int $a_usr_id, string $a_external_account, array $user): void
     {
@@ -162,8 +157,6 @@ class ilLDAPAttributeToUser
 
     /**
      * Parse role assignments for update of user account.
-     * @param string $a_external_account
-     * @param array $a_user
      */
     protected function parseRoleAssignmentsForCreation(string $a_external_account, array $a_user): void
     {

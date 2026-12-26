@@ -26,17 +26,11 @@ declare(strict_types=1);
  */
 abstract class ilTestProcessLocker
 {
-    /**
-     * @param callable $operation
-     */
     protected function executeOperation(callable $operation)
     {
         $operation();
     }
 
-    /**
-     * @param callable $operation
-     */
     final public function executeTestStartLockOperation(callable $operation)
     {
         $this->onBeforeExecutingTestStartOperation();
@@ -59,7 +53,6 @@ abstract class ilTestProcessLocker
     }
 
     /**
-     * @param callable $operation
      * @param bool     $withTaxonomyTables
      */
     final public function executeRandomPassBuildOperation(callable $operation, $withTaxonomyTables = false)
@@ -84,9 +77,6 @@ abstract class ilTestProcessLocker
     }
 
 
-    /**
-     * @param callable $operation
-     */
     final public function executeTestFinishOperation(callable $operation)
     {
         $this->onBeforeExecutingTestFinishOperation();

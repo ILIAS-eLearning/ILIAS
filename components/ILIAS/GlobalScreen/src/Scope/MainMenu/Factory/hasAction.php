@@ -26,16 +26,10 @@ namespace ILIAS\GlobalScreen\Scope\MainMenu\Factory;
  */
 interface hasAction
 {
-    /**
-     * @param string $action
-     */
     public function withAction(string $action): hasAction;
 
     public function getAction(): string;
 
-    /**
-     * @param bool $is_external
-     */
     public function withIsLinkToExternalAction(bool $is_external): hasAction;
 
     public function isLinkWithExternalAction(): bool;

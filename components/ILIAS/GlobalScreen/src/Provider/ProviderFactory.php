@@ -67,18 +67,9 @@ interface ProviderFactory
      */
     public function getNotificationsProvider(): array;
 
-    /**
-     * @param string $class_name
-     */
     public function getProviderByClassName(string $class_name): Provider;
 
-    /**
-     * @param string $class_name
-     */
     public function isInstanceCreationPossible(string $class_name): bool;
 
-    /**
-     * @param string $class_name
-     */
     public function isRegistered(string $class_name): bool;
 }

@@ -44,11 +44,6 @@ class PrintProcessGUI
 
     /**
      * PrintViewGUI constructor.
-     * @param PrintViewProvider    $provider
-     * @param \ILIAS\HTTP\Services $http
-     * @param UIServices           $ui
-     * @param \ilLanguage          $lng
-     * @param string|null          $body_class
      */
     public function __construct(
         PrintViewProvider $provider,
@@ -187,7 +182,6 @@ class PrintProcessGUI
 
     /**
      * Send
-     * @param string $output
      * @throws HTTP\Response\Sender\ResponseSendingException
      */
     protected function send(string $output): void

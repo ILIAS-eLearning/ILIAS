@@ -146,7 +146,6 @@ class NotesManager
 
     /**
      * Get all notes related to a specific repository object
-     * @param array  $obj_ids
      * @return Note[]
      */
     public function getNotesForRepositoryObjIds(

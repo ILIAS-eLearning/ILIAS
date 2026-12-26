@@ -35,9 +35,6 @@ class ilAssQuestionAuthoringFormGUI extends ilPropertyFormGUI
         parent::__construct();
     }
 
-    /**
-     * @param assQuestion $questionOBJ
-     */
     public function addGenericAssessmentQuestionCommandButtons(assQuestion $questionOBJ): void
     {
         if (!$questionOBJ->getSelfAssessmentEditingMode()) {
@@ -47,9 +44,6 @@ class ilAssQuestionAuthoringFormGUI extends ilPropertyFormGUI
         $this->addCommandButton("save", $this->lng->txt("save"));
     }
 
-    /**
-     * @param ilFormPropertyGUI $replacingItem
-     */
     public function replaceFormItemByPostVar(ilFormPropertyGUI $replacingItem): bool
     {
         $itemWasReplaced = false;

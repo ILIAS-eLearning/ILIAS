@@ -80,8 +80,6 @@ class ilLTIViewGUI implements ILIAS\LTI\View
     /**
      * What the LTI view needs of a launch, for the object the platform launched. After the login the user
      * goes on to the object, see getLaunchTarget().
-     *
-     * @param array $parameters
      */
     public static function rememberLaunch(int $ref_id, array $parameters): void
     {

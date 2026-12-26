@@ -40,7 +40,6 @@ class ilADTInternalLinkPresentationBridge extends ilADTPresentationBridge
 
     /**
      * Is valid type
-     * @param ilADT $a_adt
      */
     protected function isValidADT(ilADT $a_adt): bool
     {

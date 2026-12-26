@@ -64,9 +64,6 @@ final class EmployeeTalk
         return $this->objectId;
     }
 
-    /**
-     * @param int $objectId
-     */
     public function setObjectId(int $objectId): EmployeeTalk
     {
         $this->objectId = $objectId;
@@ -78,9 +75,6 @@ final class EmployeeTalk
         return $this->startDate;
     }
 
-    /**
-     * @param ilDateTime $startDate
-     */
     public function setStartDate(ilDateTime $startDate): EmployeeTalk
     {
         $this->startDate = $startDate;
@@ -92,9 +86,6 @@ final class EmployeeTalk
         return $this->endDate;
     }
 
-    /**
-     * @param ilDateTime $endDate
-     */
     public function setEndDate(ilDateTime $endDate): EmployeeTalk
     {
         $this->endDate = $endDate;
@@ -106,9 +97,6 @@ final class EmployeeTalk
         return $this->allDay;
     }
 
-    /**
-     * @param bool $allDay
-     */
     public function setAllDay(bool $allDay): EmployeeTalk
     {
         $this->allDay = $allDay;
@@ -120,9 +108,6 @@ final class EmployeeTalk
         return $this->seriesId;
     }
 
-    /**
-     * @param string $seriesId
-     */
     public function setSeriesId(string $seriesId): EmployeeTalk
     {
         $this->seriesId = $seriesId;
@@ -134,9 +119,6 @@ final class EmployeeTalk
         return $this->location;
     }
 
-    /**
-     * @param string $location
-     */
     public function setLocation(string $location): EmployeeTalk
     {
         $this->location = $location;
@@ -148,9 +130,6 @@ final class EmployeeTalk
         return $this->employee;
     }
 
-    /**
-     * @param int $employee
-     */
     public function setEmployee(int $employee): EmployeeTalk
     {
         $this->employee = $employee;
@@ -162,9 +141,6 @@ final class EmployeeTalk
         return $this->completed;
     }
 
-    /**
-     * @param bool $completed
-     */
     public function setCompleted(bool $completed): EmployeeTalk
     {
         $this->completed = $completed;
@@ -176,9 +152,6 @@ final class EmployeeTalk
         return $this->standalone;
     }
 
-    /**
-     * @param bool $standalone
-     */
     public function setStandalone(bool $standalone): EmployeeTalk
     {
         $this->standalone = $standalone;

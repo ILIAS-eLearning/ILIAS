@@ -34,7 +34,6 @@ class arHaving extends arStatement
     protected string $glue = 'AND';
 
     /**
-     * @param ilDBInterface $db
      * @description Build WHERE Statement
      * @throws arException
      */

@@ -62,7 +62,6 @@ class ilChatroomAdmin
 
     /**
      * Saves given $settings into settingsTable.
-     * @param stdClass $settings
      */
     public function saveGeneralSettings(stdClass $settings): void
     {

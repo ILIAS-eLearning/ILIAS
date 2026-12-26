@@ -132,8 +132,6 @@ class ilValidator
      * Usage: setMode("restore",true)	=> enable object restorey
      * 		 setMode("all",true) 		=> enable all features
      * 		 For all possible modes see variables declaration
-     * @param string $a_mode
-     * @param bool   $a_value
      */
     public function setMode(string $a_mode, bool $a_value): bool
     {
@@ -1566,7 +1564,6 @@ class ilValidator
      * Callback function
      * handles PEAR_error and outputs detailed infos about error
      * TODO: implement that in global errorhandler of ILIAS (via templates)
-     * @param object $error
      */
     public function handleErr(
         object $error

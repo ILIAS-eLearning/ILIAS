@@ -35,10 +35,6 @@ class Collection
         return $this->values;
     }
 
-    /**
-     * @param string $key
-     * @param        $value
-     */
     public function add(string $key, $value): void
     {
         if ($this->exists($key)) {
@@ -48,7 +44,6 @@ class Collection
     }
 
     /**
-     * @param string $key
      * @return mixed
      */
     public function get(string $key)
@@ -56,27 +51,16 @@ class Collection
         return $this->values[$key];
     }
 
-    /**
-     * @param string $key
-     * @param        $expected_value
-     */
     public function is(string $key, $expected_value): bool
     {
         return ($this->exists($key) && $this->get($key) === $expected_value);
     }
 
-    /**
-     * @param string $key
-     */
     public function exists(string $key): bool
     {
         return isset($this->values[$key]);
     }
 
-    /**
-     * @param string $key
-     * @param        $value
-     */
     public function replace(string $key, $value): void
     {
         if (!$this->exists($key)) {

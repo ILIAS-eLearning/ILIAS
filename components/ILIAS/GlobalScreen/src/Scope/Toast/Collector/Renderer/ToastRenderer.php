@@ -31,7 +31,6 @@ interface ToastRenderer
 {
     /**
      * Returns the UI Component for the past item
-     * @param isItem $item
      * @return Toast
      */
     public function getToastComponentForItem(isItem $item): Component;

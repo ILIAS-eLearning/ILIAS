@@ -286,9 +286,6 @@ class arConnectorDB extends arConnector
         return $q;
     }
 
-    /**
-     * @param        $value
-     */
     public function quote($value, string $type): string
     {
         $ilDB = $this->returnDB();

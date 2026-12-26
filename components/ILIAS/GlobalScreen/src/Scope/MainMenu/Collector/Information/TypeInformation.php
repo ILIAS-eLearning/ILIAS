@@ -63,9 +63,6 @@ final class TypeInformation
         return $this->creation_prevented;
     }
 
-    /**
-     * @param bool $creation_prevented
-     */
     public function setCreationPrevented(bool $creation_prevented): void
     {
         $this->creation_prevented = $creation_prevented;
@@ -103,9 +100,6 @@ final class TypeInformation
         return $this->type;
     }
 
-    /**
-     * @param string $type
-     */
     public function setType(string $type): void
     {
         $this->type = $type;
@@ -116,9 +110,6 @@ final class TypeInformation
         return $this->type_name_for_presentation;
     }
 
-    /**
-     * @param string $type_name_for_presentation
-     */
     public function setTypeNameForPresentation(string $type_name_for_presentation): void
     {
         $this->type_name_for_presentation = $type_name_for_presentation;
@@ -129,9 +120,6 @@ final class TypeInformation
         return $this->type_byline_for_presentation;
     }
 
-    /**
-     * @param string $type_byline_for_presentation
-     */
     public function setTypeBylineForPresentation(string $type_byline_for_presentation): void
     {
         $this->type_byline_for_presentation = $type_byline_for_presentation;
@@ -142,9 +130,6 @@ final class TypeInformation
         return $this->type_handler;
     }
 
-    /**
-     * @param TypeHandler $type_handler
-     */
     public function setTypeHandler(TypeHandler $type_handler): void
     {
         $this->type_handler = $type_handler;
@@ -155,9 +140,6 @@ final class TypeInformation
         return $this->renderer;
     }
 
-    /**
-     * @param TypeRenderer $renderer
-     */
     public function setRenderer(TypeRenderer $renderer): void
     {
         $this->renderer = $renderer;

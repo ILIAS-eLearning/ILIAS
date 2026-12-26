@@ -31,7 +31,6 @@ class ClientId
 
     /**
      * ClientId constructor.
-     * @param string $clientId
      */
     public function __construct(string $clientId)
     {

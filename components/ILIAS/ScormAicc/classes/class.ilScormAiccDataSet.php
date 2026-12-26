@@ -295,10 +295,6 @@ class ilScormAiccDataSet extends ilDataSet
         return $manWriter->xmlDumpMem(true);
     }
 
-    /**
-     * @param $a_entity
-     * @param bool $a_omit_header
-     */
     private function buildProperties($a_entity, bool $a_omit_header = false): string
     {
         $writer = new ilXmlWriter();

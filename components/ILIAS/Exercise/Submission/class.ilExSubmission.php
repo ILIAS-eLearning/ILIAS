@@ -473,7 +473,6 @@ class ilExSubmission
     }
 
     /**
-     * @param array $a_user_ids
      * @return string "Y-m-d H:i:s"
      */
     protected function getLastDownloadTime(

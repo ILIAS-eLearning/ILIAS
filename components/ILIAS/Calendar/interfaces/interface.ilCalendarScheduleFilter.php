@@ -27,22 +27,15 @@ declare(strict_types=1);
  */
 interface ilCalendarScheduleFilter
 {
-    /**
-     * @param array $a_cats
-     */
     public function filterCategories(array $a_cats): array;
 
     /**
      * Modifies event properties. Return null to hide the event.
-     * @param ilCalendarEntry $a_event
      */
     public function modifyEvent(ilCalendarEntry $a_event): ?ilCalendarEntry;
 
     /**
      * Add (return) an array of custom ilCalendarEntry's
-     * @param ilDate $start
-     * @param ilDate $end
-     * @param array  $a_categories
      * @return ilCalendarEntry[]
      */
     public function addCustomEvents(ilDate $start, ilDate $end, array $a_categories): array;

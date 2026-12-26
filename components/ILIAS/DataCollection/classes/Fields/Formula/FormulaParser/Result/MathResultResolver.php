@@ -246,7 +246,6 @@ class MathResultResolver implements ResultResolver
     }
 
     /**
-     * @param string    $operator
      * @param float|int $left
      * @param float|int $right
      * @return float|int

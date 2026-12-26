@@ -40,7 +40,6 @@ class ilMStListUsersTableGUI extends \ilTable2GUI
     private Profile $profile;
 
     /**
-     * @param \ilMStListUsersGUI $parent_obj
      * @param string            $parent_cmd
      */
     public function __construct(\ilMStListUsersGUI $parent_obj, $parent_cmd = \ilMStListUsersGUI::CMD_INDEX)

@@ -261,7 +261,6 @@ class ilDclTableView extends ActiveRecord
     }
 
     /**
-     * @param $field_id
      * @return ilDclTableViewFieldSetting|ActiveRecord
      */
     public function getFieldSetting($field_id): ActiveRecord
@@ -380,7 +379,6 @@ class ilDclTableView extends ActiveRecord
     }
 
     /**
-     * @param      $table_id
      * @return ilDclTableView|ActiveRecord
      */
     public static function createOrGetStandardView(int $table_id): ActiveRecord

@@ -220,7 +220,6 @@ class ilObjectDataCache
     /**
      * Stores object data in cache
      * @param int[] $obj_ids
-     * @param string $lang
      */
     public function preloadObjectCache(array $obj_ids, string $lang = ''): void
     {
@@ -276,7 +275,6 @@ class ilObjectDataCache
     /**
      * Preload translation information
      * @param int[] $obj_ids
-     * @param string $lang
      */
     public function preloadTranslations(array $obj_ids, string $lang): void
     {
@@ -309,7 +307,6 @@ class ilObjectDataCache
 
     /**
      * @param int[] $ref_ids
-     * @param bool $incl_obj
      */
     public function preloadReferenceCache(array $ref_ids, bool $incl_obj = true): void
     {

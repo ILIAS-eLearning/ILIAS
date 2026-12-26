@@ -66,7 +66,6 @@ abstract class AbstractOfFinder
      *                              returns a bool if the class is matching your
      *                              criteria.
      * @param   string[] $additional_ignore
-     * @param   string|null $matching_path
      */
     protected function genericGetMatchingClassNames(
         callable $is_matching,

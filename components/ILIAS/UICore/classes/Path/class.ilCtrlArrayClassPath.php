@@ -33,8 +33,6 @@ class ilCtrlArrayClassPath extends ilCtrlAbstractPath
     /**
      * ilCtrlArrayClassPath Constructor
      *
-     * @param ilCtrlStructureInterface $structure
-     * @param ilCtrlContextInterface   $context
      * @param string[]                 $target_classes
      */
     public function __construct(ilCtrlStructureInterface $structure, ilCtrlContextInterface $context, array $target_classes)

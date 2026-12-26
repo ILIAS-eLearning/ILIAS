@@ -51,8 +51,6 @@ class ilCtrlTokenRepository implements ilCtrlTokenRepositoryInterface
 
     /**
      * Stores the given token in the curren session.
-     *
-     * @param ilCtrlTokenInterface $token
      */
     protected function storeToken(ilCtrlTokenInterface $token): void
     {

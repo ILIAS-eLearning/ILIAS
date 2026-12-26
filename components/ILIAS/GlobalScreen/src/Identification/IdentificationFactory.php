@@ -52,7 +52,6 @@ class IdentificationFactory
 
     /**
      * IdentificationFactory constructor.
-     * @param ProviderFactory $provider_factory
      */
     final public function __construct(protected ProviderFactory $provider_factory)
     {
@@ -89,9 +88,6 @@ class IdentificationFactory
         return new PluginIdentificationProvider($provider, $plugin_id, $this->serializer_factory->plugin(), $this->map);
     }
 
-    /**
-     * @param $serialized_string
-     */
     final public function fromSerializedIdentification($serialized_string): IdentificationInterface
     {
         if ($serialized_string === null || $serialized_string === "") {

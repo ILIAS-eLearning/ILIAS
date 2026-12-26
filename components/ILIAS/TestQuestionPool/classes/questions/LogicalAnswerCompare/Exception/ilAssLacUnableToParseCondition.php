@@ -52,9 +52,6 @@ class ilAssLacUnableToParseCondition extends ilAssLacException implements ilAssL
         return $this->condition;
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function getFormAlert(ilLanguage $lng): string
     {
         return sprintf(

@@ -42,7 +42,6 @@ class Primitives
     }
 
     /**
-     * @param null|int $max
      * @param Parser|string $parse
      * @return Parser
      */
@@ -96,7 +95,6 @@ class Primitives
     }
 
     /**
-     * @param int $atom
      * @return Parser
      */
     private function eq(int $atom): Closure
@@ -122,7 +120,6 @@ class Primitives
     }
 
     /**
-     * @param string $expected
      * @return Parser
      */
     private function mustEqual(string $expected): Closure

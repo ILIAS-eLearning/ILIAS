@@ -286,10 +286,6 @@ class ilAdvancedMDRecord
     }
 
     /**
-     * @param string $a_obj_type
-     * @param int    $a_id
-     * @param string $a_sub_type
-     * @param bool   $is_ref_id
      * @return array<int, ilAdvancedMDRecord>
      */
     public static function _getSelectedRecordsByObject(
@@ -415,9 +411,6 @@ class ilAdvancedMDRecord
         $this->record_id = $record_id;
     }
 
-    /**
-     * @param string $language_code
-     */
     public function setDefaultLanguage(string $language_code): void
     {
         $this->language_default = $language_code;

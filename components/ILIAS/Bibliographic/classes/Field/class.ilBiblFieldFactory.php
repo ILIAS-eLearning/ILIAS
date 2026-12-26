@@ -189,9 +189,6 @@ class ilBiblFieldFactory implements ilBiblFieldFactoryInterface
     // Internal Methods
 
 
-    /**
-     * @param ilBiblFieldInterface $field
-     */
     private function getNextFreePosition(ilBiblFieldInterface $field): int
     {
         global $DIC;

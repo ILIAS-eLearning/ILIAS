@@ -24,7 +24,6 @@
 interface ilOrgUnitPositionAndRBACAccessHandler
 {
     /**
-     * @param string $rbac_perm
      * @param string $pos_perm           See the list of
      *                                   available permissions in interface
      *                                   ilOrgUnitPositionAccessHandler
@@ -33,7 +32,6 @@ interface ilOrgUnitPositionAndRBACAccessHandler
     public function checkRbacOrPositionPermissionAccess(string $rbac_perm, string $pos_perm, int $ref_id): bool;
 
     /**
-     * @param string $rbac_perm
      * @param string $pos_perm           See the list of
      *                                   available permissions in interface
      *                                   ilOrgUnitPositionAccessHandler

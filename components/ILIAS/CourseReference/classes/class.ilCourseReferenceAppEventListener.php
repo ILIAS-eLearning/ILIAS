@@ -42,10 +42,6 @@ class ilCourseReferenceAppEventListener implements ilAppEventListener
         $this->tree = $DIC->repositoryTree();
     }
 
-    /**
-     * @param $a_event
-     * @param $a_parameter
-     */
     protected function handleUserAssignments($a_event, $a_parameter)
     {
         if ($a_parameter['type'] != 'crs') {
@@ -63,12 +59,6 @@ class ilCourseReferenceAppEventListener implements ilAppEventListener
     }
 
 
-    /**
-     *
-     * @param $a_course_obj_id
-     * @param $a_usr_id
-     * @param $a_role_id
-     */
     protected function handleReferences($a_course_obj_id, $a_usr_id, $a_role_id)
     {
         $role_title = ilObject::_lookupTitle($a_role_id);

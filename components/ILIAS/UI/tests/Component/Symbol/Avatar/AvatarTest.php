@@ -192,8 +192,6 @@ class AvatarTest extends ILIAS_UI_TestBase
         $this->assertEquals($expected, $html);
     }
     /**
-     * @param int $color_variants
-     * @param int $length
      * @return Generator|Closure
      */
     public function getRandom26StringsForAllColorVariants(int $color_variants = 26, int $length = 2): Generator

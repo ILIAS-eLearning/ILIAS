@@ -95,9 +95,6 @@ class ilADTInternalLinkSearchBridgeSingle extends ilADTSearchBridgeSingle
 
     /**
      * Get sql condition
-     * @param string $a_element_id
-     * @param int    $mode
-     * @param array  $quotedWords
      */
     public function getSQLCondition(string $a_element_id, int $mode = self::SQL_LIKE, array $quotedWords = []): string
     {
@@ -123,7 +120,6 @@ class ilADTInternalLinkSearchBridgeSingle extends ilADTSearchBridgeSingle
 
     /**
      * Is in condition
-     * @param ilADT $a_adt
      */
     public function isInCondition(ilADT $a_adt): bool
     {
@@ -151,7 +147,6 @@ class ilADTInternalLinkSearchBridgeSingle extends ilADTSearchBridgeSingle
 
     /**
      * Set serialized value
-     * @param string $a_value
      */
     public function setSerializedValue(string $a_value): void
     {

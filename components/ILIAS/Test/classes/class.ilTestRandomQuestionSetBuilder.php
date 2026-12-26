@@ -60,7 +60,6 @@ abstract class ilTestRandomQuestionSetBuilder implements ilTestRandomSourcePoolD
     }
 
     /**
-     * @param ilTestRandomQuestionSetSourcePoolDefinition $definition
      * @return ilTestRandomQuestionSetQuestionCollection
      */
     public function getSrcPoolDefRelatedQuestCollection(ilTestRandomQuestionSetSourcePoolDefinition $definition): ilTestRandomQuestionSetQuestionCollection
@@ -73,7 +72,6 @@ abstract class ilTestRandomQuestionSetBuilder implements ilTestRandomSourcePoolD
 
     // hey: fixRandomTestBuildable - rename/public-access to be aware for building interface
     /**
-     * @param ilTestRandomQuestionSetSourcePoolDefinitionList $source_pool_definition_list
      * @return ilTestRandomQuestionSetQuestionCollection
      */
     public function getSrcPoolDefListRelatedQuestUniqueCollection(ilTestRandomQuestionSetSourcePoolDefinitionList $source_pool_definition_list): ilTestRandomQuestionSetQuestionCollection

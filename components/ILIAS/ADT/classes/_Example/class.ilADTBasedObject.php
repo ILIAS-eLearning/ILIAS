@@ -105,7 +105,6 @@ abstract class ilADTBasedObject
 
     /**
      * Parse incoming primary key
-     * @param array $a_args
      * @see __construct()
      */
     abstract protected function parsePrimary(array $a_args): void;
@@ -122,7 +121,6 @@ abstract class ilADTBasedObject
 
     /**
      * Init (properties) DB bridge
-     * @param ilADTDBBridge $a_adt_db
      */
     abstract protected function initDBBridge(ilADTDBBridge $a_adt_db): void;
 
@@ -228,7 +226,6 @@ abstract class ilADTBasedObject
 
     /**
      * Translate DB error codes
-     * @param array $a_codes
      */
     public function translateDBErrorCodes(array $a_codes): array
     {
@@ -246,7 +243,6 @@ abstract class ilADTBasedObject
 
     /**
      * Get translated error codes (DB, Validation)
-     * @param string $delimiter
      */
     public function getAllTranslatedErrors(string $delimiter = "\n"): string
     {

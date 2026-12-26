@@ -41,10 +41,6 @@ class ilTestHTMLGenerator
 		";
     }
 
-    /**
-     * @param $content_html
-     * @param $style_html
-     */
     private function makeHtmlDocument($content_html, $style_html): string
     {
         if (!is_string($content_html) || !strlen(trim($content_html))) {

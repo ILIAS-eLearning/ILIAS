@@ -34,13 +34,6 @@ class ilOrgUnitExplorerGUI extends ilTreeExplorerGUI implements TreeRecursion
     protected ILIAS\HTTP\Wrapper\RequestWrapper $http_query;
     protected ILIAS\Refinery\Factory $refinery;
 
-    /**
-     * @param $a_expl_id
-     * @param $a_parent_obj
-     * @param $a_parent_cmd
-     * @param $a_tree
-     * @param $access
-     */
     public function __construct($a_expl_id, $a_parent_obj, $a_parent_cmd, $a_tree, ?\ilAccessHandler $access = null)
     {
         global $DIC;
@@ -167,9 +160,6 @@ class ilOrgUnitExplorerGUI extends ilTreeExplorerGUI implements TreeRecursion
     }
 
 
-    /**
-     * @param $a_node
-     */
     public function isNodeSelectable($a_node): bool
     {
         $r = $this->refinery;
@@ -204,9 +194,6 @@ class ilOrgUnitExplorerGUI extends ilTreeExplorerGUI implements TreeRecursion
         return true;
     }
 
-    /**
-     * @param $a_node
-     */
     private function getNodeArrayRepresentation($a_node): array
     {
         if (is_object($a_node)) {

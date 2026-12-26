@@ -53,8 +53,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
 
     /**
      * ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCheck constructor.
-     *
-     * @param ilTestRandomQuestionSetSourcePoolDefinition $sourcePoolDefinition
      */
     public function __construct(ilTestRandomQuestionSetSourcePoolDefinition $sourcePoolDefinition)
     {
@@ -228,9 +226,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         );
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     protected function buildIntersectionQuestionSharingDefinitionsString(ilLanguage $lng): string
     {
         $definitionsString = [];

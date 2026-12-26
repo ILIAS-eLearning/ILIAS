@@ -76,7 +76,6 @@ abstract class ilADTFormBridge
 
     /**
      * Set element id (aka form field)
-     * @param string $a_value
      */
     public function setElementId(string $a_value): void
     {
@@ -150,8 +149,6 @@ abstract class ilADTFormBridge
 
     /**
      * Helper method to handle generic properties like setRequired(), setInfo()
-     * @param ilFormPropertyGUI $a_field
-     * @param ilADTDefinition   $a_def
      */
     protected function addBasicFieldProperties(ilFormPropertyGUI $a_field, ilADTDefinition $a_def): void
     {

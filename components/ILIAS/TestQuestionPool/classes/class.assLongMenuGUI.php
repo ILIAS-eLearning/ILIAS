@@ -353,9 +353,6 @@ class assLongMenuGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjus
         return $doc->saveHTML();
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function populateAnswerSpecificFormPart(ilPropertyFormGUI $form): ilPropertyFormGUI
     {
         return $form;

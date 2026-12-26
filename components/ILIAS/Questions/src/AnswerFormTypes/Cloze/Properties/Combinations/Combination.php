@@ -46,7 +46,6 @@ use ILIAS\UI\Factory as UIFactory;
 class Combination implements Clonable
 {
     /**
-     * @param Uuid $id
      * @param list<MatchingValue> $matching_values
      */
     public function __construct(

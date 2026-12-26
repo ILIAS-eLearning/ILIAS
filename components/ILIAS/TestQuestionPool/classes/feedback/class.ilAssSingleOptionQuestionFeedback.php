@@ -43,7 +43,6 @@ abstract class ilAssSingleOptionQuestionFeedback extends ilAssQuestionFeedback
      * required by this question type
      *
      * @access public
-     * @param ilPropertyFormGUI $form
      */
     public function completeSpecificFormProperties(ilPropertyFormGUI $form): void
     {
@@ -54,7 +53,6 @@ abstract class ilAssSingleOptionQuestionFeedback extends ilAssQuestionFeedback
      * relating to this question type
      *
      * @access public
-     * @param ilPropertyFormGUI $form
      */
     public function initSpecificFormProperties(ilPropertyFormGUI $form): void
     {

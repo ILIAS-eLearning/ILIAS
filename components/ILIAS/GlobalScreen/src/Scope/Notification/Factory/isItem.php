@@ -32,8 +32,5 @@ interface isItem
 {
     public function getProviderIdentification(): IdentificationInterface;
 
-    /**
-     * @param UIFactory $factory
-     */
     public function getRenderer(UIFactory $factory): NotificationRenderer;
 }

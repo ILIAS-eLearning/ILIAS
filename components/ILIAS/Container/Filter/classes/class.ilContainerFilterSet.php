@@ -55,8 +55,6 @@ class ilContainerFilterSet
 
     /**
      * Has filter field
-     * @param int $record_set_id
-     * @param int $field_id
      */
     public function has(int $record_set_id, int $field_id): bool
     {

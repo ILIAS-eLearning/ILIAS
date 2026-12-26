@@ -46,7 +46,6 @@ interface ilAuthDefinition
 
     /**
      * Get auth name by auth id
-     * @param int $a_auth_id
      */
     public function getAuthName(int $a_auth_id): string;
 

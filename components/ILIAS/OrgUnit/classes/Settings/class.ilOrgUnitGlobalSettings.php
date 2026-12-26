@@ -97,7 +97,6 @@ class ilOrgUnitGlobalSettings
 
     /**
      * Set and save the default activation status according to settings.
-     * @param int $a_obj_id
      */
     public function saveDefaultPositionActivationStatus(int $a_obj_id): void
     {

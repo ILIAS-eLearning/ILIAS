@@ -50,9 +50,6 @@ class ilAssLacDuplicateElement extends ilAssLacException implements ilAssLacForm
         return $this->element;
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function getFormAlert(ilLanguage $lng): string
     {
         return sprintf(

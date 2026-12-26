@@ -29,8 +29,5 @@ use ILIAS\UI\Component\Layout\Page\Page;
  */
 interface PageBuilder
 {
-    /**
-     * @param PagePartProvider $parts
-     */
     public function build(PagePartProvider $parts): Page;
 }

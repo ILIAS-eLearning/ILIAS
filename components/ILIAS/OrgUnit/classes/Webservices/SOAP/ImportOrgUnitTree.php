@@ -29,7 +29,6 @@ class ImportOrgUnitTree extends Base
     public const ORG_UNIT_TREE = 'OrgUnitTree';
 
     /**
-     * @param array $params
      * @throws \ilSoapPluginException
      */
     protected function run(array $params): bool

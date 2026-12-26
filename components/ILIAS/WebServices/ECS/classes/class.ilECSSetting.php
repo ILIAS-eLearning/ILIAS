@@ -87,7 +87,6 @@ class ilECSSetting
 
     /**
      * Get singleton instance per server
-     * @param int $a_server_id
      */
     public static function getInstanceByServerId(int $a_server_id): ilECSSetting
     {

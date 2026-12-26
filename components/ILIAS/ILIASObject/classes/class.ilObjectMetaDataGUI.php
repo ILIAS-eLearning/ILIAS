@@ -524,7 +524,6 @@ class ilObjectMetaDataGUI
      * Takes as an optional second input an array consisting of the object
      * that the method that should be called back to belongs to, and
      * a string with the name of the method.
-     * @param array|null                         $commands
      * @param null|array{0: ilObject, 1: string} $callback
      */
     public function getBlockHTML(?array $commands = null, ?array $callback = null): string

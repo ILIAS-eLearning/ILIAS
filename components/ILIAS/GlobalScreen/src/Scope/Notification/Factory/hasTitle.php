@@ -26,16 +26,10 @@ namespace ILIAS\GlobalScreen\Scope\Notification\Factory;
  */
 interface hasTitle
 {
-    /**
-     * @param string $title
-     */
     public function withTitle(string $title): hasTitle;
 
     public function getTitle(): string;
 
-    /**
-     * @param string $summary
-     */
     public function withSummary(string $summary): isItem;
 
     public function getSummary(): string;

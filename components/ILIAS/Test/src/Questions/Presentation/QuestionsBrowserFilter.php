@@ -63,8 +63,6 @@ class QuestionsBrowserFilter
     }
 
     /**
-     * @param FieldFactory $input
-     *
      * @return array<string, array<Input, bool>>
      */
     private function getFields(FieldFactory $input): array

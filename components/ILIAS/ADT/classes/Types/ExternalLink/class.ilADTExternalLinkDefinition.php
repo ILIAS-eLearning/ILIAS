@@ -22,7 +22,6 @@ class ilADTExternalLinkDefinition extends ilADTDefinition
 {
     /**
      * is comparable to
-     * @param ilADT $a_adt
      */
     public function isComparableTo(ilADT $a_adt): bool
     {

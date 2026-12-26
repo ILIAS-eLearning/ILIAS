@@ -107,9 +107,6 @@ class BaseTypeRenderer implements TypeRenderer
         return $item instanceof supportsAsynchronousLoading && $item->supportsAsynchronousLoading();
     }
 
-    /**
-     * @param isItem $item
-     */
     protected function getStandardSymbol(isItem $item): Symbol
     {
         if ($item instanceof hasSymbol && $item->hasSymbol()) {
@@ -141,9 +138,6 @@ class BaseTypeRenderer implements TypeRenderer
                                 ->withAbbreviation($abbr);
     }
 
-    /**
-     * @param string $uri_string
-     */
     protected function getURI(string $uri_string): URI
     {
         $uri_string = trim($uri_string, " ");

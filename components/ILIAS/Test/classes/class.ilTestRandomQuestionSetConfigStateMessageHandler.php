@@ -276,9 +276,6 @@ class ilTestRandomQuestionSetConfigStateMessageHandler
         return "<a href=\"{$href}\">{$label}</a>";
     }
 
-    /**
-     * @param $currentRequestCmd
-     */
     private function isNoAvailableQuestionPoolsHintRequired(): bool
     {
         if ($this->getContext() !== self::CONTEXT_POOL_SELECTION) {
@@ -292,9 +289,6 @@ class ilTestRandomQuestionSetConfigStateMessageHandler
         return true;
     }
 
-    /**
-     * @param $currentRequestCmd
-     */
     private function isQuestionAmountConfigPerPoolHintRequired(): bool
     {
         if ($this->getContext() != self::CONTEXT_GENERAL_CONFIG) {

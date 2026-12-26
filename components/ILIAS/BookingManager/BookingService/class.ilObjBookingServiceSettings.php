@@ -28,7 +28,6 @@ class ilObjBookingServiceSettings
     protected array $book_obj_ids;
 
     /**
-     * @param int $obj_id
      * @param int[] $book_obj_ids
      */
     public function __construct(

@@ -559,10 +559,7 @@ class ilContainerObjectiveGUI extends ilContainerContentGUI
     }
 
     /**
-     * @param int                 $a_objective_id
-     * @param bool                $a_has_lo_page
      * @param ilAccordionGUI|null $a_accordion if not given, returned as string
-     * @param array|null          $a_lo_result
      * @throws ilTemplateException
      */
     protected function renderObjective(
@@ -793,16 +790,6 @@ class ilContainerObjectiveGUI extends ilContainerContentGUI
 
     /**
      * Render progress bar(s)
-     * @param int|null    $a_perc_result
-     * @param int|null    $a_perc_limit
-     * @param string|null $a_css
-     * @param string|null $a_caption
-     * @param string|null $a_url
-     * @param string|null $a_tt_id
-     * @param string|null $a_tt_txt
-     * @param string|null $a_next_step
-     * @param bool        $a_sub
-     * @param int         $a_sub_style
      * @deprecated use ks progress or ks progress bar meter instead
      */
     public static function renderProgressBar(
@@ -872,18 +859,8 @@ class ilContainerObjectiveGUI extends ilContainerContentGUI
 
     /**
      * Render progress bar(s)
-     * @param int|null    $a_perc_result
-     * @param int|null    $a_perc_limit
-     * @param int|null    $a_compare_value
-     * @param string|null $a_caption
-     * @param string|null $a_url
      * @param string|null $a_tt_id (deprecated, does not seem to be used)
      * @param string|null $a_tt_txt (deprecated, does not seem to be used)
-     * @param string|null $a_next_step
-     * @param bool        $a_sub
-     * @param int         $a_sub_style
-     * @param string      $a_main_text
-     * @param string      $a_required_text
      */
     public static function renderProgressMeter(
         ?int $a_perc_result = null,

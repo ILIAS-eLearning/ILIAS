@@ -57,9 +57,6 @@ class ilOrgUnitTypeGUI
     protected URLBuilderToken $row_id_token;
     protected ILIAS\HTTP\Wrapper\ArrayBasedRequestWrapper $query;
 
-    /**
-     * @param ilObjOrgUnitGUI $parent_gui
-     */
     public function __construct(
         private ilObjOrgUnitGUI $parent_gui
     ) {

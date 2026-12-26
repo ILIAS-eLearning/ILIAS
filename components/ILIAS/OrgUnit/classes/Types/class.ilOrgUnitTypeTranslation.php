@@ -75,7 +75,6 @@ class ilOrgUnitTypeTranslation
 
     /**
      * Get all translation objects for a given OrgUnit type ID
-     * @param int $a_orgu_type_id
      */
     public static function getAllTranslations(int $a_orgu_type_id): array
     {
@@ -102,10 +101,6 @@ class ilOrgUnitTypeTranslation
     /**
      * Checks if there exists a translation for a given member/value/lang triple
      * for any other OrgUnit than the OrgUnit ID provided.
-     * @param int    $a_orgu_type_id
-     * @param string $a_member
-     * @param string $a_value
-     * @param string $a_lang
      */
     public static function exists(int $a_orgu_type_id, string $a_member, string $a_lang, string $a_value): bool
     {

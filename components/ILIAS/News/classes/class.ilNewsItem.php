@@ -1442,7 +1442,6 @@ class ilNewsItem
     /**
      * Checks whether news are available for
      * @deprecated will move to ilNewsData
-     * @param array  $a_obj_ids
      * @param string|int $a_time_period
      */
     public static function filterObjIdsPerNews(

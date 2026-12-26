@@ -307,7 +307,6 @@ class assMatchingQuestionImport extends assQuestionImport
     }
 
     /**
-     * @param $feedbackIdent
      * @param string $prefix
      */
     protected function fetchIndexFromFeedbackIdent($feedbackIdent, $prefix = 'response_'): int

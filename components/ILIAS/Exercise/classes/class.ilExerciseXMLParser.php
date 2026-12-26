@@ -233,8 +233,6 @@ class ilExerciseXMLParser extends ilSaxParser
 
     /**
      * update marking of member
-     *
-     * @param int $usr_id
      */
     private function updateMarking(int $usr_id): void
     {

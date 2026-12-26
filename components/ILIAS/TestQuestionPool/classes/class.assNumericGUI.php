@@ -473,9 +473,6 @@ class assNumericGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjust
         }
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function saveCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         $this->object->setPoints((float) str_replace(',', '.', $form->getInput('points')));

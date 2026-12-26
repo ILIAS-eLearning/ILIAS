@@ -506,7 +506,6 @@ class ilExAssignmentTeam
     //
 
     /**
-     * @param int $a_exc_ref_id
      * @return int[] group obj ids
      */
     public static function getAdoptableGroups(int $a_exc_ref_id): array

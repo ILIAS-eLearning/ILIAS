@@ -1298,9 +1298,6 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
         $this->gap_combinations = $value;
     }
 
-    /**
-     * @param ilAssSelfAssessmentMigrator $migrator
-     */
     protected function lmMigrateQuestionTypeSpecificContent(ilAssSelfAssessmentMigrator $migrator): void
     {
         // DO NOT USE SETTER FOR CLOZE TEXT -> SETTER DOES RECREATE GAP OBJECTS without having gap type info ^^
@@ -1512,7 +1509,6 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
     }
     /**
      * @param array $user_result
-     * @param array $detailed
      */
     protected function calculateReachedPointsForSolution(?array $user_result, array &$detailed = []): float
     {

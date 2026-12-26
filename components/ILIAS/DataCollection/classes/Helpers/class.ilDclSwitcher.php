@@ -80,7 +80,6 @@ class ilDclSwitcher
 
     /**
      * @param \ILIAS\UI\Component\Link\Standard[] $links
-     * @param string                            $label
      */
     protected function addSwitcherToToolbar(array $links, string $label): void
     {

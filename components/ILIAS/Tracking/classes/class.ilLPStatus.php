@@ -284,7 +284,6 @@ class ilLPStatus implements LPStatusInterface
     /**
      * This function checks whether the status for a given number of users is dirty and must be
      * recalculated. "Missing" records are not inserted!
-     * @param int $a_obj_id
      * @param ?int[] $a_users
      */
     public static function checkStatusForObject(

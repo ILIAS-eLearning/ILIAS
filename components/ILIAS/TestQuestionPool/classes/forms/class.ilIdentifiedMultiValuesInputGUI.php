@@ -261,8 +261,6 @@ abstract class ilIdentifiedMultiValuesInputGUI extends ilTextInputGUI implements
     }
 
     /**
-     * @param $subFieldIndex
-     * @param $elem_post_var
      * @return mixed
      */
     protected function getSubFieldCompletedPostVar($subFieldIndex, $elem_post_var)

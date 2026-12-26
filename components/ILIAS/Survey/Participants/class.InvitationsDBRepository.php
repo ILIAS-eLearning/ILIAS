@@ -45,7 +45,6 @@ class InvitationsDBRepository
      * Remove invitation
      *
      * @param int $survey_id Survey ID not object ID!
-     * @param int $user_id
      */
     public function remove(int $survey_id, int $user_id): void
     {
@@ -76,7 +75,6 @@ class InvitationsDBRepository
      * Add invitation
      *
      * @param int $survey_id Survey ID not object ID!
-     * @param int $user_id
      */
     public function add(int $survey_id, int $user_id): void
     {

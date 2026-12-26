@@ -79,7 +79,6 @@ class ilChatroomServerConnector
     }
 
     /**
-     * @param array|null $stream_context_params
      * @return string|false
      */
     protected function file_get_contents(string $url, ?array $stream_context_params = null)

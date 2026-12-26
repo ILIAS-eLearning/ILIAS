@@ -373,8 +373,6 @@ class ilBadgeHandler
     }
 
     /**
-     * @param int|null $a_parent_obj_id
-     * @param string|null $a_parent_type
      * @return int[]
      */
     public function getUserIds(

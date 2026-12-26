@@ -50,7 +50,6 @@ class MainToolCollector extends AbstractBaseCollector implements ItemCollector
     /**
      * MainToolCollector constructor.
      * @param DynamicToolProvider[] $providers
-     * @param ItemInformation|null  $information
      */
     public function __construct(private array $providers, private ?ItemInformation $information = null)
     {
@@ -130,9 +129,6 @@ class MainToolCollector extends AbstractBaseCollector implements ItemCollector
         return $this->hasItems();
     }
 
-    /**
-     * @param isToolItem $item
-     */
     private function applyTypeInformation(isToolItem $item): isToolItem
     {
         $item->setTypeInformation($this->getTypeInfoermationForItem($item));
@@ -140,9 +136,6 @@ class MainToolCollector extends AbstractBaseCollector implements ItemCollector
         return $item;
     }
 
-    /**
-     * @param isToolItem $item
-     */
     private function getTypeInfoermationForItem(isToolItem $item): TypeInformation
     {
         /**

@@ -417,7 +417,6 @@ class ilObjFile extends ilObject2 implements ilObjFileImplementationInterface
     }
 
     /**
-     * @param $a_action
      * @return never
      * @deprecated
      */

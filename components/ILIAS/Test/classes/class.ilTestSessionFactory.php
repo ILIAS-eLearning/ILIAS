@@ -108,9 +108,6 @@ class ilTestSessionFactory
         return new ilTestSession($this->db, $this->user);
     }
 
-    /**
-     * @param $userId
-     */
     private function buildCacheKey(int $user_id): string
     {
         $user_id_string = (string) $user_id;

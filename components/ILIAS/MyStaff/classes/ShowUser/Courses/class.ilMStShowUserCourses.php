@@ -26,9 +26,6 @@ use ILIAS\MyStaff\ListCourses\ilMStListCourses;
  */
 class ilMStShowUserCourses extends ilMStListCourses
 {
-    /**
-     * @param array  $arr_filter
-     */
     protected function createWhereStatement(array $arr_filter): string
     {
         global $DIC;

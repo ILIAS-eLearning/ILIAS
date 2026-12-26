@@ -31,7 +31,6 @@ class ToolFactory
 {
     /**
      * Returns you a Tool which can contain special features in s context
-     * @param IdentificationInterface $identification
      * @see CalledContexts
      */
     public function tool(IdentificationInterface $identification): Tool
@@ -39,9 +38,6 @@ class ToolFactory
         return new Tool($identification);
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     */
     public function treeTool(IdentificationInterface $identification): TreeTool
     {
         return new TreeTool($identification);

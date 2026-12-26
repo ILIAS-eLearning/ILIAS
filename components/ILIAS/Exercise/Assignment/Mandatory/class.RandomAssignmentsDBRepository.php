@@ -40,8 +40,6 @@ class RandomAssignmentsDBRepository
     /**
      * Get mandatory assignments of user
      *
-     * @param int $user_id
-     * @param int $exc_id
      * @return int[]
      */
     public function getAssignmentsOfUser(
@@ -69,8 +67,6 @@ class RandomAssignmentsDBRepository
     /**
      * Save assignments of user
      *
-     * @param int $user_id
-     * @param int $exc_id
      * @param int[] $ass_ids
      */
     public function saveAssignmentsOfUser(

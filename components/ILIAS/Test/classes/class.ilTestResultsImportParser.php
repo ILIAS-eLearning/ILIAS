@@ -61,9 +61,6 @@ class ilTestResultsImportParser extends ilSaxParser
         return $this->question_id_mapping;
     }
 
-    /**
-     * @param array $question_id_mapping
-     */
     public function setQuestionIdMapping(array $question_id_mapping): void
     {
         $this->question_id_mapping = $question_id_mapping;
@@ -74,9 +71,6 @@ class ilTestResultsImportParser extends ilSaxParser
         return $this->src_pool_def_id_mapping;
     }
 
-    /**
-     * @param array $src_pool_def_id_mapping
-     */
     public function setSrcPoolDefIdMapping(array $src_pool_def_id_mapping): void
     {
         $this->src_pool_def_id_mapping = $src_pool_def_id_mapping;

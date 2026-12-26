@@ -36,7 +36,6 @@ class arWhere extends arStatement
     protected string $link = 'AND';
 
     /**
-     * @param ilDBInterface $db
      * @description Build WHERE Statement
      * @throws arException
      */

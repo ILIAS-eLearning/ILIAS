@@ -101,7 +101,6 @@ class ilDidacticTemplateIconFactory
     /**
      * Get icon path for object
      * Not applicable to non container objects, use getIconPathForReference instead
-     * @param int $obj_id
      */
     public function getIconPathForObject(int $obj_id): string
     {

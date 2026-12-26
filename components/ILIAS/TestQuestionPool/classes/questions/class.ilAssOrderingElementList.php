@@ -185,9 +185,6 @@ class ilAssOrderingElementList implements Iterator
         $this->elements = [];
     }
 
-    /**
-     * @param $elements
-     */
     public function setElements($elements): void
     {
         $this->resetElements();
@@ -236,9 +233,6 @@ class ilAssOrderingElementList implements Iterator
         return $elements;
     }
 
-    /**
-     * @param ilAssOrderingElement $element
-     */
     public function addElement(ilAssOrderingElement $element): void
     {
         if ($this->hasValidIdentifiers($element)) {
@@ -273,16 +267,12 @@ class ilAssOrderingElementList implements Iterator
         return null;
     }
 
-    /**
-     * @param $randomIdentifier
-     */
     public function elementExistByRandomIdentifier($randomIdentifier): bool
     {
         return ($this->getElementByRandomIdentifier($randomIdentifier) !== null);
     }
 
     /**
-     * @param $randomIdentifier
      * @return ilAssOrderingElement
      */
     public function getElementBySolutionIdentifier($solutionIdentifier): ?ilAssOrderingElement
@@ -297,9 +287,6 @@ class ilAssOrderingElementList implements Iterator
         return null;
     }
 
-    /**
-     * @param $solutionIdentifier
-     */
     public function elementExistBySolutionIdentifier($solutionIdentifier): bool
     {
         return ($this->getElementBySolutionIdentifier($solutionIdentifier) !== null);
@@ -339,9 +326,6 @@ class ilAssOrderingElementList implements Iterator
         return self::$identifierRegistry[$identifierType][$this->getQuestionId()];
     }
 
-    /**
-     * @param ilAssOrderingElement $element
-     */
     protected function hasValidIdentifiers(ilAssOrderingElement $element): bool
     {
         $identifier = $this->fetchIdentifier($element, self::IDENTIFIER_TYPE_SOLUTION);
@@ -359,9 +343,6 @@ class ilAssOrderingElementList implements Iterator
         return true;
     }
 
-    /**
-     * @param ilAssOrderingElement $element
-     */
     public function ensureValidIdentifiers(ilAssOrderingElement $element): ilAssOrderingElement
     {
         //TODO: remove!
@@ -371,7 +352,6 @@ class ilAssOrderingElementList implements Iterator
     }
 
     /**
-     * @param ilAssOrderingElement $element
      * @param string $identifierType
      */
     protected function ensureValidIdentifier(ilAssOrderingElement $element, $identifierType): void
@@ -385,9 +365,6 @@ class ilAssOrderingElementList implements Iterator
         }
     }
 
-    /**
-     * @param ilAssOrderingElement $element
-     */
     protected function registerIdentifiers(ilAssOrderingElement $element): void
     {
         $this->registerIdentifier($element, self::IDENTIFIER_TYPE_SOLUTION);
@@ -395,7 +372,6 @@ class ilAssOrderingElementList implements Iterator
     }
 
     /**
-     * @param ilAssOrderingElement $element
      * @param string $identifierType
      * @throws ilTestQuestionPoolException
      */
@@ -413,7 +389,6 @@ class ilAssOrderingElementList implements Iterator
     }
 
     /**
-     * @param ilAssOrderingElement $element
      * @param string $identifierType
      * @throws ilTestQuestionPoolException
      */
@@ -447,9 +422,7 @@ class ilAssOrderingElementList implements Iterator
     }
 
     /**
-     * @param ilAssOrderingElement $element
      * @param string $identifierType
-     * @param $identifier
      * @throws ilTestQuestionPoolException
      */
     protected function populateIdentifier(ilAssOrderingElement $element, $identifierType, $identifier): void
@@ -630,9 +603,6 @@ class ilAssOrderingElementList implements Iterator
         }
     }
 
-    /**
-     * @param ilAssOrderingElementList $otherList
-     */
     public function hasSameElementSetByRandomIdentifiers(self $otherList): bool
     {
         $numIntersectingElements = count(array_intersect(
@@ -673,7 +643,6 @@ class ilAssOrderingElementList implements Iterator
     }
 
     /**
-     * @param $randomIdentifiers
      * @throws ilTestQuestionPoolException
      */
     public function reorderByRandomIdentifiers($randomIdentifiers): void
@@ -714,7 +683,6 @@ class ilAssOrderingElementList implements Iterator
     }
 
     /**
-     * @param ilAssOrderingElementList $otherElementList
      * @return $differenceElementList ilAssOrderingElementList
      */
     public function getDifferenceElementList(self $otherElementList): ilAssOrderingElementList
@@ -745,9 +713,6 @@ class ilAssOrderingElementList implements Iterator
         return $differenceRandomIdentifierIndex;
     }
 
-    /**
-     * @param ilAssOrderingElementList $otherList
-     */
     public function completeContentsFromElementList(self $otherList): void
     {
         foreach ($this as $thisElement) {

@@ -32,9 +32,6 @@ interface ilFileDeliveryType
     public function doesFileExists(string $path_to_file): bool;
 
 
-    /**
-     * @param string $path_to_file
-     */
     public function prepare(string $path_to_file, ?FileStream $possible_stream): bool;
 
 
@@ -47,9 +44,6 @@ interface ilFileDeliveryType
     public function deliver(string $path_to_file, bool $file_marked_to_delete): void;
 
 
-    /**
-     * @param string $path_to_file
-     */
     public function handleFileDeletion(string $path_to_file): bool;
 
 

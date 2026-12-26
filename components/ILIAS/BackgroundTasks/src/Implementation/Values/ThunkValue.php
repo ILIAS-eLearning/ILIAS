@@ -77,9 +77,6 @@ class ThunkValue extends AbstractValue
         return false;
     }
 
-    /**
-     * @param $value
-     */
     public function setValue($value): void
     {
         // TODO: Implement setValue() method.

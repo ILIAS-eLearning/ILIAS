@@ -35,20 +35,10 @@ interface ScreenContext
 
     public function getReferenceId(): ReferenceId;
 
-    /**
-     * @param ReferenceId $reference_id
-     */
     public function withReferenceId(ReferenceId $reference_id): ScreenContext;
 
-    /**
-     * @param Collection $collection
-     */
     public function withAdditionalData(Collection $collection): ScreenContext;
 
-    /**
-     * @param string $key
-     * @param        $value
-     */
     public function addAdditionalData(string $key, $value): ScreenContext;
 
     public function getAdditionalData(): Collection;

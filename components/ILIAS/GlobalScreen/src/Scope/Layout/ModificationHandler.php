@@ -124,17 +124,11 @@ class ModificationHandler
         $this->replaceWithAutoWiredInstance(Breadcrumbs::class, $closure_returning_breadcrumbs);
     }
 
-    /**
-     * @param Closure $closure_returning_page
-     */
     public function modifyPageBuilderWithClosure(Closure $closure_returning_page): void
     {
         $this->current_page_builder = new DecoratedPageBuilder($this->current_page_builder, $closure_returning_page);
     }
 
-    /**
-     * @param Closure $closure_returning_footer
-     */
     public function modifyFooterWithClosure(Closure $closure_returning_footer): void
     {
         $this->replaceWithAutoWiredInstance(Footer::class, $closure_returning_footer);
@@ -169,10 +163,6 @@ class ModificationHandler
         );
     }
 
-    /**
-     * @param string  $interface
-     * @param Closure $closure
-     */
     private function replaceWithAutoWiredInstance(string $interface, Closure $closure): void
     {
         $this->current_page_part_provider = new DecoratedPagePartProvider($this->current_page_part_provider, $closure, $interface);

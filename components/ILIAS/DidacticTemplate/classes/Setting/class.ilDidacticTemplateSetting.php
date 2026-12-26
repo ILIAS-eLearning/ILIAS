@@ -51,7 +51,6 @@ class ilDidacticTemplateSetting
 
     /**
      * Constructor
-     * @param int $a_id
      */
     public function __construct(int $a_id = 0)
     {
@@ -135,7 +134,6 @@ class ilDidacticTemplateSetting
 
     /**
      * Set installation info text
-     * @param string $a_info
      */
     public function setInfo(string $a_info): void
     {
@@ -346,7 +344,6 @@ class ilDidacticTemplateSetting
 
     /**
      * Add one object assignment
-     * @param string $a_obj_type
      */
     private function saveAssignment(string $a_obj_type): void
     {

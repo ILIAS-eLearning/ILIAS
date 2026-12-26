@@ -38,7 +38,6 @@ interface isParent extends isItem
 
     /**
      * Attention
-     * @param isChild $child
      */
     public function appendChild(isChild $child): isParent;
 

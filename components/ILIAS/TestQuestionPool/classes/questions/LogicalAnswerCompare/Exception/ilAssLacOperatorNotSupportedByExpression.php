@@ -63,9 +63,6 @@ class ilAssLacOperatorNotSupportedByExpression extends ilAssLacException impleme
         return $this->operator;
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function getFormAlert(ilLanguage $lng): string
     {
         return sprintf(

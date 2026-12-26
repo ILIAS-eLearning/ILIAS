@@ -79,9 +79,6 @@ class ilADTLocalizedTextDefinition extends ilADTDefinition
         return $this->default_language;
     }
 
-    /**
-     * @param string $default_language
-     */
     public function setDefaultLanguage(string $default_language): void
     {
         $this->default_language = $default_language;

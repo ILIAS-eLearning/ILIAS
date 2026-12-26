@@ -406,9 +406,6 @@ JS;
         return $tpl->get();
     }
 
-    /**
-     * @param $value
-     */
     protected function valueHasContentImageSource($value): bool
     {
         return is_array($value)
@@ -417,7 +414,6 @@ JS;
     }
 
     /**
-     * @param $value
      * @return string
      */
     protected function fetchContentImageSourceFromValue($value): ?string
@@ -429,9 +425,6 @@ JS;
         return null;
     }
 
-    /**
-     * @param $value
-     */
     protected function valueHasContentImageTitle($value): bool
     {
         return isset($value['title']) && strlen($value['title']);

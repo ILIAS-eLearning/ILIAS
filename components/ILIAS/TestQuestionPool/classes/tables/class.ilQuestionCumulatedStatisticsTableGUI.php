@@ -32,7 +32,6 @@ class ilQuestionCumulatedStatisticsTableGUI extends ilTable2GUI
     /**
      * @param string                 $cmd
      * @param string                 $template_context
-     * @param assQuestion            $question
      */
     public function __construct(
         $controller,
@@ -100,9 +99,6 @@ class ilQuestionCumulatedStatisticsTableGUI extends ilTable2GUI
         $this->setData($rows);
     }
 
-    /**
-     * @param string $a_field
-     */
     public function numericOrdering(string $a_field): bool
     {
         if ('value' == $a_field) {
@@ -112,9 +108,6 @@ class ilQuestionCumulatedStatisticsTableGUI extends ilTable2GUI
         return false;
     }
 
-    /**
-     * @param array $a_set
-     */
     public function fillRow(array $a_set): void
     {
         $this->tpl->setVariable('VAL_RESULT', $a_set['result']);

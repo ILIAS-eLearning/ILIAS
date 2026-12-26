@@ -29,7 +29,6 @@ use ILIAS\UI\Component\Symbol\Symbol;
 interface canHaveSymbol
 {
     /**
-     * @param Symbol $symbol
      * @return canHaveSymbol
      */
     public function withSymbol(Symbol $symbol): self;

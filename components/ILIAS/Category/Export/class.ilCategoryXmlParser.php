@@ -74,8 +74,6 @@ class ilCategoryXmlParser extends ilContainerBaseXmlParser
 
     /**
      * @param XMLParser|resource $a_xml_parser
-     * @param string $a_name
-     * @param array  $a_attribs
      */
     public function handlerBeginTag($a_xml_parser, string $a_name, array $a_attribs): void
     {
@@ -107,7 +105,6 @@ class ilCategoryXmlParser extends ilContainerBaseXmlParser
 
     /**
      * @param XMLParser|resource $a_xml_parser
-     * @param string $a_name
      */
     public function handlerEndTag($a_xml_parser, string $a_name): void
     {
@@ -166,7 +163,6 @@ class ilCategoryXmlParser extends ilContainerBaseXmlParser
 
     /**
      * @param XMLParser|resource $a_xml_parser
-     * @param string $a_data
      */
     public function handlerCharacterData($a_xml_parser, string $a_data): void
     {

@@ -86,8 +86,6 @@ class ilAdvancedMDFieldTranslations
     }
 
     /**
-     * @param int  $field_id
-     * @param bool $with_default
      * @return array<int, string>
      */
     public function getActivatedLanguages(int $field_id, bool $with_default = true): array

@@ -79,7 +79,6 @@ abstract class ilOrgUnitExtension extends ilObjectPlugin
 
     /**
      * Get all user ids of superiors of the underlying OrgUnit
-     * @param bool $recursively
      * @return int[]
      */
     public function getSuperiors(bool $recursively = false): array

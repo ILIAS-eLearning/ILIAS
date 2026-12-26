@@ -26,11 +26,6 @@ use ILIAS\GlobalScreen\Identification\IdentificationInterface;
  */
 class ilMMItemTranslationStorage extends CachedActiveRecord
 {
-    /**
-     * @param IdentificationInterface $identification
-     * @param string                  $language_key
-     * @param string                  $translation
-     */
     public static function storeTranslation(IdentificationInterface $identification, string $language_key, string $translation): self
     {
         if ($translation === "-") {
@@ -52,18 +47,11 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         return $mt;
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     * @param string                  $translation
-     */
     public static function storeDefaultTranslation(IdentificationInterface $identification, string $translation): self
     {
         return self::storeTranslation($identification, self::getDefaultLanguage(), $translation);
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     */
     public static function getDefaultTranslation(IdentificationInterface $identification): string
     {
         if (!self::hasDefaultTranslation($identification)) {
@@ -81,9 +69,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         return "";
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     */
     public static function hasDefaultTranslation(IdentificationInterface $identification): bool
     {
         $lng = self::getDefaultLanguage();
@@ -139,9 +124,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         return $this->id;
     }
 
-    /**
-     * @param string $id
-     */
     public function setId(string $id): void
     {
         $this->id = $id;
@@ -152,9 +134,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         return $this->identification;
     }
 
-    /**
-     * @param string $identification
-     */
     public function setIdentification(string $identification): void
     {
         $this->identification = $identification;
@@ -165,9 +144,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         return $this->translation;
     }
 
-    /**
-     * @param string $translation
-     */
     public function setTranslation(string $translation): void
     {
         $this->translation = $translation;
@@ -178,9 +154,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         return $this->language_key;
     }
 
-    /**
-     * @param string $language_key
-     */
     public function setLanguageKey(string $language_key): void
     {
         $this->language_key = $language_key;

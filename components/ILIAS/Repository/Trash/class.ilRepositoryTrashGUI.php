@@ -352,7 +352,6 @@ class ilRepositoryTrashGUI
 
     /**
      * Restore objects from trash
-     * @param int   $a_cur_ref_id
      * @param int[] $a_ref_ids array of ref ids to be restored
      */
     public function restoreObjects(

@@ -36,7 +36,6 @@ use ILIAS\Database\PDO\GaleraDetails;
 class ilDBWrapperFactory
 {
     /**
-     * @param string $a_type
      * @throws ilDatabaseException
      */
     public static function getWrapper(string $a_type): \ilDBPdoInterface

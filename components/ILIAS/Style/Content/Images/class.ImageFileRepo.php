@@ -58,7 +58,6 @@ class ImageFileRepo
 
     /**
      * Get images of style
-     * @param int $style_id
      * @throws Filesystem\Exception\DirectoryNotFoundException
      */
     public function getImages(

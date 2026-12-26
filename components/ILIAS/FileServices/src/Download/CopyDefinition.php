@@ -84,7 +84,6 @@ class CopyDefinition extends AbstractValue
 
     /**
      * Set directory name located in /temp/ directory.
-     * @param $temp_dir
      */
     public function setTempDir(string $temp_dir): void
     {
@@ -184,7 +183,6 @@ class CopyDefinition extends AbstractValue
 
     /**
      * Set value
-     * @param $value
      */
     public function setValue($value): void
     {

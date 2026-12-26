@@ -378,8 +378,6 @@ class ilLTIDataConnector extends DataConnector
      * The registration of the platform (ref_id 0) comes first. Earlier releases registered an LTI
      * Advantage platform once per released object (ref_id > 0): those rows are the fallback.
      * The library leaves out client id and deployment id when the request does not give them.
-     *
-     * @param Platform $platform
      */
     private function fetchAdvantagePlatform(Platform $platform): ?array
     {
@@ -400,10 +398,6 @@ class ilLTIDataConnector extends DataConnector
     }
 
     /**
-     * @param string $table
-     * @param string $column
-     * @param int|string $value
-     * @param string $type
      * @param string $order_by which row wins when several match
      */
     private function fetch(string $table, string $column, int|string $value, string $type, string $order_by = ''): ?array
@@ -419,8 +413,6 @@ class ilLTIDataConnector extends DataConnector
 
     /**
      * Earlier releases stored some settings serialized instead of as JSON.
-     *
-     * @param string|null $settings
      */
     private function decodeSettings(?string $settings): array
     {

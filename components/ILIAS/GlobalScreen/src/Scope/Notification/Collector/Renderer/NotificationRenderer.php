@@ -36,7 +36,6 @@ interface NotificationRenderer
 {
     /**
      * Returns the UI Component for the past item
-     * @param isItem $item
      * @return NotificationItem|NotificationSlate|SystemInfo
      */
     public function getNotificationComponentForItem(isItem $item): Component;

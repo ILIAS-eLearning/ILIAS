@@ -87,7 +87,6 @@ class ilECSResult
 
     /**
      * Set header
-     * @param array $a_headers
      */
     public function setHeaders(array $a_headers): void
     {
@@ -123,10 +122,6 @@ class ilECSResult
         }
     }
 
-    /**
-     *
-     * @param string $a_content
-     */
     private function parseUriList(string $a_content): \ilECSUriList
     {
         $list = new ilECSUriList();

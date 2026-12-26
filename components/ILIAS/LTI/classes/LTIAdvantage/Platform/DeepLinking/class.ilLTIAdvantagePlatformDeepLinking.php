@@ -190,8 +190,6 @@ final class ilLTIAdvantagePlatformDeepLinking
     /**
      * The resource links of the response. Other types of content cannot become an LTI object and are left out.
      * The target link of a resource link is kept as the custom parameter target_link_uri, as earlier releases did.
-     *
-     * @param string $content_items
      */
     private static function getItems(string $content_items): array
     {
@@ -218,9 +216,6 @@ final class ilLTIAdvantagePlatformDeepLinking
         return $items;
     }
 
-    /**
-     * @param array|null $request
-     */
     private static function isValid(?array $request, int $user_id, int $ref_id): bool
     {
         return $request !== null

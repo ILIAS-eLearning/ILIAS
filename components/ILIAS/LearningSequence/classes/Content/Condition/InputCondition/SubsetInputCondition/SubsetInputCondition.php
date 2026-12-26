@@ -296,9 +296,6 @@ final class SubsetInputCondition extends AbstractCondition implements
         return $this->subset;
     }
 
-    /**
-     * @param int $subset
-     */
     public function setSubset(int $subset): void
     {
         if ($subset < 0) {

@@ -83,9 +83,6 @@ abstract class AbstractLayoutModification implements LayoutModification
         return $clone;
     }
 
-    /**
-     * @param Closure $closure
-     */
     final public function withModification(Closure $closure): LayoutModification
     {
         $clone = clone $this;

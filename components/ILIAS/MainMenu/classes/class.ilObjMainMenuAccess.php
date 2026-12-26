@@ -45,7 +45,6 @@ class ilObjMainMenuAccess extends ilObjectAccess implements ilMainMenuAccess
     }
 
     /**
-     * @param string $permission
      * @throws ilException
      */
     public function checkAccessAndThrowException(string $permission): void
@@ -55,9 +54,6 @@ class ilObjMainMenuAccess extends ilObjectAccess implements ilMainMenuAccess
         }
     }
 
-    /**
-     * @param string $permission
-     */
     public function hasUserPermissionTo(string $permission): bool
     {
         if ($this->ref_id === null) {

@@ -794,7 +794,6 @@ class ilObjStudyProgramme extends ilContainer
      * Throws when object already contains non ilObjStudyProgrammes as
      * children. Throws when $a_prg already is in the tree. Throws when this
      * object is not in tree.
-     * @param ilObjStudyProgramme $a_prg
      * @throws ilException
      * @throws ilStudyProgrammeTreeException
      */
@@ -849,7 +848,6 @@ class ilObjStudyProgramme extends ilContainer
     /**
      * Overwritten from ilObject.
      * Calls nodeInserted on parent object if parent object is another program.
-     * @param int $parent_ref_id
      * @throws ilStudyProgrammeTreeException
      * @throws ilException
      */

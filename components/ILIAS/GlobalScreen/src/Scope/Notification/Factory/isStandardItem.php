@@ -28,7 +28,6 @@ interface isStandardItem extends isItem
 {
     /**
      * Set the callable to be executed, when the notification center is opened.
-     * @param callable $handle_opened
      */
     public function withOpenedCallable(callable $handle_opened): isItem;
 
@@ -39,7 +38,6 @@ interface isStandardItem extends isItem
 
     /**
      * Set the callable to be executed, when this specific item is closed.
-     * @param callable $handle_closed
      */
     public function withClosedCallable(callable $handle_closed): isItem;
 

@@ -81,7 +81,6 @@ interface Input extends Component
      * This path will be extended for each level of input that has a dedicated name,
      * e.g. 'user/address/street'.
      *
-     * @param string $dedicated_name
      * @return $this
      */
     public function withDedicatedName(string $dedicated_name): self;

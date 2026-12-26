@@ -172,7 +172,6 @@ final class LearningProgressOutputAwareCondition extends AbstractCondition imple
     /**
      * Get the label for a given subtype.
      *
-     * @param string $subtype
      * @throws LogicException if the subtype is unknown
      */
     public function getSubtypeLabel(string $subtype): string

@@ -50,9 +50,6 @@ class ilAssLacQuestionNotReachable extends ilAssLacException implements ilAssLac
         return $this->question_index;
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function getFormAlert(ilLanguage $lng): string
     {
         return sprintf(

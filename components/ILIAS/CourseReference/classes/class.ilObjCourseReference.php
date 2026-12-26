@@ -47,9 +47,6 @@ class ilObjCourseReference extends ilContainerReference
         parent::__construct($a_id, $a_call_by_reference);
     }
 
-    /**
-     * @param bool $status
-     */
     public function enableMemberUpdate(bool $status)
     {
         $this->member_update = $status;
@@ -60,9 +57,6 @@ class ilObjCourseReference extends ilContainerReference
         return $this->member_update;
     }
 
-    /**
-     * @param int $obj_id
-     */
     public static function lookupMemberUpdateEnabled(int $obj_id): bool
     {
         global $DIC;

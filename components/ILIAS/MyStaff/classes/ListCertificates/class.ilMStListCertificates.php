@@ -39,7 +39,6 @@ class ilMStListCertificates
 
     /**
      * ilMStListCertificates constructor.
-     * @param Container $dic
      */
     public function __construct(Container $dic)
     {

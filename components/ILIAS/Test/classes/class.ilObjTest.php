@@ -1038,8 +1038,6 @@ class ilObjTest extends ilObject
      * - ilTestLP calls ilObjTest::removeTestResultsByUserIds
      *
      * this method should only be used from non refactored soap context i think
-     *
-     * @param $userIds
      */
     public function removeTestResultsFromSoapLpAdministration(array $user_ids)
     {
@@ -4733,7 +4731,6 @@ class ilObjTest extends ilObject
 
     /**
      * Checks if the test is executable by the given user
-     * @param         $test_session
      * @param integer $user_id The user id
      * @param bool    $allowPassIncrease
      * @return array Result array

@@ -43,7 +43,6 @@ class Tokenizer
     public const FIELD_OPENER = '[[';
 
     /**
-     * @param array $return
      * @return Token[]
      */
     protected function valuesToTokens(array $return): array

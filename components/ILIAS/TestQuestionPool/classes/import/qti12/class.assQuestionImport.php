@@ -117,7 +117,6 @@ class assQuestionImport
     }
 
     /**
-     * @param $feedbackIdent
      * @param string $prefix
      */
     protected function fetchIndexFromFeedbackIdent($feedbackIdent, $prefix = 'response_'): int
@@ -126,7 +125,6 @@ class assQuestionImport
     }
 
     /**
-     * @param ilQTIItem $item
      * @param string $prefix
      */
     protected function getFeedbackAnswerSpecific(ilQTIItem $item, $prefix = 'response_'): array
@@ -188,9 +186,6 @@ class assQuestionImport
         return [];
     }
 
-    /**
-     * @param ilQTIItem $item
-     */
     protected function addGeneralMetadata(ilQTIItem $item): void
     {
         if ($item->getMetadataEntry('externalID')) {
@@ -202,9 +197,6 @@ class assQuestionImport
         $this->object->setLifecycle($this->fetchLifecycle($item));
     }
 
-    /**
-     * @param ilQTIItem $item
-     */
     protected function fetchLifecycle(ilQTIItem $item): ilAssQuestionLifecycle
     {
         try {

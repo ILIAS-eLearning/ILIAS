@@ -50,9 +50,6 @@ class ilAssLacQuestionNotExist extends ilAssLacException implements ilAssLacForm
         return $this->question_index;
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function getFormAlert(ilLanguage $lng): string
     {
         return sprintf(

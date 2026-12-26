@@ -307,7 +307,6 @@ class ilTinyMCE extends ilRTE
     }
 
     /**
-     * @param int $a_buttons_section
      * @param string[] $a_html_tags
      */
     public function _buildAdvancedButtonsFromHTMLTags(int $a_buttons_section, array $a_html_tags): string

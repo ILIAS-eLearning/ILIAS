@@ -29,8 +29,5 @@ use ILIAS\UI\Component\Component;
  */
 interface MetaBarItemRenderer
 {
-    /**
-     * @param isItem $item
-     */
     public function getComponentForItem(isItem $item): Component;
 }

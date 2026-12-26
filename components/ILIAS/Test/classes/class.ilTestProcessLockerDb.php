@@ -36,9 +36,6 @@ class ilTestProcessLockerDb extends ilTestProcessLocker
      */
     protected $atom_query;
 
-    /**
-     * @param ilDBInterface $db
-     */
     public function __construct(ilDBInterface $db)
     {
         $this->db = $db;

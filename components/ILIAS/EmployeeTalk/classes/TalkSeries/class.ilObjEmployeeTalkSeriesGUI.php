@@ -462,8 +462,6 @@ final class ilObjEmployeeTalkSeriesGUI extends ilContainerGUI
 
     /**
      * Copy the template values, into the talk series object.
-     *
-     * @param ilObjEmployeeTalkSeries $talk
      */
     private function copyTemplateValues(ilObjEmployeeTalkSeries $talk)
     {
@@ -482,8 +480,6 @@ final class ilObjEmployeeTalkSeriesGUI extends ilContainerGUI
 
     /**
      * create recurring talks
-     * @param ilObjEmployeeTalkSeries    $talk
-     * @param ilCalendarRecurrence $recurrence
      *
      * @return void true if successful otherwise false
      */

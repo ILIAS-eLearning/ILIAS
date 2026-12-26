@@ -99,10 +99,6 @@ class ilCtrlContext implements ilCtrlContextInterface
 
     /**
      * ilCtrlContext Constructor
-     *
-     * @param ilCtrlPathFactory $path_factory
-     * @param RequestWrapper    $request_wrapper
-     * @param Refinery          $refinery
      */
     public function __construct(ilCtrlPathFactory $path_factory, RequestWrapper $request_wrapper, Refinery $refinery)
     {
@@ -320,8 +316,6 @@ class ilCtrlContext implements ilCtrlContextInterface
 
     /**
      * Helper function to retrieve request parameter values by name.
-     *
-     * @param string $parameter_name
      */
     protected function getQueryParam(string $parameter_name): ?string
     {

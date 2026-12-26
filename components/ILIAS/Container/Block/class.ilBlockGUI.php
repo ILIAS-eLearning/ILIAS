@@ -475,7 +475,6 @@ abstract class ilBlockGUI
 
     /**
      * Can be overwritten in subclasses. Only the visible part of the complete data was passed so a preload of the visible data is possible.
-     * @param array $data
      */
     protected function preloadData(array $data): void
     {
@@ -502,8 +501,6 @@ abstract class ilBlockGUI
 
     /**
      * Get list item for data array
-     *
-     * @param array $data
      */
     protected function getListItemForData(array $data): ?\ILIAS\UI\Component\Item\Item
     {

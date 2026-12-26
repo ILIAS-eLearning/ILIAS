@@ -202,8 +202,6 @@ final class ilLTIAdvantagePlatformLaunchParameterBuilder
 
     /**
      * What the privacy settings keep back is left out instead of sent empty.
-     *
-     * @param array $parameters
      */
     private static function filter(array $parameters): array
     {
@@ -212,8 +210,6 @@ final class ilLTIAdvantagePlatformLaunchParameterBuilder
 
     /**
      * The outermost course or group the object is in, or else the innermost category.
-     *
-     * @param int $ref_id
      */
     private static function getContext(int $ref_id): array
     {

@@ -186,9 +186,6 @@ class ilQuestionPoolPrintViewTableGUI extends ilTable2GUI
         ilDatePresentation::setUseRelativeDates(true);
     }
 
-    /**
-     * @param string $a_field
-     */
     public function numericOrdering(string $a_field): bool
     {
         if (in_array($a_field, ['points', 'created', 'updated'])) {

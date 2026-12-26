@@ -184,17 +184,11 @@ final class ilObjEmployeeTalkAccess extends ilObjectAccess
         return $talk->getOwner() === $currentUserId;
     }
 
-    /**
-     * @param int $refId
-     */
     public function canEdit(int $refId): bool
     {
         return $this->isPermittedToExecuteOperation($refId, EmployeeTalkPositionAccessLevel::EDIT);
     }
 
-    /**
-     * @param int $refId
-     */
     public function canDelete(int $refId): bool
     {
         $talk = new ilObjEmployeeTalk($refId);
@@ -271,9 +265,6 @@ final class ilObjEmployeeTalkAccess extends ilObjectAccess
         return false;
     }
 
-    /**
-     * @param int $ref_id
-     */
     public function isTalkReadonlyByCurrentUser(int $ref_id): bool
     {
         return !$this->canEdit($ref_id);

@@ -862,11 +862,6 @@ class ilMyStaffAccess extends ilObjectAccess
         return $temporary_table_name;
     }
 
-    /**
-     * @param string $org_unit_operation_string
-     * @param string $context
-     * @param string $temporary_table_name_prefix
-     */
     public function buildTempTableIlorgunitDefaultPermissionSetForOperationAndContext(
         string $org_unit_operation_string,
         string $context,

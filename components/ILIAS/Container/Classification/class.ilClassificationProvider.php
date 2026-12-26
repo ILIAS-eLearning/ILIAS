@@ -85,7 +85,6 @@ abstract class ilClassificationProvider
 
     /**
      * Import post data
-     * @param array|null $a_saved
      */
     abstract public function importPostData(?array $a_saved = null): array;
 

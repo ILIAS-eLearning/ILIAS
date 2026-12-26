@@ -49,7 +49,6 @@ class ilRatingCategoryGUI implements ilCtrlSecurityInterface
     /**
      * ilRatingCategoryGUI constructor.
      * @param ?mixed  $a_export_callback
-     * @param ?string $a_export_subobj_title
      */
     public function __construct(
         int $a_parent_id,

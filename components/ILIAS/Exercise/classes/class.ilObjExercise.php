@@ -758,7 +758,6 @@ class ilObjExercise extends ilObject
 
     /**
      * Get all finished exercises for user
-     * @param int $a_user_id
      * @return bool[] (exercise id => passed)
      */
     public static function _lookupFinishedUserExercises(int $a_user_id): array

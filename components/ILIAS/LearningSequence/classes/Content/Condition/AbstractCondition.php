@@ -157,8 +157,6 @@ abstract class AbstractCondition
 
     /**
      * Applies validated additional form data to the condition before create()/edit().
-     *
-     * @param array $data
      */
     public function applyAdditionalFormData(array $data): void
     {
@@ -181,9 +179,6 @@ abstract class AbstractCondition
         return static::NAME;
     }
 
-    /**
-     * @param string $subtype
-     */
     public function setSubtype(string $subtype): void
     {
         if (!$this instanceof SubtypeAwareInterface) {
@@ -214,9 +209,6 @@ abstract class AbstractCondition
         return $this->obj_ref_id;
     }
 
-    /**
-     * @param int|null $obj_ref_id
-     */
     public function setObjRefId(?int $obj_ref_id): void
     {
         $this->obj_ref_id = $obj_ref_id;
@@ -227,9 +219,6 @@ abstract class AbstractCondition
         return $this->lso_ref_id;
     }
 
-    /**
-     * @param int|null $lso_ref_id
-     */
     public function setLsoRefId(?int $lso_ref_id): void
     {
         $this->lso_ref_id = $lso_ref_id;
@@ -240,17 +229,11 @@ abstract class AbstractCondition
         return $this->condition_id;
     }
 
-    /**
-     * @param int|null $condition_id
-     */
     public function setConditionId(?int $condition_id): void
     {
         $this->condition_id = $condition_id;
     }
 
-    /**
-     * @param int|null $type_id
-     */
     public function setTypeId(?int $type_id): void
     {
         $this->type_id = $type_id;
@@ -365,8 +348,6 @@ abstract class AbstractCondition
     /**
      * Builds a URL for the given command.
      *
-     * @param string $command
-     * @param bool $with_configuration_gui
      * @throws ilCtrlException
      */
     protected function buildUrl(string $command, bool $with_configuration_gui = false): URI
@@ -578,8 +559,6 @@ abstract class AbstractCondition
 
     /**
      * Extracts the identifier for the condition type from the class name.
-     *
-     * @param string $class
      */
     public static function getIdentifierForClass(string $class): string
     {
@@ -600,7 +579,6 @@ abstract class AbstractCondition
      * Builds a bulky link for the next step in the condition setup.
      *
      * @param array $additional_parameters , e.g. subtypes
-     * @param string|null $label
      * @param string|null $command , e.g. 'save' or 'configure'
      * @throws ilCtrlException
      */

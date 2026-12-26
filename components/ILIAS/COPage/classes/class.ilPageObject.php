@@ -650,7 +650,6 @@ s     */
      * Handle content before deletion
      * This currently treats only plugged content
      * If no node is given, then the whole dom will be scanned
-     * @param DOMNode|null $a_node
      */
     public function handleDeleteContent(?DOMNode $a_node = null, $move_operation = false): void
     {
@@ -1762,10 +1761,6 @@ s     */
     /**
      * move content object from position $a_source before position $a_target
      * (both hierarchical content ids)
-     * @param string $a_source
-     * @param string $a_target
-     * @param string $a_spcid
-     * @param string $a_tpcid
      * @throws ilCOPagePCEditException
      * @throws ilCOPageUnknownPCTypeException
      * @throws ilDateTimeException
@@ -2164,8 +2159,6 @@ s     */
     /**
      * Copy page
      * @param int    $a_id              target page id (new page)
-     * @param string $a_parent_type
-     * @param int    $a_new_parent_id
      * @param false  $a_clone_mobs
      * @param int    $obj_copy_id       copy wizard id
      */

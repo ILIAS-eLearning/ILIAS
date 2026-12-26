@@ -311,7 +311,6 @@ class ilDBGenerator
     }
 
     /**
-     * @param string   $a_table
      * @param resource $a_file
      * @throws ilDatabaseException
      */

@@ -133,9 +133,6 @@ class assAnswerCloze extends ASS_AnswerSimple
         return $this->upperBound;
     }
 
-    /**
-     * @param int $gap_size
-     */
     public function setGapSize(int $gap_size): void
     {
         $this->gap_size = $gap_size;

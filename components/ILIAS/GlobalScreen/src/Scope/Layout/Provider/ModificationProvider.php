@@ -41,55 +41,27 @@ use ILIAS\GlobalScreen\Scope\Layout\Factory\ViewTitleModification;
 interface ModificationProvider extends Provider, ScreenContextAwareProvider
 {
     /**
-     * @param CalledContexts $screen_context_stack
      * @return ContentModification
      */
     public function getContentModification(CalledContexts $screen_context_stack): ?ContentModification;
 
-    /**
-     * @param CalledContexts $screen_context_stack
-     */
     public function getLogoModification(CalledContexts $screen_context_stack): ?LogoModification;
 
     public function getResponsiveLogoModification(CalledContexts $screen_context_stack): ?LogoModification;
 
-    /**
-     * @param CalledContexts $screen_context_stack
-     */
     public function getMainBarModification(CalledContexts $screen_context_stack): ?MainBarModification;
 
-    /**
-     * @param CalledContexts $screen_context_stack
-     */
     public function getMetaBarModification(CalledContexts $screen_context_stack): ?MetaBarModification;
 
-    /**
-     * @param CalledContexts $screen_context_stack
-     */
     public function getBreadCrumbsModification(CalledContexts $screen_context_stack): ?BreadCrumbsModification;
 
-    /**
-     * @param CalledContexts $screen_context_stack
-     */
     public function getFooterModification(CalledContexts $screen_context_stack): ?FooterModification;
 
-    /**
-     * @param CalledContexts $screen_context_stack
-     */
     public function getPageBuilderDecorator(CalledContexts $screen_context_stack): ?PageBuilderModification;
 
-    /**
-     * @param CalledContexts $screen_context_stack
-     */
     public function getTitleModification(CalledContexts $screen_context_stack): ?TitleModification;
 
-    /**
-     * @param CalledContexts $screen_context_stack
-     */
     public function getShortTitleModification(CalledContexts $screen_context_stack): ?ShortTitleModification;
 
-    /**
-     * @param CalledContexts $screen_context_stack
-     */
     public function getViewTitleModification(CalledContexts $screen_context_stack): ?ViewTitleModification;
 }

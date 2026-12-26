@@ -561,7 +561,6 @@ abstract class ilTestPlayerAbstractGUI extends ilTestServiceGUI
     }
 
     /**
-     * @param $disabled
      * @return \ILIAS\UI\Component\Button\Primary
      */
     private function buildPreviousButtonInstance()
@@ -2185,9 +2184,6 @@ JS;
         $this->ass_settings = new ilSetting('assessment');
     }
 
-    /**
-     * @param ilTestSession $test_session
-     */
     protected function handleSkillTriggering(ilTestSession $test_session): void
     {
         $skill_evaluation = new ilTestSkillEvaluation(
@@ -2254,9 +2250,6 @@ JS;
         $this->ctrl->redirect($this, 'redirectQuestion');
     }
 
-    /**
-     * @param $helperGui
-     */
     protected function populateHelperGuiContent($helperGui)
     {
         $this->tpl->setVariable($this->getContentBlockName(), $this->ctrl->getHTML($helperGui));

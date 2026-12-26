@@ -72,9 +72,6 @@ class ilAssQuestionTypeList implements Iterator
         return $this->getByTag($questionTypeTag) instanceof ilAssQuestionType;
     }
 
-    /**
-     * @param $questionTypeTag
-     */
     public function getByTag($questionTypeTag): ?ilAssQuestionType
     {
         foreach ($this as $qstType) {

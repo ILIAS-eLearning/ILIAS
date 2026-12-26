@@ -360,7 +360,6 @@ class ilObjOrgUnitTree
 
     /**
      * for additional info see the other getLevelX method.
-     * @param int $user_id
      * @return int[]
      */
     public function getLevelXOfUser(int $user_id, int $level): array
@@ -404,7 +403,6 @@ class ilObjOrgUnitTree
      * 1. Run ilObjOrgUnitTree::getInstance()->buildTempTableWithUsrAssignements(); in your code
      * 2. use the table orgu_usr_assignements for your JOINS ans SELECTS
      * 3. Run ilObjOrgUnitTree::getInstance()->dropTempTable(); to throw away the table
-     * @param string $temporary_table_name
      * @throws ilException
      */
     public function buildTempTableWithUsrAssignements(string $temporary_table_name = 'orgu_usr_assignements'): bool

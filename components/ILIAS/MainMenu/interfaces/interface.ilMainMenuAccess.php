@@ -24,20 +24,13 @@
 interface ilMainMenuAccess
 {
     /**
-     * @param string $permission
      * @throws ilException
      */
     public function checkAccessAndThrowException(string $permission): void;
 
-    /**
-     * @param string $permission
-     */
     public function hasUserPermissionTo(string $permission): bool;
 
     public function getGlobalRoles(): array;
 
-    /**
-     * @param ilMMCustomItemStorage $item
-     */
     public function isCurrentUserAllowedToSeeCustomItem(ilMMCustomItemStorage $item, Closure $current): Closure;
 }

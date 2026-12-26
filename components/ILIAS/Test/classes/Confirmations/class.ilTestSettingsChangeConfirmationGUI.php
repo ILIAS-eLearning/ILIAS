@@ -59,9 +59,6 @@ class ilTestSettingsChangeConfirmationGUI extends ilConfirmationGUI
         return $this->newQuestionSetType;
     }
 
-    /**
-     * @param bool $questionLossInfoEnabled
-     */
     public function setQuestionLossInfoEnabled(bool $questionLossInfoEnabled): void
     {
         $this->questionLossInfoEnabled = $questionLossInfoEnabled;

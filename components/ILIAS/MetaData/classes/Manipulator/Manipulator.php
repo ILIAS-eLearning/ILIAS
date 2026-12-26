@@ -425,7 +425,6 @@ class Manipulator implements ManipulatorInterface
 
     /**
      * @param ElementInterface[] $target_elements
-     * @param array $values
      */
     protected function markElementsCreateOrUpdate(array $target_elements, array $values): void
     {

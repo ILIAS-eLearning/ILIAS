@@ -22,10 +22,6 @@ class ilDclReferenceRecordFieldModel extends ilDclBaseRecordFieldModel
 {
     protected ?int $dcl_obj_id;
 
-    /**
-     * @param ilDclBaseRecordModel $record
-     * @param ilDclBaseFieldModel  $field
-     */
     public function __construct(ilDclBaseRecordModel $record, ilDclBaseFieldModel $field)
     {
         parent::__construct($record, $field);

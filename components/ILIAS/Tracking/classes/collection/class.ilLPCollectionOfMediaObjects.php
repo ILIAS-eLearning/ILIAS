@@ -58,8 +58,6 @@ class ilLPCollectionOfMediaObjects extends ilLPCollection
     /**
      * Scorm items are not copied, they are newly created by reading the manifest.
      * Therefore, they do not have a mapping. So we need to map them via the import_id/identifierref
-     * @param int $a_target_id
-     * @param int $a_copy_id
      */
     public function cloneCollection(int $a_target_id, int $a_copy_id, ?array $mob_mapping = null): void
     {

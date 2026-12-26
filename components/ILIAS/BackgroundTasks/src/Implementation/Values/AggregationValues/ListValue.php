@@ -193,7 +193,6 @@ class ListValue extends AbstractValue
     }
 
     /**
-     * @param $object
      * @return class-string[]
      * @throws InvalidArgumentException
      */
@@ -219,9 +218,6 @@ class ListValue extends AbstractValue
         return $this->type;
     }
 
-    /**
-     * @param $value
-     */
     public function setValue($value): void
     {
         $this->type = $this->deriveType($value);

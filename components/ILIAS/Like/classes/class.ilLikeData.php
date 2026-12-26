@@ -199,11 +199,6 @@ class ilLikeData
     /**
      * Get expression counts for obj/subobj/news
      *
-     * @param int $obj_id
-     * @param string $obj_type
-     * @param int $sub_obj_id
-     * @param string $sub_obj_type
-     * @param int $news_id
      * @return int[] counts per expression type
      * @throws ilLikeDataException
      */
@@ -297,7 +292,6 @@ class ilLikeData
     /**
      * Get expression entries for obj/subobj/news
      *
-     * @param int $obj_id
      * @param ?string $since_ts timestamp (show only data since...)
      * @throws ilLikeDataException
      */

@@ -41,9 +41,6 @@ class ilAssOrderingImagesInputGUI extends ilMultipleImagesInputGUI
 
     public static $instanceCounter = 0;
 
-    /**
-     * @param ilAssOrderingElementList $elementList
-     */
     public function setElementList(ilAssOrderingElementList $elementList): void
     {
         $this->setIdentifiedMultiValues($elementList->getRandomIdentifierIndexedElements());

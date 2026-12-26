@@ -125,10 +125,6 @@ class ilCmiXapiDataSet extends ilDataSet
         "DeleteData" => ["db_col" => "delete_data", "db_type" => "integer"]
     ];
 
-    /**
-     * @param int  $a_id
-     * @param bool $a_reference
-     */
     public function __construct(int $a_id = 0, bool $a_reference = true)
     {
         global $DIC;

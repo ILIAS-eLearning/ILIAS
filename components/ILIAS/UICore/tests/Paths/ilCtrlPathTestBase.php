@@ -46,9 +46,6 @@ class ilCtrlPathTestBase extends TestCase
         );
     }
 
-    /**
-     * @param string|null $cid_path
-     */
     protected function getPath(?string $cid_path = null): ilCtrlPathInterface
     {
         return new class ($this->structure, $cid_path) extends ilCtrlAbstractPath {

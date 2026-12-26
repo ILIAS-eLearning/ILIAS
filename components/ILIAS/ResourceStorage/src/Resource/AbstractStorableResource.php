@@ -160,7 +160,6 @@ abstract class AbstractStorableResource implements StorableResource
     }
 
     /**
-     * @param bool $including_drafts
      * @inheritDoc
      */
     public function getMaxRevision(bool $including_drafts = false): int

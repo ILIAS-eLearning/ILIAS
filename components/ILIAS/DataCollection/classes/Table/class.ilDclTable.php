@@ -547,9 +547,6 @@ class ilDclTable
         return $this->fields;
     }
 
-    /**
-     * @param bool $creation_mode
-     */
     public function getEditableFields(bool $creation_mode): array
     {
         $fields = $this->getRecordFields();
@@ -644,9 +641,6 @@ class ilDclTable
         return false;
     }
 
-    /**
-     * @param $ref_id
-     */
     public function hasPermissionToDeleteRecords(int $ref_id): bool
     {
         if ($this->getObjId() != ilObjDataCollection::_lookupObjectId($ref_id)) {

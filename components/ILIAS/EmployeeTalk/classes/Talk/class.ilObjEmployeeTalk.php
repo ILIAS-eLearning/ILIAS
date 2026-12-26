@@ -32,10 +32,6 @@ final class ilObjEmployeeTalk extends ilObject
     private EmployeeTalkRepository $repository;
     private EmployeeTalk $data;
 
-    /**
-     * @param int  $a_id
-     * @param bool $a_call_by_reference
-     */
     public function __construct(int $a_id = 0, bool $a_call_by_reference = true)
     {
         $this->setType(self::TYPE);
@@ -222,9 +218,6 @@ final class ilObjEmployeeTalk extends ilObject
         return clone $this->data;
     }
 
-    /**
-     * @param EmployeeTalk $data
-     */
     public function setData(EmployeeTalk $data): ilObjEmployeeTalk
     {
         $this->data = clone $data;

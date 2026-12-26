@@ -82,9 +82,6 @@ final readonly class ilLTIAdvantagePlatformLineItemRepository
         return $line_item;
     }
 
-    /**
-     * @param array $line_item
-     */
     public function update(array $line_item): void
     {
         $this->db->update(self::TABLE_NAME, $this->getDbFields($line_item), ['id' => ['integer', $line_item['id']]]);
@@ -95,9 +92,6 @@ final readonly class ilLTIAdvantagePlatformLineItemRepository
         $this->db->update(self::TABLE_NAME, ['enabled' => ['integer', 0]], ['id' => ['integer', $id]]);
     }
 
-    /**
-     * @param array $line_item
-     */
     private function getDbFields(array $line_item): array
     {
         return [
@@ -112,9 +106,6 @@ final readonly class ilLTIAdvantagePlatformLineItemRepository
         ];
     }
 
-    /**
-     * @param array $row
-     */
     private function fromRow(array $row): array
     {
         return [

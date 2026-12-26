@@ -37,9 +37,6 @@ final class ilPHPOutputDelivery
     protected ?Delivery $ilFileDelivery = null;
 
 
-    /**
-     * @param        $download_file_name
-     */
     public function start(string $download_file_name, string $mime_type = MimeType::APPLICATION__OCTET_STREAM): void
     {
         global $DIC;

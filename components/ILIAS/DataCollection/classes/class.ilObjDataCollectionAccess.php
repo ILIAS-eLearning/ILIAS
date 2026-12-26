@@ -147,7 +147,6 @@ class ilObjDataCollectionAccess extends ilObjectAccess
     //
 
     /**
-     * @param $data_collection_id
      * @depracated use checkActionForId instead
      */
     public static function checkAccessForDataCollectionId(int $data_collection_id): bool

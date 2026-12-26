@@ -102,7 +102,6 @@ trait DIC
     }
 
     /**
-     * @param $a_perm
      * @return bool
      */
     public function checkPermissionBoolAndReturn($a_perm)

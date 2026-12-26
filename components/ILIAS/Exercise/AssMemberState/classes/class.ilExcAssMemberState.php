@@ -463,7 +463,6 @@ class ilExcAssMemberState
     }
 
     /**
-     * @param $a_timestamp
      * @throws ilDateTimeException
      */
     protected function getTimePresentation($a_timestamp): string

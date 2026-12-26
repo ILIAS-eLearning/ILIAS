@@ -280,8 +280,6 @@ class ilAssClozeTestFeedback extends ilAssMultiOptionQuestionFeedback
     }
 
     /**
-     * @param ilRadioOption $fbModeOpt
-     * @param assClozeGap $gap
      * @param integer $gapIndex
      */
     protected function completeFbPropsForNumericGap(ilRadioOption $fbModeOpt, assClozeGap $gap, int $gapIndex): void

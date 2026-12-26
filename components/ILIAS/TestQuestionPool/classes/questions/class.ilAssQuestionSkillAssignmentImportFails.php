@@ -33,7 +33,6 @@ class ilAssQuestionSkillAssignmentImportFails
 
     /**
      * ilAssQuestionSkillAssignmentImportFails constructor.
-     * @param $parentObjId
      */
     public function __construct($parentObjId)
     {
@@ -70,9 +69,6 @@ class ilAssQuestionSkillAssignmentImportFails
         return null;
     }
 
-    /**
-     * @param ilAssQuestionSkillAssignmentImportList $assignmentList
-     */
     public function registerFailedImports(ilAssQuestionSkillAssignmentImportList $assignmentList): void
     {
         $this->getSettings()->setStringifiedImports($this->buildSettingsKey(), serialize($assignmentList));
@@ -90,9 +86,6 @@ class ilAssQuestionSkillAssignmentImportFails
         return $this->getFailedImports() !== null;
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function getFailedImportsMessage(ilLanguage $lng): string
     {
         $handledSkills = [];

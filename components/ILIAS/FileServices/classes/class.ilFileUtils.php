@@ -374,12 +374,6 @@ class ilFileUtils
      *
      * @static
      *
-     * @param string $a_file
-     * @param string $a_name
-     * @param string $a_target
-     * @param bool   $a_raise_errors
-     * @param string $a_mode
-     *
      * @throws ilException Thrown if no uploaded files are found and raise error is set to true.
      *
      * @deprecated in favour of the FileUpload service.
@@ -463,7 +457,6 @@ class ilFileUtils
      * @access     public
      *
      * @param string $a_dir dir to delete
-     * @param bool   $a_clean_only
      *
      * @author     Unknown <flexer@cutephp.com> (source: http://www.php.net/rmdir)
      * @static
@@ -543,10 +536,6 @@ class ilFileUtils
      *
      * @static
      *
-     * @param string      $a_dir
-     * @param bool        $a_rec
-     * @param string|null $a_sub_dir
-     *
      * @deprecated in favour of Filesystem::listContents() located at the filesystem service.
      *
      * @see        \ILIAS\Filesystem\Filesystem::listContents()
@@ -619,9 +608,6 @@ class ilFileUtils
     /**
      * create directory
      *
-     * @param string $a_dir
-     * @param int    $a_mod
-     *
      * @static
      *
      * @deprecated in favour of Filesystem::createDir() located at the filesystem service.
@@ -655,8 +641,6 @@ class ilFileUtils
 
     /**
      * Returns a unique and non existing Path for e temporary file or directory
-     *
-     * @param string|null $a_temp_path
      */
     public static function ilTempnam(?string $a_temp_path = null): string
     {

@@ -50,9 +50,6 @@ class ilOrgUnitAuthorityInputGUI extends ilFormPropertyGUI implements ilMultiVal
         return $this->positionRepo;
     }
 
-    /**
-     * @param \ilTemplate $a_tpl
-     */
     public function insert(ilTemplate $a_tpl): void
     {
         $html = $this->render();
@@ -62,9 +59,6 @@ class ilOrgUnitAuthorityInputGUI extends ilFormPropertyGUI implements ilMultiVal
         $a_tpl->parseCurrentBlock();
     }
 
-    /**
-     * @param array $values
-     */
     public function setValueByArray(array $values): void
     {
         $authorities = $values[$this->getPostVar()];

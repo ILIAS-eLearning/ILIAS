@@ -120,9 +120,6 @@ class ilLocalUnitConfigurationGUI extends ilUnitConfigurationGUI
         $this->showUnitCategories($data);
     }
 
-    /**
-     * @param array $categories
-     */
     protected function showUnitCategories(array $categories): void
     {
         $table = new ilLocalUnitCategoryTableGUI($this, $this->getUnitCategoryOverviewCommand());

@@ -92,7 +92,6 @@ class ilLTIAdvantageKeyPair
      * A token ILIAS hands out and later takes back itself, such as the registration token of a Dynamic
      * Registration. It names what it is for, so that no other token ILIAS signs is taken for it.
      *
-     * @param array $claims
      * @throws ilException when no key can be created
      * @throws RandomException
      */

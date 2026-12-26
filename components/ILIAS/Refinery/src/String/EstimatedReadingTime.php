@@ -120,7 +120,6 @@ class EstimatedReadingTime implements Transformation
 
     /**
      * @see https://blog.medium.com/read-time-and-you-bc2048ab620c
-     * @param int $numberOfImages
      * @return float The calculated reading time for the passed number of images translated to words
      */
     private function calculateWordsForImages(int $numberOfImages): float

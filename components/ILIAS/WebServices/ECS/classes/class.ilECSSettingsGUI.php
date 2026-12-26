@@ -627,7 +627,6 @@ class ilECSSettingsGUI
 
     /**
      * Validate import types
-     * @param array $import_types
      */
     protected function validateImportTypes(array $import_types): array
     {

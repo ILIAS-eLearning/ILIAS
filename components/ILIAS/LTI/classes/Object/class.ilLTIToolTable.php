@@ -334,8 +334,6 @@ class ilLTIToolTable implements DataRetrieval
 
     /**
      * Translates the filter of the table into the columns of lti_ext_provider.
-     *
-     * @param mixed $filter_data
      */
     private function buildFilter(mixed $filter_data): array
     {

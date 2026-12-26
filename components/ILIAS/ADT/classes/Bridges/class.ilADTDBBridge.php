@@ -33,7 +33,6 @@ abstract class ilADTDBBridge
 
     /**
      * Constructor
-     * @param ilADT $a_adt
      */
     public function __construct(ilADT $a_adt)
     {
@@ -70,7 +69,6 @@ abstract class ilADTDBBridge
 
     /**
      * Set element id (aka DB column[s] [prefix])
-     * @param string $a_value
      */
     public function setElementId(string $a_value): void
     {
@@ -88,7 +86,6 @@ abstract class ilADTDBBridge
 
     /**
      * Set primary fields (in MDB2 format)
-     * @param array $a_value
      */
     public function setPrimary(array $a_value): void
     {
@@ -123,7 +120,6 @@ abstract class ilADTDBBridge
 
     /**
      * Import DB values to ADT
-     * @param array $a_row
      */
     abstract public function readRecord(array $a_row): void;
 

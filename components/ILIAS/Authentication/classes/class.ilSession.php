@@ -71,7 +71,6 @@ class ilSession
 
     /**
      * Lookup expire time for a specific session
-     * @param string $a_session_id
      * @return int expired unix timestamp
      */
     public static function lookupExpireTime(string $a_session_id): int

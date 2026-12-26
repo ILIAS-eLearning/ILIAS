@@ -82,9 +82,6 @@ class ilAssOrderingFormValuesObjectsConverter implements ilFormValuesManipulator
         return $this->context;
     }
 
-    /**
-     * @param $context
-     */
     public function setContext($context): void
     {
         $this->context = $context;
@@ -98,9 +95,6 @@ class ilAssOrderingFormValuesObjectsConverter implements ilFormValuesManipulator
         return $this->postVar;
     }
 
-    /**
-     * @param $postVar
-     */
     public function setPostVar($postVar): void
     {
         $this->postVar = $postVar;
@@ -383,7 +377,6 @@ class ilAssOrderingFormValuesObjectsConverter implements ilFormValuesManipulator
 
     /**
      * TODO: Instead of accessing post, the complete ilFormValuesManipulator should be aware of a server request or the corresponding processed input values.
-     * @param $identifier
      */
     protected function wasImageRemovalRequested($identifier): bool
     {

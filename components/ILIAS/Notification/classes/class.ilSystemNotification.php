@@ -110,9 +110,6 @@ class ilSystemNotification extends ilMailNotification
     /**
      * Send notification(s)
      *
-     * @param array $a_user_ids
-     * @param ?string $a_goto_additional
-     * @param string $a_permission
      * @return array recipient ids
      */
     public function sendMailAndReturnRecipients(

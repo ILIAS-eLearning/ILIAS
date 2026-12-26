@@ -193,8 +193,6 @@ class ilSoapClient
     }
 
     /**
-     * @param string $a_operation
-     * @param array $a_params
      * @return false|mixed
      */
     public function call(string $a_operation, array $a_params)

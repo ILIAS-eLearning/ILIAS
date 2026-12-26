@@ -24,27 +24,13 @@ use ILIAS\UI\Factory;
  */
 interface ilAccessibilityCriterionTypeGUI
 {
-    /**
-     * @param ilRadioGroupInputGUI            $option
-     * @param ilAccessibilityCriterionConfig $config
-     */
     public function appendOption(ilRadioGroupInputGUI $option, ilAccessibilityCriterionConfig $config): void;
 
-    /**
-     * @param ilAccessibilityCriterionConfig $config
-     */
     public function getSelection(ilAccessibilityCriterionConfig $config): ilSelectInputGUI;
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function getConfigByForm(ilPropertyFormGUI $form): ilAccessibilityCriterionConfig;
 
     public function getIdentPresentation(): string;
 
-    /**
-     * @param ilAccessibilityCriterionConfig $config
-     * @param Factory                         $uiFactory
-     */
     public function getValuePresentation(ilAccessibilityCriterionConfig $config, Factory $uiFactory): Component;
 }

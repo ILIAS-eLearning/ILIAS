@@ -37,8 +37,6 @@ interface iQuestionCondition
     /**
      * Get all available operations for a specific question
      *
-     * @param $expression
-     *
      * @internal param string $expression_type
      */
     public function getOperators(string $expression): array;

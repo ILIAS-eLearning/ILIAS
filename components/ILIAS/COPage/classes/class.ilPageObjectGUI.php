@@ -745,10 +745,6 @@ class ilPageObjectGUI
     /**
      * Activate meda data editor
      * @param ilObject         $a_rep_obj object as used in repository
-     * @param string      $a_type
-     * @param int         $a_sub_obj_id
-     * @param object|null $a_observer_obj
-     * @param string      $a_observer_func
      */
     public function activateMetaDataEditor(
         ilObject $a_rep_obj,

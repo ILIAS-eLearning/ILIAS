@@ -35,7 +35,6 @@ class ByTrying implements Transformation
 
     /**
      * @param Transformation[] $transformations
-     * @param Data\Factory $data_factory
      */
     public function __construct(
         private array $transformations,

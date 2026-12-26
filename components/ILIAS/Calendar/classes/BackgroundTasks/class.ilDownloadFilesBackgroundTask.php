@@ -41,7 +41,6 @@ class ilDownloadFilesBackgroundTask
 
     /**
      * ilDownloadFilesBackgroundTask constructor.
-     * @param $a_usr_id
      * @throws ilDatabaseException | DomainException
      */
     public function __construct($a_usr_id)

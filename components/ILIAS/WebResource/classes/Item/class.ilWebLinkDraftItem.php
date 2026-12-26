@@ -27,11 +27,6 @@ class ilWebLinkDraftItem extends ilWebLinkBaseItem
     protected bool $internal;
 
     /**
-     * @param bool                      $internal
-     * @param string                    $title
-     * @param string|null               $description
-     * @param string                    $target
-     * @param bool                      $active
      * @param ilWebLinkBaseParameter[]  $parameters
      */
     public function __construct(

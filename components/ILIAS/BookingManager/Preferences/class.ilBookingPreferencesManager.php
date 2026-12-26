@@ -64,7 +64,6 @@ class ilBookingPreferencesManager
     /**
      * Calculate and store bookings
      *
-     * @param ilBookingPreferences $preferences
      * @param ?int[] $booking_object_ids
      * @throws ilBookingCalculationException
      */

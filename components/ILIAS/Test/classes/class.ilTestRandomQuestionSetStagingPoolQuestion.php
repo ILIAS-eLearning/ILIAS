@@ -46,9 +46,6 @@ class ilTestRandomQuestionSetStagingPoolQuestion
      */
     protected $question_id;
 
-    /**
-     * @param ilDBInterface $db
-     */
     public function __construct(ilDBInterface $db)
     {
         $this->db = $db;

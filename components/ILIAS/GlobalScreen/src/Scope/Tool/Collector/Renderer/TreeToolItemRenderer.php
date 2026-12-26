@@ -31,8 +31,6 @@ use ILIAS\UI\Component\Component;
 class TreeToolItemRenderer extends BaseTypeRenderer
 {
     /**
-     * @param isItem $item
-     * @param bool   $with_content
      * @return Component
      */
     #[\Override]

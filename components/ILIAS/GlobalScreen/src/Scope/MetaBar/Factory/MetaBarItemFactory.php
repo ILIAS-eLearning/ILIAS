@@ -29,41 +29,26 @@ use ILIAS\GlobalScreen\Identification\IdentificationInterface;
  */
 class MetaBarItemFactory
 {
-    /**
-     * @param IdentificationInterface $identification
-     */
     public function topParentItem(IdentificationInterface $identification): TopParentItem
     {
         return new TopParentItem($identification);
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     */
     public function topLegacyItem(IdentificationInterface $identification): TopLegacyItem
     {
         return new TopLegacyItem($identification);
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     */
     public function linkItem(IdentificationInterface $identification): LinkItem
     {
         return new LinkItem($identification);
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     */
     public function topLinkItem(IdentificationInterface $identification): TopLinkItem
     {
         return new TopLinkItem($identification);
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     */
     public function notificationCenter(IdentificationInterface $identification): NotificationCenter
     {
         static $created;

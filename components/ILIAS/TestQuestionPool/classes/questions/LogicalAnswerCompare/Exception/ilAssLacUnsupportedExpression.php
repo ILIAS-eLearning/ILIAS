@@ -50,9 +50,6 @@ class ilAssLacUnsupportedExpression extends ilAssLacException implements ilAssLa
         return $this->expression;
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function getFormAlert(ilLanguage $lng): string
     {
         return sprintf(

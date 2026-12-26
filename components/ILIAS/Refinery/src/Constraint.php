@@ -63,8 +63,6 @@ interface Constraint extends Transformation
      * Must do nothing with the result if $result->isError().
      * Must replace the result with an error according to problemWith() if
      * !accepts($result->value()).
-     *
-     * @param Result $result
      */
     public function applyTo(Result $result): Result;
 
@@ -76,9 +74,6 @@ interface Constraint extends Transformation
      * the new constraint.
      *
      * The builder needs to be callable that takes two parameters:
-     *
-     *
-     * @param callable $builder
      */
     public function withProblemBuilder(callable $builder): self;
 }

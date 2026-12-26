@@ -221,9 +221,6 @@ class ilLTIAdministrationPlatformTable implements DataRetrieval
         ];
     }
 
-    /**
-     * @param int $platform_id
-     */
     private function getObjectTypes(int $platform_id): array
     {
         return array_map(
@@ -232,9 +229,6 @@ class ilLTIAdministrationPlatformTable implements DataRetrieval
         );
     }
 
-    /**
-     * @param array $ids
-     */
     private function showDeleteModal(array $ids): never
     {
         $items = [];

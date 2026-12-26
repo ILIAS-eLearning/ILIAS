@@ -35,12 +35,6 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
         $this->storage = [];
     }
 
-    /**
-     * @param          $value
-     * @param          $chunkSize
-     * @param callable $preCallback
-     * @param callable $postCallback
-     */
     #[\PHPUnit\Framework\Attributes\DataProvider('serializedData')]
     public function testSkillAssignmentsCanBetStoredAndFetchedBySerializationStrategy($value, $chunkSize, callable $preCallback, callable $postCallback): void
     {
@@ -99,10 +93,6 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
         }
     }
 
-    /**
-     * @param callable $pre
-     * @param callable $post
-     */
     protected static function getTestData(callable $pre, callable $post): array
     {
         $data = [];

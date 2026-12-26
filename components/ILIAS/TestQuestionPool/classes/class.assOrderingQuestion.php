@@ -402,10 +402,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         return $solution_ordering_list;
     }
 
-    /**
-     * @param $active_id
-     * @param $pass
-     */
     public function getShuffledOrderingElementList(): ilAssOrderingElementList
     {
         $shuffledRandomIdentifierIndex = $this->getShuffler()->transform(
@@ -908,9 +904,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         }
     }
 
-    /**
-     * @param ilFormPropertyGUI $formField
-     */
     public function initOrderingElementFormFieldLabels(ilFormPropertyGUI $formField): void
     {
         $formField->setInfo($this->lng->txt('ordering_answer_sequence_info'));

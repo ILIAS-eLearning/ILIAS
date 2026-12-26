@@ -873,8 +873,6 @@ class ilLPTableBaseGUI extends ilTable2GUI
     }
 
     /**
-     * @param int $a_ref_id
-     * @param int $a_user_id
      * @return bool|mixed
      */
     protected function showTimingsWarning(int $a_ref_id, int $a_user_id)

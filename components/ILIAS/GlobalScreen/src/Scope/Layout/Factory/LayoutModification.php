@@ -60,7 +60,6 @@ interface LayoutModification
     public function isFinal(): bool;
 
     /**
-     * @param Closure $closure
      * @return LayoutModification|ContentModification|MainBarModification|MetaBarModification|BreadCrumbsModification|LogoModification|FooterModification
      */
     public function withModification(Closure $closure): LayoutModification;

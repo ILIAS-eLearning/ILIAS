@@ -48,7 +48,6 @@ class ilLocalUser
     }
 
     /**
-     * @param bool $access_with_orgunit
      * @return int[]
      */
     public static function _getFolderIds(
@@ -86,7 +85,6 @@ class ilLocalUser
     }
 
     /**
-     * @param int $a_filter
      * @return int[]
      */
     public static function _getAllUserIds(

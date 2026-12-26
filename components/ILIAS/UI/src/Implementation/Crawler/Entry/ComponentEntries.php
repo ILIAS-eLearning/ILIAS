@@ -150,7 +150,6 @@ class ComponentEntries extends AbstractEntryPart implements Iterator, Countable,
     }
 
     /**
-     * @param string $id
      * @return ComponentEntry[]
      * @throws Crawler\Exception\CrawlerException
      */

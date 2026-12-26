@@ -60,8 +60,6 @@ class Brick
     }
 
     /**
-     * @param int $start
-     * @param int $end
      * @return Parser
      */
     public function range(int $start, int $end): Closure
@@ -105,8 +103,6 @@ class Brick
     }
 
     /**
-     * @param int $min
-     * @param null|int $max
      * @param Parser|string $parse
      * @return Parser
      */
@@ -122,7 +118,6 @@ class Brick
     }
 
     /**
-     * @param Transformation $transformation
      * @param Parser $parser
      * @return Parser
      */
@@ -150,7 +145,6 @@ class Brick
      * It just checks if the given input is fully consumed after parsing and rejects the input otherwise.
      *
      * @param Parser $parse
-     * @param Intermediate $intermediate
      * @return Result<Intermediate>
      */
     private function consume(Closure $parse, Intermediate $intermediate): Result

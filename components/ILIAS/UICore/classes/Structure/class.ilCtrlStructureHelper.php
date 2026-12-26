@@ -36,8 +36,6 @@ class ilCtrlStructureHelper
 
     /**
      * ilCtrlStructureHelper Constructor
-     * @param array $base_classes
-     * @param array $ctrl_structure
      */
     public function __construct(array $base_classes, array $ctrl_structure)
     {

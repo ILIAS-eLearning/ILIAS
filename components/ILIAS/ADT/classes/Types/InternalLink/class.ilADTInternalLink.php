@@ -32,9 +32,6 @@ class ilADTInternalLink extends ilADT
         $this->tree = $DIC->repositoryTree();
     }
 
-    /**
-     * @param ilADTDefinition $a_def
-     */
     protected function isValidDefinition(ilADTDefinition $a_def): bool
     {
         return $a_def instanceof ilADTInternalLinkDefinition;
@@ -63,7 +60,6 @@ class ilADTInternalLink extends ilADT
     }
 
     /**
-     * @param ilADT $a_adt
      * @return bool
      */
     public function equals(ilADT $a_adt): ?bool

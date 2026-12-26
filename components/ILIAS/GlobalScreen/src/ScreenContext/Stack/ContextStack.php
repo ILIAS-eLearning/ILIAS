@@ -34,9 +34,6 @@ class ContextStack
      */
     protected array $stack = [];
 
-    /**
-     * @param ScreenContext $context
-     */
     public function push(ScreenContext $context): void
     {
         if (in_array($context, $this->stack)) {

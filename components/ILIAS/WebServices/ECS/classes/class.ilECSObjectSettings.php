@@ -43,8 +43,6 @@ abstract class ilECSObjectSettings
 
     /**
      * Constructor
-     *
-     * @param ilObject $a_content_object
      */
     public function __construct(ilObject $a_content_object)
     {
@@ -478,8 +476,6 @@ abstract class ilECSObjectSettings
     /**
      * Update ECS resource
      *
-     * @param ilECSSetting $a_server
-     * @param ilECSExport $a_export_settings
      * @param array $a_mids
      * @throws ilECSConnectorException
      */

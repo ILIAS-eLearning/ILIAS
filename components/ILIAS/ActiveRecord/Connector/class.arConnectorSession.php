@@ -180,9 +180,6 @@ class arConnectorSession extends arConnector
         return count($this->readSet($activeRecordList));
     }
 
-    /**
-     * @param $value
-     */
     public function quote($value, string $type): string
     {
         return $value;

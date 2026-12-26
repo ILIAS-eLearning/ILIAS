@@ -35,7 +35,6 @@ class ilAssQuestionSkillAssignmentRegistry
 
     /**
      * ilAssQuestionSkillAssignmentRegistry constructor.
-     * @param \ilSetting $setting
      */
     public function __construct(\ilSetting $setting)
     {

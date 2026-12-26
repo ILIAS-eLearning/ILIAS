@@ -197,7 +197,6 @@ abstract class ilAdvancedMDFieldDefinition
      * Get definitions by record id
      * @param int    $a_record_id
      * @param bool   $a_only_searchable
-     * @param string $language
      * @return array<int, ilAdvancedMDFieldDefinition>
      */
     public static function getInstancesByRecordId(
@@ -860,7 +859,6 @@ abstract class ilAdvancedMDFieldDefinition
 
     /**
      * Import value from xml
-     * @param string $a_cdata
      */
     abstract public function importValueFromXML(string $a_cdata): void;
 
@@ -882,7 +880,6 @@ abstract class ilAdvancedMDFieldDefinition
 
     /**
      * Get value for search query parser
-     * @param ilADTSearchBridge $a_adt_search
      * @todo check if string type is applicable
      */
     public function getSearchQueryParserValue(ilADTSearchBridge $a_adt_search): string

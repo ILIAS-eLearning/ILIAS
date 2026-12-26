@@ -35,7 +35,6 @@ abstract class ilADTBasedObjectGUI
     /**
      * Constructor
      * Parent GUI is just needed for testing (ilCtrl)
-     * @param ilObjectGUI $a_parent_gui
      */
     public function __construct(ilObjectGUI $a_parent_gui)
     {
@@ -70,7 +69,6 @@ abstract class ilADTBasedObjectGUI
 
     /**
      * Prepare/customize form elements
-     * @param ilADTGroupFormBridge $a_adt_form
      */
     abstract protected function prepareFormElements(ilADTGroupFormBridge $a_adt_form): void;
 

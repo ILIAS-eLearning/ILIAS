@@ -72,9 +72,6 @@ class ilAssLacAnswerIndexNotExist extends ilAssLacException implements ilAssLacF
         return $this->answer_index;
     }
 
-    /**
-     * @param ilLanguage $lng
-     */
     public function getFormAlert(ilLanguage $lng): string
     {
         if ($this->getQuestionIndex() === null) {

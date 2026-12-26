@@ -31,10 +31,6 @@ trait MakeSlateAsync
 {
     use Hasher;
 
-    /**
-     * @param Slate                       $slate
-     * @param supportsAsynchronousLoading $item
-     */
     protected function addAsyncLoadingCode(Slate $slate, supportsAsynchronousLoading $item): Slate
     {
         if ($item->supportsAsynchronousLoading() === false) {

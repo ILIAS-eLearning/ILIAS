@@ -31,7 +31,6 @@ interface isChild extends isItem
     /**
      * As a developer, you provide the standard-parent Item while creating your items.
      * Please note that the effective parent can be changed by configuration.
-     * @param IdentificationInterface $identification
      */
     public function withParent(IdentificationInterface $identification): isItem;
 
@@ -39,8 +38,5 @@ interface isChild extends isItem
 
     public function getParent(): IdentificationInterface;
 
-    /**
-     * @param IdentificationInterface $identification
-     */
     public function overrideParent(IdentificationInterface $identification): isChild;
 }

@@ -70,7 +70,6 @@ class ilCalendarCopyDefinition extends AbstractValue
 
     /**
      * Set directory name located in /temp/ directory.
-     * @param string $temp_dir
      */
     public function setTempDir(string $temp_dir): void
     {

@@ -50,7 +50,6 @@ class ilAssLacOperationManufacturer extends ilAssLacAbstractManufacturer
 
     /**
      * Create a new specific Composite object which is representing the delivered Attribute
-     * @param string $attribute
      * @throws ilAssLacUnsupportedOperation
      */
     public function manufacture(string $attribute): ilAssLacAbstractComposite

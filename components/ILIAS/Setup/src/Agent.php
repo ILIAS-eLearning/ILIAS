@@ -103,7 +103,6 @@ interface Agent
      *
      * Only the AgentCollection should return an array where the cmd of the named objective is the array key.
      *
-     * @param Config|null $config
      * @return array<string|int, ObjectiveConstructor>
      */
     public function getNamedObjectives(?Config $config = null): array;

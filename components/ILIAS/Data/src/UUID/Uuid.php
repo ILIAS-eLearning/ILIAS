@@ -50,7 +50,6 @@ interface Uuid
      * object, has the same variant, and contains the same value, bit for bit,
      * as this UUID.
      *
-     * @param Uuid $other
      * @return bool True if `$other` is equal to this UUID
      */
     public function equals(Uuid $other): bool;

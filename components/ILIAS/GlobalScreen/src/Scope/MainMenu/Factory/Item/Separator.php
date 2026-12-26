@@ -34,7 +34,6 @@ class Separator extends AbstractChildItem implements hasTitle, isChild
     protected string $title = '';
 
     /**
-     * @param string $title
      * @return Separator
      */
     public function withTitle(string $title): hasTitle

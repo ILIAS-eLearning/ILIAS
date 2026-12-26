@@ -88,9 +88,6 @@ abstract class ilObjectPlugin extends ilObject2
 
     /**
      * Is searched lang var available in plugin lang files
-     *
-     * @param string $pluginId
-     * @param string $langVar
      */
     public static function langExitsById(string $pluginId, string $langVar): bool
     {

@@ -63,9 +63,6 @@ class ilAssFileUploadUploadsExporter
      */
     private $mainFolderName;
 
-    /**
-     * @param ilDBInterface $db
-     */
     public function __construct(
         private ilDBInterface $db,
         private ilLanguage $lng,

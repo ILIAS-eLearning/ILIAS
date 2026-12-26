@@ -365,7 +365,6 @@ class ilLOSettings
     /**
      * Update start objects
      * Depends on course objective settings
-     * @param ilContainerStartObjects
      */
     public function updateStartObjects(ilContainerStartObjects $start): void
     {

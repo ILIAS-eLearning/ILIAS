@@ -249,9 +249,6 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
         return $var_objects;
     }
 
-    /**
-     * @param array $userSolution
-     */
     public function hasRequiredVariableSolutionValues(array $userSolution): bool
     {
         foreach ($this->fetchAllVariables($this->getQuestion()) as $varObj) {

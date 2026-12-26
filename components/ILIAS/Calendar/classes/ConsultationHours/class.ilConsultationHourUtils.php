@@ -128,8 +128,6 @@ class ilConsultationHourUtils
 
     /**
      * Book an appointment. All checks (assignment possible, max booking) must be done before
-     * @param int $a_usr_id
-     * @param int $a_app_id
      */
     public static function bookAppointment(int $a_usr_id, int $a_app_id, string $comment = ''): bool
     {

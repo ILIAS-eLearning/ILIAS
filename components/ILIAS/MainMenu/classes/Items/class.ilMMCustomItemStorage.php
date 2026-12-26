@@ -81,9 +81,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @param string $identifier
-     */
     public function setIdentifier(string $identifier): ilMMCustomItemStorage
     {
         $this->identifier = $identifier;
@@ -98,9 +95,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @param string $type
-     */
     public function setType(string $type): ilMMCustomItemStorage
     {
         $this->type = $type;
@@ -115,9 +109,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @param bool $top_item
-     */
     public function setTopItem(bool $top_item): ilMMCustomItemStorage
     {
         $this->top_item = $top_item;
@@ -132,9 +123,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @param string $action
-     */
     public function setAction(string $action): ilMMCustomItemStorage
     {
         $this->action = $action;
@@ -149,9 +137,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @param bool $role_based_visibility
-     */
     public function setRoleBasedVisibility(bool $role_based_visibility): ilMMCustomItemStorage
     {
         $this->role_based_visibility = $role_based_visibility;
@@ -166,9 +151,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @param array $global_role_ids
-     */
     public function setGlobalRoleIDs(array $global_role_ids): ilMMCustomItemStorage
     {
         $this->global_role_ids = implode(",", $global_role_ids);
@@ -183,9 +165,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @param string $default_title
-     */
     public function setDefaultTitle(string $default_title): ilMMCustomItemStorage
     {
         $this->default_title = $default_title;

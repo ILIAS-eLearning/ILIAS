@@ -33,10 +33,6 @@ class PluginIdentificationProvider extends AbstractIdentificationProvider implem
 {
     /**
      * PluginIdentificationProvider constructor.
-     * @param Provider            $provider
-     * @param string              $plugin_id
-     * @param SerializerInterface $serializer
-     * @param IdentificationMap   $map
      */
     public function __construct(
         Provider $provider,

@@ -94,9 +94,7 @@ abstract class ilVerificationObject extends ilObject2
     /**
      * Import property from database
      *
-     * @param string $a_type
      * @param mixed $a_data
-     * @param ?string $a_raw_data
      */
     protected function importProperty(
         string $a_type,

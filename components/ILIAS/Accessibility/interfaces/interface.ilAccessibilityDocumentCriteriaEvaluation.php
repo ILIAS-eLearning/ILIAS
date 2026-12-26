@@ -21,8 +21,5 @@
  */
 interface ilAccessibilityDocumentCriteriaEvaluation
 {
-    /**
-     * @param ilAccessibilitySignableDocument $document
-     */
     public function evaluate(ilAccessibilitySignableDocument $document): bool;
 }

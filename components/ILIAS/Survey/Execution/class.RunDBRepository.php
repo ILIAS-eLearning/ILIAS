@@ -95,7 +95,6 @@ class RunDBRepository
     }
 
     /**
-     * @param int $rater_id
      * @return array{survey_id: int, appr_id: int}[]
      */
     public function getFinishedAppraiseesForRater(

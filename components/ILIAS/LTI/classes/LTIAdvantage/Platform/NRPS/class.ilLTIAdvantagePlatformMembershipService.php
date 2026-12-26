@@ -147,8 +147,6 @@ final class ilLTIAdvantagePlatformMembershipService
 
     /**
      * The member as the tool knows the user, null when the tool cannot know them.
-     *
-     * @param array $roles
      */
     private function getMember(ilObjLTITool $object, int $usr_id, array $roles, bool $blocked): ?array
     {

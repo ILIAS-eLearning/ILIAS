@@ -65,9 +65,6 @@ class ilCtrlContextTest extends TestCase
             });
     }
 
-    /**
-     * @param string|null $cid_path
-     */
     protected function getPath(?string $cid_path = null): ilCtrlPathInterface
     {
         return new class ($cid_path) extends ilCtrlAbstractPath {
@@ -80,9 +77,6 @@ class ilCtrlContextTest extends TestCase
         };
     }
 
-    /**
-     * @param array|null $request_values
-     */
     protected function getContextWithManualAdoption(?array $request_values = null): ilCtrlContextInterface
     {
         $this->values = $request_values ?? [];

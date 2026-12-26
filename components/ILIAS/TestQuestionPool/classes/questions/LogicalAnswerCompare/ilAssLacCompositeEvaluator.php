@@ -42,8 +42,6 @@ class ilAssLacCompositeEvaluator
 
     /**
      * @param ilAssLacQuestionProvider $object_loader
-     * @param $activeId
-     * @param $pass
      */
     public function __construct($object_loader, $activeId, $pass)
     {
@@ -53,8 +51,6 @@ class ilAssLacCompositeEvaluator
     }
 
     /**
-     * @param ilAssLacAbstractComposite $composite
-     *
      * @return bool
      */
     public function evaluate(ilAssLacAbstractComposite $composite)
@@ -67,9 +63,6 @@ class ilAssLacCompositeEvaluator
         return $composite;
     }
 
-    /**
-     * @param ilAssLacAbstractComposite $composite
-     */
     private function evaluateSubTree(ilAssLacAbstractComposite $composite): bool
     {
         $result = false;
@@ -209,9 +202,6 @@ class ilAssLacCompositeEvaluator
         return $result;
     }
 
-    /**
-     * @param ilAssLacAbstractComposite $composite
-     */
     private function isInstanceOfAnswerIndexProvidingExpression(ilAssLacAbstractComposite $composite): bool
     {
         if ($composite->nodes[0] instanceof ilAssLacResultOfAnswerOfQuestionExpression) {

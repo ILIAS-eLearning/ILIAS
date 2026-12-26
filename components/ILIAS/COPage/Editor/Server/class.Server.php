@@ -85,9 +85,6 @@ class Server
         $response->send();
     }
 
-    /**
-     * @param mixed $post
-     */
     protected function getCommandBody(mixed $post): array
     {
         if (is_array($post) && count($post) > 0) {

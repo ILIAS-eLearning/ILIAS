@@ -89,7 +89,6 @@ class ilADTActiveRecordByType
 
     /**
      * Get table name for ADT type
-     * @param string $a_type
      */
     protected function getTableForElementType(string $a_type): string
     {
@@ -152,7 +151,6 @@ class ilADTActiveRecordByType
 
     /**
      * Read record
-     * @param bool $a_return_additional_data
      * @return bool | array
      */
     public function read(bool $a_return_additional_data = false)
@@ -455,10 +453,6 @@ class ilADTActiveRecordByType
 
     /**
      * Clone values by (partial) primary key
-     * @param string $a_table
-     * @param array  $a_primary_def
-     * @param array  $a_source_primary
-     * @param array  $a_target_primary
      * @param array  $a_additional
      */
     public static function cloneByPrimary(
@@ -543,8 +537,6 @@ class ilADTActiveRecordByType
 
     /**
      * Read directly
-     * @param string        $a_table
-     * @param array         $a_primary
      * @param string | null $a_type
      * @return array|void
      */
@@ -628,10 +620,6 @@ class ilADTActiveRecordByType
 
     /**
      * Write directly
-     * @param string $a_table
-     * @param array  $a_primary
-     * @param string $a_type
-     * @param        $a_value
      */
     public static function writeByPrimary(string $a_table, array $a_primary, string $a_type, $a_value): void
     {

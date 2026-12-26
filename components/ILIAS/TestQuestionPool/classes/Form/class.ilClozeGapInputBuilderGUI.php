@@ -247,9 +247,6 @@ class ilClozeGapInputBuilderGUI extends ilSubEnabledFormPropertyGUI
         $this->setValue($data);
     }
 
-    /**
-     * @param ilTemplate $template
-     */
     public function insert(ilTemplate $template): void
     {
         /** @var ILIAS\DI\Container $DIC */

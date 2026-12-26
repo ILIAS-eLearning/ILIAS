@@ -521,7 +521,6 @@ class ilDataCollectionDataSet extends ilDataSet
 
     /**
      * Called before finishing import. Fix references inside DataCollections
-     * @param ilImportMapping $a_mapping
      */
     public function beforeFinishImport(ilImportMapping $a_mapping): void
     {
@@ -695,10 +694,6 @@ class ilDataCollectionDataSet extends ilDataSet
 
     /**
      * Return dependencies form entities to other entities (in our case these are all the DB relations)
-     * @param string     $a_entity
-     * @param string     $a_version
-     * @param array|null $a_rec
-     * @param array|null $a_ids
      */
     protected function getDependencies(
         string $a_entity,
@@ -875,8 +870,6 @@ class ilDataCollectionDataSet extends ilDataSet
 
     /**
      * Build data array, data is read from cache except dcl object itself
-     * @param $a_entity
-     * @param $a_ids
      */
     protected function _readData(string $a_entity, array $a_ids): void
     {

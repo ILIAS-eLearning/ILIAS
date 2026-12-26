@@ -94,7 +94,6 @@ class ilExAssignmentTypes
 
     /**
      * Get all allowed types for an exercise for an exercise
-     * @param ilObjExercise $exc
      * @return ilExAssignmentTypeInterface[]
      * @throws ilExcUnknownAssignmentTypeException
      */
@@ -148,7 +147,6 @@ class ilExAssignmentTypes
 
     /**
      * Get assignment type IDs for given submission type
-     * @param string $a_submission_type
      * @return int[]
      * @throws ilExcUnknownAssignmentTypeException
      */

@@ -78,9 +78,6 @@ class ilAssSelfAssessmentQuestionFormatter implements ilAssSelfAssessmentMigrato
         return $string;
     }
 
-    /**
-     * @param assQuestion $question
-     */
     public static function prepareQuestionForLearningModule(assQuestion $question): void
     {
         $question->migrateContentForLearningModule(new self());

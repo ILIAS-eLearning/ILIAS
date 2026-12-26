@@ -36,7 +36,6 @@ interface ilBiblEntryFactoryInterface
     public function getEmptyInstance(): \ilBiblEntry;
 
     /**
-     * @param \ilBiblTableQueryInfo|null $info
      * @return \ilBiblEntryInterface[]
      */
     public function filterEntriesForTable(int $object_id, ?ilBiblTableQueryInfo $info = null): array;
