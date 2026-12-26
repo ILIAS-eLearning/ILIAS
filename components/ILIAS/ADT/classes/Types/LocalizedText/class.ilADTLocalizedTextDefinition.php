@@ -24,9 +24,6 @@ declare(strict_types=1);
  */
 class ilADTLocalizedTextDefinition extends ilADTDefinition
 {
-    /**
-     * @var array
-     */
     private array $active_languages = [];
     private string $default_language = '';
     private ?int $max_length = null;

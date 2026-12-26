@@ -22,8 +22,6 @@ class ilSession
 {
     /**
      * Constant for reason of session destroy
-     *
-     * @var int
      */
     public const int SESSION_CLOSE_USER = 1;  // manual logout
     public const int SESSION_CLOSE_EXPIRE = 2;  // has expired

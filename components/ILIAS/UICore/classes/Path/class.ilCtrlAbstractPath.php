@@ -25,19 +25,10 @@ declare(strict_types=1);
  */
 abstract class ilCtrlAbstractPath implements ilCtrlPathInterface
 {
-    /**
-     * @var ilCtrlStructureInterface
-     */
     protected ilCtrlStructureInterface $structure;
 
-    /**
-     * @var ilCtrlException|null
-     */
     protected ?ilCtrlException $exception = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $cid_path = null;
 
     /**

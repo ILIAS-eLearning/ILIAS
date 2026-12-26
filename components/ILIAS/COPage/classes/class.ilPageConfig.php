@@ -62,7 +62,6 @@ abstract class ilPageConfig
     protected \ilSetting $adve_set;
     /**
      * Key as returned by ilCOPageObjDef->getDefinitions()
-     * @var string
      */
     protected string $page_obj_key = "";
     protected bool $link_filter_white_list = false;

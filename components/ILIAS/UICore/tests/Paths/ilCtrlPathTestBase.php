@@ -26,9 +26,6 @@ use PHPUnit\Framework\TestCase;
  */
 class ilCtrlPathTestBase extends TestCase
 {
-    /**
-     * @var ilCtrlStructureInterface
-     */
     protected ilCtrlStructureInterface $structure;
 
     /**

@@ -28,7 +28,6 @@ class ilDclSelectionOption extends ActiveRecord
     }
 
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_unique        true
      * @db_is_primary       true
@@ -39,7 +38,6 @@ class ilDclSelectionOption extends ActiveRecord
      */
     protected ?int $id;
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        integer
@@ -47,7 +45,6 @@ class ilDclSelectionOption extends ActiveRecord
      */
     protected int $field_id;
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        integer
@@ -55,7 +52,6 @@ class ilDclSelectionOption extends ActiveRecord
      */
     protected int $opt_id;
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        integer
@@ -63,7 +59,6 @@ class ilDclSelectionOption extends ActiveRecord
      */
     protected int $sorting;
     /**
-     * @var string
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        text

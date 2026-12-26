@@ -27,7 +27,6 @@ class ilCourseMailTemplateMemberContext extends ilMailTemplateContext
 {
     public const ID = 'crs_context_member_manual';
 
-    /** @var array */
     protected static array $periodInfoByObjIdCache = [];
 
     protected ilLanguage $lng;

@@ -26,9 +26,6 @@ use ILIAS\COPage\Editor\Server;
  */
 class PageCommandActionHandler implements Server\CommandActionHandler
 {
-    /**
-     * @var array|bool|string
-     */
     protected array|bool|string|null $updated;
     protected \ilPCParagraph $content_obj;
     protected \ILIAS\DI\UIServices $ui;

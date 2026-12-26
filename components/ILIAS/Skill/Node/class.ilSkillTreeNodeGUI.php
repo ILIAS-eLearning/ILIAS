@@ -677,7 +677,6 @@ class ilSkillTreeNodeGUI
         $config = $configs->getElementByComponent('components/ILIAS/Skill');
         $config->setSelectedNodes($this->requested_node_ids);
         $config->setSkillTreeId($this->skill_tree_id);
-        /** @var ilObject $obj */
         $obj = new ilObject();
         $obj->setRefId($this->requested_ref_id);
         $obj->setType('skee');

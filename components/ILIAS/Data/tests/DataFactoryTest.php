@@ -32,9 +32,6 @@ use ILIAS\Data\NotOKException;
  */
 class DataFactoryTest extends TestCase
 {
-    /**
-     * @var Data\Factory|null
-     */
     private ?Data\Factory $f;
 
     protected function setUp(): void

@@ -43,9 +43,6 @@ class ilAdvancedMDParser extends ilSaxParser implements ilSaxSubsetParser
     protected array $local_rec_map = [];
     protected array $local_rec_fields_map = [];
 
-    /**
-     * @var ilLogger
-     */
     protected ilLogger $log;
 
     public function __construct(string $a_obj_id, ilImportMapping $a_mapping)

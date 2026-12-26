@@ -29,14 +29,8 @@ declare(strict_types=1);
  */
 class ilCmiXapiHighscoreReportRequest extends ilCmiXapiAbstractRequest
 {
-    /**
-     * @var ilCmiXapiLrsType
-     */
     protected ilCmiXapiLrsType $lrsType;
 
-    /**
-     * @var ilCmiXapiHighscoreReportLinkBuilder
-     */
     protected ilCmiXapiHighscoreReportLinkBuilder $linkBuilder;
 
     /**

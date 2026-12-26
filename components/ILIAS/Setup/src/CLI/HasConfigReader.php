@@ -29,9 +29,6 @@ use Symfony\Component\Console\Input\InputInterface;
  */
 trait HasConfigReader
 {
-    /**
-     * @var ConfigReader
-     */
     protected ConfigReader $config_reader;
 
     protected function readAgentConfig(Agent $agent, InputInterface $input, ?string $use_config_field = null): ?Config

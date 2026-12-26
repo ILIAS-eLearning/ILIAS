@@ -22,7 +22,6 @@ class ilDataCollectionDataSet extends ilDataSet
 {
     /**
      * Maps a given record_field ID (key) to the correct table where the value is stored (il_dcl_stloc(1|2|3)_value)
-     * @var array
      */
     protected array $record_field_ids_2_storage = [];
     /**
@@ -39,7 +38,6 @@ class ilDataCollectionDataSet extends ilDataSet
      * );
      * Get cache from a given entity:
      *  ilDataCollectionDataSet::getCache('il_dcl_table');
-     * @var array
      */
     protected array $caches
         = [

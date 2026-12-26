@@ -23,9 +23,6 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
 {
     public const TEST_KEY = 'phpunit_tst';
 
-    /**
-     * @var array
-     */
     protected array $storage = [];
 
     public function setUp(): void

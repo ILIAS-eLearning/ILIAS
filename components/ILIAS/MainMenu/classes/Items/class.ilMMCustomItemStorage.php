@@ -69,9 +69,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
      * @con_length     1
      */
     protected bool $top_item = false;
-    /**
-     * @var string
-     */
     protected string $connector_container_name = "il_mm_custom_items";
 
 

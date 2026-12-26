@@ -21,7 +21,6 @@ declare(strict_types=1);
 class ilDclTableView extends ActiveRecord
 {
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_unique        true
      * @db_is_primary       true
@@ -32,7 +31,6 @@ class ilDclTableView extends ActiveRecord
      */
     protected ?int $id;
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        integer
@@ -40,7 +38,6 @@ class ilDclTableView extends ActiveRecord
      */
     protected int $table_id = 0;
     /**
-     * @var string
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        text
@@ -48,21 +45,18 @@ class ilDclTableView extends ActiveRecord
      */
     protected string $title = "";
     /**
-     * @var array
      * @db_has_field        true
      * @db_fieldtype        text
      * @db_length           256
      */
     protected array $roles = [];
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           1
      */
     protected bool $role_limitation = false;
     /**
-     * @var string
      * @db_has_field        true
      * @db_fieldtype        text
      * @db_length           128

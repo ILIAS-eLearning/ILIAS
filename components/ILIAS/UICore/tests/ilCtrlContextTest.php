@@ -28,14 +28,8 @@ use ILIAS\Refinery\Factory as Refinery;
  */
 class ilCtrlContextTest extends TestCase
 {
-    /**
-     * @var ArrayBasedRequestWrapper
-     */
     private ArrayBasedRequestWrapper $request;
 
-    /**
-     * @var ilCtrlPathFactory
-     */
     private ilCtrlPathFactory $factory;
 
     /**
@@ -43,9 +37,6 @@ class ilCtrlContextTest extends TestCase
      */
     private \PHPUnit\Framework\MockObject\Stub $refinery;
 
-    /**
-     * @var array
-     */
     private array $values;
 
     /**

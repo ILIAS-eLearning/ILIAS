@@ -41,9 +41,6 @@ class ilCmiXapiSettingsGUI
     public const SUBTAB_ID_SETTINGS = 'settings';
     public const SUBTAB_ID_CERTIFICATE = 'certificate';
 
-    /**
-     * @var ilObjCmiXapi
-     */
     protected ilObjCmiXapi $object;
     private \ilGlobalTemplateInterface $main_tpl;
     private \ILIAS\DI\Container $dic;

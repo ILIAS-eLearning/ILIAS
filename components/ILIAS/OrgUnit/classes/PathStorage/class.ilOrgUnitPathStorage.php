@@ -30,7 +30,6 @@ class ilOrgUnitPathStorage extends ActiveRecord
     public const TABLE_NAME = 'orgu_path_storage';
     public const MAX_MIDDLE_PATH_LENGTH = 50;
     /**
-     * @var int
      * @con_is_primary true
      * @con_is_unique  true
      * @con_has_field  true
@@ -39,14 +38,12 @@ class ilOrgUnitPathStorage extends ActiveRecord
      */
     protected ?int $ref_id = 0;
     /**
-     * @var int
      * @con_has_field  true
      * @con_fieldtype  integer
      * @con_length     8
      */
     protected int $obj_id = 0;
     /**
-     * @var string
      * @con_has_field  true
      * @con_fieldtype  clob
      */

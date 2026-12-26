@@ -29,9 +29,6 @@ class ilTestLegacyImporter extends ilXmlImporter
 {
     use TestQuestionsImportTrait;
 
-    /**
-     * @var array
-     */
     public static array $finally_processed_tests_registry = [];
 
     private readonly TestLogger $logger;

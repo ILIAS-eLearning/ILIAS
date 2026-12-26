@@ -955,7 +955,6 @@ class ilSkillProfileGUI
         $config->setMode(ilSkillExportConfig::MODE_PROFILES);
         $config->setSelectedProfiles($profiles_to_export);
         $config->setSkillTreeId($this->skill_tree_id);
-        /** @var ilObject $obj */
         $obj = new ilObject();
         $obj->setRefId($this->requested_ref_id);
         $obj->setType('skee');

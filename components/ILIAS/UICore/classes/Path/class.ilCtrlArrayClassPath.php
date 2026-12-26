@@ -25,9 +25,6 @@ declare(strict_types=1);
  */
 class ilCtrlArrayClassPath extends ilCtrlAbstractPath
 {
-    /**
-     * @var ilCtrlContextInterface
-     */
     private ilCtrlContextInterface $context;
 
     /**

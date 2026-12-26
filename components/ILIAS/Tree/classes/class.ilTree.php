@@ -63,7 +63,6 @@ class ilTree
 
     /**
      * Used in fetchNodeData
-     * @var string
      */
     private string $lang_code;
 

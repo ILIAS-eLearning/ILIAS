@@ -42,9 +42,6 @@ class ilLTIConsumerResultService
      */
     protected int $availability = 0;
 
-    /**
-     * @var float
-     */
     protected float $mastery_score = 1;
 
     /**

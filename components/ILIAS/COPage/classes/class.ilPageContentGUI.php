@@ -42,7 +42,6 @@ class ilPageContentGUI
     public ilPageObject $pg_obj;
     public string $hier_id = "";
     public DOMDocument $dom;
-    /** @var array|bool */
     public array|bool|null $updated = null;
     public string $target_script = "";
     public string $return_location = "";

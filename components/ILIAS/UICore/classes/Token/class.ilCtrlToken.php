@@ -28,8 +28,6 @@ class ilCtrlToken implements ilCtrlTokenInterface
 {
     /**
      * Holds a temporarily generated token.
-     *
-     * @var string
      */
     private string $token;
 

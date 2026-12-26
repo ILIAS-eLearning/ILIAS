@@ -36,9 +36,6 @@ class StandardNotificationGroup extends AbstractBaseNotification implements isSt
      */
     private array $notifications = [];
 
-    /**
-     * @var string
-     */
     protected string $title = "";
 
     public function withTitle(string $title): self

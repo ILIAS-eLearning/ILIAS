@@ -26,10 +26,8 @@ declare(strict_types=1);
  */
 final class ilBcryptPasswordEncoder extends ilBcryptPhpPasswordEncoder
 {
-    /** @var int */
     private const int MIN_SALT_SIZE = 16;
 
-    /** @var string */
     public const string SALT_STORAGE_FILENAME = 'pwsalt.txt';
 
     private ?string $client_salt = null;

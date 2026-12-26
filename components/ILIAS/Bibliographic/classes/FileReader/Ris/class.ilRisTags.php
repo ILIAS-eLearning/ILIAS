@@ -45,7 +45,6 @@ class ilRisTags
 
     /**
      * The definitive list of all fields.
-     * @var array
      * @see http://en.wikipedia.org/wiki/RIS_%28file_format%29
      * @see http://www.refman.com/support/risformat_intro.asp
      */
@@ -148,7 +147,6 @@ class ilRisTags
 
     /**
      * Map of all types (tag TY) defined for RIS.
-     * @var array
      * @see http://en.wikipedia.org/wiki/RIS_%28file_format%29
      * @see http://www.refman.com/support/risformat_intro.asp
      */

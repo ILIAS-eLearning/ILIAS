@@ -114,9 +114,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
      * @con_length     8
      */
     protected string $language_key = '';
-    /**
-     * @var string
-     */
     protected string $connector_container_name = "il_mm_translation";
 
     public function getId(): string

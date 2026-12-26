@@ -45,9 +45,6 @@ class ilMMTypeActionStorage extends CachedActiveRecord
      * @con_length     1
      */
     protected bool $external = false;
-    /**
-     * @var string
-     */
     protected string $connector_container_name = "il_mm_actions";
 
 

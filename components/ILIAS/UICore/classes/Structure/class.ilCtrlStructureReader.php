@@ -50,29 +50,21 @@ class ilCtrlStructureReader
 
     /**
      * Holds an instance of the cid generator.
-     *
-     * @var ilCtrlStructureCidGenerator
      */
     private ilCtrlStructureCidGenerator $cid_generator;
 
     /**
      * Holds the structure-reader's iterator or datasource.
-     *
-     * @var ilCtrlIteratorInterface
      */
     private ilCtrlIteratorInterface $iterator;
 
     /**
      * Holds whether the structure reader was already executed or not.
-     *
-     * @var bool
      */
     private bool $is_executed = false;
 
     /**
      * Holds the ILIAS absolute path (without ending '/').
-     *
-     * @var string
      */
     private string $ilias_path;
 

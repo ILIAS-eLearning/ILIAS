@@ -40,9 +40,6 @@ class ilCalendarExport
     protected array $appointments = array();
     protected ilICalWriter $writer;
 
-    /**
-     * @var ilICalWriter
-     */
     protected ilICalWriter $str_writer_export;
 
     protected bool $is_export_limited;

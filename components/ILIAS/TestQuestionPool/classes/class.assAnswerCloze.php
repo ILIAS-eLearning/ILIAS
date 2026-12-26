@@ -43,8 +43,6 @@ class assAnswerCloze extends ASS_AnswerSimple
      *
      * A string value defining the upper bound
      * of a numeric value
-     *
-     * @var string
      */
     protected ?string $upperBound;
 

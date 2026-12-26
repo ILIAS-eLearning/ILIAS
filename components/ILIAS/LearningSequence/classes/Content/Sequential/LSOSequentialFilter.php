@@ -27,13 +27,9 @@ use ilObjLearningSequenceContentGUI;
  */
 class LSOSequentialFilter
 {
-    /** @var \ILIAS\UI\Factory */
     private \ILIAS\UI\Factory $ui_factory;
-    /** @var \ilLanguage */
     private \ilLanguage $lng;
-    /** @var \ilCtrl */
     private \ilCtrl $ctrl;
-    /** @var ilObjLearningSequenceContentGUI */
     private ilObjLearningSequenceContentGUI $parent_gui;
 
     /**

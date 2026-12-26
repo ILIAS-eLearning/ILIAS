@@ -43,14 +43,8 @@ class ilLTI1p1ConsumerResult
      */
     public int $usr_id;
 
-    /**
-     * @var float|null
-     */
     public ?float $result = null;
 
-    /**
-     * @var bool
-     */
     public bool $attended = false;
 
     /**

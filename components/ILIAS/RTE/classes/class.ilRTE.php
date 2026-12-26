@@ -39,7 +39,6 @@ class ilRTE
 
     /**
      * RTE root block element which surrounds the generated html
-     * @var string|null
      */
     protected ?string $root_block_element = null;
 

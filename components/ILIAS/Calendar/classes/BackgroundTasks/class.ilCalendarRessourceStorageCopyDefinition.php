@@ -31,7 +31,6 @@ class ilCalendarRessourceStorageCopyDefinition extends AbstractValue
 
     /**
      * Temporary directory using the normalized title of the bucket.
-     * @var string
      */
     private string $temp_dir;
 

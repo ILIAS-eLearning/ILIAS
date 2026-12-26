@@ -32,69 +32,30 @@ class ilCtrlContext implements ilCtrlContextInterface
 {
     use ilCtrlNamespaceEncoding;
 
-    /**
-     * @var ilCtrlPathFactory
-     */
     protected ilCtrlPathFactory $path_factory;
 
-    /**
-     * @var RequestWrapper
-     */
     protected RequestWrapper $request_wrapper;
 
-    /**
-     * @var Refinery
-     */
     protected Refinery $refinery;
 
-    /**
-     * @var ilCtrlPathInterface
-     */
     protected ilCtrlPathInterface $path;
 
-    /**
-     * @var bool
-     */
     protected bool $is_async = false;
 
-    /**
-     * @var string
-     */
     protected string $target_script = 'ilias.php';
 
-    /**
-     * @var string|null
-     */
     protected ?string $cmd_mode = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $redirect = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $base_class = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $cmd_class = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $cmd = null;
 
-    /**
-     * @var string|null
-     */
     protected ?string $obj_type = null;
 
-    /**
-     * @var int|null
-     */
     protected ?int $obj_id = null;
 
     /**

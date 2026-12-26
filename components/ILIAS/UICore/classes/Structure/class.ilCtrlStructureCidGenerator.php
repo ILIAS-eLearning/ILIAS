@@ -25,9 +25,6 @@ declare(strict_types=1);
  */
 class ilCtrlStructureCidGenerator
 {
-    /**
-     * @var int
-     */
     private int $index;
 
     /**

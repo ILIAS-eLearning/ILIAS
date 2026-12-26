@@ -25,9 +25,6 @@ declare(strict_types=1);
  */
 class ilCtrlPathFactory implements ilCtrlPathFactoryInterface
 {
-    /**
-     * @var ilCtrlStructureInterface
-     */
     private ilCtrlStructureInterface $structure;
 
     /**

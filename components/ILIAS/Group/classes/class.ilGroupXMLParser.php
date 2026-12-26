@@ -30,9 +30,6 @@ class ilGroupXMLParser extends ilSaxParser implements ilSaxSubsetParser
 
     private $after_parsing_status = null;
 
-    /**
-     * @var ilLogger
-     */
     private ilLogger $log;
     private ilObjGroup $group_obj;
     protected ilObjUser $user;
