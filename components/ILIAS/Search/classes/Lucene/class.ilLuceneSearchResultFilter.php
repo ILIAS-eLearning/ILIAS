@@ -245,7 +245,6 @@ class ilLuceneSearchResultFilter
     /**
      * Check if offset is reached
      * @param int $a_current_nr Current result number
-     * @return bool
      */
     protected function isOffsetReached(int $a_current_nr): bool
     {

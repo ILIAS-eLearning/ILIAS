@@ -93,7 +93,6 @@ class ilCourseReferencePathInfo
     /**
      * @param int $ref_id
      * @param int $target_ref_id
-     * @return \ilCourseReferencePathInfo
      */
     public static function getInstanceByRefId(int $ref_id, int $target_ref_id = 0): \ilCourseReferencePathInfo
     {
@@ -107,7 +106,6 @@ class ilCourseReferencePathInfo
     /**
      * @param int $course_ref_id
      * @param int[] $participants
-     * @return bool
      */
     public static function isReferenceMemberUpdateConfirmationRequired(int $course_ref_id, array $participants): bool
     {
@@ -136,33 +134,21 @@ class ilCourseReferencePathInfo
         return false;
     }
 
-    /**
-     * @return int
-     */
     public function getParentCourseRefId(): int
     {
         return $this->parent_course_ref_id;
     }
 
-    /**
-     * @return bool
-     */
     public function hasParentCourse(): bool
     {
         return $this->has_parent_course;
     }
 
-    /**
-     * @return int
-     */
     public function getTargetId(): int
     {
         return $this->target_ref_id;
     }
 
-    /**
-     * @return bool
-     */
     public function isMemberUpdateEnabled(): bool
     {
         return $this->member_update_enabled;

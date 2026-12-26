@@ -131,9 +131,6 @@ class RequestDataCollector implements RequestDataCollectorInterface
         );
     }
 
-    /**
-     * @return mixed|null
-     */
     public function raw(string $key): mixed
     {
         return $this->get($key, $this->refinery->identity());

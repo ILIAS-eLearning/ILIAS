@@ -100,7 +100,6 @@ interface ilMathAdapter
      * @param mixed $left_operand
      * @param mixed $right_operand
      * @param int|null $scale
-     * @return bool
      */
     public function equals($left_operand, $right_operand, ?int $scale = null): bool;
 

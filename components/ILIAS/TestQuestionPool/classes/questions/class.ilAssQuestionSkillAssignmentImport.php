@@ -77,9 +77,6 @@ class ilAssQuestionSkillAssignmentImport
         $this->importQuestionId = $importQuestionId;
     }
 
-    /**
-     * @return int
-     */
     public function getImportQuestionId(): int
     {
         return $this->importQuestionId;
@@ -93,9 +90,6 @@ class ilAssQuestionSkillAssignmentImport
         $this->importSkillBaseId = $importSkillBaseId;
     }
 
-    /**
-     * @return int
-     */
     public function getImportSkillBaseId(): int
     {
         return $this->importSkillBaseId;
@@ -109,17 +103,11 @@ class ilAssQuestionSkillAssignmentImport
         $this->importSkillTrefId = $importSkillTrefId;
     }
 
-    /**
-     * @return int
-     */
     public function getImportSkillTrefId(): int
     {
         return $this->importSkillTrefId;
     }
 
-    /**
-     * @return string
-     */
     public function getImportSkillTitle(): string
     {
         return $this->importSkillTitle;
@@ -133,9 +121,6 @@ class ilAssQuestionSkillAssignmentImport
         $this->importSkillTitle = $importSkillTitle;
     }
 
-    /**
-     * @return string
-     */
     public function getImportSkillPath(): string
     {
         return $this->importSkillPath;
@@ -149,9 +134,6 @@ class ilAssQuestionSkillAssignmentImport
         $this->importSkillPath = $importSkillPath;
     }
 
-    /**
-     * @return string
-     */
     public function getEvalMode(): string
     {
         return $this->evalMode;
@@ -165,9 +147,6 @@ class ilAssQuestionSkillAssignmentImport
         $this->evalMode = $evalMode;
     }
 
-    /**
-     * @return bool
-     */
     public function hasImportEvalModeBySolution(): bool
     {
         return $this->getEvalMode() == ilAssQuestionSkillAssignment::EVAL_MODE_BY_QUESTION_SOLUTION;
@@ -181,9 +160,6 @@ class ilAssQuestionSkillAssignmentImport
         $this->skillPoints = $skillPoints;
     }
 
-    /**
-     * @return int
-     */
     public function getSkillPoints(): int
     {
         return $this->skillPoints ?? 0;
@@ -196,9 +172,6 @@ class ilAssQuestionSkillAssignmentImport
         $this->importSolutionComparisonExpressionList->setImportSkillTrefId($this->getImportSkillTrefId());
     }
 
-    /**
-     * @return ilAssQuestionSolutionComparisonExpressionImportList
-     */
     public function getImportSolutionComparisonExpressionList(): ilAssQuestionSolutionComparisonExpressionImportList
     {
         return $this->importSolutionComparisonExpressionList;

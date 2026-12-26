@@ -225,7 +225,6 @@ class ilWikiPage extends ilPageObject
     }
 
     /**
-     * @return array|bool
      * @throws ilDateTimeException
      */
     public function update(

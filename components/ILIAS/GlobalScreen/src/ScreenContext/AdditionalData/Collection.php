@@ -30,9 +30,6 @@ class Collection
 {
     private array $values = [];
 
-    /**
-     * @return array
-     */
     public function getData(): array
     {
         return $this->values;
@@ -62,7 +59,6 @@ class Collection
     /**
      * @param string $key
      * @param        $expected_value
-     * @return bool
      */
     public function is(string $key, $expected_value): bool
     {
@@ -71,7 +67,6 @@ class Collection
 
     /**
      * @param string $key
-     * @return bool
      */
     public function exists(string $key): bool
     {

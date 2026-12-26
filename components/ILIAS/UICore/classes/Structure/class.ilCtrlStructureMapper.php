@@ -142,7 +142,6 @@ class ilCtrlStructureMapper
      * structure is valid or not.
      *
      * @param string|int $index
-     * @return bool
      */
     private function isStructureEntryValid($index): bool
     {

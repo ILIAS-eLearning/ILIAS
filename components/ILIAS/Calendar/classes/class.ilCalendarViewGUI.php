@@ -348,7 +348,6 @@ class ilCalendarViewGUI
      * @param int             $a_start_date
      * @param string          $a_content
      * @param ilTemplate      $a_tpl needed to adding elements in the template like extra content inside the event container
-     * @return string
      */
     public function getContentByPlugins(
         ilCalendarEntry $a_cal_entry,

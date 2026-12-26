@@ -43,8 +43,5 @@ interface StaticMainMenuProvider extends StaticProvider, MainMenuProviderInterfa
      */
     public function getStaticSubItems(): array;
 
-    /**
-     * @return TypeInformationCollection
-     */
     public function provideTypeInformation(): TypeInformationCollection;
 }

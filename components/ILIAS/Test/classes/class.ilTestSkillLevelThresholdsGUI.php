@@ -46,9 +46,6 @@ class ilTestSkillLevelThresholdsGUI
     ) {
     }
 
-    /**
-     * @return int
-     */
     public function getQuestionContainerId(): int
     {
         return $this->question_container_id;
@@ -71,17 +68,11 @@ class ilTestSkillLevelThresholdsGUI
         $this->question_assignment_columns_enabled = $question_assignment_columns_enabled;
     }
 
-    /**
-     * @return bool
-     */
     public function areQuestionAssignmentColumnsEnabled(): bool
     {
         return $this->question_assignment_columns_enabled;
     }
 
-    /**
-     * @return int
-     */
     public function getTestId(): int
     {
         return $this->test_id;

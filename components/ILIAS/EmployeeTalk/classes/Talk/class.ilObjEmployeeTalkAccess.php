@@ -186,7 +186,6 @@ final class ilObjEmployeeTalkAccess extends ilObjectAccess
 
     /**
      * @param int $refId
-     * @return bool
      */
     public function canEdit(int $refId): bool
     {
@@ -195,7 +194,6 @@ final class ilObjEmployeeTalkAccess extends ilObjectAccess
 
     /**
      * @param int $refId
-     * @return bool
      */
     public function canDelete(int $refId): bool
     {
@@ -275,17 +273,12 @@ final class ilObjEmployeeTalkAccess extends ilObjectAccess
 
     /**
      * @param int $ref_id
-     *
-     * @return bool
      */
     public function isTalkReadonlyByCurrentUser(int $ref_id): bool
     {
         return !$this->canEdit($ref_id);
     }
 
-    /**
-     * @return int
-     */
     private function getCurrentUsersId(): int
     {
         return $this->container->user()->getId();

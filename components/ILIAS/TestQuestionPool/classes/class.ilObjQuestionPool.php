@@ -84,7 +84,6 @@ class ilObjQuestionPool extends ilObject
      * update object data
      *
      * @access    public
-     * @return    boolean
      */
     public function update(): bool
     {
@@ -961,8 +960,6 @@ class ilObjQuestionPool extends ilObject
 
     /**
      * get ids of all taxonomies corresponding to current pool
-     *
-     * @return array
      */
     public function getTaxonomyIds(): array
     {

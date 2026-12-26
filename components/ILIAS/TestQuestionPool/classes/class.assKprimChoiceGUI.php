@@ -43,9 +43,6 @@ class assKprimChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringAd
         }
     }
 
-    /**
-     * @return bool
-     */
     public function hasInlineFeedback(): bool
     {
         return $this->object->feedbackOBJ->isSpecificAnswerFeedbackAvailable($this->object->getId());
@@ -144,9 +141,6 @@ class assKprimChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringAd
         return 0;
     }
 
-    /**
-     * @return ilPropertyFormGUI
-     */
     protected function buildEditForm(): ilPropertyFormGUI
     {
         $form = $this->buildBasicEditFormObject();
@@ -336,7 +330,6 @@ class assKprimChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringAd
     /**
      * @param integer $active_id
      * @param integer $pass
-     * @return string
      */
     public function getSpecificFeedbackOutput(array $userSolution): string
     {
@@ -349,8 +342,6 @@ class assKprimChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringAd
      * @param bool			$is_postponed
      * @param bool			$use_post_solutions
      * @param bool			$show_feedback
-     *
-     * @return string
      */
     public function getTestOutput(
         int $active_id,

@@ -307,7 +307,6 @@ class ilRTE
     /**
      * Sets buttons which should be disabled in the RTE
      * @param string[]|string $a_button Either a button string or an array of button strings
-     * @return self
      */
     public function disableButtons($a_button): self
     {

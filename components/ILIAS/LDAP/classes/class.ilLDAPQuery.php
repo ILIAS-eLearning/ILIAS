@@ -272,7 +272,6 @@ class ilLDAPQuery
     /**
      * Read all users partial by alphabet
      * @param string $dn
-     * @return ilLDAPResult
      */
     private function runReadAllUsersPartial(string $dn): ilLDAPResult
     {
@@ -313,7 +312,6 @@ class ilLDAPQuery
      * check group membership
      * @param string login name
      * @param array user data
-     * @return bool
      */
     public function checkGroupMembership(string $a_ldap_user_name, array $ldap_user_data): bool
     {

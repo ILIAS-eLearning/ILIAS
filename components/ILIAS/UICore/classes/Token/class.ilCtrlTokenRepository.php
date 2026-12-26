@@ -39,8 +39,6 @@ class ilCtrlTokenRepository implements ilCtrlTokenRepositoryInterface
 
     /**
      * Returns the currently stored token from the session.
-     *
-     * @return ilCtrlTokenInterface|null
      */
     protected function fetchToken(): ?ilCtrlTokenInterface
     {

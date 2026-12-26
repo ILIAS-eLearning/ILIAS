@@ -245,7 +245,6 @@ class ilMStListCertificatesTableGUI extends \ilTable2GUI
 
     /**
      * @param array<UserCertificateDto> $a_set
-     * @return void
      * @throws \JsonException
      * @throws \ilDateTimeException
      * @throws \ilTemplateException

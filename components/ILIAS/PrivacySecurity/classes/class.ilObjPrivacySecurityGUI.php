@@ -349,7 +349,6 @@ class ilObjPrivacySecurityGUI extends ilObjectGUI
     /**
      * return error message for error code
      * @param int $code
-     * @return string
      */
 
     public static function getErrorMessage(int $code): string

@@ -28,7 +28,6 @@ class ilADTInternalLinkFormBridge extends ilADTFormBridge
     /**
      * Is valid type
      * @param ilADT $a_adt
-     * @return bool
      */
     protected function isValidADT(ilADT $a_adt): bool
     {

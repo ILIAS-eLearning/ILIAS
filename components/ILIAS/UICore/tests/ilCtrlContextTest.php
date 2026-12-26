@@ -67,7 +67,6 @@ class ilCtrlContextTest extends TestCase
 
     /**
      * @param string|null $cid_path
-     * @return ilCtrlPathInterface
      */
     protected function getPath(?string $cid_path = null): ilCtrlPathInterface
     {
@@ -83,7 +82,6 @@ class ilCtrlContextTest extends TestCase
 
     /**
      * @param array|null $request_values
-     * @return ilCtrlContextInterface
      */
     protected function getContextWithManualAdoption(?array $request_values = null): ilCtrlContextInterface
     {

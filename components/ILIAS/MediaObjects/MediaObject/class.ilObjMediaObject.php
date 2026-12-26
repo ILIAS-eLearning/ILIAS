@@ -453,7 +453,6 @@ class ilObjMediaObject extends ilObject
      * @param int  $a_mode IL_MODE_ALIAS | IL_MODE_OUTPUT | IL_MODE_FULL
      * @param int  $a_inst
      * @param bool $a_sign_locals
-     * @return string
      * @throws ilWACException
      */
     public function getXML(

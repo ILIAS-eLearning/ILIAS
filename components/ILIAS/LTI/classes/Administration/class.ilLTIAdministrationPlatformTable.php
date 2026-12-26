@@ -204,9 +204,6 @@ class ilLTIAdministrationPlatformTable implements DataRetrieval
         return (int) $this->db->fetchAssoc($this->db->query("SELECT COUNT(*) cnt FROM lti_ext_consumer"))["cnt"];
     }
 
-    /**
-     * @return array
-     */
     private function getActions(): array
     {
         $action = $this->ui_factory->table()->action();
@@ -226,7 +223,6 @@ class ilLTIAdministrationPlatformTable implements DataRetrieval
 
     /**
      * @param int $platform_id
-     * @return array
      */
     private function getObjectTypes(int $platform_id): array
     {

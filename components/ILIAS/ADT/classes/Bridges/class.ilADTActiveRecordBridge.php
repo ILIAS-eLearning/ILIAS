@@ -52,7 +52,6 @@ abstract class ilADTActiveRecordBridge
 
     /**
      * Get ADT
-     * @return ilADT
      */
     public function getADT(): ilADT
     {
@@ -107,7 +106,6 @@ abstract class ilADTActiveRecordBridge
 
     /**
      * Convert ADT to active record fields
-     * @return array
      */
     abstract public function getActiveRecordFields(): array;
 

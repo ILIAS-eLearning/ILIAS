@@ -105,7 +105,6 @@ class ilTestLearningObjectivesStatusGUI
 
     /**
      * @param type $lo_status_data
-     * @return array
      */
     private function buildStatusItems(?int $objective_id, array $lo_status_data): array
     {

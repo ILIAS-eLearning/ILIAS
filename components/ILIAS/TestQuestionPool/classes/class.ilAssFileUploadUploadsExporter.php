@@ -93,9 +93,6 @@ class ilAssFileUploadUploadsExporter
     }
 
 
-    /**
-     * @return string
-     */
     public function getTestTitle(): string
     {
         return $this->test_title;
@@ -107,9 +104,6 @@ class ilAssFileUploadUploadsExporter
         $this->test_title = $test_title;
     }
 
-    /**
-     * @return ilObjFileHandlingQuestionType
-     */
     public function getQuestion(): ilObjFileHandlingQuestionType
     {
         return $this->question;

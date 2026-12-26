@@ -165,7 +165,6 @@ class ilBadgePersonalTableGUI implements DataRetrieval
      *  } $record
      * @param array<int, bool> $access_cache
      * @param array<int, int> $ref_id_cache
-     * @return array
      */
     private function enrichRecord(
         array $record,

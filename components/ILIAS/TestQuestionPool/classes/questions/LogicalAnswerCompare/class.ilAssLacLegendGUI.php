@@ -79,9 +79,6 @@ class ilAssLacLegendGUI
         $this->questionOBJ = $questionOBJ;
     }
 
-    /**
-     * @return \ILIAS\UI\Component\Modal\Modal
-     */
     public function get(): \ILIAS\UI\Component\Modal\Modal
     {
         $this->pageTemplate->addCss('assets/css/lac_legend.css');
@@ -101,7 +98,6 @@ class ilAssLacLegendGUI
     }
 
     /**
-     * @return ilTemplate
      * @throws ilTemplateException
      */
     protected function getTemplate(): ilTemplate

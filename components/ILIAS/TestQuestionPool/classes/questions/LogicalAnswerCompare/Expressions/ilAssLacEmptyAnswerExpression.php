@@ -41,7 +41,6 @@ class ilAssLacEmptyAnswerExpression extends ilAssLacAbstractExpression implement
 
     /**
      * Get the value of this Expression
-     * @return string
      */
     public function getValue(): string
     {
@@ -50,7 +49,6 @@ class ilAssLacEmptyAnswerExpression extends ilAssLacAbstractExpression implement
 
     /**
      * Get a human readable description of the Composite element
-     * @return string
      */
     public function getDescription(): string
     {
@@ -61,8 +59,6 @@ class ilAssLacEmptyAnswerExpression extends ilAssLacAbstractExpression implement
      * @param ilUserQuestionResult $result
      * @param string $comperator
      * @param null|int $index
-     *
-     * @return bool
      */
     public function checkResult($result, $comperator, $index = null): bool
     {

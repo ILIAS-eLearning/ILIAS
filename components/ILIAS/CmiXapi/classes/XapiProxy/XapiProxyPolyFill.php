@@ -129,7 +129,6 @@ class XapiProxyPolyFill
 
     /**
      * hybrid function, maybe two distinct functions would be better?
-     * @return \ilCmiXapiLrsType|null
      */
     private function getLrsTypeAndMoreByToken(): ?\ilCmiXapiLrsType
     {

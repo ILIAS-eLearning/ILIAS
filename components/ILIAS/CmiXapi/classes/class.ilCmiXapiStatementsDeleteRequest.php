@@ -78,9 +78,6 @@ class ilCmiXapiStatementsDeleteRequest
         $this->log = ilLoggerFactory::getLogger('cmix');
     }
 
-    /**
-     * @return bool
-     */
     public function delete(): bool
     {
         global $DIC; /** @var \ILIAS\DI\Container $DIC */

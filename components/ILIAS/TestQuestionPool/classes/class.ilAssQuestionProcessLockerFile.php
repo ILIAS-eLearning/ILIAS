@@ -88,7 +88,6 @@ class ilAssQuestionProcessLockerFile extends ilAssQuestionProcessLocker
 
     /**
      * @param string $processName
-     * @return string
      */
     private function getLockFilePath($processName): string
     {

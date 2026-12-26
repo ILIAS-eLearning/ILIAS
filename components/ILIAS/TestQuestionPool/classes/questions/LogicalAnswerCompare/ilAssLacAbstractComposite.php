@@ -42,7 +42,6 @@ abstract class ilAssLacAbstractComposite implements ilAssLacCompositeInterface
 
     /**
      * Describes a Composite tree Structure as human readable string
-     * @return string
      */
     public function describe(): string
     {

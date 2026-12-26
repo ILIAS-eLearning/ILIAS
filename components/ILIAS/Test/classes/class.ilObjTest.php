@@ -4688,8 +4688,6 @@ class ilObjTest extends ilObject
     /**
      * @param int $active_id
      * @param int $pass
-     *
-     * @return int
      */
     public static function lookupPassResultsUpdateTimestamp($active_id, $pass): int
     {
@@ -4998,9 +4996,6 @@ class ilObjTest extends ilObject
         return $points;
     }
 
-    /**
-     * @return array
-     */
     public function getPotentialRandomTestQuestions(): array
     {
         $query = "
@@ -5210,7 +5205,6 @@ class ilObjTest extends ilObject
     * Checks if a given string contains HTML or not
     *
     * @param string $a_text Text which should be checked
-    * @return boolean
     * @access public
     */
     public function isHTML($a_text): bool
@@ -6058,8 +6052,6 @@ class ilObjTest extends ilObject
     /**
      * Note, this function should only be used if absolutely necessary, since it perform joins on tables that
      * tend to grow huge and returns vast amount of data. If possible, use getStartingTimeOfUser($active_id) instead
-     *
-     * @return array
      */
     public function getStartingTimeOfParticipants(): array
     {

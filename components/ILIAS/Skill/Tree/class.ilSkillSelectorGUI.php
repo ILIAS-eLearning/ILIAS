@@ -118,7 +118,6 @@ class ilSkillSelectorGUI extends ilVirtualSkillTreeExplorerGUI
 
     /**
      * @param array|object $a_node
-     * @return bool
      */
     private function nodeHasAction($a_node): bool
     {

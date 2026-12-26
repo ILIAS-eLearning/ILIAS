@@ -83,25 +83,16 @@ class ilAdvancedMDRecordTranslation
         $this->record_id = $record_id;
     }
 
-    /**
-     * @return string
-     */
     public function getTitle(): string
     {
         return $this->title;
     }
 
-    /**
-     * @return string
-     */
     public function getDescription(): string
     {
         return $this->description;
     }
 
-    /**
-     * @return string
-     */
     public function getLangKey(): string
     {
         return $this->lang_key;

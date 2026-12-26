@@ -42,9 +42,6 @@ class ilTestSkillLevelThresholdImportFails
         $this->parentObjId = $parentObjId;
     }
 
-    /**
-     * @return ilSetting
-     */
     protected function getSettings(): ilSetting
     {
         if ($this->settings === null) {
@@ -54,25 +51,16 @@ class ilTestSkillLevelThresholdImportFails
         return $this->settings;
     }
 
-    /**
-     * @return int
-     */
     protected function getParentObjId(): int
     {
         return $this->parentObjId;
     }
 
-    /**
-     * @return string
-     */
     protected function buildSettingsKey(): string
     {
         return 'failed_imp_slt_parentobj_' . $this->getParentObjId();
     }
 
-    /**
-     * @return ilAssQuestionAssignedSkillList|null
-     */
     public function getFailedImports(): ?ilAssQuestionAssignedSkillList
     {
         $value = $this->getSettings()->get($this->buildSettingsKey(), null);
@@ -99,9 +87,6 @@ class ilTestSkillLevelThresholdImportFails
         $this->getSettings()->delete($this->buildSettingsKey());
     }
 
-    /**
-     * @return bool
-     */
     public function failedImportsRegistered(): bool
     {
         return $this->getFailedImports() !== null;
@@ -109,7 +94,6 @@ class ilTestSkillLevelThresholdImportFails
 
     /**
      * @param ilLanguage $lng
-     * @return string
      */
     public function getFailedImportsMessage(ilLanguage $lng): string
     {

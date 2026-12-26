@@ -30,7 +30,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
      * @param IdentificationInterface $identification
      * @param string                  $language_key
      * @param string                  $translation
-     * @return ilMMItemTranslationStorage
      */
     public static function storeTranslation(IdentificationInterface $identification, string $language_key, string $translation): self
     {
@@ -56,7 +55,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
     /**
      * @param IdentificationInterface $identification
      * @param string                  $translation
-     * @return ilMMItemTranslationStorage
      */
     public static function storeDefaultTranslation(IdentificationInterface $identification, string $translation): self
     {
@@ -65,7 +63,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
 
     /**
      * @param IdentificationInterface $identification
-     * @return string
      */
     public static function getDefaultTranslation(IdentificationInterface $identification): string
     {
@@ -86,7 +83,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
 
     /**
      * @param IdentificationInterface $identification
-     * @return bool
      */
     public static function hasDefaultTranslation(IdentificationInterface $identification): bool
     {
@@ -96,9 +92,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         return self::find($key) instanceof self;
     }
 
-    /**
-     * @return string
-     */
     public static function getDefaultLanguage(): string
     {
         static $default_language;
@@ -141,9 +134,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
      */
     protected string $connector_container_name = "il_mm_translation";
 
-    /**
-     * @return string
-     */
     public function getId(): string
     {
         return $this->id;
@@ -157,9 +147,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         $this->id = $id;
     }
 
-    /**
-     * @return string
-     */
     public function getIdentification(): string
     {
         return $this->identification;
@@ -173,9 +160,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         $this->identification = $identification;
     }
 
-    /**
-     * @return string
-     */
     public function getTranslation(): string
     {
         return $this->translation;
@@ -189,9 +173,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         $this->translation = $translation;
     }
 
-    /**
-     * @return string
-     */
     public function getLanguageKey(): string
     {
         return $this->language_key;

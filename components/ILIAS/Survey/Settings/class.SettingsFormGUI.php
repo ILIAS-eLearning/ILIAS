@@ -107,7 +107,6 @@ class SettingsFormGUI
 
     /**
      * @param \ilPropertyFormGUI $form
-     * @return array
      */
     protected function getTutorIdsFromForm(\ilPropertyFormGUI $form): array
     {
@@ -127,7 +126,6 @@ class SettingsFormGUI
 
     /**
      * @param \ilPropertyFormGUI $form
-     * @return array
      */
     protected function getTutorResIdsFromForm(\ilPropertyFormGUI $form): array
     {

@@ -172,9 +172,6 @@ class ilQuestionBrowserTableGUI extends ilTable2GUI
         }
     }
 
-    /**
-     * @return bool
-     */
     public function isQuestionCommentingEnabled(): bool
     {
         return $this->questionCommentingEnabled;
@@ -359,7 +356,6 @@ class ilQuestionBrowserTableGUI extends ilTable2GUI
      * fill row
      * @access public
      * @param
-     * @return void
      */
     public function fillRow(array $a_set): void
     {
@@ -529,7 +525,6 @@ class ilQuestionBrowserTableGUI extends ilTable2GUI
 
     /**
      * @param string $a_field
-     * @return bool
      */
     public function numericOrdering(string $a_field): bool
     {

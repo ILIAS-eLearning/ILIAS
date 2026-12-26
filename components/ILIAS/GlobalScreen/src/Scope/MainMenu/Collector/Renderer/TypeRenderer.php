@@ -34,7 +34,6 @@ interface TypeRenderer
     /**
      * @param isItem $item
      * @param bool   $with_content
-     * @return Component
      */
     public function getComponentForItem(isItem $item, bool $with_content = true): Component;
 
@@ -43,7 +42,6 @@ interface TypeRenderer
      * e.g. for Items which do not support async loading or for async-items when
      * it's content is relevant during an async call.
      * @param isItem $item
-     * @return Component
      */
     public function getComponentWithContent(isItem $item): Component;
 
@@ -52,7 +50,6 @@ interface TypeRenderer
      * the synchronous rendering of the MainBar. Async-Items can therefore render
      * itself without their content
      * @param isItem $item
-     * @return Component
      */
     public function getComponentWithoutContent(isItem $item): Component;
 }

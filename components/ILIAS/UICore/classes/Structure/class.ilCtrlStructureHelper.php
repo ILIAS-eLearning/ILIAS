@@ -53,7 +53,6 @@ class ilCtrlStructureHelper
      * This method doesn't necessarily need to be called, as it's
      * performance heavy, but for example when reading the ctrl
      * structure the mappings are wished to be complete.
-     * @return self
      */
     public function mapStructureReferences(): self
     {
@@ -71,7 +70,6 @@ class ilCtrlStructureHelper
      * Such structure entries can be safely removed, because if they
      * have neither children nor parents, they will never be called
      * unless they are a baseclass itself.
-     * @return self
      */
     public function filterUnnecessaryEntries(): self
     {

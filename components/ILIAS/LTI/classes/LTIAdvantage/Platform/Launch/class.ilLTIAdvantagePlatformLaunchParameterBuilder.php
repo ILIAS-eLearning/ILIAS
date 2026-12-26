@@ -135,7 +135,6 @@ final class ilLTIAdvantagePlatformLaunchParameterBuilder
      * parameters of the tool and of the object.
      *
      * @param array $object_custom_params the custom parameters of the object, which win over those of the tool
-     * @return array
      */
     public static function buildForUser(
         ilLTITool $tool,
@@ -188,8 +187,6 @@ final class ilLTIAdvantagePlatformLaunchParameterBuilder
     /**
      * The given, family and full name of the user, as far as the privacy settings of the tool allow. The
      * last name comes with the title of the user.
-     *
-     * @return array
      */
     public static function getName(ilLTITool $tool, ilObjUser $user): array
     {
@@ -207,7 +204,6 @@ final class ilLTIAdvantagePlatformLaunchParameterBuilder
      * What the privacy settings keep back is left out instead of sent empty.
      *
      * @param array $parameters
-     * @return array
      */
     private static function filter(array $parameters): array
     {
@@ -218,7 +214,6 @@ final class ilLTIAdvantagePlatformLaunchParameterBuilder
      * The outermost course or group the object is in, or else the innermost category.
      *
      * @param int $ref_id
-     * @return array
      */
     private static function getContext(int $ref_id): array
     {

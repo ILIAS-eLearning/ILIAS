@@ -47,7 +47,6 @@ class ilAssOrderingTextsInputGUI extends ilMultipleTextsInputGUI
 
     /**
      * @param integer $questionId
-     * @return ilAssOrderingElementList
      */
     public function getElementList($questionId): ilAssOrderingElementList
     {
@@ -56,7 +55,6 @@ class ilAssOrderingTextsInputGUI extends ilMultipleTextsInputGUI
 
     /**
      * @param mixed $value
-     * @return bool
      */
     protected function valueHasContentText($value): bool
     {

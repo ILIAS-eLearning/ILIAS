@@ -434,7 +434,6 @@ class ilTree
     /**
      * build join depending on table settings
      * @access    private
-     * @return    string
      */
     public function buildJoin(): string
     {
@@ -1902,7 +1901,6 @@ class ilTree
     /**
      * @param array $lft_childs
      * @param array $parent_childs
-     * @return bool
      * @throws ilInvalidTreeStructureException
      * @deprecated since 4.4.0
      */
@@ -1942,7 +1940,6 @@ class ilTree
      * @param int source ref_id
      * @param int target ref_id
      * @param int location ilTree::POS_LAST_NODE or ilTree::POS_FIRST_NODE
-     * @return int
      */
     public function moveTree(int $a_source_id, int $a_target_id, int $a_location = self::POS_LAST_NODE): void
     {

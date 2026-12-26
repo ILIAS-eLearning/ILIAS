@@ -32,9 +32,6 @@ use ILIAS\FileUpload\DTO\ProcessingStatus;
  */
 class SVGPreProcessorTest extends TestCase
 {
-    /**
-     * @return SVGBlacklistPreProcessor
-     */
     protected function getPreProcessor(): SVGBlacklistPreProcessor
     {
         return new SVGBlacklistPreProcessor(

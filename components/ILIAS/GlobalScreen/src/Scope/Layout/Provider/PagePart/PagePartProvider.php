@@ -35,39 +35,18 @@ use ILIAS\UI\Component\Toast\Container as TContainer;
  */
 interface PagePartProvider
 {
-    /**
-     * @return Content|null
-     */
     public function getContent(): ?Content;
 
-    /**
-     * @return MetaBar|null
-     */
     public function getMetaBar(): ?MetaBar;
 
-    /**
-     * @return MainBar|null
-     */
     public function getMainBar(): ?MainBar;
 
-    /**
-     * @return Breadcrumbs|null
-     */
     public function getBreadCrumbs(): ?Breadcrumbs;
 
-    /**
-     * @return Image|null
-     */
     public function getLogo(): ?Image;
 
-    /**
-     * @return Image|null
-     */
     public function getResponsiveLogo(): ?Image;
 
-    /**
-     * @return string
-     */
     public function getFaviconPath(): string;
 
     /**
@@ -75,9 +54,6 @@ interface PagePartProvider
      */
     public function getSystemInfos(): array;
 
-    /**
-     * @return Footer|null
-     */
     public function getFooter(): ?Footer;
 
     public function getTitle(): string;

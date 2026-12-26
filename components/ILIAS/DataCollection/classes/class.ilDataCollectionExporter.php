@@ -34,7 +34,6 @@ class ilDataCollectionExporter extends ilXmlExporter
 
     /**
      * @param string $a_entity
-     * @return array
      */
     public function getValidSchemaVersions(string $a_entity): array
     {
@@ -70,7 +69,6 @@ class ilDataCollectionExporter extends ilXmlExporter
      * @param string $a_entity
      * @param string $a_target_release
      * @param array  $a_ids
-     * @return array
      */
     public function getXmlExportHeadDependencies(string $a_entity, string $a_target_release, array $a_ids): array
     {
@@ -123,7 +121,6 @@ class ilDataCollectionExporter extends ilXmlExporter
      * @param string $a_entity
      * @param string $a_target_release
      * @param array  $a_ids
-     * @return array
      */
     public function getXmlExportTailDependencies(string $a_entity, string $a_target_release, array $a_ids): array
     {

@@ -30,7 +30,6 @@ class NotificationFactory
 {
     /**
      * @param IdentificationInterface $identification
-     * @return StandardNotification
      */
     public function standard(IdentificationInterface $identification): StandardNotification
     {
@@ -39,7 +38,6 @@ class NotificationFactory
 
     /**
      * @param IdentificationInterface $identification
-     * @return StandardNotificationGroup
      */
     public function standardGroup(IdentificationInterface $identification): StandardNotificationGroup
     {

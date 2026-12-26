@@ -86,7 +86,6 @@ class ilAdvancedMDRecordObjectOrderings
     /**
      * @param ilAdvancedMDRecord $a
      * @param ilAdvancedMDRecord $b
-     * @return int
      */
     public function compareRecords(ilAdvancedMDRecord $a, ilAdvancedMDRecord $b): int
     {
@@ -109,7 +108,6 @@ class ilAdvancedMDRecordObjectOrderings
     /**
      * @param ilAdvancedMDRecord $a
      * @param ilAdvancedMDRecord $b
-     * @return int
      */
     public function compareLocalRecords(ilAdvancedMDRecord $a, ilAdvancedMDRecord $b): int
     {

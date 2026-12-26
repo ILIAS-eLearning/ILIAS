@@ -31,9 +31,6 @@ class ilObjLTIToolVerification extends ilVerificationObject
         $this->type = 'ltiv';
     }
 
-    /**
-     * @return array
-     */
     protected function getPropertyMap(): array
     {
         return [

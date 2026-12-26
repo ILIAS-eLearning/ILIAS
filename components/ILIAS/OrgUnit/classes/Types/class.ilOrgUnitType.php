@@ -69,7 +69,6 @@ class ilOrgUnitType
      * Get instance of an ilOrgUnitType object
      * Returns object from cache or from database, returns null if no object was found
      * @param int $a_id ID of the OrgUnit type
-     * @return ilOrgUnitType|null
      */
     public static function getInstance(int $a_id): ?ilOrgUnitType
     {
@@ -592,7 +591,6 @@ class ilOrgUnitType
 
     /**
      * Get array of all acitve plugins for the ilOrgUnitTypeHook plugin slot
-     * @return array
      */
     public function getActivePlugins(): array
     {
@@ -603,7 +601,6 @@ class ilOrgUnitType
      * Helper function to load a translation.
      * Returns translation object from cache or null, if no translation exists for the given code.
      * @param string $a_lang_code A language code
-     * @return ilOrgUnitTypeTranslation|null
      */
     protected function loadTranslation(string $a_lang_code): ?ilOrgUnitTypeTranslation
     {

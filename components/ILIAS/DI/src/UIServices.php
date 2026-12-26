@@ -48,8 +48,6 @@ class UIServices
 
     /**
      * Get the ILIAS main template.
-     *
-     * @return \ilGlobalTemplateInterface
      */
     public function mainTemplate(): \ilGlobalTemplateInterface
     {

@@ -58,9 +58,6 @@ final class TypeInformation
         $this->type_byline_for_presentation = $type_byline ?: "";
     }
 
-    /**
-     * @return bool
-     */
     public function isCreationPrevented(): bool
     {
         return $this->creation_prevented;
@@ -74,9 +71,6 @@ final class TypeInformation
         $this->creation_prevented = $creation_prevented;
     }
 
-    /**
-     * @return bool
-     */
     public function isParent(): bool
     {
         if ($this->instance instanceof Lost) {
@@ -86,9 +80,6 @@ final class TypeInformation
         return $this->instance instanceof isParent;
     }
 
-    /**
-     * @return bool
-     */
     public function isTop(): bool
     {
         if ($this->instance instanceof Lost) {
@@ -98,9 +89,6 @@ final class TypeInformation
         return $this->instance instanceof isTopItem;
     }
 
-    /**
-     * @return bool
-     */
     public function isChild(): bool
     {
         if ($this->instance instanceof Lost) {
@@ -110,9 +98,6 @@ final class TypeInformation
         return $this->instance instanceof isChild;
     }
 
-    /**
-     * @return string
-     */
     public function getType(): string
     {
         return $this->type;
@@ -126,9 +111,6 @@ final class TypeInformation
         $this->type = $type;
     }
 
-    /**
-     * @return string
-     */
     public function getTypeNameForPresentation(): string
     {
         return $this->type_name_for_presentation;
@@ -142,9 +124,6 @@ final class TypeInformation
         $this->type_name_for_presentation = $type_name_for_presentation;
     }
 
-    /**
-     * @return string
-     */
     public function getTypeBylineForPresentation(): string
     {
         return $this->type_byline_for_presentation;
@@ -158,9 +137,6 @@ final class TypeInformation
         $this->type_byline_for_presentation = $type_byline_for_presentation;
     }
 
-    /**
-     * @return TypeHandler
-     */
     public function getTypeHandler(): TypeHandler
     {
         return $this->type_handler;
@@ -174,9 +150,6 @@ final class TypeInformation
         $this->type_handler = $type_handler;
     }
 
-    /**
-     * @return TypeRenderer
-     */
     public function getRenderer(): TypeRenderer
     {
         return $this->renderer;

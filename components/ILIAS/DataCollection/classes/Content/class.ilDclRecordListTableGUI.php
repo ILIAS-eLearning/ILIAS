@@ -352,7 +352,6 @@ class ilDclRecordListTableGUI extends ilTable2GUI
 
     /**
      * @param string $type
-     * @return string
      */
     public function loadProperty(string $type): string
     {

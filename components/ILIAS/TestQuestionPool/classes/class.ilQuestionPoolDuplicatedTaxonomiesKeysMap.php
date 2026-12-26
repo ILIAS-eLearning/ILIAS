@@ -49,9 +49,6 @@ class ilQuestionPoolDuplicatedTaxonomiesKeysMap
         return $this->tax_node_key_map[$original_tax_node_id] ?? null;
     }
 
-    /**
-     * @return array
-     */
     public function getTaxonomyRootNodeMap(): array
     {
         return $this->tax_root_node_key_map;

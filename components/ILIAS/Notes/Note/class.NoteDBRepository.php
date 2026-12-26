@@ -125,7 +125,6 @@ class NoteDBRepository
 
     /**
      * Get query
-     * @return string
      */
     protected function getQuery(
         ?Context $context,

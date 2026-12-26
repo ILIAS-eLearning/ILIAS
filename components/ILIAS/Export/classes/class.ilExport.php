@@ -162,7 +162,6 @@ class ilExport
      * @param int    $a_obj_id   object id
      * @param string $a_type     export type ("xml", "html", ...), default "xml"
      * @param string $a_obj_type object type (optional, if not given, type is looked up)
-     * @return ?array
      */
     public static function _getLastExportFileInformation(
         int $a_obj_id,
@@ -231,7 +230,6 @@ class ilExport
      * @param int          $a_obj_id
      * @param string|array $a_export_types
      * @param string       $a_obj_type
-     * @return array
      */
     public static function _getExportFiles(int $a_obj_id, $a_export_types = "", string $a_obj_type = ""): array
     {

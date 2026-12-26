@@ -83,10 +83,6 @@ class ilLMEditGSToolProvider extends AbstractDynamicToolProvider
     }
 
 
-    /**
-     *
-     * @return string
-     */
     private function getContent(): string
     {
         global $DIC;

@@ -201,7 +201,6 @@ class ilLTIRelease
      * members, and area managers and managers are admins.
      *
      * @param User $user
-     * @return array
      */
     public function getLocalRoles(User $user): array
     {
@@ -233,8 +232,6 @@ class ilLTIRelease
 
     /**
      * The roles a user may get from this release, so that they can be taken away before a new launch.
-     *
-     * @return array
      */
     public function getAllRoles(): array
     {

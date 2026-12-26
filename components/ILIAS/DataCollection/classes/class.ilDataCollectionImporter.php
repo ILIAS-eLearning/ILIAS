@@ -35,7 +35,6 @@ class ilDataCollectionImporter extends ilXmlImporter
      * @param string          $a_id
      * @param string          $a_xml
      * @param ilImportMapping $a_mapping
-     * @return void
      */
     public function importXmlRepresentation(
         string $a_entity,

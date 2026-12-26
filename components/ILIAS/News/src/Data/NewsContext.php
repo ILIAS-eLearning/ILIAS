@@ -140,7 +140,6 @@ final class NewsContext
      * Create new object from reduced array representation.
      *
      * @param array<string, mixed> $raw
-     * @return self
      */
     public static function denormalize(array $raw): self
     {

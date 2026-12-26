@@ -450,7 +450,6 @@ class ilTagging
      * Get tags for given object ids
      * @param array $a_obj_ids
      * @param ?int $a_user_id
-     * @return array
      */
     public static function _getListTagsForObjects(
         array $a_obj_ids,

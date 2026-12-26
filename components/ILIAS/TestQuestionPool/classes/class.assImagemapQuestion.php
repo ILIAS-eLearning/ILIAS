@@ -113,8 +113,6 @@ class assImagemapQuestion extends assQuestion implements ilObjAnswerScoringAdjus
 
     /**
      * Returns true, if the imagemap question is a multiplechoice question
-     *
-     * @return bool
      */
     public function getIsMultipleChoice(): bool
     {

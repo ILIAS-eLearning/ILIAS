@@ -492,8 +492,6 @@ abstract class ilRemoteObjectBase extends ilObject2
 
     /**
      * Is remote object from same installation?
-     *
-     * @return boolean
      */
     public function isLocalObject(): bool
     {

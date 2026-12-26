@@ -191,8 +191,6 @@ class ilBiblFieldFactory implements ilBiblFieldFactoryInterface
 
     /**
      * @param ilBiblFieldInterface $field
-     *
-     * @return int
      */
     private function getNextFreePosition(ilBiblFieldInterface $field): int
     {

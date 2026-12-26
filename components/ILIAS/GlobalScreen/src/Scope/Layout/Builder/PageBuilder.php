@@ -31,7 +31,6 @@ interface PageBuilder
 {
     /**
      * @param PagePartProvider $parts
-     * @return Page
      */
     public function build(PagePartProvider $parts): Page;
 }

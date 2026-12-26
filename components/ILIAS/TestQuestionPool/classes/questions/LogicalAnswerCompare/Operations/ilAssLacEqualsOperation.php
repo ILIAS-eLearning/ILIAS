@@ -32,7 +32,6 @@ class ilAssLacEqualsOperation extends ilAssLacAbstractOperation
 
     /**
      * Get a human readable description of the Composite element
-     * @return string
      */
     public function getDescription(): string
     {

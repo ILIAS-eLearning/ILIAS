@@ -330,7 +330,6 @@ class ilDclFieldEditGUI
     /**
      * Check input of form
      * @param $a_mode 'create' | 'update'
-     * @return bool
      */
     protected function checkInput(string $a_mode): bool
     {
@@ -360,9 +359,6 @@ class ilDclFieldEditGUI
         return $return;
     }
 
-    /**
-     * @return bool
-     */
     protected function checkAccess(): bool
     {
         if ($field_id = $this->field_obj->getId()) {
@@ -379,9 +375,6 @@ class ilDclFieldEditGUI
         }
     }
 
-    /**
-     * @return ilObjDataCollection
-     */
     public function getDataCollectionObject(): ilObjDataCollection
     {
         return $this->parent_obj->getDataCollectionObject();

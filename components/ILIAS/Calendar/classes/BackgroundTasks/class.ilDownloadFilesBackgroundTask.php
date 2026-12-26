@@ -77,7 +77,6 @@ class ilDownloadFilesBackgroundTask
     }
 
     /**
-     * @return string
      * @todo see comments
      */
     public function getBucketTitle(): string

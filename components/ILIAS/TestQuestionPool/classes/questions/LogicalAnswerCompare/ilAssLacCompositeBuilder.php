@@ -43,8 +43,6 @@ class ilAssLacCompositeBuilder
      * @param array $nodes  an array structure of parsed nodes as returned by
      *         ilAssLacConditionParser#createNodeArray(), with type 'group'.
      *
-     * @return ilAssLacAbstractComposite
-     *
      * @throws ilAssLacCompositeBuilderException in some cases of invalid input.
      *
      * @see ilAssLacConditionParser#createNodeArray() for details on the

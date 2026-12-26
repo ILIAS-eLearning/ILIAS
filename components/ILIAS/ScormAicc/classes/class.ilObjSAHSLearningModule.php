@@ -549,7 +549,6 @@ class ilObjSAHSLearningModule extends ilObject
 
     /**
      * get api functions prefix
-     * @return string
      */
     public function getAPIFunctionsPrefix(): string
     {

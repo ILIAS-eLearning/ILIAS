@@ -143,9 +143,6 @@ final class ilObjEmployeeTalk extends ilObject
         return true;
     }
 
-    /**
-     * @return int
-     */
     public static function getRootOrgRefId(): int
     {
         self::loadRootOrgRefIdAndId();
@@ -153,9 +150,6 @@ final class ilObjEmployeeTalk extends ilObject
         return self::$root_ref_id;
     }
 
-    /**
-     * @return int
-     */
     public static function getRootOrgId(): int
     {
         self::loadRootOrgRefIdAndId();
@@ -223,9 +217,6 @@ final class ilObjEmployeeTalk extends ilObject
         return $result;
     }
 
-    /**
-     * @return EmployeeTalk
-     */
     public function getData(): EmployeeTalk
     {
         return clone $this->data;
@@ -233,7 +224,6 @@ final class ilObjEmployeeTalk extends ilObject
 
     /**
      * @param EmployeeTalk $data
-     * @return ilObjEmployeeTalk
      */
     public function setData(EmployeeTalk $data): ilObjEmployeeTalk
     {

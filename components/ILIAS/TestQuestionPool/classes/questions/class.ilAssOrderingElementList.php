@@ -90,9 +90,6 @@ class ilAssOrderingElementList implements Iterator
         $this->elements = $elements;
     }
 
-    /**
-     * @return ilAssOrderingElementList
-     */
     public function getClone(): ilAssOrderingElementList
     {
         $that = clone $this;
@@ -208,41 +205,26 @@ class ilAssOrderingElementList implements Iterator
         return $this->elements;
     }
 
-    /**
-     * @return array
-     */
     public function getRandomIdentifierIndexedElements(): array
     {
         return $this->getIndexedElements(self::IDENTIFIER_TYPE_RANDOM);
     }
 
-    /**
-     * @return array
-     */
     public function getRandomIdentifierIndex(): array
     {
         return array_keys($this->getRandomIdentifierIndexedElements());
     }
 
-    /**
-     * @return array
-     */
     public function getSolutionIdentifierIndexedElements(): array
     {
         return $this->getIndexedElements(self::IDENTIFIER_TYPE_SOLUTION);
     }
 
-    /**
-     * @return array
-     */
     public function getSolutionIdentifierIndex(): array
     {
         return array_keys($this->getSolutionIdentifierIndexedElements());
     }
 
-    /**
-     * @return array
-     */
     protected function getIndexedElements($identifierType): array
     {
         $elements = [];
@@ -293,7 +275,6 @@ class ilAssOrderingElementList implements Iterator
 
     /**
      * @param $randomIdentifier
-     * @return bool
      */
     public function elementExistByRandomIdentifier($randomIdentifier): bool
     {
@@ -318,7 +299,6 @@ class ilAssOrderingElementList implements Iterator
 
     /**
      * @param $solutionIdentifier
-     * @return bool
      */
     public function elementExistBySolutionIdentifier($solutionIdentifier): bool
     {
@@ -337,17 +317,11 @@ class ilAssOrderingElementList implements Iterator
         );
     }
 
-    /**
-     * @return array
-     */
     protected function getRegisteredSolutionIdentifiers(): array
     {
         return $this->getRegisteredIdentifiers(self::IDENTIFIER_TYPE_SOLUTION);
     }
 
-    /**
-     * @return array
-     */
     protected function getRegisteredRandomIdentifiers(): array
     {
         return $this->getRegisteredIdentifiers(self::IDENTIFIER_TYPE_RANDOM);
@@ -355,7 +329,6 @@ class ilAssOrderingElementList implements Iterator
 
     /**
      * @param string $identifierType
-     * @return array
      */
     protected function getRegisteredIdentifiers($identifierType): array
     {
@@ -368,7 +341,6 @@ class ilAssOrderingElementList implements Iterator
 
     /**
      * @param ilAssOrderingElement $element
-     * @return bool
      */
     protected function hasValidIdentifiers(ilAssOrderingElement $element): bool
     {
@@ -443,7 +415,6 @@ class ilAssOrderingElementList implements Iterator
     /**
      * @param ilAssOrderingElement $element
      * @param string $identifierType
-     * @return bool
      * @throws ilTestQuestionPoolException
      */
     protected function isIdentifierRegistered(ilAssOrderingElement $element, $identifierType): bool
@@ -763,7 +734,6 @@ class ilAssOrderingElementList implements Iterator
 
     /**
      * @param ilAssOrderingElementList $other
-     * @return array
      */
     protected function getDifferenceRandomIdentifierIndex(self $otherElementList): array
     {
@@ -793,17 +763,11 @@ class ilAssOrderingElementList implements Iterator
         }
     }
 
-    /**
-     * @return ilAssOrderingElement
-     */
     public function current(): ilAssOrderingElement
     {
         return current($this->elements);
     }
 
-    /**
-     * @return ilAssOrderingElement|false
-     */
     public function next(): void
     {
         next($this->elements);
@@ -817,9 +781,6 @@ class ilAssOrderingElementList implements Iterator
         return key($this->elements);
     }
 
-    /**
-     * @return bool
-     */
     public function valid(): bool
     {
         return ($this->key() !== null);
@@ -830,9 +791,6 @@ class ilAssOrderingElementList implements Iterator
         reset($this->elements);
     }
 
-    /**
-     * @return ilAssOrderingElement
-     */
     public static function getFallbackDefaultElement(): ilAssOrderingElement
     {
         $element = new ilAssOrderingElement();

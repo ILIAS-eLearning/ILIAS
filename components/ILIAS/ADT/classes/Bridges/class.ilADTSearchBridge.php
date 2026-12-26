@@ -180,7 +180,6 @@ abstract class ilADTSearchBridge
     /**
      * Add sub-element
      * @param string $a_add
-     * @return string
      */
     protected function addToElementId(string $a_add): string
     {
@@ -205,7 +204,6 @@ abstract class ilADTSearchBridge
     /**
      * Check if incoming values should be imported at all
      * @param string|int $a_post
-     * @return bool
      */
     protected function shouldBeImportedFromPost($a_post): bool
     {
@@ -245,7 +243,6 @@ abstract class ilADTSearchBridge
 
     /**
      * Validate current data
-     * @return bool
      */
     abstract public function validate(): bool;
 

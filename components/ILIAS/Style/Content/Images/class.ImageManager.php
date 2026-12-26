@@ -60,7 +60,6 @@ class ImageManager
 
     /**
      * Get images of style
-     * @return Generator
      * @throws Filesystem\Exception\DirectoryNotFoundException
      */
     public function getImages(bool $include_size_info = false): Generator

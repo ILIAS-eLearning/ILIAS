@@ -51,7 +51,6 @@ class ilAssOrderingImagesInputGUI extends ilMultipleImagesInputGUI
 
     /**
      * @param integer $questionId
-     * @return ilAssOrderingElementList
      */
     public function getElementList($questionId): ilAssOrderingElementList
     {
@@ -60,7 +59,6 @@ class ilAssOrderingImagesInputGUI extends ilMultipleImagesInputGUI
 
     /**
      * @param string $filenameInput
-     * @return bool
      */
     protected function isValidFilenameInput($filenameInput): bool
     {

@@ -104,7 +104,6 @@ class ilObjOrgUnitSettingsFormGUI extends ilPropertyFormGUI
 
     /**
      * Check validity of form and pass values from form to object
-     * @return bool
      */
     private function fillObject(): bool
     {

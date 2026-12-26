@@ -118,9 +118,6 @@ class ilCmiXapiStatementsReport
         return $data;
     }
 
-    /**
-     * @return mixed
-     */
     protected function fetchDate(array $statement): string
     {
         return $statement['timestamp'];

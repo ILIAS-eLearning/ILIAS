@@ -43,9 +43,6 @@ class PositionTitle extends Base
         }
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return "getPositionTitle";

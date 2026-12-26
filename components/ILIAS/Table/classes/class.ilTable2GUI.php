@@ -905,7 +905,6 @@ class ilTable2GUI extends ilTableGUI
      * @param string $a_cmd command
      * @param string $a_text button text
      * @param string $a_default_selection
-     * @return void
      */
     public function addMultiItemSelectionButton(
         string $a_sel_var,

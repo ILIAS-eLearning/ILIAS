@@ -258,7 +258,6 @@ class ilObjTaxonomy extends ilObject2
      * @param string $a_item_type
      * @param int    $a_tax_id
      * @param        $a_node
-     * @return array
      * @throws ilTaxonomyException
      */
     public static function getSubTreeItems(

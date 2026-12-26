@@ -51,7 +51,6 @@ class SerializerFactory
 
     /**
      * @param string $serialized_identification
-     * @return SerializerInterface
      */
     public function fromSerializedIdentification(string $serialized_identification): SerializerInterface
     {

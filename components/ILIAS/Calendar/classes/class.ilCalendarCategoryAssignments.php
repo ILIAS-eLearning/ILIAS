@@ -102,7 +102,6 @@ class ilCalendarCategoryAssignments
 
     /**
      * @param int[] $a_cat_ids
-     * @return int
      */
     public static function lookupNumberOfAssignedAppointments(array $a_cat_ids): int
     {

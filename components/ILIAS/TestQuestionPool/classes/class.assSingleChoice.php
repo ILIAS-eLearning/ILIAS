@@ -441,7 +441,6 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
     /**
      * Deletes all existing Answer data from a question and reintroduces old data and changes.
      * Additionally, it updates the corresponding feedback.
-     * @return void
      */
     public function saveAnswerSpecificDataToDb(): void
     {

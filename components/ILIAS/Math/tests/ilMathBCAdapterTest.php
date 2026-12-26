@@ -31,9 +31,6 @@ class ilMathBCAdapterTest extends ilMathBaseAdapterTestCase
         parent::setUp();
     }
 
-    /**
-     * @return array
-     */
     public static function powData(): array
     {
         return array_merge([

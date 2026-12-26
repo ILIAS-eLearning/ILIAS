@@ -52,9 +52,6 @@ class CacheTest extends TestCase
         $static_flush->flush();
     }
 
-    /**
-     * @return Config
-     */
     protected function getConfig(string $adaptor_name = Config::PHPSTATIC): Config
     {
         return new Config(

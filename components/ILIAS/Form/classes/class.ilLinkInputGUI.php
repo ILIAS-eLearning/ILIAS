@@ -200,7 +200,6 @@ class ilLinkInputGUI extends ilFormPropertyGUI
 
     /**
      * Get Value.
-     * @return string
      */
     public function getValue(): string
     {

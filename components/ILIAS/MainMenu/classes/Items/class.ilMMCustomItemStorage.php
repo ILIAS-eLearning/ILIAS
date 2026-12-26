@@ -75,9 +75,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     protected string $connector_container_name = "il_mm_custom_items";
 
 
-    /**
-     * @return string
-     */
     public function getIdentifier(): string
     {
         return $this->identifier;
@@ -86,8 +83,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
 
     /**
      * @param string $identifier
-     *
-     * @return ilMMCustomItemStorage
      */
     public function setIdentifier(string $identifier): ilMMCustomItemStorage
     {
@@ -97,9 +92,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @return string
-     */
     public function getType(): string
     {
         return $this->type;
@@ -108,8 +100,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
 
     /**
      * @param string $type
-     *
-     * @return ilMMCustomItemStorage
      */
     public function setType(string $type): ilMMCustomItemStorage
     {
@@ -119,9 +109,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @return bool
-     */
     public function isTopItem(): bool
     {
         return $this->top_item;
@@ -130,8 +117,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
 
     /**
      * @param bool $top_item
-     *
-     * @return ilMMCustomItemStorage
      */
     public function setTopItem(bool $top_item): ilMMCustomItemStorage
     {
@@ -141,9 +126,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @return string
-     */
     public function getAction(): string
     {
         return $this->action;
@@ -152,8 +134,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
 
     /**
      * @param string $action
-     *
-     * @return ilMMCustomItemStorage
      */
     public function setAction(string $action): ilMMCustomItemStorage
     {
@@ -163,9 +143,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @return bool
-     */
     public function hasRoleBasedVisibility(): bool
     {
         return $this->role_based_visibility;
@@ -174,8 +151,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
 
     /**
      * @param bool $role_based_visibility
-     *
-     * @return ilMMCustomItemStorage
      */
     public function setRoleBasedVisibility(bool $role_based_visibility): ilMMCustomItemStorage
     {
@@ -185,9 +160,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @return array
-     */
     public function getGlobalRoleIDs(): array
     {
         return array_map("intval", explode(",", (string) $this->global_role_ids));
@@ -196,8 +168,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
 
     /**
      * @param array $global_role_ids
-     *
-     * @return ilMMCustomItemStorage
      */
     public function setGlobalRoleIDs(array $global_role_ids): ilMMCustomItemStorage
     {
@@ -207,9 +177,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @return string
-     */
     public function getDefaultTitle(): string
     {
         return $this->default_title;
@@ -218,8 +185,6 @@ class ilMMCustomItemStorage extends CachedActiveRecord
 
     /**
      * @param string $default_title
-     *
-     * @return ilMMCustomItemStorage
      */
     public function setDefaultTitle(string $default_title): ilMMCustomItemStorage
     {

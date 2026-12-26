@@ -129,9 +129,6 @@ class ilAssOrderingFormValuesObjectsConverter implements ilFormValuesManipulator
         $this->imageUrlPath = $imageUrlPath;
     }
 
-    /**
-     * @return string
-     */
     public function getImageFsPath(): string
     {
         return $this->imageFsPath;
@@ -145,9 +142,6 @@ class ilAssOrderingFormValuesObjectsConverter implements ilFormValuesManipulator
         $this->imageFsPath = $imageFsPath;
     }
 
-    /**
-     * @return string
-     */
     public function getThumbnailPrefix(): string
     {
         return $this->thumbnailPrefix;
@@ -365,9 +359,6 @@ class ilAssOrderingFormValuesObjectsConverter implements ilFormValuesManipulator
         return $submitted_upload_files;
     }
 
-    /**
-     * @return array
-     */
     protected function getFileSubmitDataRestructuredByIdentifiers(): array
     {
         $submitted_upload_files = [];
@@ -393,7 +384,6 @@ class ilAssOrderingFormValuesObjectsConverter implements ilFormValuesManipulator
     /**
      * TODO: Instead of accessing post, the complete ilFormValuesManipulator should be aware of a server request or the corresponding processed input values.
      * @param $identifier
-     * @return bool
      */
     protected function wasImageRemovalRequested($identifier): bool
     {

@@ -209,9 +209,6 @@ class ilAssOrderingElement implements ToNormalized, FromNormalized
         $this->uploadImageName = $uploadImageName;
     }
 
-    /**
-     * @return bool
-     */
     public function isImageUploadAvailable(): bool
     {
         return $this->getUploadImageFile() !== null

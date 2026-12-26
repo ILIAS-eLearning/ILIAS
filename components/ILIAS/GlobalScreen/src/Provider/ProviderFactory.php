@@ -48,9 +48,6 @@ interface ProviderFactory
      */
     public function getFooterProvider(): array;
 
-    /**
-     * @return ItemInformation
-     */
     public function getMainBarItemInformation(): ItemInformation;
 
     public function getFooterItemInformation(): \ILIAS\GlobalScreen\Scope\Footer\Collector\Information\ItemInformation;
@@ -72,19 +69,16 @@ interface ProviderFactory
 
     /**
      * @param string $class_name
-     * @return Provider
      */
     public function getProviderByClassName(string $class_name): Provider;
 
     /**
      * @param string $class_name
-     * @return bool
      */
     public function isInstanceCreationPossible(string $class_name): bool;
 
     /**
      * @param string $class_name
-     * @return bool
      */
     public function isRegistered(string $class_name): bool;
 }

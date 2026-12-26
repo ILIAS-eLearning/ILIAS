@@ -75,9 +75,6 @@ class ilTestRandomQuestionSetConfigStateMessageHandler
         $this->lostPools = $lostPools;
     }
 
-    /**
-     * @return boolean
-     */
     public function doesParticipantDataExists(): bool
     {
         return $this->participantDataExists;
@@ -281,7 +278,6 @@ class ilTestRandomQuestionSetConfigStateMessageHandler
 
     /**
      * @param $currentRequestCmd
-     * @return bool
      */
     private function isNoAvailableQuestionPoolsHintRequired(): bool
     {
@@ -298,7 +294,6 @@ class ilTestRandomQuestionSetConfigStateMessageHandler
 
     /**
      * @param $currentRequestCmd
-     * @return bool
      */
     private function isQuestionAmountConfigPerPoolHintRequired(): bool
     {

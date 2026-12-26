@@ -192,7 +192,6 @@ final class ilLTIAdvantagePlatformDeepLinking
      * The target link of a resource link is kept as the custom parameter target_link_uri, as earlier releases did.
      *
      * @param string $content_items
-     * @return array
      */
     private static function getItems(string $content_items): array
     {

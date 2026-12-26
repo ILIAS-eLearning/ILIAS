@@ -57,7 +57,6 @@ class ilCtrlArrayClassPath extends ilCtrlAbstractPath
      * path an according exception will be thrown.
      *
      * @param string[] $target_classes
-     * @return string
      * @throws ilCtrlException if classes within the classes array
      *                         are not related.
      */

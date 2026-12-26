@@ -35,7 +35,6 @@ class ilChatroomAdmin
     /**
      * Instantiates and returns ilChatroomAdmin object using instance_id and settings
      * from settingsTable.
-     * @return self
      */
     public static function getDefaultConfiguration(): self
     {
@@ -55,7 +54,6 @@ class ilChatroomAdmin
     /**
      * Instantiates ilChatroomServerSettings object, sets data using
      * $this->settings->server_settings and returns object.
-     * @return ilChatroomServerSettings
      */
     public function getServerSettings(): ilChatroomServerSettings
     {

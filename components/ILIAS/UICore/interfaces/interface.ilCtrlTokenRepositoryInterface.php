@@ -25,8 +25,6 @@ interface ilCtrlTokenRepositoryInterface
 {
     /**
      * Returns a temporary ilCtrlToken for the given session (id).
-     *
-     * @return ilCtrlTokenInterface
      */
     public function getToken(): ilCtrlTokenInterface;
 }

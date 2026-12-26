@@ -251,7 +251,6 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
 
     /**
      * @param array $userSolution
-     * @return bool
      */
     public function hasRequiredVariableSolutionValues(array $userSolution): bool
     {

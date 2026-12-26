@@ -49,7 +49,6 @@ class ilAssQuestionAuthoringFormGUI extends ilPropertyFormGUI
 
     /**
      * @param ilFormPropertyGUI $replacingItem
-     * @return bool
      */
     public function replaceFormItemByPostVar(ilFormPropertyGUI $replacingItem): bool
     {

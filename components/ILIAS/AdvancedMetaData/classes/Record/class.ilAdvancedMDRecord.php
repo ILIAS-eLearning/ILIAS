@@ -768,7 +768,6 @@ class ilAdvancedMDRecord
      * @param string $a_sub_type      subtype
      * @param int[]  $a_records       array of record ids that are selected (in use) by the object
      * @param bool   $a_delete_before delete before update
-     * @return void
      */
     public static function saveObjRecSelection(
         int $a_obj_id,

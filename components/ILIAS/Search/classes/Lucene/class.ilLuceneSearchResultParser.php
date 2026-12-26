@@ -39,7 +39,6 @@ class ilLuceneSearchResultParser
     /**
      * get xml
      * @param
-     * @return string
      */
     public function getXML(): string
     {

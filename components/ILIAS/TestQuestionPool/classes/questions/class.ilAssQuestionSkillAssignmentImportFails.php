@@ -40,9 +40,6 @@ class ilAssQuestionSkillAssignmentImportFails
         $this->parentObjId = $parentObjId;
     }
 
-    /**
-     * @return ilAssQuestionSkillAssignmentRegistry
-     */
     protected function getSettings(): ilAssQuestionSkillAssignmentRegistry
     {
         if ($this->settings === null) {
@@ -52,25 +49,16 @@ class ilAssQuestionSkillAssignmentImportFails
         return $this->settings;
     }
 
-    /**
-     * @return int
-     */
     protected function getParentObjId(): int
     {
         return $this->parentObjId;
     }
 
-    /**
-     * @return string
-     */
     protected function buildSettingsKey(): string
     {
         return 'failed_imp_qsa_parentobj_' . $this->getParentObjId();
     }
 
-    /**
-     * @return ilAssQuestionSkillAssignmentImportList|null
-     */
     public function getFailedImports(): ?ilAssQuestionSkillAssignmentImportList
     {
         $value = $this->getSettings()->getStringifiedImports($this->buildSettingsKey(), null);
@@ -97,9 +85,6 @@ class ilAssQuestionSkillAssignmentImportFails
         $this->getSettings()->deleteStringifiedImports($this->buildSettingsKey());
     }
 
-    /**
-     * @return bool
-     */
     public function failedImportsRegistered(): bool
     {
         return $this->getFailedImports() !== null;
@@ -107,7 +92,6 @@ class ilAssQuestionSkillAssignmentImportFails
 
     /**
      * @param ilLanguage $lng
-     * @return string
      */
     public function getFailedImportsMessage(ilLanguage $lng): string
     {

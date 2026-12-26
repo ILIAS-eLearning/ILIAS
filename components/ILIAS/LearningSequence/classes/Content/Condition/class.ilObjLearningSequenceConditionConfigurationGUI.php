@@ -61,7 +61,6 @@ class ilObjLearningSequenceConditionConfigurationGUI implements ilCtrlSecurityIn
     public const string CMD_CONFIGURE_COMMAND = "configure";
 
     /**
-     * @return void
      * @throws ilCtrlException
      * @throws ilException
      */
@@ -130,7 +129,6 @@ class ilObjLearningSequenceConditionConfigurationGUI implements ilCtrlSecurityIn
     }
 
     /**
-     * @return void
      * @throws ilCtrlException
      */
     private function initCondition(): void
@@ -174,7 +172,6 @@ class ilObjLearningSequenceConditionConfigurationGUI implements ilCtrlSecurityIn
     }
 
     /**
-     * @return void
      * @throws ilCtrlException
      * @throws ilException
      * @throws ReflectionException
@@ -210,7 +207,6 @@ class ilObjLearningSequenceConditionConfigurationGUI implements ilCtrlSecurityIn
 
     /**
      * @param AbstractCondition $condition
-     * @return void
      * @throws ReflectionException
      * @throws ilCtrlException
      * @throws ilException

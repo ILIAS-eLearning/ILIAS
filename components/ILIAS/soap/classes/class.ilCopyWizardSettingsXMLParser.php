@@ -30,7 +30,6 @@ class ilCopyWizardSettingsXMLParser extends ilSaxParser
 
     /**
      * @param XMLParser|resource $a_xml_parser
-     * @return void
      */
     public function setHandlers($a_xml_parser): void
     {

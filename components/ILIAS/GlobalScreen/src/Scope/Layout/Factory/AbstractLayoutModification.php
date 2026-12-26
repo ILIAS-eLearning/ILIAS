@@ -85,7 +85,6 @@ abstract class AbstractLayoutModification implements LayoutModification
 
     /**
      * @param Closure $closure
-     * @return LayoutModification|ContentModification|MainBarModification|MetaBarModification|BreadCrumbsModification|LogoModification|FooterModification
      */
     final public function withModification(Closure $closure): LayoutModification
     {
@@ -118,9 +117,6 @@ abstract class AbstractLayoutModification implements LayoutModification
         }
     }
 
-    /**
-     * @return bool
-     */
     private function checkClosure(): bool
     {
         $closure = $this->modification;

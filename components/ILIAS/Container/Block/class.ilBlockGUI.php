@@ -494,8 +494,6 @@ abstract class ilBlockGUI
 
     /**
      * Get legacy content
-     *
-     * @return string
      */
     protected function getLegacyContent(): string
     {
@@ -506,7 +504,6 @@ abstract class ilBlockGUI
      * Get list item for data array
      *
      * @param array $data
-     * @return null|\ILIAS\UI\Component\Item\Item
      */
     protected function getListItemForData(array $data): ?\ILIAS\UI\Component\Item\Item
     {
@@ -543,7 +540,6 @@ abstract class ilBlockGUI
 
     /**
      * Load data for current page
-     * @return array
      */
     protected function loadData(): array
     {

@@ -69,8 +69,6 @@ class ilAssLacCompositeEvaluator
 
     /**
      * @param ilAssLacAbstractComposite $composite
-     *
-     * @return bool
      */
     private function evaluateSubTree(ilAssLacAbstractComposite $composite): bool
     {
@@ -213,7 +211,6 @@ class ilAssLacCompositeEvaluator
 
     /**
      * @param ilAssLacAbstractComposite $composite
-     * @return bool
      */
     private function isInstanceOfAnswerIndexProvidingExpression(ilAssLacAbstractComposite $composite): bool
     {

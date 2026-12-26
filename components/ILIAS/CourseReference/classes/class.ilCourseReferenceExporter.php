@@ -27,7 +27,6 @@ class ilCourseReferenceExporter extends ilContainerReferenceExporter
     /**
      * Init xml writer
      * @param ilContainerReference $ref
-     * @return ilContainerReferenceXmlWriter
      */
     protected function initWriter(ilContainerReference $ref): ilContainerReferenceXmlWriter
     {

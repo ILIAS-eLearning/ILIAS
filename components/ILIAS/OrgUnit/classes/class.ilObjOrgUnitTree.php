@@ -405,7 +405,6 @@ class ilObjOrgUnitTree
      * 2. use the table orgu_usr_assignements for your JOINS ans SELECTS
      * 3. Run ilObjOrgUnitTree::getInstance()->dropTempTable(); to throw away the table
      * @param string $temporary_table_name
-     * @return bool
      * @throws ilException
      */
     public function buildTempTableWithUsrAssignements(string $temporary_table_name = 'orgu_usr_assignements'): bool

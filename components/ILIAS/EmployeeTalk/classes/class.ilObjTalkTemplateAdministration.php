@@ -36,9 +36,6 @@ final class ilObjTalkTemplateAdministration extends ilContainer
         parent::__construct($a_id, $a_call_by_reference);
     }
 
-    /**
-     * @return int
-     */
     public static function getRootRefId(): int
     {
         self::loadRootOrgRefIdAndId();
@@ -47,9 +44,6 @@ final class ilObjTalkTemplateAdministration extends ilContainer
     }
 
 
-    /**
-     * @return int
-     */
     public static function getRootObjId(): int
     {
         self::loadRootOrgRefIdAndId();

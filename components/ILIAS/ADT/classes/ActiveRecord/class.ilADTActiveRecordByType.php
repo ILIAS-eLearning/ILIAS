@@ -90,7 +90,6 @@ class ilADTActiveRecordByType
     /**
      * Get table name for ADT type
      * @param string $a_type
-     * @return string
      */
     protected function getTableForElementType(string $a_type): string
     {
@@ -102,7 +101,6 @@ class ilADTActiveRecordByType
 
     /**
      * Map all group elements to sub tables
-     * @return array
      */
     protected function mapElementsToTables(): array
     {
@@ -462,7 +460,6 @@ class ilADTActiveRecordByType
      * @param array  $a_source_primary
      * @param array  $a_target_primary
      * @param array  $a_additional
-     * @return bool
      */
     public static function cloneByPrimary(
         string $a_table,

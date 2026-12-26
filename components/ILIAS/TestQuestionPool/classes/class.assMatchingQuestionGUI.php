@@ -324,7 +324,6 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
      * for mode n:n this limitation is cancelled
      *
      * @param ilPropertyFormGUI $form
-     * @return bool
      */
     private function isValidTermAndDefinitionAmount(ilPropertyFormGUI $form): bool
     {
@@ -884,7 +883,6 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
     /**
      * @param array<int, int> $solution
      * @param array<assAnswerMatchingDefinition> $definitions
-     * @return array
      */
     protected function sortDefinitionsBySolution(array $solutions, array $definitions): array
     {

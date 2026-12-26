@@ -232,7 +232,6 @@ class ilBookingEntry
     /**
      * check if current (or given) user is entry owner
      * @param int|null $a_user_id
-     * @return    bool
      */
     public function isOwner(?int $a_user_id = null): bool
     {
@@ -276,7 +275,6 @@ class ilBookingEntry
     /**
      * Get instance by calendar entry
      * @param int $id
-     * @return ilBookingEntry|null
      */
     public static function getInstanceByCalendarEntryId(int $a_id): ?ilBookingEntry
     {

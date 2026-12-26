@@ -36,9 +36,6 @@ class ilTestRandomQuestionCollectionSubsetApplication extends ilTestRandomQuesti
      */
     protected $requiredAmount;
 
-    /**
-     * @return int
-     */
     public function getApplicantId(): int
     {
         return $this->applicantId;
@@ -52,9 +49,6 @@ class ilTestRandomQuestionCollectionSubsetApplication extends ilTestRandomQuesti
         $this->applicantId = $applicantId;
     }
 
-    /**
-     * @return int
-     */
     public function getRequiredAmount(): int
     {
         return $this->requiredAmount;
@@ -84,9 +78,6 @@ class ilTestRandomQuestionCollectionSubsetApplication extends ilTestRandomQuesti
         $this->setRequiredAmount($this->getRequiredAmount() - 1);
     }
 
-    /**
-     * @return bool
-     */
     public function hasQuestion($questionId): bool
     {
         return $this->getQuestion($questionId) !== null;

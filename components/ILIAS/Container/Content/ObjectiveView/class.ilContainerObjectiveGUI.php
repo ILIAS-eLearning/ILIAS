@@ -563,7 +563,6 @@ class ilContainerObjectiveGUI extends ilContainerContentGUI
      * @param bool                $a_has_lo_page
      * @param ilAccordionGUI|null $a_accordion if not given, returned as string
      * @param array|null          $a_lo_result
-     * @return string
      * @throws ilTemplateException
      */
     protected function renderObjective(
@@ -804,7 +803,6 @@ class ilContainerObjectiveGUI extends ilContainerContentGUI
      * @param string|null $a_next_step
      * @param bool        $a_sub
      * @param int         $a_sub_style
-     * @return string
      * @deprecated use ks progress or ks progress bar meter instead
      */
     public static function renderProgressBar(
@@ -886,7 +884,6 @@ class ilContainerObjectiveGUI extends ilContainerContentGUI
      * @param int         $a_sub_style
      * @param string      $a_main_text
      * @param string      $a_required_text
-     * @return string
      */
     public static function renderProgressMeter(
         ?int $a_perc_result = null,

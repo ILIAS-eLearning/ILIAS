@@ -42,7 +42,6 @@ class MainMenuItemFactory
      * always at the first level in the MainMenu and can contain other
      * entries (e.g. Links).
      * @param IdentificationInterface $identification
-     * @return TopParentItem
      */
     public function topParentItem(IdentificationInterface $identification): TopParentItem
     {
@@ -53,7 +52,6 @@ class MainMenuItemFactory
      * Returns you a GlobalScreen TopLinkItem which can be added to the MainMenu. TopLinkItem are
      * always at the first level in the MainMenu and have an action
      * @param IdentificationInterface $identification
-     * @return TopLinkItem
      */
     public function topLinkItem(IdentificationInterface $identification): TopLinkItem
     {
@@ -63,7 +61,6 @@ class MainMenuItemFactory
     /**
      * Returns you s GlobalScreen Link which can be added to Slates.
      * @param IdentificationInterface $identification
-     * @return Link
      */
     public function link(IdentificationInterface $identification): Link
     {
@@ -74,7 +71,6 @@ class MainMenuItemFactory
      * Returns you a GlobalScreen Separator which is used to separate to other entries in a
      * optical way.
      * @param IdentificationInterface $identification
-     * @return Separator
      */
     public function separator(IdentificationInterface $identification): Separator
     {
@@ -85,7 +81,6 @@ class MainMenuItemFactory
      * Returns you a GlobalScreen Complex Item which is used to generate complex
      * content from a Async-URL
      * @param IdentificationInterface $identification
-     * @return Complex
      */
     public function complex(IdentificationInterface $identification): Complex
     {
@@ -95,7 +90,6 @@ class MainMenuItemFactory
     /**
      * Returns you a GlobalScreen RepositoryLink Item which is used to generate URLs to Ref-IDs
      * @param IdentificationInterface $identification
-     * @return RepositoryLink
      */
     public function repositoryLink(IdentificationInterface $identification): RepositoryLink
     {
@@ -105,7 +99,6 @@ class MainMenuItemFactory
     /**
      * Returns you a GlobalScreen LinkList Item which is used to group multiple Links
      * @param IdentificationInterface $identification
-     * @return LinkList
      */
     public function linkList(IdentificationInterface $identification): LinkList
     {
@@ -115,7 +108,6 @@ class MainMenuItemFactory
     /**
      * @param string                  $class_name
      * @param IdentificationInterface $identification
-     * @return isItem
      */
     public function custom(string $class_name, IdentificationInterface $identification): isItem
     {

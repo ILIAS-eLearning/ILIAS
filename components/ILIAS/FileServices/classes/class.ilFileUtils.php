@@ -174,8 +174,6 @@ class ilFileUtils
      * @access     public
      * @static
      *
-     * @return bool
-     *
      * @author     Helmut Schottmüller <hschottm@tzi.de>
      * @deprecated in favour of Filesystem::createDir() located at the filesystem service.
      *
@@ -308,7 +306,6 @@ class ilFileUtils
      *
      * @access     public
      * @param string    [path] + directory name
-     * @return    boolean
      * @static
      *
      * @deprecated in favour of Filesystem::createDir() located at the filesystem service.
@@ -382,8 +379,6 @@ class ilFileUtils
      * @param string $a_target
      * @param bool   $a_raise_errors
      * @param string $a_mode
-     *
-     * @return bool
      *
      * @throws ilException Thrown if no uploaded files are found and raise error is set to true.
      *
@@ -552,8 +547,6 @@ class ilFileUtils
      * @param bool        $a_rec
      * @param string|null $a_sub_dir
      *
-     * @return array
-     *
      * @deprecated in favour of Filesystem::listContents() located at the filesystem service.
      *
      * @see        \ILIAS\Filesystem\Filesystem::listContents()
@@ -606,8 +599,6 @@ class ilFileUtils
      *                                    and "output" for output operations, e.g. images
      *
      * @static
-     *
-     * @return string
      *
      * @deprecated in favour of the filesystem service which should be used for operations on the web dir.
      *
@@ -666,8 +657,6 @@ class ilFileUtils
      * Returns a unique and non existing Path for e temporary file or directory
      *
      * @param string|null $a_temp_path
-     *
-     * @return    string
      */
     public static function ilTempnam(?string $a_temp_path = null): string
     {

@@ -58,7 +58,6 @@ class ilCtrlSingleClassPath extends ilCtrlAbstractPath
      * baseclass this instance must be given a class array instead.
      *
      * @param string $target_class
-     * @return string
      * @throws ilCtrlException if the class has no relations or cannot
      *                         reach the baseclass of this context.
      */

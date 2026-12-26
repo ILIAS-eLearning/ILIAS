@@ -189,9 +189,6 @@ trait BaseGUIRequest
         return false;
     }
 
-    /**
-     * @return mixed|null
-     */
     protected function raw(string $key): mixed
     {
         $no_transform = $this->refinery->identity();
@@ -204,7 +201,6 @@ trait BaseGUIRequest
      * Get passed parameter, if not data passed, get key from http request
      * @param string                  $key
      * @param Refinery\Transformation $t
-     * @return mixed|null
      */
     protected function get(string $key, Refinery\Transformation $t): mixed
     {

@@ -58,7 +58,6 @@ class ilLTI1p1ConsumerResult
      * @param int $a_obj_id
      * @param int $a_usr_id
      * @param bool|null $a_create
-     * @return ilLTI1p1ConsumerResult|null
      */
     public static function getByKeys(int $a_obj_id, int $a_usr_id, ?bool $a_create = false): ?ilLTI1p1ConsumerResult
     {

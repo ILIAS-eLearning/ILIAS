@@ -367,7 +367,6 @@ class ilCopyWizardOptions
      * Add mapping of source -> target
      * @param int | string $a_source_id
      * @param mixed        $a_target_id
-     * @return void
      */
     public function appendMapping($a_source_id, $a_target_id): void
     {

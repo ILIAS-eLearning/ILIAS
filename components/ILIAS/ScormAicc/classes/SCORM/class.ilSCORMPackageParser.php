@@ -60,7 +60,6 @@ class ilSCORMPackageParser extends ilSaxParser
      * should be overwritten by inherited class
      *
      * @param resource|XMLParser $a_xml_parser
-     * @return void
      */
     public function setHandlers($a_xml_parser): void
     {
@@ -162,7 +161,6 @@ class ilSCORMPackageParser extends ilSaxParser
      * @param resource|XMLParser $a_xml_parser
      * @param string $a_name
      * @param array  $a_attribs
-     * @return void
      */
     public function handlerBeginTag(XMLParser $a_xml_parser, string $a_name, array $a_attribs): void
     {
@@ -292,7 +290,6 @@ class ilSCORMPackageParser extends ilSaxParser
      * handler for end of element
      * @param resource|XMLParser $a_xml_parser
      * @param string             $a_name
-     * @return void
      */
     public function handlerEndTag(XMLParser $a_xml_parser, string $a_name): void
     {
@@ -329,7 +326,6 @@ class ilSCORMPackageParser extends ilSaxParser
      * handler for character data
      * @param resource|XMLParser $a_xml_parser
      * @param string|null        $a_data
-     * @return void
      */
     public function handlerCharacterData(XMLParser $a_xml_parser, ?string $a_data): void
     {

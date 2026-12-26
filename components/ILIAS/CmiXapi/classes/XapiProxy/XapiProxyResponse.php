@@ -76,7 +76,6 @@ class XapiProxyResponse
 
     /**
      * @param array|string|null $post
-     * @return void
      */
     public function fakeResponseBlocked(array|string|null $post = null): void
     {

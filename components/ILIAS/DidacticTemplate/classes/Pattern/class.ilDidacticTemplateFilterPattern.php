@@ -117,14 +117,12 @@ abstract class ilDidacticTemplateFilterPattern
     /**
      * Check if pattern matches
      * @param mixed
-     * @return bool
      */
     abstract public function valid(string $a_source): bool;
 
     /**
      * Get xml representation of pattern
      * @param ilXmlWriter $writer
-     * @return string
      */
     abstract public function toXml(ilXmlWriter $writer): void;
 
@@ -147,7 +145,6 @@ abstract class ilDidacticTemplateFilterPattern
     /**
      * Create new pattern
      * Returns new pattern id
-     * @return int
      */
     public function save(): int
     {
@@ -181,7 +178,6 @@ abstract class ilDidacticTemplateFilterPattern
 
     /**
      * Read pattern definition from db
-     * @return void
      */
     protected function read(): void
     {

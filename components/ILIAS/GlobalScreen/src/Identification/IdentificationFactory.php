@@ -91,7 +91,6 @@ class IdentificationFactory
 
     /**
      * @param $serialized_string
-     * @return IdentificationInterface
      */
     final public function fromSerializedIdentification($serialized_string): IdentificationInterface
     {

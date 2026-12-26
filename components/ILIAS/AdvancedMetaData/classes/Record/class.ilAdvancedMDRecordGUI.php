@@ -427,7 +427,6 @@ class ilAdvancedMDRecordGUI
 
     /**
      * Presentation for info page
-     * @return void
      */
     private function parseInfoPage(): void
     {

@@ -158,7 +158,6 @@ class ilAuthProviderLTI extends ilAuthProvider
      *
      * @param int $record_id
      * @param array $parameters
-     * @return array|null
      */
     private function lookupRelease(int $record_id, array $parameters): ?array
     {
@@ -198,7 +197,6 @@ class ilAuthProviderLTI extends ilAuthProvider
      *
      * @param array $release
      * @param array $parameters
-     * @return int
      * @throws ilDateTimeException
      */
     private function syncUser(array $release, array $parameters): int
@@ -326,7 +324,6 @@ class ilAuthProviderLTI extends ilAuthProvider
      * @param array $parameters
      * @param string $name
      * @param string $default
-     * @return string
      */
     private function getProfileValue(array $parameters, string $name, string $default): string
     {
@@ -390,7 +387,6 @@ class ilAuthProviderLTI extends ilAuthProvider
      * The object an LTI Advantage launch is for, from the target link ILIAS gives out: lti.php?ref_id=N.
      *
      * @param array $parameters
-     * @return int
      */
     private function getTargetRefId(array $parameters): int
     {
@@ -401,7 +397,6 @@ class ilAuthProviderLTI extends ilAuthProvider
 
     /**
      * @param bool $active_only
-     * @return array
      */
     private static function lookupPlatformIds(bool $active_only): array
     {

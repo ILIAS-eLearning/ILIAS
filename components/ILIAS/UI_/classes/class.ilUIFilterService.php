@@ -59,7 +59,6 @@ class ilUIFilterService
      * @param bool[] $is_input_initially_rendered
      * @param bool $is_activated
      * @param bool $is_expanded
-     * @return Filter\Standard
      */
     public function standard(
         string $filter_id,

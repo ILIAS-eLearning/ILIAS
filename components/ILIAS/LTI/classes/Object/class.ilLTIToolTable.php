@@ -286,9 +286,6 @@ class ilLTIToolTable implements DataRetrieval
         return ilLTITool::countRows($this->scope, $this->buildFilter($filter_data), $this->user->getId());
     }
 
-    /**
-     * @return array
-     */
     private function getActions(): array
     {
         $action = $this->ui_factory->table()->action();
@@ -339,7 +336,6 @@ class ilLTIToolTable implements DataRetrieval
      * Translates the filter of the table into the columns of lti_ext_provider.
      *
      * @param mixed $filter_data
-     * @return array
      */
     private function buildFilter(mixed $filter_data): array
     {

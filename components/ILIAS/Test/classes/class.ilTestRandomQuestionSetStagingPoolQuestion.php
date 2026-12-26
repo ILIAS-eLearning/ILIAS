@@ -54,9 +54,6 @@ class ilTestRandomQuestionSetStagingPoolQuestion
         $this->db = $db;
     }
 
-    /**
-     * @return int
-     */
     public function getTestId(): int
     {
         return $this->test_id;

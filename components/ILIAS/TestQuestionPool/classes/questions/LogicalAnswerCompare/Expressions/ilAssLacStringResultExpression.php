@@ -53,7 +53,6 @@ class ilAssLacStringResultExpression extends ilAssLacAbstractExpression implemen
 
     /**
      * Get the Pattern to match relevant informations for an Expression
-     * @return string
      */
     public function getPattern(): string
     {
@@ -72,9 +71,6 @@ class ilAssLacStringResultExpression extends ilAssLacAbstractExpression implemen
         $this->text = $matches[1][0];
     }
 
-    /**
-     * @return string
-     */
     public function getText(): string
     {
         return $this->text;
@@ -82,7 +78,6 @@ class ilAssLacStringResultExpression extends ilAssLacAbstractExpression implemen
 
     /**
      * Get the value of this Expression
-     * @return string
      */
     public function getValue(): string
     {
@@ -91,7 +86,6 @@ class ilAssLacStringResultExpression extends ilAssLacAbstractExpression implemen
 
     /**
      * Get a human readable description of the Composite element
-     * @return string
      */
     public function getDescription(): string
     {
@@ -102,8 +96,6 @@ class ilAssLacStringResultExpression extends ilAssLacAbstractExpression implemen
      * @param ilUserQuestionResult $result
      * @param string $comperator
      * @param int $index
-     *
-     * @return bool
      */
     public function checkResult($result, $comperator, $index = null): bool
     {
@@ -125,8 +117,6 @@ class ilAssLacStringResultExpression extends ilAssLacAbstractExpression implemen
     /**
      * @param string $comperator
      * @param mixed $value
-     *
-     * @return bool
      */
     private function compare($comperator, $value): bool
     {

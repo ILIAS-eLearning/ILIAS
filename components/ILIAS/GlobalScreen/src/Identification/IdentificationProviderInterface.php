@@ -44,7 +44,6 @@ interface IdentificationProviderInterface
 
     /**
      * @param string $serialized_string
-     * @return IdentificationInterface
      */
     public function fromSerializedString(string $serialized_string): IdentificationInterface;
 }

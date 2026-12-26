@@ -34,7 +34,6 @@ class ilADTInternalLink extends ilADT
 
     /**
      * @param ilADTDefinition $a_def
-     * @return bool
      */
     protected function isValidDefinition(ilADTDefinition $a_def): bool
     {
@@ -87,7 +86,6 @@ class ilADTInternalLink extends ilADT
 
     /**
      * is null
-     * @return bool
      */
     public function isNull(): bool
     {

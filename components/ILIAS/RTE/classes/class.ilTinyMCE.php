@@ -239,7 +239,6 @@ class ilTinyMCE extends ilRTE
 
     /**
      * @param string[] $buttontags
-     * @return string
      */
     protected function getButtonsForUserTextEditor(array $buttontags): string
     {
@@ -265,7 +264,6 @@ class ilTinyMCE extends ilRTE
 
     /**
      * @param string[] $a_html_tags
-     * @return string
      */
     public function _buildAdvancedBlockformatsFromHTMLTags(array $a_html_tags): string
     {
@@ -311,7 +309,6 @@ class ilTinyMCE extends ilRTE
     /**
      * @param int $a_buttons_section
      * @param string[] $a_html_tags
-     * @return string
      */
     public function _buildAdvancedButtonsFromHTMLTags(int $a_buttons_section, array $a_html_tags): string
     {
@@ -433,7 +430,6 @@ class ilTinyMCE extends ilRTE
 
     /**
      * @param string[] $a_html_tags
-     * @return string
      */
     protected function _buildButtonsFromHTMLTags(array $a_html_tags): string
     {
@@ -521,7 +517,6 @@ class ilTinyMCE extends ilRTE
 
     /**
      * @param string[] $a_html_tags
-     * @return string
      */
     public function _buildAdvancedTableButtonsFromHTMLTags(array $a_html_tags): string
     {
@@ -577,7 +572,6 @@ class ilTinyMCE extends ilRTE
 
     /**
      * @param string[] $a_html_tags
-     * @return string
      */
     public function _getValidElementsFromHTMLTags(array $a_html_tags): string
     {
@@ -1037,7 +1031,6 @@ class ilTinyMCE extends ilRTE
     /**
      * Removes redundant seperators and removes ,, and , at the first or last position of the string
      * @param string $a_string A string
-     * @return  string
      */
     public static function removeRedundantSeparators(string $a_string): string
     {

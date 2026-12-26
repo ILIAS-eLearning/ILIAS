@@ -106,7 +106,6 @@ class CustomMainBarProvider extends AbstractStaticMainMenuProvider implements St
     /**
      * @param ilMMCustomItemStorage $storage
      * @param bool                  $register
-     * @return isItem
      */
     public function getSingleCustomItem(ilMMCustomItemStorage $storage, bool $register = false): isItem
     {
@@ -237,7 +236,6 @@ class CustomMainBarProvider extends AbstractStaticMainMenuProvider implements St
 
     /**
      * @param string $type
-     * @return string
      */
     private function translateType(string $type): string
     {
@@ -249,7 +247,6 @@ class CustomMainBarProvider extends AbstractStaticMainMenuProvider implements St
 
     /**
      * @param string $type
-     * @return string
      */
     private function translateByline(string $type): string
     {

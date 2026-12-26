@@ -34,9 +34,6 @@ class ilADTLocalizedText extends ilADTText
         return (string) $this->getText();
     }
 
-    /**
-     * @return array
-     */
     public function getTranslations(): array
     {
         return $this->translations;

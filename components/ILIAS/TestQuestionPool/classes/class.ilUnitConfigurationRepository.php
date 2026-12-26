@@ -362,7 +362,6 @@ class ilUnitConfigurationRepository
 
     /**
      * @param int $id
-     * @return assFormulaQuestionUnit|null
      */
     public function getUnit(int $id): ?assFormulaQuestionUnit
     {

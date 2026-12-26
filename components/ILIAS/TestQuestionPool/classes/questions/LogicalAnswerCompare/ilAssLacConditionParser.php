@@ -69,7 +69,6 @@ class ilAssLacConditionParser
      * @param $condition
      *
      * @see CompositeBuilder::create()
-     * @return ilAssLacAbstractComposite
      */
     public function parse($condition): ilAssLacAbstractComposite
     {
@@ -165,8 +164,6 @@ class ilAssLacConditionParser
      * 		<td>nodes</td><td>array</td><td>Contains an node array</td>
      * </tr>
      * </table>
-     *
-     * @return array
      */
     protected function createNodeArray(): array
     {
@@ -205,9 +202,6 @@ class ilAssLacConditionParser
         return ['type' => 'group', "negated" => $negation, 'nodes' => $group];
     }
 
-    /**
-     * @return array
-     */
     public function getExpressions(): array
     {
         return $this->expressions;

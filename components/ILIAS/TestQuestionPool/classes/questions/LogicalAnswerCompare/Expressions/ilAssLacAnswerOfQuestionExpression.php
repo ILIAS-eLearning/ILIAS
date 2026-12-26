@@ -67,8 +67,6 @@ class ilAssLacAnswerOfQuestionExpression extends ilAssLacAbstractExpression impl
 
     /**
      * Get the question index
-     *
-     * @return int
      */
     public function getQuestionIndex(): int
     {
@@ -77,7 +75,6 @@ class ilAssLacAnswerOfQuestionExpression extends ilAssLacAbstractExpression impl
 
     /**
      * Get the value of this Expression
-     * @return string
      */
     public function getValue(): string
     {
@@ -86,7 +83,6 @@ class ilAssLacAnswerOfQuestionExpression extends ilAssLacAbstractExpression impl
 
     /**
      * Get a human readable description of the Composite element
-     * @return string
      */
     public function getDescription(): string
     {
@@ -95,7 +91,6 @@ class ilAssLacAnswerOfQuestionExpression extends ilAssLacAbstractExpression impl
 
     /**
      * Get the Pattern to match relevant informations for an Expression
-     * @return string
      */
     protected function getPattern(): string
     {

@@ -82,9 +82,6 @@ class ilADTMultiText extends ilADT
 
     // null
 
-    /**
-     * @return bool
-     */
     public function isNull(): bool
     {
         $all = $this->getTextElements();

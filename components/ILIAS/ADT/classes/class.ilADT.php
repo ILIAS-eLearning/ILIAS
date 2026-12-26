@@ -59,7 +59,6 @@ abstract class ilADT
 
     /**
      * Get type (from class/instance)
-     * @return string
      */
     public function getType(): string
     {
@@ -81,7 +80,6 @@ abstract class ilADT
     /**
      * Check if definition is valid for ADT
      * @param ilADTDefinition $a_def
-     * @return bool
      */
     abstract protected function isValidDefinition(ilADTDefinition $a_def): bool;
 
@@ -125,7 +123,6 @@ abstract class ilADT
     /**
      * Check if given ADT equals self
      * @param ilADT $a_adt
-     * @return bool|null
      */
     abstract public function equals(ilADT $a_adt): ?bool;
 
@@ -257,7 +254,6 @@ abstract class ilADT
     /**
      * Translate error-code to human-readable message
      * @param string $a_code
-     * @return string
      * @throws Exception
      */
     public function translateErrorCode(string $a_code): string

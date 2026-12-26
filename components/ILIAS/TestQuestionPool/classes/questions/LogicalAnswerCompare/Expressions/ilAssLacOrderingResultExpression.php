@@ -80,7 +80,6 @@ class ilAssLacOrderingResultExpression extends ilAssLacAbstractExpression implem
 
     /**
      * Get the value of this Expression
-     * @return string
      */
     public function getValue(): string
     {
@@ -89,7 +88,6 @@ class ilAssLacOrderingResultExpression extends ilAssLacAbstractExpression implem
 
     /**
      * Get a human readable description of the Composite element
-     * @return string
      */
     public function getDescription(): string
     {
@@ -100,8 +98,6 @@ class ilAssLacOrderingResultExpression extends ilAssLacAbstractExpression implem
      * @param ilUserQuestionResult $result
      * @param string               $comperator
      * @param null|int				$index
-     *
-     * @return bool
      */
     public function checkResult($result, $comperator, $index = null): bool
     {

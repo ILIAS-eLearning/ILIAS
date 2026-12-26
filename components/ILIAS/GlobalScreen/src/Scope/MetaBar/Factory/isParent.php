@@ -33,19 +33,14 @@ interface isParent extends isItem
 
     /**
      * @param isItem[] $children
-     * @return isParent
      */
     public function withChildren(array $children): isParent;
 
     /**
      * Attention
      * @param isChild $child
-     * @return isParent
      */
     public function appendChild(isChild $child): isParent;
 
-    /**
-     * @return bool
-     */
     public function hasChildren(): bool;
 }

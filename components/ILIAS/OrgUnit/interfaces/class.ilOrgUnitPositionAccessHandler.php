@@ -53,7 +53,6 @@ interface ilOrgUnitPositionAccessHandler
     /**
      * @param string $permission
      * @param int[]  $on_user_ids List of ILIAS-User-IDs
-     * @return bool
      * @see getAvailablePositionRelatedPermissions for available permissions
      */
     public function isCurrentUserBasedOnPositionsAllowedTo(string $permission, array $on_user_ids): bool;
@@ -62,7 +61,6 @@ interface ilOrgUnitPositionAccessHandler
      * @param int    $which_user_id Permission check for this ILIAS-User-ID
      * @param string $permission
      * @param int[]  $on_user_ids   List of ILIAS-User-IDs
-     * @return bool
      * @see getAvailablePositionRelatedPermissions for available permissions
      */
     public function isUserBasedOnPositionsAllowedTo(int $which_user_id, string $permission, array $on_user_ids): bool;
@@ -70,14 +68,12 @@ interface ilOrgUnitPositionAccessHandler
     /**
      * @param string $pos_perm
      * @param int    $ref_id Reference-ID of the desired Object in the tree
-     * @return bool
      * @see getAvailablePositionRelatedPermissions for available permissions
      */
     public function checkPositionAccess(string $pos_perm, int $ref_id): bool;
 
     /**
      * @param int $ref_id
-     * @return bool
      */
     public function hasCurrentUserAnyPositionAccess(int $ref_id): bool;
 

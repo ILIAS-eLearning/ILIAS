@@ -70,9 +70,6 @@ interface Container extends Component
      */
     public function getData();
 
-    /**
-     * @return null|string
-     */
     public function getError(): ?string;
 
     /**

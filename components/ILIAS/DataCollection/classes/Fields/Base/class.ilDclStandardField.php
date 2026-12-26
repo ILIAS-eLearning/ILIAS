@@ -183,7 +183,6 @@ class ilDclStandardField extends ilDclBaseFieldModel
 
     /**
      * @param int|string $field_id
-     * @return bool
      */
     public static function _isStandardField($field_id): bool
     {

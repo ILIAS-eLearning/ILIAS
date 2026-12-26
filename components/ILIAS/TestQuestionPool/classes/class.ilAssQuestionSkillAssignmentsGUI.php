@@ -108,9 +108,6 @@ class ilAssQuestionSkillAssignmentsGUI
         $this->questionOrderSequence = $questionOrderSequence;
     }
 
-    /**
-     * @return ilAssQuestionList
-     */
     public function getQuestionList(): ilAssQuestionList
     {
         return $this->question_list;
@@ -124,9 +121,6 @@ class ilAssQuestionSkillAssignmentsGUI
         $this->question_list = $questionList;
     }
 
-    /**
-     * @return int
-     */
     public function getQuestionContainerId(): int
     {
         return $this->question_container_id;
@@ -140,9 +134,6 @@ class ilAssQuestionSkillAssignmentsGUI
         $this->question_container_id = $questionContainerId;
     }
 
-    /**
-     * @return bool
-     */
     public function isAssignmentEditingEnabled(): bool
     {
         return $this->assignment_editing_enabled;
@@ -669,9 +660,6 @@ class ilAssQuestionSkillAssignmentsGUI
         return $assignmentList;
     }
 
-    /**
-     * @return ilSkillSelectorGUI
-     */
     private function buildSkillSelectorExplorerGUI($assignments): ilSkillSelectorGUI
     {
         $skillSelectorExplorerGUI = new ilSkillSelectorGUI(
@@ -697,9 +685,6 @@ class ilAssQuestionSkillAssignmentsGUI
         return $skillSelectorExplorerGUI;
     }
 
-    /**
-     * @return ilToolbarGUI
-     */
     private function buildSkillSelectorToolbarGUI(): ilToolbarGUI
     {
         $skillSelectorToolbarGUI = new ilToolbarGUI();
@@ -733,9 +718,6 @@ class ilAssQuestionSkillAssignmentsGUI
 
     }
 
-    /**
-     * @return ilAssQuestionSkillAssignment
-     */
     private function buildQuestionSkillAssignment(
         int $question_id,
         int $skill_base_id,

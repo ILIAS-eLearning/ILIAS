@@ -80,7 +80,6 @@ class ilMultilingualism
 
     /**
      * @param array<string, array{lang_code: string, lang_default: bool, title: string, description: string}> $a_val
-     * @return void
      */
     public function setLanguages(array $a_val): void
     {

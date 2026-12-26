@@ -253,7 +253,6 @@ class ilDclRecordEditGUI
      * Return All fields and values from a record ID. If this method is requested over AJAX,
      * data is returned in JSON format
      * @param int $record_id
-     * @return array
      */
     public function getRecordData(int $record_id = 0): array
     {

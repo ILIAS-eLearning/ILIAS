@@ -53,25 +53,16 @@ class ilTestRandomQuestionsQuantitiesDistribution
         return new ilTestRandomQuestionSetSourcePoolDefinitionList($non_required_db, $any_test_object, $non_used_factory);
     }
 
-    /**
-     * @return ilTestRandomQuestionSetQuestionCollection
-     */
     protected function buildRandomQuestionCollectionInstance(): ilTestRandomQuestionSetQuestionCollection
     {
         return new ilTestRandomQuestionSetQuestionCollection();
     }
 
-    /**
-     * @return ilTestRandomQuestionCollectionSubsetApplication
-     */
     protected function buildQuestionCollectionSubsetApplicationInstance(): ilTestRandomQuestionCollectionSubsetApplication
     {
         return new ilTestRandomQuestionCollectionSubsetApplication();
     }
 
-    /**
-     * @return ilTestRandomQuestionCollectionSubsetApplicationList
-     */
     protected function buildQuestionCollectionSubsetApplicationListInstance(): ilTestRandomQuestionCollectionSubsetApplicationList
     {
         return new ilTestRandomQuestionCollectionSubsetApplicationList();
@@ -231,7 +222,6 @@ class ilTestRandomQuestionsQuantitiesDistribution
 
     /**
      * @param ilTestRandomQuestionSetSourcePoolDefinition $definition
-     * @return ilTestRandomQuestionCollectionSubsetApplicationList
      */
     protected function getIntersectionQuestionCollectionSubsetApplicationList(ilTestRandomQuestionSetSourcePoolDefinition $definition): ilTestRandomQuestionCollectionSubsetApplicationList
     {
@@ -259,7 +249,6 @@ class ilTestRandomQuestionsQuantitiesDistribution
 
     /**
      * @param ilTestRandomQuestionSetSourcePoolDefinition $definition
-     * @return ilTestRandomQuestionSetSourcePoolDefinitionList
      */
     protected function getIntersectionSharingDefinitionList(ilTestRandomQuestionSetSourcePoolDefinition $definition): ilTestRandomQuestionSetSourcePoolDefinitionList
     {
@@ -286,7 +275,6 @@ class ilTestRandomQuestionsQuantitiesDistribution
 
     /**
      * @param ilTestRandomQuestionSetQuestion $question
-     * @return bool
      */
     protected function isQuestionUsedByMultipleSrcPoolDefinitions(ilTestRandomQuestionSetQuestion $question): bool
     {
@@ -305,7 +293,6 @@ class ilTestRandomQuestionsQuantitiesDistribution
 
     /**
      * @param ilTestRandomQuestionSetSourcePoolDefinition $definition
-     * @return integer
      */
     protected function getExclusiveQuestionAmount(ilTestRandomQuestionSetSourcePoolDefinition $definition): int
     {
@@ -329,7 +316,6 @@ class ilTestRandomQuestionsQuantitiesDistribution
 
     /**
      * @param ilTestRandomQuestionSetSourcePoolDefinition $definition
-     * @return integer
      */
     protected function getRequiredSharedQuestionAmount(ilTestRandomQuestionSetSourcePoolDefinition $definition): int
     {
@@ -340,7 +326,6 @@ class ilTestRandomQuestionsQuantitiesDistribution
 
     /**
      * @param ilTestRandomQuestionSetSourcePoolDefinition $definition
-     * @return bool
      */
     protected function requiresSharedQuestions(ilTestRandomQuestionSetSourcePoolDefinition $definition): bool
     {
@@ -363,7 +348,6 @@ class ilTestRandomQuestionsQuantitiesDistribution
 
     /**
      * @param ilTestRandomQuestionSetSourcePoolDefinition $definition
-     * @return ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
      */
     public function calculateQuantities(ilTestRandomQuestionSetSourcePoolDefinition $definition): ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
     {

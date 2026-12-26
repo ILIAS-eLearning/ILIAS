@@ -81,7 +81,6 @@ class ilAssLacExclusiveResultExpression extends ilAssLacAbstractExpression imple
 
     /**
      * Get the value of this Expression
-     * @return string
      */
     public function getValue(): string
     {
@@ -90,7 +89,6 @@ class ilAssLacExclusiveResultExpression extends ilAssLacAbstractExpression imple
 
     /**
      * Get a human readable description of the Composite element
-     * @return string
      */
     public function getDescription(): string
     {
@@ -101,8 +99,6 @@ class ilAssLacExclusiveResultExpression extends ilAssLacAbstractExpression imple
      * @param ilUserQuestionResult $result
      * @param string $comperator
      * @param null|int $index
-     *
-     * @return bool
      */
     public function checkResult($result, $comperator, $index = null): bool
     {

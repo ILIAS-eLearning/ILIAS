@@ -92,7 +92,6 @@ class ilTaggingSlateContentGUI implements ilCtrlBaseClassInterface
 
     /**
      * Render
-     * @return string
      * @throws ilTemplateException
      */
     public function render(): string

@@ -70,8 +70,6 @@ final class ilLTIAdvantagePlatformGradeService
      * The parameters of a launch that give the tool the line items of the context and the one of the object,
      * which celtic/lti turns into the claim of the service. None when the tool does not report grades or the
      * object has no context.
-     *
-     * @return array
      */
     public static function getLaunchParameters(ilObjLTITool $object, int $context_ref_id): array
     {
@@ -206,9 +204,6 @@ final class ilLTIAdvantagePlatformGradeService
         return ilLTIAdvantagePlatformServiceRequest::respond(LineItem::MEDIA_TYPE_LINE_ITEM, $line_item, [], $status);
     }
 
-    /**
-     * @return array
-     */
     private function describeObject(int $context_ref_id, ilObjLTITool $object): array
     {
         return [
@@ -222,7 +217,6 @@ final class ilLTIAdvantagePlatformGradeService
 
     /**
      * @param array $line_item
-     * @return array
      */
     private function describeLineItem(array $line_item): array
     {
@@ -395,7 +389,6 @@ final class ilLTIAdvantagePlatformGradeService
      * @param array $line_item
      * @param array $data
      * @param ilObjLTITool[] $objects
-     * @return array
      */
     private function withChanges(array $line_item, array $data, array $objects): array
     {
@@ -476,9 +469,6 @@ final class ilLTIAdvantagePlatformGradeService
         return [204, [], ''];
     }
 
-    /**
-     * @return array
-     */
     private function decode(string $body, string $what): array
     {
         $data = json_decode($body, true);

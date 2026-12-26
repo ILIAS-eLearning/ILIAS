@@ -43,7 +43,6 @@ class ilECSCommunitiesCache
 
     /**
      * Singleton instance
-     * @return ilECSCommunitiesCache
      */
     public static function getInstance(): ilECSCommunitiesCache
     {

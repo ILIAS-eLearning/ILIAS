@@ -135,9 +135,6 @@ class ilSurveyEvaluationResults
             : trim($a_value ?? "");
     }
 
-    /**
-     * @return array|string|null
-     */
     public function getMedian(): string|array|null
     {
         return $this->median;
@@ -185,7 +182,6 @@ class ilSurveyEvaluationResults
 
     /**
      * @param mixed $a_value
-     * @return string
      */
     public function getScaleText(
         $a_value

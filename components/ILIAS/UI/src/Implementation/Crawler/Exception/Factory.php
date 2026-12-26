@@ -24,7 +24,6 @@ class Factory
 {
     /**
      * Those assertions are used to wrap the throwing of exception to make to code more readable.
-     * @return CrawlerAssertion
      */
     public function assertion(): CrawlerAssertion
     {
@@ -35,7 +34,6 @@ class Factory
      * Crawler exceptions for each type of problem that can occur while parsing the entries.
      * @param int $type
      * @param string $info
-     * @return CrawlerException
      */
     public function exception(int $type = -1, string $info = ""): CrawlerException
     {

@@ -795,7 +795,6 @@ class ilObjStudyProgramme extends ilContainer
      * children. Throws when $a_prg already is in the tree. Throws when this
      * object is not in tree.
      * @param ilObjStudyProgramme $a_prg
-     * @return ilObjStudyProgramme
      * @throws ilException
      * @throws ilStudyProgrammeTreeException
      */

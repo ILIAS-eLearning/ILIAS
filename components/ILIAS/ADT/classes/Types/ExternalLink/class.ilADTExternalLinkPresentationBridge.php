@@ -28,7 +28,6 @@ class ilADTExternalLinkPresentationBridge extends ilADTPresentationBridge
     /**
      * Is valid type
      * @param ilADT $a_adt
-     * @return bool
      */
     protected function isValidADT(ilADT $a_adt): bool
     {
@@ -37,7 +36,6 @@ class ilADTExternalLinkPresentationBridge extends ilADTPresentationBridge
 
     /**
      * Get html
-     * @return string
      */
     public function getHTML(): string
     {

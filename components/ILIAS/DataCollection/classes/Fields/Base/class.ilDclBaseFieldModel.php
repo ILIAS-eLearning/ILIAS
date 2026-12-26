@@ -248,9 +248,6 @@ class ilDclBaseFieldModel
         $this->order = $tablefield_setting->getFieldOrder();
     }
 
-    /**
-     * @return bool
-     */
     public function getExportable(): bool
     {
         if (!isset($this->exportable)) {

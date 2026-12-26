@@ -518,9 +518,6 @@ class assClozeTest extends assQuestion implements ilObjQuestionScoringAdjustable
         $this->end_tag = $end_tag;
     }
 
-    /**
-     * @return string
-     */
     public function getFeedbackMode(): string
     {
         return $this->feedbackMode;

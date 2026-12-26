@@ -50,9 +50,6 @@ class PluginIdentification extends AbstractIdentification implements Identificat
         );
     }
 
-    /**
-     * @return string
-     */
     public function getPluginId(): string
     {
         return $this->plugin_id;

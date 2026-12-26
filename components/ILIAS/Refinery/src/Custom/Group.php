@@ -38,7 +38,6 @@ class Group
     /**
      * @param callable $callable
      * @param string|callable $error
-     * @return ConstraintInterface
      */
     public function constraint(callable $callable, $error): ConstraintInterface
     {

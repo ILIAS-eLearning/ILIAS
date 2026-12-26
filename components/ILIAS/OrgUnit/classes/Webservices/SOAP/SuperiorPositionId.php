@@ -36,9 +36,6 @@ class SuperiorPositionId extends Base
         return "getSuperiorPositionId";
     }
 
-    /**
-     * @return array
-     */
     protected function getAdditionalInputParams(): array
     {
         return array();

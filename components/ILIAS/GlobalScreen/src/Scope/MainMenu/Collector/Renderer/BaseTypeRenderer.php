@@ -109,7 +109,6 @@ class BaseTypeRenderer implements TypeRenderer
 
     /**
      * @param isItem $item
-     * @return Symbol
      */
     protected function getStandardSymbol(isItem $item): Symbol
     {
@@ -144,7 +143,6 @@ class BaseTypeRenderer implements TypeRenderer
 
     /**
      * @param string $uri_string
-     * @return URI
      */
     protected function getURI(string $uri_string): URI
     {

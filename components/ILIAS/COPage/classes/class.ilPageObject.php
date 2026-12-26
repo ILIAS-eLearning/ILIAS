@@ -1243,7 +1243,6 @@ s     */
 
     /**
      * update complete page content in db (dom xml content is used)
-     * @return array|bool
      * @throws ilDateTimeException
      * @throws ilWACException
      */
@@ -1621,7 +1620,6 @@ s     */
 
     /**
      * delete content object with hierarchical id $a_hid
-     * @return array|bool
      * @throws ilDateTimeException
      * @throws ilWACException
      */
@@ -1643,7 +1641,6 @@ s     */
      * Delete multiple content objects
      * @param bool $a_update    update page in db (note: update deletes all
      *                          hierarchical ids in DOM!)
-     * @return array|bool
      * @throws ilDateTimeException
      */
     public function deleteContents(
@@ -1662,7 +1659,6 @@ s     */
 
     /**
      * Copy contents to clipboard and cut them from the page
-     * @return array|bool
      * @throws ilDateTimeException
      */
     public function cutContents(array $a_hids): array|bool
@@ -1687,7 +1683,6 @@ s     */
 
     /**
      * Paste contents from pc clipboard
-     * @return array|bool
      * @throws ilDateTimeException
      */
     public function pasteContents(
@@ -1707,7 +1702,6 @@ s     */
 
     /**
      * (De-)activate elements
-     * @return array|bool
      * @throws ilCOPageUnknownPCTypeException
      * @throws ilDateTimeException
      * @throws ilWACException
@@ -1772,7 +1766,6 @@ s     */
      * @param string $a_target
      * @param string $a_spcid
      * @param string $a_tpcid
-     * @return array|bool
      * @throws ilCOPagePCEditException
      * @throws ilCOPageUnknownPCTypeException
      * @throws ilDateTimeException
@@ -2568,7 +2561,6 @@ s     */
 
     /**
      * Get page component model
-     * @return array
      */
     public function getPCModel(): array
     {
@@ -2607,7 +2599,6 @@ s     */
 
     /**
      * Assign characteristic
-     * @return array|bool
      * @throws ilCOPagePCEditException
      * @throws ilCOPageUnknownPCTypeException
      * @throws ilDateTimeException

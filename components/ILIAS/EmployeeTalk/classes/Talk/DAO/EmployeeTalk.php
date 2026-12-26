@@ -59,9 +59,6 @@ final class EmployeeTalk
         $this->template_id = $template_id;
     }
 
-    /**
-     * @return int
-     */
     public function getObjectId(): int
     {
         return $this->objectId;
@@ -69,7 +66,6 @@ final class EmployeeTalk
 
     /**
      * @param int $objectId
-     * @return EmployeeTalk
      */
     public function setObjectId(int $objectId): EmployeeTalk
     {
@@ -77,9 +73,6 @@ final class EmployeeTalk
         return $this;
     }
 
-    /**
-     * @return ilDateTime
-     */
     public function getStartDate(): ilDateTime
     {
         return $this->startDate;
@@ -87,7 +80,6 @@ final class EmployeeTalk
 
     /**
      * @param ilDateTime $startDate
-     * @return EmployeeTalk
      */
     public function setStartDate(ilDateTime $startDate): EmployeeTalk
     {
@@ -95,9 +87,6 @@ final class EmployeeTalk
         return $this;
     }
 
-    /**
-     * @return ilDateTime
-     */
     public function getEndDate(): ilDateTime
     {
         return $this->endDate;
@@ -105,7 +94,6 @@ final class EmployeeTalk
 
     /**
      * @param ilDateTime $endDate
-     * @return EmployeeTalk
      */
     public function setEndDate(ilDateTime $endDate): EmployeeTalk
     {
@@ -113,9 +101,6 @@ final class EmployeeTalk
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function isAllDay(): bool
     {
         return $this->allDay;
@@ -123,7 +108,6 @@ final class EmployeeTalk
 
     /**
      * @param bool $allDay
-     * @return EmployeeTalk
      */
     public function setAllDay(bool $allDay): EmployeeTalk
     {
@@ -131,9 +115,6 @@ final class EmployeeTalk
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getSeriesId(): string
     {
         return $this->seriesId;
@@ -141,7 +122,6 @@ final class EmployeeTalk
 
     /**
      * @param string $seriesId
-     * @return EmployeeTalk
      */
     public function setSeriesId(string $seriesId): EmployeeTalk
     {
@@ -149,9 +129,6 @@ final class EmployeeTalk
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getLocation(): string
     {
         return $this->location;
@@ -159,7 +136,6 @@ final class EmployeeTalk
 
     /**
      * @param string $location
-     * @return EmployeeTalk
      */
     public function setLocation(string $location): EmployeeTalk
     {
@@ -167,9 +143,6 @@ final class EmployeeTalk
         return $this;
     }
 
-    /**
-     * @return int
-     */
     public function getEmployee(): int
     {
         return $this->employee;
@@ -177,7 +150,6 @@ final class EmployeeTalk
 
     /**
      * @param int $employee
-     * @return EmployeeTalk
      */
     public function setEmployee(int $employee): EmployeeTalk
     {
@@ -185,9 +157,6 @@ final class EmployeeTalk
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function isCompleted(): bool
     {
         return $this->completed;
@@ -195,7 +164,6 @@ final class EmployeeTalk
 
     /**
      * @param bool $completed
-     * @return EmployeeTalk
      */
     public function setCompleted(bool $completed): EmployeeTalk
     {
@@ -203,9 +171,6 @@ final class EmployeeTalk
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function isStandalone(): bool
     {
         return $this->standalone;
@@ -213,7 +178,6 @@ final class EmployeeTalk
 
     /**
      * @param bool $standalone
-     * @return EmployeeTalk
      */
     public function setStandalone(bool $standalone): EmployeeTalk
     {

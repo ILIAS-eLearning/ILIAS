@@ -163,7 +163,6 @@ class ilXMLResultSet
      * return column value at colidx and rowidx
      * @param int        $rowIdx
      * @param int|string $colIdx
-     * @return string
      */
     public function getValue(int $rowIdx, $colIdx): string
     {

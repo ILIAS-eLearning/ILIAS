@@ -185,7 +185,6 @@ class ilCmiXapiImporter extends ilXmlImporter
 
     /**
      * Finalize the new CmiXapi Object
-     * @return void
      */
     private function updateNewObj(): void
     {

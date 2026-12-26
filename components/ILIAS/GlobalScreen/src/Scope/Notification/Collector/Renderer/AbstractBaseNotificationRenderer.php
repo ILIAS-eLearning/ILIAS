@@ -43,7 +43,6 @@ abstract class AbstractBaseNotificationRenderer implements NotificationRenderer
 
     /**
      * @param isItem $item
-     * @return string
      */
     protected function buildCloseQuery(isItem $item): string
     {

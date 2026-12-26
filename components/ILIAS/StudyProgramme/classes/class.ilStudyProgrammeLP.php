@@ -49,7 +49,6 @@ class ilStudyProgrammeLP extends ilObjectLP
 
     /**
      * @param bool $search
-     * @return array
      */
     public function getMembers(bool $search = true): array
     {

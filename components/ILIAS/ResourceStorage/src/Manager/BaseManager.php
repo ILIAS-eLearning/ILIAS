@@ -50,7 +50,6 @@ abstract class BaseManager
 
     /**
      * @param bool|string $mimetype
-     * @return void
      */
     protected function checkZIP(bool|string $mimetype): void
     {

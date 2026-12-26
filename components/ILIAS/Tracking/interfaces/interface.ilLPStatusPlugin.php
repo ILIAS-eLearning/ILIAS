@@ -38,20 +38,17 @@ interface ilLPStatusPluginInterface
 
     /**
      * Get all user ids with LP status failed
-     * @return array
      */
     public function getLPFailed(): array;
 
     /**
      * Get all user ids with LP status in progress
-     * @return array
      */
     public function getLPInProgress(): array;
 
     /**
      * Get current status for given user
      * @param int $a_user_id
-     * @return int
      */
     public function getLPStatusForUser(int $a_user_id): int;
 }

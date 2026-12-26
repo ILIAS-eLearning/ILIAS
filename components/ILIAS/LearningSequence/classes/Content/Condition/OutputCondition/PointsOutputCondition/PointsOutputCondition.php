@@ -117,8 +117,6 @@ final class PointsOutputCondition extends AbstractCondition implements OutputCon
 
     /**
      * Returns the points that are awarded when this object is completed.
-     *
-     * @return int
      */
     public function getPoints(): int
     {
@@ -210,7 +208,6 @@ final class PointsOutputCondition extends AbstractCondition implements OutputCon
     /**
      * Returns the points that are required to be set.
      *
-     * @return int
      * @throws LogicException if the points are not set
      */
     private function requirePoints(): int

@@ -54,7 +54,6 @@ class ilLucenePathFilter implements ilLuceneResultFilter
 
     /**
      * Read valid reference ids
-     * @return void
      */
     protected function init(): void
     {

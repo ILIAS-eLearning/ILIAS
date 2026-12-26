@@ -34,15 +34,11 @@ interface ilAssLacCompositeInterface
 
     /**
      * Describes a Composite tree Structure as human readable string
-     *
-     * @return string
      */
     public function describe(): string;
 
     /**
      * Get a human readable description of the Composite element
-     *
-     * @return string
      */
     public function getDescription(): string;
 }

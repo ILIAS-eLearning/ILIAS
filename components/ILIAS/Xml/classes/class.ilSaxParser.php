@@ -131,7 +131,6 @@ abstract class ilSaxParser
 
     /**
      * @param XMLParser|resource $a_xml_parser
-     * @return void
      */
     abstract public function setHandlers($a_xml_parser): void;
 

@@ -74,9 +74,6 @@ class ilADTLocalizedTextDefinition extends ilADTDefinition
         return $a_adt instanceof ilADTLocalizedText;
     }
 
-    /**
-     * @return string
-     */
     public function getDefaultLanguage(): string
     {
         return $this->default_language;
@@ -90,9 +87,6 @@ class ilADTLocalizedTextDefinition extends ilADTDefinition
         $this->default_language = $default_language;
     }
 
-    /**
-     * @return bool
-     */
     public function supportsTranslations(): bool
     {
         return strlen($this->getDefaultLanguage()) > 0;

@@ -29,14 +29,12 @@ interface ilCalendarScheduleFilter
 {
     /**
      * @param array $a_cats
-     * @return array
      */
     public function filterCategories(array $a_cats): array;
 
     /**
      * Modifies event properties. Return null to hide the event.
      * @param ilCalendarEntry $a_event
-     * @return ilCalendarEntry|null
      */
     public function modifyEvent(ilCalendarEntry $a_event): ?ilCalendarEntry;
 

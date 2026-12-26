@@ -246,7 +246,6 @@ class ilDclBaseRecordModel
     /**
      * @param int|string $field_id
      * @param int|string $value
-     * @return void
      */
     public function setRecordFieldValue($field_id, $value): void
     {

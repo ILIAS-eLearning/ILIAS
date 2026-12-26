@@ -133,9 +133,6 @@ class ilTestRandomQuestionSetStagingPoolQuestionList implements Iterator
     }
     // fau.
 
-    /**
-     * @return array
-     */
     public function getLifecycleFilter(): array
     {
         return $this->lifecycle_filter;

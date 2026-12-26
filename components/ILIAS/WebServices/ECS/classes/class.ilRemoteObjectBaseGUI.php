@@ -129,8 +129,6 @@ abstract class ilRemoteObjectBaseGUI extends ilObject2GUI
 
     /**
      * call remote object
-     *
-     * @return bool
      */
     public function callObject(): bool
     {

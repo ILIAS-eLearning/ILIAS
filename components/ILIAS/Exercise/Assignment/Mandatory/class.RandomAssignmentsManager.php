@@ -217,7 +217,6 @@ class RandomAssignmentsManager
      *
      * @param int $ass_id
      * @param int $user_id
-     * @return bool
      */
     public function isAssignmentVisible(
         int $ass_id,

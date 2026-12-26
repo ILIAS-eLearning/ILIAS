@@ -30,7 +30,6 @@ interface ilLuceneResultFilter
     /**
      * Return whether a object reference is valid or not
      * @param int $a_ref_id reference id of object in question
-     * @return boolean
      */
     public function filter(int $a_ref_id): bool;
 }

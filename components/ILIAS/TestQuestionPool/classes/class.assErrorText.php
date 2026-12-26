@@ -930,7 +930,6 @@ class assErrorText extends assQuestion implements ilObjQuestionScoringAdjustable
     /**
      * @param $item
      * @param $class
-     * @return string
      */
     private function getErrorTokenHtml($item, $class, $useLinkTags): string
     {

@@ -89,7 +89,6 @@ class ilStyleDataSet extends ilDataSet
     /**
      * Get xml namespace
      * @param
-     * @return string
      */
     public function getXmlNamespace(string $a_entity, string $a_schema_version): string
     {
@@ -284,7 +283,6 @@ class ilStyleDataSet extends ilDataSet
     /**
      * Get xml record
      * @param
-     * @return array
      */
     public function getXmlRecord(string $a_entity, string $a_version, array $a_set): array
     {
@@ -298,7 +296,6 @@ class ilStyleDataSet extends ilDataSet
     /**
      * Read data
      * @param
-     * @return void
      */
     public function readData(string $a_entity, string $a_version, array $a_ids): void
     {
@@ -547,7 +544,6 @@ class ilStyleDataSet extends ilDataSet
     /**
      * Import record
      * @param
-     * @return void
      */
     public function importRecord(string $a_entity, array $a_types, array $a_rec, ilImportMapping $a_mapping, string $a_schema_version): void
     {

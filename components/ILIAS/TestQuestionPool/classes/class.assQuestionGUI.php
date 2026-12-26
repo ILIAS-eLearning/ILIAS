@@ -1763,9 +1763,6 @@ abstract class assQuestionGUI
         $this->preview_session = $preview_session;
     }
 
-    /**
-     * @return ilAssQuestionPreviewSession|null
-     */
     public function getPreviewSession(): ?ilAssQuestionPreviewSession
     {
         return $this->preview_session;

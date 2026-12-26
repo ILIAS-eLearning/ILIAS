@@ -526,7 +526,6 @@ class ilObjectMetaDataGUI
      * a string with the name of the method.
      * @param array|null                         $commands
      * @param null|array{0: ilObject, 1: string} $callback
-     * @return string
      */
     public function getBlockHTML(?array $commands = null, ?array $callback = null): string
     {

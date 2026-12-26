@@ -110,9 +110,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
         return $this->answers;
     }
 
-    /**
-     * @return mixed
-     */
     public function getJsonStructure(): string
     {
         return $this->json_structure;
@@ -170,7 +167,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
 
     /**
      * @param ilPropertyFormGUI|null $form
-     * @return bool
      */
     public function checkQuestionCustomPart($form = null): bool
     {
@@ -212,7 +208,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
     /**
      * @param $answers
      * @param $answer_options
-     * @return bool
      */
     private function correctAnswerDoesNotExistInAnswerOptions($answers, $answer_options): bool
     {
@@ -641,8 +636,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
      *
      * @param int $active_id
      * @param int $pass
-     *
-     * @return ilUserQuestionResult
      */
     public function getUserQuestionResult($active_id, $pass): ilUserQuestionResult
     {

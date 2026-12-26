@@ -77,7 +77,6 @@ class ilTaxonomyExplorerGUI extends ilTreeExplorerGUI
 
     /**
      * @param array|object $a_node
-     * @return string
      * @throws ilCtrlException
      */
     public function getNodeHref($a_node): string
@@ -104,7 +103,6 @@ class ilTaxonomyExplorerGUI extends ilTreeExplorerGUI
 
     /**
      * @param array|object $a_node
-     * @return string
      */
     public function getNodeIcon($a_node): string
     {
@@ -113,7 +111,6 @@ class ilTaxonomyExplorerGUI extends ilTreeExplorerGUI
 
     /**
      * @param array|object $a_node
-     * @return bool
      */
     public function isNodeHighlighted($a_node): bool
     {
@@ -128,7 +125,6 @@ class ilTaxonomyExplorerGUI extends ilTreeExplorerGUI
 
     /**
      * @param array|object $a_node
-     * @return string
      */
     public function getNodeOnClick($a_node): string
     {

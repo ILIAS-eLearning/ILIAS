@@ -102,7 +102,6 @@ abstract class ilADTDBBridge
 
     /**
      * Get primary fields
-     * @return array
      */
     public function getPrimary(): array
     {
@@ -111,7 +110,6 @@ abstract class ilADTDBBridge
 
     /**
      * Convert primary keys array to sql string
-     * @return string
      * @see ilADTActiveRecord (:TODO: needed for multi)
      */
     public function buildPrimaryWhere(): string
@@ -163,7 +161,6 @@ abstract class ilADTDBBridge
 
     /**
      * true if table storage relies on the default 'value' column
-     * @return bool
      */
     public function supportsDefaultValueColumn(): bool
     {

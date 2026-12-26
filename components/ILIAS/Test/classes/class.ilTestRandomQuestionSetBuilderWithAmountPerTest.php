@@ -26,9 +26,6 @@ declare(strict_types=1);
  */
 class ilTestRandomQuestionSetBuilderWithAmountPerTest extends ilTestRandomQuestionSetBuilder
 {
-    /**
-     * @return bool
-     */
     public function checkBuildable(): bool
     {
         $question_stage = $this->getSrcPoolDefListRelatedQuestUniqueCollection($this->source_pool_definition_list);

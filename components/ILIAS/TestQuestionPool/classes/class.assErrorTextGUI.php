@@ -156,7 +156,6 @@ class assErrorTextGUI extends assQuestionGUI implements ilGuiQuestionScoringAdju
 
     /**
      * @param ilPropertyFormGUI $form
-     * @return ilPropertyFormGUI
      */
     public function populateAnswerSpecificFormPart(ilPropertyFormGUI $form): ilPropertyFormGUI
     {
@@ -185,7 +184,6 @@ class assErrorTextGUI extends assQuestionGUI implements ilGuiQuestionScoringAdju
 
     /**
      * @param $form ilPropertyFormGUI
-     * @return ilPropertyFormGUI
      */
     public function populateQuestionSpecificFormPart(ilPropertyFormGUI $form): ilPropertyFormGUI
     {
@@ -472,7 +470,6 @@ class assErrorTextGUI extends assQuestionGUI implements ilGuiQuestionScoringAdju
      * Returns an html string containing a question specific representation of the answers so far
      * given in the test for use in the right column in the scoring adjustment user interface.
      * @param array $relevant_answers
-     * @return string
      */
     public function getAggregatedAnswersView(array $relevant_answers): string
     {

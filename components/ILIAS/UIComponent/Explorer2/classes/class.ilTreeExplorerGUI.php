@@ -246,7 +246,6 @@ abstract class ilTreeExplorerGUI extends ilExplorerBaseGUI implements \ILIAS\UI\
     /**
      * Does a node match a search term (or is search term empty)
      * @param object|array $node
-     * @return bool
      */
     protected function matches($node): bool
     {
@@ -368,7 +367,6 @@ abstract class ilTreeExplorerGUI extends ilExplorerBaseGUI implements \ILIAS\UI\
      * Should return an array of ilCtrl-enabled command classes which should be used to build the URL for
      * the expand/collapse actions applied on a tree node
      * @param $record
-     * @return array
      */
     protected function getNodeStateToggleCmdClasses($record): array
     {

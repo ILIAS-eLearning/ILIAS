@@ -30,7 +30,6 @@ interface JobCollection extends \Countable, \IteratorAggregate
     /**
      * Returns all the elements of this collection that satisfy the predicate $callable.
      * @param callable(\ILIAS\Cron\Job\JobEntity): bool $callable
-     * @return static
      */
     public function filter(callable $callable): static;
 
@@ -40,7 +39,6 @@ interface JobCollection extends \Countable, \IteratorAggregate
      * Calling this method will only return the selected slice and NOT change the elements contained in the collection slice is called on.
      * @param int $offset The offset to start from.
      * @param int|null $length The maximum number of elements to return, or null for no limit.
-     * @return static
      */
     public function slice(int $offset, ?int $length = null): static;
 

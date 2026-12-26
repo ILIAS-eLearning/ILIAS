@@ -76,7 +76,6 @@ class ilSoapHook
      * Get a registered soap method by name
      *
      * @param string $name
-     * @return ilSoapMethod|null
      */
     public function getMethodByName(string $name): ?ilSoapMethod
     {

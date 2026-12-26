@@ -158,7 +158,6 @@ class ilCmiXapiHighscoreReport
 
     /**
      * @param array $allDurations
-     * @return string
      */
     protected function fetchTotalDuration(array $allDurations): string
     {

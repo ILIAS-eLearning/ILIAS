@@ -565,9 +565,6 @@ class assTextSubset extends assQuestion implements ilObjQuestionScoringAdjustabl
         return json_encode($result);
     }
 
-    /**
-     * @return array
-     */
     protected function getSolutionSubmit(): array
     {
         $purifier = $this->getHtmlUserSolutionPurifier();

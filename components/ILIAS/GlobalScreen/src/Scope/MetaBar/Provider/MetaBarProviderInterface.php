@@ -26,8 +26,5 @@ namespace ILIAS\GlobalScreen\Scope\MetaBar\Provider;
  */
 interface MetaBarProviderInterface
 {
-    /**
-     * @return string
-     */
     public function getProviderNameForPresentation(): string;
 }

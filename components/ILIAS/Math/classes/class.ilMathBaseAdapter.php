@@ -96,7 +96,6 @@ abstract class ilMathBaseAdapter implements ilMathAdapter
 
     /**
      * @param float|string|int $float_str
-     * @return string
      */
     protected function exp2dec($float_str): string
     {

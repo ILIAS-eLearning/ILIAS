@@ -91,8 +91,6 @@ abstract class ilObjectPlugin extends ilObject2
      *
      * @param string $pluginId
      * @param string $langVar
-     *
-     * @return bool
      */
     public static function langExitsById(string $pluginId, string $langVar): bool
     {

@@ -119,8 +119,6 @@ class assAnswerCloze extends ASS_AnswerSimple
 
     /**
      * Returns the lower bound
-     *
-     * @return null|string
      */
     public function getLowerBound(): ?string
     {
@@ -129,8 +127,6 @@ class assAnswerCloze extends ASS_AnswerSimple
 
     /**
      * Returns the upper bound
-     *
-     * @return null|string
      */
     public function getUpperBound(): ?string
     {
@@ -145,9 +141,6 @@ class assAnswerCloze extends ASS_AnswerSimple
         $this->gap_size = $gap_size;
     }
 
-    /**
-     * @return int
-     */
     public function getGapSize(): int
     {
         return $this->gap_size;

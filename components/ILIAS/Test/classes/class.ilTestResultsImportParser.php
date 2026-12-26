@@ -56,9 +56,6 @@ class ilTestResultsImportParser extends ilSaxParser
         $this->import_directory = dirname($a_xml_file);
     }
 
-    /**
-     * @return array
-     */
     public function getQuestionIdMapping(): array
     {
         return $this->question_id_mapping;
@@ -72,9 +69,6 @@ class ilTestResultsImportParser extends ilSaxParser
         $this->question_id_mapping = $question_id_mapping;
     }
 
-    /**
-     * @return array
-     */
     public function getSrcPoolDefIdMapping(): array
     {
         return $this->src_pool_def_id_mapping;
@@ -341,7 +335,6 @@ class ilTestResultsImportParser extends ilSaxParser
 
     /**
      * @param array{value1: ?string, value2: ?string} $a_attribs
-     * @return ?string
      */
     private function importParticipantsUploadedFiles(array $a_attribs): ?string
     {

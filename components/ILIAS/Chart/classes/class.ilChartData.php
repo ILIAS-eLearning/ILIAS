@@ -70,8 +70,6 @@ abstract class ilChartData
 
     /**
      * Get data
-     *
-     * @return array
      */
     public function getData(): array
     {

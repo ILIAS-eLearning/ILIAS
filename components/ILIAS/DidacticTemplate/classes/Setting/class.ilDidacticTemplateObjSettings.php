@@ -136,7 +136,6 @@ class ilDidacticTemplateObjSettings
      * Transfer auto generated flag if source is auto generated
      * @param int $a_src
      * @param int $a_dest
-     * @return bool
      */
     public static function transferAutoGenerateStatus(int $a_src, int $a_dest): bool
     {

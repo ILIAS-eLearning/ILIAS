@@ -272,9 +272,6 @@ final class SubsetInputCondition extends AbstractCondition implements
         $this->source_ref_ids = $source_ref_ids;
     }
 
-    /**
-     * @return int
-     */
     public function getSubset(): int
     {
         if ($this->subset !== null) {
@@ -388,9 +385,6 @@ final class SubsetInputCondition extends AbstractCondition implements
         return $this->source_ref_ids;
     }
 
-    /**
-     * @return int
-     */
     private function requireSubset(): int
     {
         if ($this->subset === null) {

@@ -37,7 +37,6 @@ class ilCourseReferenceLP extends ilObjectLP
 
     /**
      * @param bool $a_search
-     * @return array
      */
     public function getMembers(bool $search = true): array
     {

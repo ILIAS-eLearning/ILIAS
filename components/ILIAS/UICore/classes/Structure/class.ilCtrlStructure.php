@@ -406,7 +406,6 @@ class ilCtrlStructure implements ilCtrlStructureInterface
     /**
      * Helper function to lowercase strings.
      * @param string $string
-     * @return string
      */
     private function lowercase(string $string): string
     {

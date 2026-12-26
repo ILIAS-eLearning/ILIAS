@@ -31,7 +31,6 @@ class Levenshtein
      *
      * @param string $str string for distance calculation
      * @param int $maximumDistance maximum allowed distance, limits the calculation of the Levenshtein distance. A maximum distance of 0 disables the function
-     * @return Transformation
      */
     public function standard(string $str, int $maximumDistance): Transformation
     {
@@ -47,7 +46,6 @@ class Levenshtein
      * @param float $cost_insertion cost for insertion default 1.0
      * @param float $cost_replacement cost for replacement default 1.0
      * @param float $cost_deletion cost for deletion default 1.0
-     * @return Transformation
      */
     public function custom(
         string $str,

@@ -83,7 +83,6 @@ class ilExerciseGSToolProvider extends AbstractDynamicToolProvider
     /**
      * @param int[]   $ass_ids
      * @param Button[][] $buttons
-     * @return string
      * @throws ilDateTimeException
      * @throws ilExcUnknownAssignmentTypeException
      */

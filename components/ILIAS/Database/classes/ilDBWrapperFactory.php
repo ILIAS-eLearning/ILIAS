@@ -37,7 +37,6 @@ class ilDBWrapperFactory
 {
     /**
      * @param string $a_type
-     * @return ilDBPdoInterface
      * @throws ilDatabaseException
      */
     public static function getWrapper(string $a_type): \ilDBPdoInterface

@@ -60,7 +60,6 @@ class ilPCPluggedGUI extends ilPageContentGUI
     }
 
     /**
-     * @return mixed
      * @throws ilCtrlException
      */
     public function executeCommand(): mixed

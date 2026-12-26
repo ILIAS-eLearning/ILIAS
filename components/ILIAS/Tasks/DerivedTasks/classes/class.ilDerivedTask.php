@@ -49,8 +49,6 @@ class ilDerivedTask
 
     /**
      * Get ref id
-     *
-     * @return int
      */
     public function getRefId(): int
     {
@@ -59,33 +57,22 @@ class ilDerivedTask
 
     /**
      * Get wsp id
-     *
-     * @return int
      */
     public function getWspId(): int
     {
         return $this->wsp_id;
     }
 
-    /**
-     * @return int
-     */
     public function getDeadline(): int
     {
         return $this->deadline;
     }
 
-    /**
-     * @return int
-     */
     public function getStartingTime(): int
     {
         return $this->starting_time;
     }
 
-    /**
-     * @return string
-     */
     public function getTitle(): string
     {
         return $this->title;

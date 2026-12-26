@@ -1157,7 +1157,6 @@ class ilUtil
      * Checks if a given string contains HTML or not
      *
      * @param string $a_text Text which should be checked
-     * @return boolean
      * @access public
      * @static
      */

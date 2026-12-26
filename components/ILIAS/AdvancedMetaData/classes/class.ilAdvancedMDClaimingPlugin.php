@@ -48,7 +48,6 @@ abstract class ilAdvancedMDClaimingPlugin extends ilPlugin
      * @param string   $a_description
      * @param bool     $a_active
      * @param string[] $a_obj_types
-     * @return int
      */
     public static function createDBRecord(
         string $a_title,
@@ -128,7 +127,6 @@ abstract class ilAdvancedMDClaimingPlugin extends ilPlugin
      * @param string   $a_description
      * @param bool     $a_active
      * @param string[] $a_obj_types
-     * @return bool
      */
     public static function updateDBRecord(
         int $a_record_id,

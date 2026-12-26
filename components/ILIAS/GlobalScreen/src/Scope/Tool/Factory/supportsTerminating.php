@@ -36,13 +36,7 @@ interface supportsTerminating
      */
     public function withTerminatedCallback(Closure $callback): supportsTerminating;
 
-    /**
-     * @return Closure|null
-     */
     public function getTerminatedCallback(): ?Closure;
 
-    /**
-     * @return bool
-     */
     public function hasTerminatedCallback(): bool;
 }

@@ -42,25 +42,16 @@ class ContextServices
         $this->collection = new CalledContexts($this->context_repository);
     }
 
-    /**
-     * @return CalledContexts
-     */
     public function stack(): CalledContexts
     {
         return $this->collection;
     }
 
-    /**
-     * @return ScreenContext
-     */
     public function current(): ScreenContext
     {
         return $this->collection->current();
     }
 
-    /**
-     * @return CalledContexts
-     */
     public function claim(): CalledContexts
     {
         return $this->collection;
@@ -71,9 +62,6 @@ class ContextServices
         return new ContextCollection($this->context_repository);
     }
 
-    /**
-     * @return ContextRepository
-     */
     public function availableContexts(): ContextRepository
     {
         return $this->context_repository;

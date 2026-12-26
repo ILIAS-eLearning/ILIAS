@@ -51,9 +51,6 @@ class ilTestSkillLevelThresholdList
         $this->testId = $testId;
     }
 
-    /**
-     * @return int
-     */
     public function getTestId(): int
     {
         return $this->testId;
@@ -105,7 +102,6 @@ class ilTestSkillLevelThresholdList
 
     /**
      * @param array $data
-     * @return ilTestSkillLevelThreshold
      */
     private function buildSkillLevelThresholdByArray($data): ilTestSkillLevelThreshold
     {

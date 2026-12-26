@@ -142,9 +142,6 @@ class ExportRandomQuestionSet extends Export
         return $question_qti_xml;
     }
 
-    /**
-     * @return array
-     */
     protected function getQuestionIds(): array
     {
         $question_ids = [];

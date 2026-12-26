@@ -84,9 +84,6 @@ class ilTestParticipantData
         $this->participantAccessFilter = $participantAccessFilter;
     }
 
-    /**
-     * @return bool
-     */
     public function isScoredParticipantsFilterEnabled(): bool
     {
         return $this->scoredParticipantsFilterEnabled;

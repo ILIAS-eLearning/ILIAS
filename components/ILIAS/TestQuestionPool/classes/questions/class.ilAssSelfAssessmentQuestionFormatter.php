@@ -24,7 +24,6 @@ class ilAssSelfAssessmentQuestionFormatter implements ilAssSelfAssessmentMigrato
     /**
      * Original code copied from \assQuestion::formatSAQuestion (author: akill)
      * @param $html string
-     * @return string
      */
     public function format($string): string
     {
@@ -41,7 +40,6 @@ class ilAssSelfAssessmentQuestionFormatter implements ilAssSelfAssessmentMigrato
 
     /**
      * @param string $string
-     * @return string
      */
     protected function handleLineBreaks($string): string
     {
@@ -54,7 +52,6 @@ class ilAssSelfAssessmentQuestionFormatter implements ilAssSelfAssessmentMigrato
 
     /**
      * @param string $string
-     * @return string
      */
     protected function stripHtmlExceptSelfAssessmentTags($string): string
     {
@@ -73,7 +70,6 @@ class ilAssSelfAssessmentQuestionFormatter implements ilAssSelfAssessmentMigrato
 
     /**
      * @param string $string
-     * @return string
      */
     public function migrateToLmContent($string): string
     {

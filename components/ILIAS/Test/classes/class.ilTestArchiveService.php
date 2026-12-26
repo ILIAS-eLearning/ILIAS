@@ -153,7 +153,6 @@ class ilTestArchiveService
     /**
      * @param $activeId
      * @param $pass
-     * @return string
      */
     private function renderOverviewContent($activeId, $pass): string
     {
@@ -183,7 +182,6 @@ class ilTestArchiveService
     /**
      * @param $activeId
      * @param $pass
-     * @return string
      */
     private function buildOverviewFilename($activeId, $pass): string
     {

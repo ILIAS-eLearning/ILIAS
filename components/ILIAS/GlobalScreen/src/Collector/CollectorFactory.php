@@ -53,7 +53,6 @@ class CollectorFactory
     }
 
     /**
-     * @return MainMenuMainCollector
      * @throws Throwable
      */
     public function mainmenu(): MainMenuMainCollector

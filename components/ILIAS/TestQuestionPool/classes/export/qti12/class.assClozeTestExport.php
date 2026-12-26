@@ -478,7 +478,6 @@ class assClozeTestExport extends assQuestionExport
 
     /**
      * @param ilAssSpecificFeedbackIdentifier $fbIdentifier
-     * @return string
      */
     public function buildQtiExportIdent(ilAssSpecificFeedbackIdentifier $fbIdentifier): string
     {

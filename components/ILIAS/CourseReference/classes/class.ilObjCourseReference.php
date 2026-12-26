@@ -55,9 +55,6 @@ class ilObjCourseReference extends ilContainerReference
         $this->member_update = $status;
     }
 
-    /**
-     * @return bool
-     */
     public function isMemberUpdateEnabled(): bool
     {
         return $this->member_update;
@@ -65,7 +62,6 @@ class ilObjCourseReference extends ilContainerReference
 
     /**
      * @param int $obj_id
-     * @return bool
      */
     public static function lookupMemberUpdateEnabled(int $obj_id): bool
     {

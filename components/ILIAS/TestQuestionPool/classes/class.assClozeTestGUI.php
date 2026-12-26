@@ -489,8 +489,6 @@ JS;
      *
      * @param $form	 		ilPropertyFormGUI	Reference to the form, that receives the point.
      * @param $gapCounter	integer				Ordinal number of the gap in the sequence of gaps
-     *
-     * @return ilPropertyFormGUI
      */
     protected function populateGapFormPart($form, $gapCounter): ilPropertyFormGUI
     {
@@ -572,8 +570,6 @@ JS;
      * @param $form			ilPropertyFormGUI	Reference to the form, that receives the point.
      * @param $gap			mixed				Raw text gap item.
      * @param $gapCounter	integer				Ordinal number of the gap in the sequence of gaps
-     *
-     * @return ilPropertyFormGUI
      */
     protected function populateSelectGapFormPart($form, $gap, $gapCounter): ilPropertyFormGUI
     {
@@ -603,8 +599,6 @@ JS;
      * @param $form			ilPropertyFormGUI	Reference to the form, that receives the point.
      * @param $gap			mixed				Raw text gap item.
      * @param $gapCounter	integer				Ordinal number of the gap in the sequence of gaps
-     *
-     * @return ilPropertyFormGUI
      */
     protected function populateTextGapFormPart($form, $gap, $gapCounter): ilPropertyFormGUI
     {
@@ -632,8 +626,6 @@ JS;
      * @param $form			ilPropertyFormGUI	Reference to the form, that receives the point.
      * @param $gap			mixed				Raw numeric gap item.
      * @param $gapCounter	integer				Ordinal number of the gap in the sequence of gaps.
-     *
-     * @return ilPropertyFormGUI
      */
     protected function populateNumericGapFormPart($form, $gap, $gapCounter): ilPropertyFormGUI
     {
@@ -1036,7 +1028,6 @@ JS;
      * @param assClozeGap $gap
      * @param $gap_index
      * @param $gap_combinations
-     * @return string
      */
     protected function getBestSolutionText($gap, $gap_index, $gap_combinations): string
     {
@@ -1215,7 +1206,6 @@ JS;
      * Returns an html string containing a question specific representation of the answers so far
      * given in the test for use in the right column in the scoring adjustment user interface.
      * @param array $relevant_answers
-     * @return string
      */
     public function getAggregatedAnswersView(array $relevant_answers): string
     {

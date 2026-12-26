@@ -83,7 +83,6 @@ class ilOrgUnitExplorerGUI extends ilTreeExplorerGUI implements TreeRecursion
      * Get node icon
      * @param array|object $a_node
      * Return custom icon of OrgUnit type if existing
-     * @return string
      */
     public function getNodeIcon($a_node): string
     {
@@ -153,7 +152,6 @@ class ilOrgUnitExplorerGUI extends ilTreeExplorerGUI implements TreeRecursion
 
     /**
      * @param object|array $a_node
-     * @return bool
      */
     public function isNodeClickable($a_node): bool
     {
@@ -171,7 +169,6 @@ class ilOrgUnitExplorerGUI extends ilTreeExplorerGUI implements TreeRecursion
 
     /**
      * @param $a_node
-     * @return bool
      */
     public function isNodeSelectable($a_node): bool
     {
@@ -209,7 +206,6 @@ class ilOrgUnitExplorerGUI extends ilTreeExplorerGUI implements TreeRecursion
 
     /**
      * @param $a_node
-     * @return array
      */
     private function getNodeArrayRepresentation($a_node): array
     {

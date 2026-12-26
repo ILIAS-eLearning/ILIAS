@@ -87,8 +87,6 @@ abstract class AbstractCondition
 
     /**
      * Checks if the condition is fulfilled.
-     *
-     * @return bool
      */
     abstract public function check(): bool;
 
@@ -106,8 +104,6 @@ abstract class AbstractCondition
     /**
      * Returns the additional form for the condition.
      * Has to be implemented by the child class if an additional form is needed.
-     *
-     * @return FormStandard|null
      */
     public function getAdditionalForm(): ?FormStandard
     {
@@ -180,9 +176,6 @@ abstract class AbstractCondition
         }
     }
 
-    /**
-     * @return string|null
-     */
     public function getName(): ?string
     {
         return static::NAME;
@@ -208,7 +201,6 @@ abstract class AbstractCondition
      * Returns an array of steps to configure the condition.
      * Has to be implemented by the child class if additional steps are needed.
      *
-     * @return array
      * @throws ilCtrlException
      */
     public function setupSteps(): array
@@ -217,9 +209,6 @@ abstract class AbstractCondition
         return [$this->buildStep()];
     }
 
-    /**
-     * @return int|null
-     */
     public function getObjRefId(): ?int
     {
         return $this->obj_ref_id;
@@ -233,9 +222,6 @@ abstract class AbstractCondition
         $this->obj_ref_id = $obj_ref_id;
     }
 
-    /**
-     * @return int|null
-     */
     public function getLsoRefId(): ?int
     {
         return $this->lso_ref_id;
@@ -249,9 +235,6 @@ abstract class AbstractCondition
         $this->lso_ref_id = $lso_ref_id;
     }
 
-    /**
-     * @return int|null
-     */
     public function getConditionId(): ?int
     {
         return $this->condition_id;
@@ -273,9 +256,6 @@ abstract class AbstractCondition
         $this->type_id = $type_id;
     }
 
-    /**
-     * @return int|null
-     */
     public function getTypeId(): ?int
     {
         return $this->type_id ?: $this->getTypeIdFromDb();
@@ -387,7 +367,6 @@ abstract class AbstractCondition
      *
      * @param string $command
      * @param bool $with_configuration_gui
-     * @return URI
      * @throws ilCtrlException
      */
     protected function buildUrl(string $command, bool $with_configuration_gui = false): URI
@@ -485,8 +464,6 @@ abstract class AbstractCondition
 
     /**
      * Returns the database interface.
-     *
-     * @return ilDBInterface
      */
     protected function getDatabase(): ilDBInterface
     {
@@ -527,7 +504,6 @@ abstract class AbstractCondition
     /**
      * Returns the type ID for this condition.
      *
-     * @return int
      * @throws LogicException if the condition type is not registered
      */
     protected function getTypeIdFromDb(): int
@@ -604,7 +580,6 @@ abstract class AbstractCondition
      * Extracts the identifier for the condition type from the class name.
      *
      * @param string $class
-     * @return string
      */
     public static function getIdentifierForClass(string $class): string
     {
@@ -615,8 +590,6 @@ abstract class AbstractCondition
 
     /**
      * Determines the command to use for the next step based on whether configuration is required.
-     *
-     * @return string
      */
     protected function getStepCommand(): string
     {
@@ -629,7 +602,6 @@ abstract class AbstractCondition
      * @param array $additional_parameters , e.g. subtypes
      * @param string|null $label
      * @param string|null $command , e.g. 'save' or 'configure'
-     * @return Bulky
      * @throws ilCtrlException
      */
     protected function buildStep(
@@ -674,8 +646,6 @@ abstract class AbstractCondition
     /**
      * Determines whether the condition requires additional configuration.
      * Override this method in child classes if configuration is needed.
-     *
-     * @return bool
      */
     protected function requiresConfiguration(): bool
     {
@@ -685,8 +655,6 @@ abstract class AbstractCondition
     /**
      * Determines whether multiple conditions of the same type are allowed for the same object.
      * Override this method in child classes if multiple conditions of the same type are NOT allowed.
-     *
-     * @return bool
      */
     public function allowMultipleConditionsOfSameType(): bool
     {
@@ -859,7 +827,6 @@ abstract class AbstractCondition
     /**
      * Returns the learning sequence object associated with this condition.
      *
-     * @return ilObjLearningSequence
      * @throws LogicException if the LSO ref id is not set or the object is not an ilObjLearningSequence
      */
     protected function getLso(): ilObjLearningSequence
@@ -933,9 +900,6 @@ abstract class AbstractCondition
         }
     }
 
-    /**
-     * @return array
-     */
     public function getData(): array
     {
         if ($this->condition_id === null) {

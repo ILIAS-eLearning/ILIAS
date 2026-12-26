@@ -102,7 +102,6 @@ class ilQuestionCumulatedStatisticsTableGUI extends ilTable2GUI
 
     /**
      * @param string $a_field
-     * @return bool
      */
     public function numericOrdering(string $a_field): bool
     {

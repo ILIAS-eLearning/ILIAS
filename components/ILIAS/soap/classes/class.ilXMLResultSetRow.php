@@ -31,7 +31,6 @@ class ilXMLResultSetRow
      * set column value
      * @param int|string $index
      * @param string
-     * @return void
      */
     public function setValue($index, string $value): void
     {
@@ -60,7 +59,6 @@ class ilXMLResultSetRow
     /**
      * Return value for column with specified index
      * @param int|string $idx
-     * @return string
      */
     public function getValue($idx): string
     {

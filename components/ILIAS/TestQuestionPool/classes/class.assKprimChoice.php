@@ -449,7 +449,6 @@ class assKprimChoice extends assQuestion implements ilObjQuestionScoringAdjustab
 
     /**
      * @param ilLanguage $lng
-     * @return array
      */
     public function getAnswerTypeSelectOptions(ilLanguage $lng): array
     {

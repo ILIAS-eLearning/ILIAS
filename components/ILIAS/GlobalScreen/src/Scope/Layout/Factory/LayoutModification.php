@@ -55,7 +55,6 @@ interface LayoutModification
     public function withLowPriority(): LayoutModification;
 
     /**
-     * @return bool
      * @deprecated
      */
     public function isFinal(): bool;
@@ -66,33 +65,15 @@ interface LayoutModification
      */
     public function withModification(Closure $closure): LayoutModification;
 
-    /**
-     * @return bool
-     */
     public function hasValidModification(): bool;
 
-    /**
-     * @return Closure
-     */
     public function getModification(): Closure;
 
-    /**
-     * @return string|null
-     */
     public function getClosureFirstArgumentType(): string;
 
-    /**
-     * @return string
-     */
     public function getClosureReturnType(): string;
 
-    /**
-     * @return bool
-     */
     public function firstArgumentAllowsNull(): bool;
 
-    /**
-     * @return bool
-     */
     public function returnTypeAllowsNull(): bool;
 }

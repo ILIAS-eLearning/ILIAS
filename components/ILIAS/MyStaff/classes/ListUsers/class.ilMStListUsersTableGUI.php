@@ -211,7 +211,6 @@ class ilMStListUsersTableGUI extends \ilTable2GUI
 
     /**
      * @param array<ilMStListUser> $a_set
-     * @return void
      * @throws \ilCtrlException
      * @throws \ilTemplateException
      */

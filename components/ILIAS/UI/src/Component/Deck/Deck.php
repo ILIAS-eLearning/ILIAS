@@ -49,7 +49,6 @@ interface Deck extends Component
     /**
      * Set the cards to be displayed in the deck
      * @param \ILIAS\UI\Component\Card\Card[] $cards
-     * @return Deck
      */
     public function withCards(array $cards): Deck;
 

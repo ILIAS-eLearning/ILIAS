@@ -77,7 +77,6 @@ class StatusManager
     /**
      * This will return true, if a survey without appraisees is finished
      * Note: Code will be gathered from session
-     * @return bool
      */
     public function cantStartAgain(): bool
     {
@@ -114,7 +113,6 @@ class StatusManager
 
     /**
      * Can the current user mail the confirmation
-     * @return bool
      */
     public function canMailUserResults(): bool
     {

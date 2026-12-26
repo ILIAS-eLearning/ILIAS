@@ -62,17 +62,11 @@ class ilAssLacAnswerIndexNotExist extends ilAssLacException implements ilAssLacF
         parent::__construct($msg);
     }
 
-    /**
-     * @return int
-     */
     public function getQuestionIndex(): int
     {
         return $this->question_index;
     }
 
-    /**
-     * @return int
-     */
     public function getAnswerIndex(): int
     {
         return $this->answer_index;
@@ -80,7 +74,6 @@ class ilAssLacAnswerIndexNotExist extends ilAssLacException implements ilAssLacF
 
     /**
      * @param ilLanguage $lng
-     * @return string
      */
     public function getFormAlert(ilLanguage $lng): string
     {

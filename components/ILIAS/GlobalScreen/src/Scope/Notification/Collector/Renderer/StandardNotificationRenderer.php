@@ -54,7 +54,6 @@ class StandardNotificationRenderer extends AbstractBaseNotificationRenderer impl
      * been closed.
      * @param Notification $ui_notification_item
      * @param isItem       $item
-     * @return Notification
      */
     protected function attachJSCloseEvent(Notification $ui_notification_item, isItem $item): Notification
     {

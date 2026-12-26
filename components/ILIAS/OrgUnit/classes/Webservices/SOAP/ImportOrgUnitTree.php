@@ -30,7 +30,6 @@ class ImportOrgUnitTree extends Base
 
     /**
      * @param array $params
-     * @return void
      * @throws \ilSoapPluginException
      */
     protected function run(array $params): bool

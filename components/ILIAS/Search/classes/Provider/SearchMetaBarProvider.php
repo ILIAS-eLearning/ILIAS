@@ -34,9 +34,6 @@ use ilUIHookProcessor;
  */
 class SearchMetaBarProvider extends AbstractStaticMetaBarProvider implements StaticMetaBarProvider
 {
-    /**
-     * @return IdentificationInterface
-     */
     private function getId(): IdentificationInterface
     {
         return $this->if->identifier('search');

@@ -31,7 +31,6 @@ class BaseMetaBarItemRenderer extends AbstractMetaBarItemRenderer implements Met
 {
     /**
      * @param isItem $item
-     * @return Component
      */
     protected function getSpecificComponentForItem(isItem $item): Component
     {

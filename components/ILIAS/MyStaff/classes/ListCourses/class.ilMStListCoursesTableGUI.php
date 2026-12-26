@@ -311,7 +311,6 @@ class ilMStListCoursesTableGUI extends ilTable2GUI
 
     /**
      * @param array<\ILIAS\MyStaff\ListCourses\ilMStListCourse> $a_set
-     * @return void
      * @throws \ilCtrlException
      * @throws \ilTemplateException
      */

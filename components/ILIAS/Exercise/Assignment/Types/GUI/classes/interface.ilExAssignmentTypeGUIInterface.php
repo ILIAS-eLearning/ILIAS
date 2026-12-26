@@ -38,7 +38,6 @@ interface ilExAssignmentTypeGUIInterface
 
     /**
      * Get form values array from assignment
-     * @return array
      */
     public function getFormValuesArray(ilExAssignment $ass): array;
 

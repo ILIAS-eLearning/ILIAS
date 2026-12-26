@@ -28,7 +28,6 @@ class ilADTExternalLinkSearchBridgeSingle extends ilADTSearchBridgeSingle
     /**
      * Is valid type
      * @param ilADT $a_adt
-     * @return bool
      */
     protected function isValidADTDefinition(\ilADTDefinition $a_adt_def): bool
     {
@@ -87,7 +86,6 @@ class ilADTExternalLinkSearchBridgeSingle extends ilADTSearchBridgeSingle
      * @param string $a_element_id
      * @param int    $mode
      * @param array  $quotedWords
-     * @return string
      */
     public function getSQLCondition(string $a_element_id, int $mode = self::SQL_LIKE, array $quotedWords = []): string
     {
@@ -147,7 +145,6 @@ class ilADTExternalLinkSearchBridgeSingle extends ilADTSearchBridgeSingle
     /**
      * Is in condition
      * @param ilADT $a_adt
-     * @return bool
      */
     public function isInCondition(ilADT $a_adt): bool
     {
@@ -164,7 +161,6 @@ class ilADTExternalLinkSearchBridgeSingle extends ilADTSearchBridgeSingle
 
     /**
      * get serialized value
-     * @return string
      */
     public function getSerializedValue(): string
     {

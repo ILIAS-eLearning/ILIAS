@@ -53,7 +53,6 @@ class ilTestQuestionRelatedObjectivesList
 
     /**
      * @param integer $questionId
-     * @return bool
      */
     public function hasQuestionRelatedObjectives($questionId): bool
     {
@@ -86,7 +85,6 @@ class ilTestQuestionRelatedObjectivesList
 
     /**
      * @param integer $questionId
-     * @return string
      */
     public function getQuestionRelatedObjectiveTitles($questionId): string
     {

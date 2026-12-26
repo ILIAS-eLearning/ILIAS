@@ -35,9 +35,6 @@ class ilAssLacLesserOperation extends ilAssLacAbstractOperation
         return "mit weniger als ";
     }
 
-    /**
-     * @return string
-     */
     public function getPattern(): string
     {
         return self::$pattern;

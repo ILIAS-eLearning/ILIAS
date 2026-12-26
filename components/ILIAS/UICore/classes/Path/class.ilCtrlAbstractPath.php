@@ -171,7 +171,6 @@ abstract class ilCtrlAbstractPath implements ilCtrlPathInterface
      *
      * @param ilCtrlContextInterface $context
      * @param string                 $target_class
-     * @return string|null
      */
     protected function getPathToRelatedClassInContext(ilCtrlContextInterface $context, string $target_class): ?string
     {
@@ -197,7 +196,6 @@ abstract class ilCtrlAbstractPath implements ilCtrlPathInterface
      *
      * @param string $child_class
      * @param string $parent_class
-     * @return bool
      */
     protected function isClassChildOf(string $child_class, string $parent_class): bool
     {
@@ -215,7 +213,6 @@ abstract class ilCtrlAbstractPath implements ilCtrlPathInterface
      *
      * @param string $parent_class
      * @param string $child_class
-     * @return bool
      */
     protected function isClassParentOf(string $parent_class, string $child_class): bool
     {
@@ -232,7 +229,6 @@ abstract class ilCtrlAbstractPath implements ilCtrlPathInterface
      *
      * @param string      $cid
      * @param string|null $path
-     * @return string
      */
     protected function appendCid(string $cid, ?string $path = null): string
     {

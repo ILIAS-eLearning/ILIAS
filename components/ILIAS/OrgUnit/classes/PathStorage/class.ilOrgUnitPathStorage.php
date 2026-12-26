@@ -120,7 +120,6 @@ class ilOrgUnitPathStorage extends ActiveRecord
     /**
      * Get ref id path array
      * @param bool $sort_by_title
-     * @return array
      */
     public static function getTextRepresentationOfOrgUnits(bool $sort_by_title = true): array
     {

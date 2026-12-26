@@ -132,7 +132,6 @@ class MainToolCollector extends AbstractBaseCollector implements ItemCollector
 
     /**
      * @param isToolItem $item
-     * @return isToolItem
      */
     private function applyTypeInformation(isToolItem $item): isToolItem
     {
@@ -143,7 +142,6 @@ class MainToolCollector extends AbstractBaseCollector implements ItemCollector
 
     /**
      * @param isToolItem $item
-     * @return TypeInformation
      */
     private function getTypeInfoermationForItem(isToolItem $item): TypeInformation
     {

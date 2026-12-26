@@ -780,7 +780,6 @@ class ilCalendarBlockGUI extends ilBlockGUI
     /**
      * Get start/end date for item
      * @param array $item item
-     * @return array
      */
     public function getDatesForItem(array $item): array
     {
@@ -880,7 +879,6 @@ class ilCalendarBlockGUI extends ilBlockGUI
 
     /**
      * No item entry
-     * @return string
      */
     public function getNoItemFoundContent(): string
     {

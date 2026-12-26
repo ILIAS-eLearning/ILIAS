@@ -100,7 +100,6 @@ class ilCurlConnection
      * Wrapper for curl_setopt
      * @param int $a_option
      * @param mixed $a_value
-     * @return bool
      */
     final public function setOpt(int $a_option, $a_value): bool
     {

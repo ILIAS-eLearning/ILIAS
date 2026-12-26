@@ -119,7 +119,6 @@ class ilExAssignmentTypes
      * by initial consts definition.
      *
      * @param int $a_id type id
-     * @return ilExAssignmentTypeInterface
      * @throws ilExcUnknownAssignmentTypeException
      */
     public function getById(int $a_id): ilExAssignmentTypeInterface

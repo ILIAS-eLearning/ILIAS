@@ -97,7 +97,6 @@ class ilDateTime
 
     /**
      * Check if a date is null (Datetime == '0000-00-00 00:00:00', unixtime == 0,...)
-     * @return bool
      */
     public function isNull(): bool
     {
@@ -133,7 +132,6 @@ class ilDateTime
      * @param ilDateTime
      * @param string field used for comparison. E.g <code>IL_CAL_YEAR</code> checks if start is one or more years earlier than end
      * @param string timezone
-     * @return bool
      */
     public static function _before(
         ilDateTime $start,
@@ -167,7 +165,6 @@ class ilDateTime
      * @param ilDateTime
      * @param string field used for comparison. E.g <code>IL_CAL_YEAR</code> checks if start is the same years than end
      * @param string timzone
-     * @return bool
      */
     public static function _equals(
         ilDateTime $start,
@@ -204,7 +201,6 @@ class ilDateTime
      * @param ilDateTime
      * @param string field used for comparison. E.g <code>IL_CAL_YEAR</code> checks if start is one or more years after than end
      * @param string timezone
-     * @return bool
      */
     public static function _after(
         ilDateTime $start,
@@ -260,7 +256,6 @@ class ilDateTime
     /**
      * @param string $a_type
      * @param int    $a_count
-     * @return int|null
      * @todo refactor return type
      */
     public function increment(string $a_type, int $a_count = 1): ?int

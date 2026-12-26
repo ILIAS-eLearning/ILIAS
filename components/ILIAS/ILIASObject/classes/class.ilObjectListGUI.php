@@ -2869,7 +2869,6 @@ class ilObjectListGUI
      * Get unique item identifier (for js-actions)
      *
      * @param bool $a_as_div
-     * @return string
      */
     public function getUniqueItemId(bool $as_div = false): string
     {

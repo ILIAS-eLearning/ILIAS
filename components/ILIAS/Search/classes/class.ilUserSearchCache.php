@@ -88,7 +88,6 @@ class ilUserSearchCache
 
     /**
      * Check if current user is anonymous user
-     * @return bool
      */
     public function isAnonymous(): bool
     {

@@ -63,7 +63,6 @@ class ilLDAPAttributeToUser
 
     /**
      * Get server settings
-     * @return ilLDAPServer
      */
     public function getServer(): ilLDAPServer
     {
@@ -112,7 +111,6 @@ class ilLDAPAttributeToUser
     /**
      * Check if mode is active
      * @param int $a_mode
-     * @return bool
      */
     public function isModeActive(int $a_mode): bool
     {
@@ -386,7 +384,6 @@ class ilLDAPAttributeToUser
      * This function converts arrays to strings
      *
      * @param array|string value
-     * @return string
      */
     private function convertInput($a_value): string
     {

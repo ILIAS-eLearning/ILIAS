@@ -27,7 +27,6 @@ class ilADTExternalLink extends ilADT
 
     /**
      * @param ilADTDefinition $a_def
-     * @return bool
      */
     protected function isValidDefinition(ilADTDefinition $a_def): bool
     {
@@ -58,7 +57,6 @@ class ilADTExternalLink extends ilADT
 
     /**
      * Get title
-     * @return string|null
      */
     public function getTitle(): ?string
     {
@@ -79,7 +77,6 @@ class ilADTExternalLink extends ilADT
 
     /**
      * Get url
-     * @return string|null
      */
     public function getUrl(): ?string
     {
@@ -110,7 +107,6 @@ class ilADTExternalLink extends ilADT
 
     /**
      * is null
-     * @return bool
      */
     public function isNull(): bool
     {
@@ -119,7 +115,6 @@ class ilADTExternalLink extends ilADT
 
     /**
      * Get length
-     * @return int
      */
     public function getLength(): int
     {

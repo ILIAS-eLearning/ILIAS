@@ -145,7 +145,6 @@ class ilExcAssMemberState
     }
 
     /**
-     * @return string
      * @throws ilDateTimeException
      */
     public function getGeneralStartPresentation(): string
@@ -220,7 +219,6 @@ class ilExcAssMemberState
 
     /**
      * Remaining time for last submission of relative deadline
-     * @return string
      * @throws ilDateTimeException
      */
     public function getRemainingTimePresentationOfLastSubmissionOfRelativeDeadline(): string
@@ -279,7 +277,6 @@ class ilExcAssMemberState
     }
 
     /**
-     * @return string
      * @throws ilDateTimeException
      */
     public function getOfficialDeadlinePresentation(): string
@@ -292,7 +289,6 @@ class ilExcAssMemberState
     }
 
     /**
-     * @return string
      * @throws ilDateTimeException
      */
     public function getLastSubmissionOfRelativeDeadlinePresentation(): string
@@ -316,7 +312,6 @@ class ilExcAssMemberState
 
     /**
      * Remaining time presentation (based on official deadline)
-     * @return string
      * @throws ilDateTimeException
      */
     public function getRemainingTimePresentation(): string
@@ -379,7 +374,6 @@ class ilExcAssMemberState
     }
 
     /**
-     * @return string
      * @throws ilDateTimeException
      */
     public function getIndividualDeadlinePresentation(): string
@@ -402,7 +396,6 @@ class ilExcAssMemberState
     }
 
     /**
-     * @return string
      * @throws ilDateTimeException
      */
     public function getCommonDeadlinePresentation(): string
@@ -430,7 +423,6 @@ class ilExcAssMemberState
     }
 
     /**
-     * @return string
      * @throws ilDateTimeException
      */
     public function getPeerReviewDeadlinePresentation(): string
@@ -472,7 +464,6 @@ class ilExcAssMemberState
 
     /**
      * @param $a_timestamp
-     * @return string
      * @throws ilDateTimeException
      */
     protected function getTimePresentation($a_timestamp): string

@@ -1030,7 +1030,6 @@ class ilObjGroup extends ilContainer implements ilMembershipRegistrationCodes
 
     /**
      * Read group type
-     * @return int
     */
     public function readGroupStatus(): int
     {
@@ -1210,7 +1209,6 @@ class ilObjGroup extends ilContainer implements ilMembershipRegistrationCodes
 
     /**
      * Get effective container view mode
-     * @return int
      */
     public function getViewMode(): int
     {

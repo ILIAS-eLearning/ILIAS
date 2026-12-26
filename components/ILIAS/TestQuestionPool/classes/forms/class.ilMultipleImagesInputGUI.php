@@ -122,9 +122,6 @@ abstract class ilMultipleImagesInputGUI extends ilIdentifiedMultiValuesInputGUI
         return $this->suffixes;
     }
 
-    /**
-     * @return string
-     */
     public function getImageRemovalCommand(): string
     {
         return $this->imageRemovalCommand;
@@ -138,9 +135,6 @@ abstract class ilMultipleImagesInputGUI extends ilIdentifiedMultiValuesInputGUI
         $this->imageRemovalCommand = $imageRemovalCommand;
     }
 
-    /**
-     * @return string
-     */
     public function getImageUploadCommand(): string
     {
         return $this->imageUploadCommand;
@@ -170,9 +164,6 @@ abstract class ilMultipleImagesInputGUI extends ilIdentifiedMultiValuesInputGUI
         $this->editElementOccuranceEnabled = $editElementOccuranceEnabled;
     }
 
-    /**
-     * @return boolean
-     */
     public function isEditElementOrderEnabled(): bool
     {
         return $this->editElementOrderEnabled;
@@ -188,7 +179,6 @@ abstract class ilMultipleImagesInputGUI extends ilIdentifiedMultiValuesInputGUI
 
     /**
      * @param mixed $value
-     * @return bool
      */
     abstract protected function isValidFilenameInput($filenameInput): bool;
 
@@ -301,7 +291,6 @@ abstract class ilMultipleImagesInputGUI extends ilIdentifiedMultiValuesInputGUI
 
     /**
      * @param string $mode
-     * @return string
      */
     public function render(string $a_mode = ""): string
     {
@@ -419,7 +408,6 @@ JS;
 
     /**
      * @param $value
-     * @return bool
      */
     protected function valueHasContentImageSource($value): bool
     {
@@ -443,7 +431,6 @@ JS;
 
     /**
      * @param $value
-     * @return bool
      */
     protected function valueHasContentImageTitle($value): bool
     {
@@ -459,9 +446,6 @@ JS;
         return $this->fetchContentImageSourceFromValue($value);
     }
 
-    /**
-     * @return ilTemplate
-     */
     protected function getTemplate(): ilTemplate
     {
         return new ilTemplate(self::RENDERING_TEMPLATE, true, true, "components/ILIAS/TestQuestionPool");

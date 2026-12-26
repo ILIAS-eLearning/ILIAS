@@ -34,13 +34,7 @@ interface canHaveSymbol
      */
     public function withSymbol(Symbol $symbol): self;
 
-    /**
-     * @return bool
-     */
     public function hasSymbol(): bool;
 
-    /**
-     * @return Symbol
-     */
     public function getSymbol(): Symbol;
 }

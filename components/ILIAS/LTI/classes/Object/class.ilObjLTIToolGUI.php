@@ -283,7 +283,6 @@ class ilObjLTIToolGUI extends ilObject2GUI
      * The reports, by tab, with their GUI and whether the user may see them. The reports on what users did
      * need the permission to read the object.
      *
-     * @return array
      * @throws ilObjectException
      */
     private function getReports(): array
@@ -817,7 +816,6 @@ class ilObjLTIToolGUI extends ilObject2GUI
      * top switches between them.
      *
      * @param Form|null $form
-     * @return array
      * @throws ilCtrlException
      */
     private function buildOwnTool(?Form $form): array

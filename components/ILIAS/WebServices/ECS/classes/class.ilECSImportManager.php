@@ -38,7 +38,6 @@ class ilECSImportManager
 
     /**
      * Get the singleton instance of this ilECSImportManager
-     * @return ilECSImportManager
      */
     public static function getInstance(): ilECSImportManager
     {

@@ -77,8 +77,6 @@ class MB4Migration implements Migration
 
     /**
      * Returns utf8mb4_unicode_520_ci if the database supports it and falls back to utf8mb4_unicode_ci.
-     *
-     * @return string
      */
     private function selectCollation(): string
     {

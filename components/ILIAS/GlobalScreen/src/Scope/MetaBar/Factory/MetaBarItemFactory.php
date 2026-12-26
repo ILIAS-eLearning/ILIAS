@@ -31,7 +31,6 @@ class MetaBarItemFactory
 {
     /**
      * @param IdentificationInterface $identification
-     * @return TopParentItem
      */
     public function topParentItem(IdentificationInterface $identification): TopParentItem
     {
@@ -40,7 +39,6 @@ class MetaBarItemFactory
 
     /**
      * @param IdentificationInterface $identification
-     * @return TopLegacyItem
      */
     public function topLegacyItem(IdentificationInterface $identification): TopLegacyItem
     {
@@ -49,7 +47,6 @@ class MetaBarItemFactory
 
     /**
      * @param IdentificationInterface $identification
-     * @return LinkItem
      */
     public function linkItem(IdentificationInterface $identification): LinkItem
     {
@@ -58,7 +55,6 @@ class MetaBarItemFactory
 
     /**
      * @param IdentificationInterface $identification
-     * @return TopLinkItem
      */
     public function topLinkItem(IdentificationInterface $identification): TopLinkItem
     {
@@ -67,7 +63,6 @@ class MetaBarItemFactory
 
     /**
      * @param IdentificationInterface $identification
-     * @return NotificationCenter
      */
     public function notificationCenter(IdentificationInterface $identification): NotificationCenter
     {

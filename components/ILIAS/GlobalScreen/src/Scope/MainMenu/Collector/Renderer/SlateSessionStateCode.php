@@ -33,7 +33,6 @@ trait SlateSessionStateCode
 
     /**
      * @param Slate $slate
-     * @return Slate
      */
     public function addOnloadCode(Slate $slate, isItem $item): Slate
     {

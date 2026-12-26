@@ -129,7 +129,6 @@ class ilSecuritySettingsChecker
      *
      * @param bool $a_as_regex Return either for regex testing (default) or GUI output of allowed characters
      * @param bool $a_only_special_chars When set, only return special characters
-     * @return string
      */
     public static function getPasswordValidChars(bool $a_as_regex = true, bool $a_only_special_chars = false): string
     {
@@ -164,7 +163,6 @@ class ilSecuritySettingsChecker
      * @param string                 $clear_text_password The validated clear text password
      * @param array|ilObjUser|string $user                Could be an instance of ilObjUser, the users' loginname as string, or an array containing the users' loginname and id
      * @param string|null            $error_language_variable
-     * @return bool
      */
     public static function isPasswordValidForUserContext(
         string $clear_text_password,

@@ -226,9 +226,6 @@ abstract class ilTestRandomQuestionSetBuilder implements ilTestRandomSourcePoolD
     }
 
     //fau: fixRandomTestBuildable - function to get messages
-    /**
-     * @return array
-     */
     public function getCheckMessages(): array
     {
         return $this->check_messages;

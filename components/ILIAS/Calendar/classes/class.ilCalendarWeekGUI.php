@@ -564,7 +564,6 @@ class ilCalendarWeekGUI extends ilCalendarViewGUI
 
     /**
      * @param ilCalendarEntry $a_event
-     * @return string
      */
     protected function getAppointmentTimeString(ilCalendarEntry $a_event): string
     {

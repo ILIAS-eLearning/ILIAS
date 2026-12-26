@@ -62,9 +62,6 @@ class ilTestSkillLevelThresholdExporter
         $this->xmlWriter = $xmlWriter;
     }
 
-    /**
-     * @return ilAssQuestionSkillAssignmentList
-     */
     public function getAssignmentList(): ilAssQuestionSkillAssignmentList
     {
         return $this->assignmentList;
@@ -78,9 +75,6 @@ class ilTestSkillLevelThresholdExporter
         $this->assignmentList = $assignmentList;
     }
 
-    /**
-     * @return ilTestSkillLevelThresholdList
-     */
     public function getThresholdList(): ilTestSkillLevelThresholdList
     {
         return $this->thresholdList;

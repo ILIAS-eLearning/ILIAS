@@ -74,9 +74,6 @@ class ilTestObjectiveOrientedContainer
         $this->refId = $refId;
     }
 
-    /**
-     * @return bool
-     */
     public function isObjectiveOrientedPresentationRequired(): bool
     {
         return (bool) $this->getObjId();

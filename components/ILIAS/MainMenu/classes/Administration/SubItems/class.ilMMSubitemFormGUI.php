@@ -242,7 +242,6 @@ class ilMMSubitemFormGUI
 
     /**
      * @param Closure $f
-     * @return array
      */
     private function getTypeGroups(Closure $f): array
     {

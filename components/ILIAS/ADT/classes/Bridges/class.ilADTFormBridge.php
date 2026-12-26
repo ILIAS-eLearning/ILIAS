@@ -222,7 +222,6 @@ abstract class ilADTFormBridge
     /**
      * Check if element is currently active for subitem(s)
      * @param mixed|null $a_parent_option
-     * @return bool
      */
     protected function isActiveForSubItems($a_parent_option = null): bool
     {
@@ -232,7 +231,6 @@ abstract class ilADTFormBridge
     /**
      * Check if incoming values should be imported at all
      * @param ilADTFormBridge $a_parent_adt
-     * @return bool
      */
     public function shouldBeImportedFromPost(?ilADTFormBridge $a_parent_adt = null): bool
     {

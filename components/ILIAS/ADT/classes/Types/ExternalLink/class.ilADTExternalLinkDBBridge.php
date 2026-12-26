@@ -28,7 +28,6 @@ class ilADTExternalLinkDBBridge extends ilADTDBBridge
     /**
      * check valid type
      * @param ilADT $a_adt
-     * @return bool
      */
     protected function isValidADT(ilADT $a_adt): bool
     {
@@ -55,9 +54,6 @@ class ilADTExternalLinkDBBridge extends ilADTDBBridge
         $a_fields[$this->getElementId() . '_title'] = ['text', $this->getADT()->getTitle()];
     }
 
-    /**
-     * @return bool
-     */
     public function supportsDefaultValueColumn(): bool
     {
         return false;

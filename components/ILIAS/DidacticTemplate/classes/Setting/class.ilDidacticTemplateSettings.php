@@ -115,7 +115,6 @@ class ilDidacticTemplateSettings
 
     /**
      * Read active didactic templates
-     * @return bool
      */
     protected function read(): bool
     {

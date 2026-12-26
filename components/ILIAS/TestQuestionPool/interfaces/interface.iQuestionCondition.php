@@ -40,14 +40,11 @@ interface iQuestionCondition
      * @param $expression
      *
      * @internal param string $expression_type
-     * @return array
      */
     public function getOperators(string $expression): array;
 
     /**
      * Get all available expression types for a specific question
-     *
-     * @return array
      */
     public function getExpressionTypes(): array;
 

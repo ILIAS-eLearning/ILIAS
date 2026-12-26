@@ -102,7 +102,6 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
     /**
      * @param callable $pre
      * @param callable $post
-     * @return array
      */
     protected static function getTestData(callable $pre, callable $post): array
     {
@@ -138,9 +137,6 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
         return $data;
     }
 
-    /**
-     * @return array
-     */
     public static function serializedData(): array
     {
         $pre = function ($value) {

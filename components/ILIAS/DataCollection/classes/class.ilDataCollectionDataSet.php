@@ -699,7 +699,6 @@ class ilDataCollectionDataSet extends ilDataSet
      * @param string     $a_version
      * @param array|null $a_rec
      * @param array|null $a_ids
-     * @return array
      */
     protected function getDependencies(
         string $a_entity,

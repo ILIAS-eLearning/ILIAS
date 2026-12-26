@@ -492,7 +492,6 @@ class ilMaterializedPathTree implements ilTreeImplementation
 
     /**
      * @param int $a_endnode_id
-     * @return array
      */
     public function getSubtreeInfo(int $a_endnode_id): array
     {

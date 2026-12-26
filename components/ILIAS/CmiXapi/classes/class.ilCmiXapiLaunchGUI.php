@@ -378,9 +378,6 @@ class ilCmiXapiLaunchGUI
         ];
     }
 
-    /**
-     * @return ilLogger
-     */
     private function log(): ilLogger
     {
         return \ilLoggerFactory::getLogger('cmix');

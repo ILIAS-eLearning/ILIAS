@@ -42,7 +42,6 @@ class Group
      *
      * @param int $minimum - minimum length of a string that will be checked
      *                       with the new constraint
-     * @return Constraint
      */
     public function hasMinLength(int $minimum): Constraint
     {
@@ -55,7 +54,6 @@ class Group
      *
      * @param int $maximum - maximum length of a strings that will be checked
      *                       with the new constraint
-     * @return Constraint
      */
     public function hasMaxLength(int $maximum): Constraint
     {
@@ -118,8 +116,6 @@ class Group
      * This method returns an instance of the Levenshtein class, to call the constructor of the
      * LevenshteinTransformation class with either default values already set, or custom values for the cost
      * calculation of the Levenshtein distance function.
-     *
-     * @return Levenshtein
      */
     public function levenshtein(): Levenshtein
     {

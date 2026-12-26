@@ -308,7 +308,6 @@ class ilLTIToolForm
 
     /**
      * @param array $row
-     * @return array
      */
     private function get1p1Inputs(array $row): array
     {
@@ -329,7 +328,6 @@ class ilLTIToolForm
 
     /**
      * @param array $data
-     * @return array
      */
     private function get1p1Fields(array $data): array
     {
@@ -343,7 +341,6 @@ class ilLTIToolForm
 
     /**
      * @param array $row
-     * @return array
      */
     private function getAdvantageInputs(array $row): array
     {
@@ -417,7 +414,6 @@ class ilLTIToolForm
 
     /**
      * @param array $data
-     * @return array
      */
     private function getAdvantageFields(array $data): array
     {
@@ -438,9 +434,6 @@ class ilLTIToolForm
         ];
     }
 
-    /**
-     * @return array
-     */
     private function read(): array
     {
         return $this->tool_id === 0 ? [] : ilLTITool::read($this->tool_id);

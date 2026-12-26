@@ -282,9 +282,6 @@ class ilTestRandomQuestionSetSourcePoolDefinitionList implements Iterator
         return $question_amount;
     }
 
-    /**
-     * @return bool
-     */
     public function savedDefinitionsExist(): bool
     {
         $query = "SELECT COUNT(*) cnt FROM tst_rnd_quest_set_qpls WHERE test_fi = %s";

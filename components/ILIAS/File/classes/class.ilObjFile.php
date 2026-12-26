@@ -599,9 +599,6 @@ class ilObjFile extends ilObject2 implements ilObjFileImplementationInterface
 
     // Upload Handling
 
-    /**
-     * @return null
-     */
     public function replaceFile($a_upload_file, $a_filename): null
     {
         return null;

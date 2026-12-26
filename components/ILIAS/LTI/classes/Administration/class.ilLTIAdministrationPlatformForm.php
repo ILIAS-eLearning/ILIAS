@@ -211,9 +211,6 @@ class ilLTIAdministrationPlatformForm
         }
     }
 
-    /**
-     * @return array
-     */
     private function readRegistration(): array
     {
         // the registration of the platform, or the one of its first released object in older installations
@@ -236,9 +233,6 @@ class ilLTIAdministrationPlatformForm
         ];
     }
 
-    /**
-     * @return array
-     */
     private function read(): array
     {
         $row = ilLTIPlatform::lookupAdministrationRow($this->platform_id);
@@ -256,9 +250,6 @@ class ilLTIAdministrationPlatformForm
         ];
     }
 
-    /**
-     * @return array
-     */
     private function getLanguageOptions(): array
     {
         $options = [];
@@ -269,9 +260,6 @@ class ilLTIAdministrationPlatformForm
         return $options;
     }
 
-    /**
-     * @return array
-     */
     private function getObjectTypeOptions(): array
     {
         $options = [];
@@ -282,9 +270,6 @@ class ilLTIAdministrationPlatformForm
         return $options;
     }
 
-    /**
-     * @return array
-     */
     private function getRoleOptions(): array
     {
         $this->lng->loadLanguageModule("rbac");

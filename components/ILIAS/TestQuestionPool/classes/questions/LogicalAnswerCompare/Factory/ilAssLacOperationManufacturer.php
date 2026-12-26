@@ -51,7 +51,6 @@ class ilAssLacOperationManufacturer extends ilAssLacAbstractManufacturer
     /**
      * Create a new specific Composite object which is representing the delivered Attribute
      * @param string $attribute
-     * @return ilAssLacAbstractComposite
      * @throws ilAssLacUnsupportedOperation
      */
     public function manufacture(string $attribute): ilAssLacAbstractComposite
@@ -105,8 +104,6 @@ class ilAssLacOperationManufacturer extends ilAssLacAbstractManufacturer
      * GREATER             >
      * NOT EQUALS          <>
      * </pre>
-     *
-     * @return string
      */
     public function getPattern(): string
     {

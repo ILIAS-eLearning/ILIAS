@@ -507,7 +507,6 @@ class ilContainer extends ilObject
      * @param array  $options
      * @param bool   $soap_call force soap
      * @param int    $a_submode submode 1 => copy all, 2 => copy content
-     * @return array
      */
     public function cloneAllObject(
         string $session_id,

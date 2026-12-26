@@ -37,7 +37,6 @@ interface TypeHandler
 
     /**
      * @param isItem $item
-     * @return isItem
      */
     public function enrichItem(isItem $item): isItem;
 
@@ -50,7 +49,6 @@ interface TypeHandler
     /**
      * @param IdentificationInterface $identification
      * @param array                   $data
-     * @return bool
      */
     public function saveFormFields(IdentificationInterface $identification, array $data): bool;
 }

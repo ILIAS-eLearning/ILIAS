@@ -1861,7 +1861,6 @@ class ilPersonalSkillsGUI
     /**
      * @param array $a_levels
      * @param array|string $a_activated_levels
-     * @return string
      */
     public function getScaleBar(array $a_levels, $a_activated_levels): string
     {

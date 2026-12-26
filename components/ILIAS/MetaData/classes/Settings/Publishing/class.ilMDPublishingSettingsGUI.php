@@ -177,7 +177,6 @@ class ilMDPublishingSettingsGUI
 
     /**
      * @param ilPropertyFormGUI $form
-     * @return void
      */
     protected function addPublishingWorkflowSection(ilPropertyFormGUI $form): void
     {

@@ -53,7 +53,6 @@ class Brick
 
     /**
      * @param Parser $parse
-     * @return Transformation
      */
     public function toTransformation(Closure $parse): Transformation
     {

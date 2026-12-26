@@ -126,7 +126,6 @@ class ilECSResult
     /**
      *
      * @param string $a_content
-     * @return ilECSUriList
      */
     private function parseUriList(string $a_content): \ilECSUriList
     {

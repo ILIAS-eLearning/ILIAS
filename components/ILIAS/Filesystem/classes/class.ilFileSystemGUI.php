@@ -200,7 +200,6 @@ class ilFileSystemGUI
     /**
      * @param array|string $command
      * @param array        $pars
-     * @return void
      */
     protected function setPerformedCommand($command, array $pars = []): void
     {

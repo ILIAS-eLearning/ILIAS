@@ -2175,9 +2175,6 @@ JS;
         return false;
     }
 
-    /**
-     * @return string
-     */
     protected function getIntroductionPageButtonLabel(): string
     {
         return $this->lng->txt("save_introduction");

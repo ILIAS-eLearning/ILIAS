@@ -28,13 +28,7 @@ use ILIAS\GlobalScreen\Identification\PluginIdentificationProvider;
  */
 interface PluginProvider extends Provider
 {
-    /**
-     * @return string
-     */
     public function getPluginID(): string;
 
-    /**
-     * @return PluginIdentificationProvider
-     */
     public function id(): PluginIdentificationProvider;
 }

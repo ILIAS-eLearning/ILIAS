@@ -368,7 +368,6 @@ abstract class ilAdvancedMDFieldDefinition
 
     /**
      * Get ADT definition instance
-     * @return ilADTDefinition
      */
     public function getADTDefinition(): ilADTDefinition
     {
@@ -884,7 +883,6 @@ abstract class ilAdvancedMDFieldDefinition
     /**
      * Get value for search query parser
      * @param ilADTSearchBridge $a_adt_search
-     * @return string
      * @todo check if string type is applicable
      */
     public function getSearchQueryParserValue(ilADTSearchBridge $a_adt_search): string

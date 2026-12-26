@@ -141,7 +141,6 @@ class ilResourceCollectionGUI implements UploadHandler
     // CMD CLASS
 
     /**
-     * @return ResourceIdentification
      * @throws ilCtrlException
      */
     protected function checkResourceOrRedirect(): ResourceIdentification

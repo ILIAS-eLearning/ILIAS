@@ -53,7 +53,6 @@ abstract class AbstractMetaBarItemRenderer implements MetaBarItemRenderer
 
     /**
      * @param string $uri_string
-     * @return URI
      */
     protected function getURI(string $uri_string): URI
     {

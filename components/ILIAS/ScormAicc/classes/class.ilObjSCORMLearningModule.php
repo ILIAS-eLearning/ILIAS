@@ -1156,9 +1156,6 @@ class ilObjSCORMLearningModule extends ilObjSAHSLearningModule
         return ilObjSCORMLearningModule::_getStatusForUser($a_id, $a_user, ilObjSCORMLearningModule::_getAllScoIds($a_id), true);
     }
 
-    /**
-     * @return array
-     */
     public function getAllScoIds(): array
     {
         global $DIC;

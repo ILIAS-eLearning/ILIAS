@@ -96,8 +96,6 @@ class ilCtrlStructureReader
 
     /**
      * Returns whether this instance was already executed or not.
-     *
-     * @return bool
      */
     public function isExecuted(): bool
     {
@@ -106,8 +104,6 @@ class ilCtrlStructureReader
 
     /**
      * Processes all classes within the ILIAS installation.
-     *
-     * @return array
      */
     public function readStructure(): array
     {
@@ -164,7 +160,6 @@ class ilCtrlStructureReader
      *
      * @param ReflectionClass $reflection
      * @param string          $regex
-     * @return array
      */
     private function getReferencedClassesByReflection(ReflectionClass $reflection, string $regex): array
     {
@@ -203,7 +198,6 @@ class ilCtrlStructureReader
      * Returns a given path relative to the ILIAS absolute path.
      *
      * @param string $absolute_path
-     * @return string
      */
     private function getRelativePath(string $absolute_path): string
     {
@@ -219,7 +213,6 @@ class ilCtrlStructureReader
      * Helper function that returns all children references.
      *
      * @param ReflectionClass $reflection
-     * @return array
      */
     private function getChildren(ReflectionClass $reflection): array
     {
@@ -230,7 +223,6 @@ class ilCtrlStructureReader
      * Helper function that returns all parent references.
      *
      * @param ReflectionClass $reflection
-     * @return array
      */
     private function getParents(ReflectionClass $reflection): array
     {
@@ -242,7 +234,6 @@ class ilCtrlStructureReader
      * from the given string.
      *
      * @param string $string
-     * @return string
      */
     private function stripWhitespaces(string $string): string
     {
@@ -253,7 +244,6 @@ class ilCtrlStructureReader
      * Returns whether the given file/path matches ILIAS conventions.
      *
      * @param string $path
-     * @return bool
      */
     private function isGuiClass(string $path): bool
     {
@@ -264,7 +254,6 @@ class ilCtrlStructureReader
      * Returns if the given classname is namespaced.
      *
      * @param string $class_name
-     * @return bool
      */
     private function isNamespaced(string $class_name): bool
     {

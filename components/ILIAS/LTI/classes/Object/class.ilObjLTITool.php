@@ -415,9 +415,6 @@ class ilObjLTITool extends ilObject2
         }
     }
 
-    /**
-     * @return array
-     */
     private function getDbFields(): array
     {
         return $this->getLti1p1Credentials()->getDbFields() + [

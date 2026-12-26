@@ -44,7 +44,6 @@ class ilTestHTMLGenerator
     /**
      * @param $content_html
      * @param $style_html
-     * @return string
      */
     private function makeHtmlDocument($content_html, $style_html): string
     {

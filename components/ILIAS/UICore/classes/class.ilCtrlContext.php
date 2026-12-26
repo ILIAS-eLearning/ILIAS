@@ -322,7 +322,6 @@ class ilCtrlContext implements ilCtrlContextInterface
      * Helper function to retrieve request parameter values by name.
      *
      * @param string $parameter_name
-     * @return string|null
      */
     protected function getQueryParam(string $parameter_name): ?string
     {

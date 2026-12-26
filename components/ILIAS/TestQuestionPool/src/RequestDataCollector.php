@@ -65,7 +65,6 @@ class RequestDataCollector implements RequestDataCollectorInterface
     /**
      * @param array<string> $http_names An array of keys used as structure for the HTTP name (e.g. ['terms', 'image'] for $_FILES['terms']['image'])
      * @param int $index
-     * @return string|null
      */
     public function getUploadFilename(array $http_names, int $index): ?string
     {
@@ -128,9 +127,6 @@ class RequestDataCollector implements RequestDataCollectorInterface
         return $this->strArray('id');
     }
 
-    /**
-     * @return mixed|null
-     */
     public function raw(string $key): mixed
     {
         return $this->get($key, $this->refinery->identity());

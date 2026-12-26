@@ -77,7 +77,6 @@ class ilADTFactory
     /**
      * Get instance of ADT definition
      * @param string $a_type
-     * @return ilADTDefinition
      * @throws InvalidArgumentException
      */
     public function getDefinitionInstanceByType(string $a_type): ilADTDefinition
@@ -89,7 +88,6 @@ class ilADTFactory
     /**
      * Get instance of ADT
      * @param ilADTDefinition $a_def
-     * @return ilADT
      * @throws Exception
      */
     public function getInstanceByDefinition(ilADTDefinition $a_def): ilADT
@@ -105,7 +103,6 @@ class ilADTFactory
     /**
      * Get form bridge instance for ADT
      * @param ilADT $a_adt
-     * @return ilADTFormBridge
      * @throws InvalidArgumentException
      */
     public function getFormBridgeForInstance(ilADT $a_adt): ilADTFormBridge
@@ -117,7 +114,6 @@ class ilADTFactory
     /**
      * Get DB bridge instance for ADT
      * @param ilADT $a_adt
-     * @return ilADTDBBridge
      * @throws InvalidArgumentException
      */
     public function getDBBridgeForInstance(ilADT $a_adt): ilADTDBBridge
@@ -129,7 +125,6 @@ class ilADTFactory
     /**
      * Get presentation bridge instance for ADT
      * @param ilADT $a_adt
-     * @return ilADTPresentationBridge
      * @throws InvalidArgumentException
      */
     public function getPresentationBridgeForInstance(ilADT $a_adt): ilADTPresentationBridge
@@ -143,7 +138,6 @@ class ilADTFactory
      * @param ilADTDefinition $a_adt_def
      * @param bool            $a_range
      * @param bool            $a_multi
-     * @return ilADTSearchBridge
      * @throws InvalidArgumentException
      */
     public function getSearchBridgeForDefinitionInstance(
@@ -186,7 +180,6 @@ class ilADTFactory
     /**
      * Get active record instance for ADT
      * @param ilADT $a_adt
-     * @return ilADTActiveRecordBridge
      * @throws InvalidArgumentException
      */
     public function getActiveRecordBridgeForInstance(ilADT $a_adt): ilADTActiveRecordBridge
@@ -203,7 +196,6 @@ class ilADTFactory
     /**
      * Get active record instance
      * @param ilADTGroupDBBridge $a_properties
-     * @return ilADTActiveRecord
      */
     public static function getActiveRecordInstance(ilADTGroupDBBridge $a_properties): ilADTActiveRecord
     {

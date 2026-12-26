@@ -165,7 +165,6 @@ class ilObjExerciseVerificationGUI extends ilObject2GUI
 
     /**
      * @param mixed $default
-     * @return mixed|null
      */
     protected function getRequestValue(string $key, mixed $default = null): mixed
     {

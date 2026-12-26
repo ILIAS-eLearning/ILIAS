@@ -91,7 +91,6 @@ class ilTestPlayerCommands
 
     /**
      * @param $cmd
-     * @return bool
      */
     public static function isTestExecutionCommand($cmd): bool
     {

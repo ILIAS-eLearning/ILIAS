@@ -158,7 +158,6 @@ class ilGlossaryTermReferences
      * Is a term referenced by a set of glossaries
      * @param int[] $a_glo_id glossary ids
      * @param int $a_term_id
-     * @return bool
      */
     public static function isReferenced(
         array $a_glo_id,

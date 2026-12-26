@@ -136,7 +136,6 @@ class ilCmiXapiScoringTableGUI extends ilTable2GUI
     }
 
     /**
-     * @return string
      * @throws ilDatabaseException
      * @throws ilObjectNotFoundException
      */

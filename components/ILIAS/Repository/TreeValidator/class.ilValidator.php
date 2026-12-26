@@ -134,7 +134,6 @@ class ilValidator
      * 		 For all possible modes see variables declaration
      * @param string $a_mode
      * @param bool   $a_value
-     * @return bool
      */
     public function setMode(string $a_mode, bool $a_value): bool
     {
@@ -1449,7 +1448,6 @@ class ilValidator
     /**
      * removes objects from system
      * @param array $a_nodes list of objects
-     * @return bool
      */
     public function purgeObjects(
         array $a_nodes

@@ -40,7 +40,6 @@ interface ilCtrlStructureInterface
      * baseclass (module or service class) in the database.
      *
      * @param string $class_name
-     * @return bool
      */
     public function isBaseClass(string $class_name): bool;
 
@@ -49,7 +48,6 @@ interface ilCtrlStructureInterface
      * which can be used to instantiate the object.
      *
      * @param string $cid
-     * @return string|null
      */
     public function getObjNameByCid(string $cid): ?string;
 
@@ -58,7 +56,6 @@ interface ilCtrlStructureInterface
      * which can be used to instantiate the object.
      *
      * @param string $class_name
-     * @return string|null
      */
     public function getObjNameByName(string $class_name): ?string;
 
@@ -66,7 +63,6 @@ interface ilCtrlStructureInterface
      * Returns the lower-cased name of a class for the given CID.
      *
      * @param string $cid
-     * @return string|null
      */
     public function getClassNameByCid(string $cid): ?string;
 
@@ -74,7 +70,6 @@ interface ilCtrlStructureInterface
      * Returns the CID of the given classname.
      *
      * @param string $class_name
-     * @return string|null
      */
     public function getClassCidByName(string $class_name): ?string;
 
@@ -82,7 +77,6 @@ interface ilCtrlStructureInterface
      * Returns the absolute path of a class for the given name.
      *
      * @param string $class_name
-     * @return string|null
      */
     public function getRelativePathByName(string $class_name): ?string;
 
@@ -90,7 +84,6 @@ interface ilCtrlStructureInterface
      * Returns the absolute path of a class for the given CID.
      *
      * @param string $cid
-     * @return string|null
      */
     public function getRelativePathByCid(string $cid): ?string;
 
@@ -147,7 +140,6 @@ interface ilCtrlStructureInterface
      * Returns all permanent parameters for the given class.
      *
      * @param string $class_name
-     * @return array|null
      */
     public function getPermanentParametersByClass(string $class_name): ?array;
 
@@ -173,7 +165,6 @@ interface ilCtrlStructureInterface
      * Returns all temporary parameters currently set for a given class.
      *
      * @param string $class_name
-     * @return array|null
      */
     public function getTemporaryParametersByClass(string $class_name): ?array;
 
@@ -197,7 +188,6 @@ interface ilCtrlStructureInterface
      * Returns a target URL for the given class in order to reach it.
      *
      * @param string $class_name
-     * @return string|null
      */
     public function getReturnTargetByClass(string $class_name): ?string;
 
@@ -205,7 +195,6 @@ interface ilCtrlStructureInterface
      * Returns all unsafe GET commands for a given cid.
      *
      * @param string $cid
-     * @return array
      */
     public function getUnsafeCommandsByCid(string $cid): array;
 
@@ -213,7 +202,6 @@ interface ilCtrlStructureInterface
      * Returns all unsafe GET commands for a given classname.
      *
      * @param string $class_name
-     * @return array
      */
     public function getUnsafeCommandsByName(string $class_name): array;
 
@@ -221,7 +209,6 @@ interface ilCtrlStructureInterface
      * Returns all safe POST commands for a given cid.
      *
      * @param string $cid
-     * @return array
      */
     public function getSafeCommandsByCid(string $cid): array;
 
@@ -229,7 +216,6 @@ interface ilCtrlStructureInterface
      * Returns all safe POST commands for a given classname.
      *
      * @param string $class_name
-     * @return array
      */
     public function getSafeCommandsByName(string $class_name): array;
 }

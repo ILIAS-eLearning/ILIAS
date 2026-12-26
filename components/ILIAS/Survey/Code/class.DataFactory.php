@@ -34,7 +34,6 @@ class DataFactory
 
     /**
      * @param string $code access key for the code
-     * @return Code
      */
     public function code(string $code): Code
     {

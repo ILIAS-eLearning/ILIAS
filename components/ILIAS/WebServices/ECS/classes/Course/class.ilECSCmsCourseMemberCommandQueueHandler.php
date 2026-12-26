@@ -492,7 +492,6 @@ class ilECSCmsCourseMemberCommandQueueHandler implements ilECSCommandQueueHandle
      * Returns null if $login is null, empty or no user can be found with the given name.
      *
      * @param string|null $login
-     * @return int|null
      */
     private function lookupUserIdByLogin(?string $login): ?int
     {

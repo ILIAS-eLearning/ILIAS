@@ -115,7 +115,6 @@ class ilIndividualAssessmentMembers implements Iterator, Countable
      * Check the validity of a record before adding it to this
      *
      * @param int|string|null[]	$record
-     * @return	bool
      */
     public function recordOK(array $record): bool
     {
@@ -141,7 +140,6 @@ class ilIndividualAssessmentMembers implements Iterator, Countable
      * Check if a user with user_id is member of this
      *
      * @param int|string	$usr_id
-     * @return	bool
      */
     public function userAllreadyMemberByUsrId($usr_id): bool
     {

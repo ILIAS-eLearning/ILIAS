@@ -61,17 +61,11 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         $this->sourcePoolDefinition = $sourcePoolDefinition;
     }
 
-    /**
-     * @return ilTestRandomQuestionSetSourcePoolDefinition
-     */
     public function getSourcePoolDefinition(): ilTestRandomQuestionSetSourcePoolDefinition
     {
         return $this->sourcePoolDefinition;
     }
 
-    /**
-     * @return ilTestRandomQuestionSetSourcePoolDefinitionList
-     */
     public function getIntersectionQuantitySharingDefinitionList(): ilTestRandomQuestionSetSourcePoolDefinitionList
     {
         return $this->intersectionQuantitySharingDefinitionList;
@@ -85,9 +79,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         $this->intersectionQuantitySharingDefinitionList = $intersectionQuantitySharingDefinitionList;
     }
 
-    /**
-     * @return int
-     */
     public function getOverallQuestionAmount(): int
     {
         return $this->overallQuestionAmount;
@@ -101,9 +92,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         $this->overallQuestionAmount = $overallQuestionAmount;
     }
 
-    /**
-     * @return int
-     */
     public function getExclusiveQuestionAmount(): int
     {
         return $this->exclusiveQuestionAmount;
@@ -117,9 +105,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         $this->exclusiveQuestionAmount = $exclusiveQuestionAmount;
     }
 
-    /**
-     * @return int
-     */
     public function getAvailableSharedQuestionAmount(): int
     {
         return $this->availableSharedQuestionAmount;
@@ -133,9 +118,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         $this->availableSharedQuestionAmount = $availableSharedQuestionAmount;
     }
 
-    /**
-     * @return int
-     */
     protected function getReservedSharedQuestionAmount(): int
     {
         return $this->getOverallQuestionAmount() - (
@@ -143,9 +125,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         );
     }
 
-    /**
-     * @return integer
-     */
     protected function getRemainingRequiredQuestionAmount(): int
     {
         $requiredQuestionAmount = $this->getSourcePoolDefinition()->getQuestionAmount();
@@ -154,9 +133,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         return $requiredQuestionAmount - $exclusiveQuestionAmount;
     }
 
-    /**
-     * @return bool
-     */
     protected function isRequiredQuestionAmountSatisfiedByOverallQuestionQuantity(): bool
     {
         $requiredQuestionAmount = $this->getSourcePoolDefinition()->getQuestionAmount();
@@ -165,9 +141,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         return $overallQuestionAmount >= $requiredQuestionAmount;
     }
 
-    /**
-     * @return bool
-     */
     protected function isRequiredQuestionAmountSatisfiedByExclusiveQuestionQuantity(): bool
     {
         $requiredQuestionAmount = $this->getSourcePoolDefinition()->getQuestionAmount();
@@ -176,9 +149,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         return $exclusiveQuestionAmount >= $requiredQuestionAmount;
     }
 
-    /**
-     * @return bool
-     */
     protected function isRemainingRequiredQuestionAmountSatisfiedBySharedQuestionQuantity(): bool
     {
         $remainingRequiredQuestionAmount = $this->getRemainingRequiredQuestionAmount();
@@ -187,9 +157,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         return $availableSharedQuestionAmount >= $remainingRequiredQuestionAmount;
     }
 
-    /**
-     * @return bool
-     */
     protected function sourcePoolDefinitionIntersectionsExist(): bool
     {
         if ($this->getIntersectionQuantitySharingDefinitionList()->getDefinitionCount() > 0) {
@@ -199,9 +166,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
         return false;
     }
 
-    /**
-     * @return bool
-     */
     public function isRequiredAmountGuaranteedAvailable(): bool
     {
         if ($this->isRequiredQuestionAmountSatisfiedByExclusiveQuestionQuantity()) {
@@ -266,7 +230,6 @@ class ilTestRandomQuestionsSrcPoolDefinitionQuantitiesCalculation
 
     /**
      * @param ilLanguage $lng
-     * @return string
      */
     protected function buildIntersectionQuestionSharingDefinitionsString(ilLanguage $lng): string
     {

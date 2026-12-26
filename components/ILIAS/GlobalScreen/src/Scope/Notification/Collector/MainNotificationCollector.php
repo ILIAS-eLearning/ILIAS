@@ -126,7 +126,6 @@ class MainNotificationCollector extends AbstractBaseCollector implements ItemCol
     /**
      * Returns the sum of all old notifications values in the
      * Standard Notifications
-     * @return int
      */
     public function getAmountOfOldNotifications(): int
     {
@@ -153,7 +152,6 @@ class MainNotificationCollector extends AbstractBaseCollector implements ItemCol
     /**
      * Returns the sum of all new notifications values in the
      * Standard Notifications
-     * @return int
      */
     public function getAmountOfNewNotifications(): int
     {
@@ -194,9 +192,6 @@ class MainNotificationCollector extends AbstractBaseCollector implements ItemCol
         return $this->administrative_notifications;
     }
 
-    /**
-     * @return array
-     */
     public function getNotificationsIdentifiersAsArray(bool $hashed = false): array
     {
         $identifiers = [];

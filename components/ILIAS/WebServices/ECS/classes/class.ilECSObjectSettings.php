@@ -91,7 +91,6 @@ abstract class ilECSObjectSettings
 
     /**
      * Get content object
-     * @return ilObject
      */
     public function getContentObject(): \ilObject
     {

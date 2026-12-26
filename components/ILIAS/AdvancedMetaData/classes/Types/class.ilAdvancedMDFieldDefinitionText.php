@@ -59,7 +59,6 @@ class ilAdvancedMDFieldDefinitionText extends ilAdvancedMDFieldDefinitionGroupBa
     }
 
     /**
-     * @return ilADTDefinition
      * @throws Exception
      */
     protected function initADTDefinition(): ilADTDefinition

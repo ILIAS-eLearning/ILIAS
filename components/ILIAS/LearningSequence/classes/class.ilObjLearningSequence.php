@@ -197,7 +197,6 @@ class ilObjLearningSequence extends ilContainer
     /**
      * @param int $target_id
      * @param int $copy_id
-     * @return bool
      * @throws ReflectionException
      * @throws ilDatabaseException
      * @throws ilException
@@ -231,7 +230,6 @@ class ilObjLearningSequence extends ilContainer
     /**
      * @param int $target_id
      * @param int $copy_id
-     * @return bool
      * @throws ReflectionException
      * @throws ilException
      */

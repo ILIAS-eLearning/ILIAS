@@ -549,7 +549,6 @@ class ilDclTable
 
     /**
      * @param bool $creation_mode
-     * @return array
      */
     public function getEditableFields(bool $creation_mode): array
     {
@@ -589,7 +588,6 @@ class ilDclTable
     /**
      * @param $ref_id int the reference id of the current datacollection object
      * @param $record ilDclBaseRecordModel the record which will be edited
-     * @return bool
      */
     public function hasPermissionToEditRecord(int $ref_id, ilDclBaseRecordModel $record): bool
     {
@@ -648,7 +646,6 @@ class ilDclTable
 
     /**
      * @param $ref_id
-     * @return bool
      */
     public function hasPermissionToDeleteRecords(int $ref_id): bool
     {

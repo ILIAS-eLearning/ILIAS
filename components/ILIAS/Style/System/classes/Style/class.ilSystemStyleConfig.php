@@ -175,9 +175,6 @@ class ilSystemStyleConfig
         $this->rel_delos_path = $rel_delos_path;
     }
 
-    /**
-     * @return string
-     */
     public function getScssSettingsFolderName(): string
     {
         return $this->scss_settings_folder_name;

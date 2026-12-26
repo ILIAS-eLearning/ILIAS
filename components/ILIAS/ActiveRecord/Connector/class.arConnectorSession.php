@@ -61,9 +61,6 @@ class arConnectorSession extends arConnector
         return is_array(self::getSession());
     }
 
-    /**
-     * @return mixed
-     */
     public function nextID(ActiveRecord $activeRecord): int
     {
         return count(self::getSessionForActiveRecord($activeRecord)) + 1;

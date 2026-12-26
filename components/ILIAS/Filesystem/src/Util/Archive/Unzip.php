@@ -93,9 +93,6 @@ class Unzip
         $this->is_open = false;
     }
 
-    /**
-     * @return \Closure
-     */
     protected function pathToStreamGenerator(): \Closure
     {
         return function (\Generator $paths): \Generator {

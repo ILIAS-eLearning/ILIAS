@@ -756,7 +756,6 @@ class ilCtrl implements ilCtrlInterface
      * Returns a parameter with the given name from the current GET
      * request.
      * @param string $parameter_name
-     * @return string|null
      */
     private function getQueryParam(string $parameter_name): ?string
     {
@@ -801,7 +800,6 @@ class ilCtrl implements ilCtrlInterface
 
     /**
      * Returns the current $_POST command.
-     * @return string|null
      */
     private function getPostCommand(): ?string
     {
@@ -840,7 +838,6 @@ class ilCtrl implements ilCtrlInterface
      * @param bool         $is_async
      * @param bool         $is_escaped
      * @param bool         $is_post
-     * @return string|null
      * @throws ilCtrlException
      */
     private function getTargetUrl(
@@ -966,7 +963,6 @@ class ilCtrl implements ilCtrlInterface
      * This helper function wraps the deprecated UI functionality that
      * modifies a URL target and "hacks into" existing HTML.
      * @param string $target_url
-     * @return string
      */
     private function modifyUrlWithPluginHooks(string $target_url): string
     {
@@ -1000,7 +996,6 @@ class ilCtrl implements ilCtrlInterface
      * @param bool        $is_post
      * @param string      $cmd_class
      * @param string|null $cmd
-     * @return bool
      */
     private function isCmdSecure(bool $is_post, string $cmd_class, ?string $cmd = null): bool
     {
@@ -1041,7 +1036,6 @@ class ilCtrl implements ilCtrlInterface
      * @param string $class_name
      * @param string $target_url
      * @param bool   $is_escaped
-     * @return string
      * @throws ilCtrlException
      */
     private function appendParameterStringsByClass(
@@ -1070,7 +1064,6 @@ class ilCtrl implements ilCtrlInterface
      * @param string $parameter_name
      * @param mixed  $value
      * @param bool   $is_escaped
-     * @return string
      */
     private function appendParameterString(
         string $url,
@@ -1127,7 +1120,6 @@ class ilCtrl implements ilCtrlInterface
      * Helper function that returns the class name of a mixed
      * (object or string) parameter.
      * @param object|string $object
-     * @return string
      */
     private function getClassByObject($object): string
     {

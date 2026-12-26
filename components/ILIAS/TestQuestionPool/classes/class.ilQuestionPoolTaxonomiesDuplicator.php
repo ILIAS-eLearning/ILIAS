@@ -157,9 +157,6 @@ class ilQuestionPoolTaxonomiesDuplicator
         }
     }
 
-    /**
-     * @return ilQuestionPoolDuplicatedTaxonomiesKeysMap
-     */
     public function getDuplicatedTaxonomiesKeysMap(): ilQuestionPoolDuplicatedTaxonomiesKeysMap
     {
         return $this->duplicated_taxonomies_keys_map;

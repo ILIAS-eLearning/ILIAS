@@ -87,7 +87,6 @@ class ilCalendarUtil
      * @access public
      * @param ilDate a day in a week
      * @param int weekstart
-     * @return ilDateList
      */
     public static function _buildWeekDayList(ilDate $a_day, int $a_weekstart): ilDateList
     {
@@ -113,7 +112,6 @@ class ilCalendarUtil
      * @param int month
      * @param int year
      * @param int weekstart (0 => Sunday,1 => Monday)
-     * @return ilDateList
      */
     public static function _buildMonthDayList(int $a_month, int $a_year, int $weekstart): ilDateList
     {
@@ -473,7 +471,6 @@ class ilCalendarUtil
      * Parse current user setting into date/time format
      * @param ?int $a_add_time 1=hh:mm, 2=hh:mm:ss
      * @param bool $a_for_parsing
-     * @return string
      */
     public static function getUserDateFormat(int $a_add_time = 0, bool $a_for_parsing = false): string
     {

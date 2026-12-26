@@ -380,7 +380,6 @@ class ilLTIDataConnector extends DataConnector
      * The library leaves out client id and deployment id when the request does not give them.
      *
      * @param Platform $platform
-     * @return array|null
      */
     private function fetchAdvantagePlatform(Platform $platform): ?array
     {
@@ -406,7 +405,6 @@ class ilLTIDataConnector extends DataConnector
      * @param int|string $value
      * @param string $type
      * @param string $order_by which row wins when several match
-     * @return array|null
      */
     private function fetch(string $table, string $column, int|string $value, string $type, string $order_by = ''): ?array
     {
@@ -423,7 +421,6 @@ class ilLTIDataConnector extends DataConnector
      * Earlier releases stored some settings serialized instead of as JSON.
      *
      * @param string|null $settings
-     * @return array
      */
     private function decodeSettings(?string $settings): array
     {

@@ -45,9 +45,6 @@ class ilAssLacUnsupportedExpression extends ilAssLacException implements ilAssLa
         ));
     }
 
-    /**
-     * @return string
-     */
     public function getExpression(): string
     {
         return $this->expression;
@@ -55,7 +52,6 @@ class ilAssLacUnsupportedExpression extends ilAssLacException implements ilAssLa
 
     /**
      * @param ilLanguage $lng
-     * @return string
      */
     public function getFormAlert(ilLanguage $lng): string
     {

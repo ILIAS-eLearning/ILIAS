@@ -39,7 +39,6 @@ interface DynamicProvider extends Provider
      * for the GlobalScreen Service.
      * Return false e.g. if your component is not active. This should not be
      * dependant from the current user.
-     * @return bool
      */
     public function isGloballyAvailable(): bool;
 
@@ -47,14 +46,12 @@ interface DynamicProvider extends Provider
      * Return a simple bool whether the GlobalScreen element could be relevant for the
      * current logged in user. E.g. if a user is not allowed to use the
      * mail-system, return false;
-     * @return bool
      */
     public function isAvailableForCurrentUser(): bool;
 
     /**
      * ATTENTION: Implement your isCurrentlyActive()-Method as efficient as
      * possible
-     * @return bool
      */
     public function isCurrentlyAvailable(): bool;
 }

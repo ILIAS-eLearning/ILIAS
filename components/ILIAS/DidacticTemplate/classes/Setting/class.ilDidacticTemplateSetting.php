@@ -144,7 +144,6 @@ class ilDidacticTemplateSetting
 
     /**
      * Get installation info text
-     * @return string
      */
     public function getInfo(): string
     {
@@ -174,7 +173,6 @@ class ilDidacticTemplateSetting
 
     /**
      * @param string[] $a_ass
-     * @return void
      */
     public function setAssignments(array $a_ass): void
     {

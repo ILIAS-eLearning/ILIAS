@@ -54,7 +54,6 @@ class NotificationCenterRenderer extends AbstractMetaBarItemRenderer implements 
 
     /**
      * @param NotificationCenter $item
-     * @return Component
      */
     protected function getSpecificComponentForItem(isItem $item): Component
     {
@@ -126,9 +125,6 @@ class NotificationCenterRenderer extends AbstractMetaBarItemRenderer implements 
         );
     }
 
-    /**
-     * @return string
-     */
     protected function buildShowQuery(): string
     {
         return http_build_query([

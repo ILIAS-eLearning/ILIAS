@@ -310,7 +310,6 @@ class assNumericGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjust
     /**
      * @param int $active_id
      * @param int $pass
-     * @return string
      */
     public function getSpecificFeedbackOutput(array $userSolution): string
     {

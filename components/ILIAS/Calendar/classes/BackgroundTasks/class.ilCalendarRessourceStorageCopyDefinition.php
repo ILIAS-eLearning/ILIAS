@@ -55,7 +55,6 @@ class ilCalendarRessourceStorageCopyDefinition extends AbstractValue
 
     /**
      * Get directory name located in /temp/ directory.
-     * @return string
      */
     public function getTempDir(): string
     {

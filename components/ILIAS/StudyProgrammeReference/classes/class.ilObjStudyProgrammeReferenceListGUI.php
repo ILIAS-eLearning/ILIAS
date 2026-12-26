@@ -155,7 +155,6 @@ class ilObjStudyProgrammeReferenceListGUI extends ilObjStudyProgrammeListGUI
      *
      * @access public
      * @param string $a_cmd
-     * @return string
      */
     public function getCommandLink($a_cmd): string
     {

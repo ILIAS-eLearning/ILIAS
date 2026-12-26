@@ -87,7 +87,6 @@ interface ilTreeImplementation
 
     /**
      * Get subtree info lft, rgt, path, child, type
-     * @return array
      */
     public function getSubtreeInfo(int $a_endnode_id): array;
 

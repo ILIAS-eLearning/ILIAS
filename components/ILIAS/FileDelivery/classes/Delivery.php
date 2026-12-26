@@ -463,9 +463,6 @@ final class Delivery
     }
 
 
-    /**
-     * @return bool
-     */
     public function clearBuffer(): bool
     {
         try {

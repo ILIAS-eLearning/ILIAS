@@ -40,7 +40,6 @@ class ilADTEnumDBBridge extends ilADTDBBridge
 
     /**
      * Column is value_index
-     * @return bool
      */
     public function supportsDefaultValueColumn(): bool
     {

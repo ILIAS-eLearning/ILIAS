@@ -57,7 +57,6 @@ class ilECSCommunityCache
      * Get instance
      * @param int $a_server_id
      * @param int $a_community_id
-     * @return ilECSCommunityCache
      */
     public static function getInstance(int $a_server_id, int $a_community_id): ilECSCommunityCache
     {
@@ -171,7 +170,6 @@ class ilECSCommunityCache
      * @todo move function into CommunityCacheRepository
      *
      * @param int $a_server_id
-     * @return bool
      */
     public function deleteByServerId(int $a_server_id): bool
     {

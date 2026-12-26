@@ -45,9 +45,6 @@ class ilOrgUnitTypePluginException extends ilObjOrgUnitException
         $this->plugins = $plugins;
     }
 
-    /**
-     * @return array
-     */
     public function getPlugins(): array
     {
         return $this->plugins;

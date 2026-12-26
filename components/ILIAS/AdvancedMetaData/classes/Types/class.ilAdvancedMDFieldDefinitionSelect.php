@@ -505,7 +505,6 @@ class ilAdvancedMDFieldDefinitionSelect extends ilAdvancedMDFieldDefinition
     /**
      * @param ilADTEnumSearchBridgeMulti $a_search
      * @param                            $a_value
-     * @return array
      * @todo fix $a_value type
      */
     protected function findBySingleValue(ilADTSearchBridge $a_search, $a_value): array

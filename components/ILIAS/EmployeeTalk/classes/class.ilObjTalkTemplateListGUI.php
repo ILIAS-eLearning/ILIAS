@@ -57,7 +57,6 @@ final class ilObjTalkTemplateListGUI extends ilObjectListGUI
 
     /**
      * @param string $cmd
-     * @return string
      * @throws ilCtrlException
      */
     public function getCommandLink(string $cmd): string

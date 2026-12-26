@@ -43,7 +43,6 @@ class ilADTActiveRecord
 
     /**
      * Read record
-     * @return bool
      */
     public function read(): bool
     {

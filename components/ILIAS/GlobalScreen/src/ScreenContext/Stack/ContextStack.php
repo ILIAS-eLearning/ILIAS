@@ -45,9 +45,6 @@ class ContextStack
         $this->stack[] = $context;
     }
 
-    /**
-     * @return ScreenContext
-     */
     public function getLast(): ScreenContext
     {
         return end($this->stack);

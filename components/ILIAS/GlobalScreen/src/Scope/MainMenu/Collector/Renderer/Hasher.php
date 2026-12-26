@@ -28,7 +28,6 @@ trait Hasher
 {
     /**
      * @param $string
-     * @return string
      */
     private function hash(string $string): string
     {
@@ -37,7 +36,6 @@ trait Hasher
 
     /**
      * @param $string
-     * @return string
      */
     private function unhash(string $string): string
     {

@@ -71,9 +71,6 @@ class ilOrgUnitUserRepository
         return $this->assignmentRepo;
     }
 
-    /**
-     * @return ilOrgUnitUserRepository
-     */
     public function withSuperiors(): ilOrgUnitUserRepository
     {
         $this->with_superiors = true;
@@ -81,9 +78,6 @@ class ilOrgUnitUserRepository
         return $this;
     }
 
-    /**
-     * @return ilOrgUnitUserRepository
-     */
     public function withPositions(): ilOrgUnitUserRepository
     {
         $this->with_positions = true;
@@ -93,7 +87,6 @@ class ilOrgUnitUserRepository
 
     /**
      * @param array $arr_user_id
-     * @return array
      */
     public function getOrgUnitUsers(array $arr_user_id): array
     {
@@ -112,7 +105,6 @@ class ilOrgUnitUserRepository
 
     /**
      * @param int $user_id
-     * @return ilOrgUnitUser|null
      */
     public function getOrgUnitUser(int $user_id): ?ilOrgUnitUser
     {
@@ -153,7 +145,6 @@ class ilOrgUnitUserRepository
 
     /**
      * @param array $user_ids
-     * @return array
      */
     public function getEmailAdressesOfSuperiors(array $user_ids): array
     {
@@ -171,7 +162,6 @@ class ilOrgUnitUserRepository
 
     /**
      * @param array $user_ids
-     * @return string
      */
     protected function getSuperiorsSql(array $user_ids): string
     {
@@ -210,7 +200,6 @@ class ilOrgUnitUserRepository
 
     /**
      * @param $user_ids
-     * @return array
      */
     private function loadUsersByUserIds(array $user_ids): array
     {

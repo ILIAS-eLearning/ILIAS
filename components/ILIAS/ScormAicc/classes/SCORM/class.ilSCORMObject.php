@@ -84,9 +84,6 @@ class ilSCORMObject
         $this->slm_id = $a_slm_id;
     }
 
-    /**
-     * @return void
-     */
     public function read(): void
     {
         global $DIC;

@@ -140,9 +140,6 @@ class ModificationHandler
         $this->replaceWithAutoWiredInstance(Footer::class, $closure_returning_footer);
     }
 
-    /**
-     * @return Page
-     */
     public function getPageWithPagePartProviders(): Page
     {
         return $this->current_page_builder->build($this->current_page_part_provider);

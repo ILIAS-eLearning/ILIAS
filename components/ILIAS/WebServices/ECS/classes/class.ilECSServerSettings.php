@@ -52,8 +52,6 @@ class ilECSServerSettings
 
     /**
      * Get singleton instance
-     *
-     * @return ilECSServerSettings
      */
     public static function getInstance(): ilECSServerSettings
     {
@@ -62,7 +60,6 @@ class ilECSServerSettings
 
     /**
      * Check if there is any active server
-     * @return bool
      */
     public function activeServerExists(): bool
     {
