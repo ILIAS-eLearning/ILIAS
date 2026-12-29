@@ -31,6 +31,20 @@ use ILIAS\UI\URLBuilder;
  * ---
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   ILIAS shows a Data Table.
+ *   Two View Controls are shown on the top: Pagination Number of Rows and Sortation.
+ *   
+ *   The table has three columns and six lines.
+ *   In the first column, entries can be selected.
+ *   the second column shows the entries 0-5.
+ *   The third column shows a ▼ menu.
+ *   
+ *   The ▼ menu always includes two entries.
+ *   Clicking in the first entry will open the same page again.
+ *   Clicking on the second entry will open a modal.
+ *   
+ *   Below the table, the page shows an bulk action menu with two entries and an entry for 'Actions for Entire Table'
+ *   After performing an action, the page will reload and show the action and the affected rows below the table.
  * ---
  */
 function base()
