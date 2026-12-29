@@ -27,6 +27,8 @@ namespace ILIAS\UI\examples\MainControls\Slate\Legacy;
  *
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   ILIAS shows one button with a glyph and description that triggers the slate to open and close.
+ *   The slate contains a legacy component with some html content.
  * ---
  */
 function legacy()
