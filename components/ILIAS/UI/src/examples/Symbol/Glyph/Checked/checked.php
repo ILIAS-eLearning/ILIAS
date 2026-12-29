@@ -11,7 +11,7 @@ namespace ILIAS\UI\examples\Symbol\Glyph\Checked;
  *
  * expected output: >
  *   Standard:
- *   ILIAS shows a monochrome heart symbol on a grey background.
+ *   ILIAS shows a monochrome checked symbol on a grey background.
  *
  *   Highlighted:
  *   ILIAS shows the same symbol, but it's highlighted particularly.
