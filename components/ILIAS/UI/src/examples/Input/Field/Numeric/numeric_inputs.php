@@ -39,8 +39,9 @@ use ILIAS\UI\URLBuilder;
  *       [n2] => 77
  *   )
  *
- *   If you insert one or more non-numeric numbers into the field the input field will get highlighted in red. Saving
- *   those inputs results in displaying an error message right above the required field.
+ *   If you insert one or more non-numeric characters into the field the input field will get highlighted in red. 
+ *   There are exaptions to this rule, for example 'e' or '.' or ',' oder '-' are allowed characters in numeric inputs.
+ *   Saving those inputs results in displaying an error message right above the required field.
  * ---
  */
 function numeric_inputs()
