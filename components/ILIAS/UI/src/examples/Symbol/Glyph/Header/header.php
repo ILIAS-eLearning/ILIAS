@@ -23,7 +23,11 @@ namespace ILIAS\UI\examples\Symbol\Glyph\Header;
 /**
  * ---
  * expected output: >
- *   ILIAS shows the rendered Component.
+ *   Standard:
+ *   ILIAS shows a monochrome Header 'H' symbol on a grey background.
+ *
+ *   Highlighted:
+ *   ILIAS shows the same symbol, but it's highlighted particularly.
  * ---
  */
 function header()

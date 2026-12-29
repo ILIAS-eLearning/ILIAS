@@ -23,8 +23,11 @@ namespace ILIAS\UI\examples\Symbol\Glyph\Bold;
 /**
  * ---
  * expected output: >
- *   ILIAS shows the rendered Component.
- * ---
+ *   Standard:
+ *   ILIAS shows a monochrome Bold 'B' symbol on a grey background.
+ *
+ *   Highlighted:
+ *   ILIAS shows the same symbol, but it's highlighted particularly. * ---
  */
 function bold()
 {

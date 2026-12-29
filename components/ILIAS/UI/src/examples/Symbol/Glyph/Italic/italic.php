@@ -23,7 +23,11 @@ namespace ILIAS\UI\examples\Symbol\Glyph\Italic;
 /**
  * ---
  * expected output: >
- *   ILIAS shows the rendered Component.
+*   Standard:
+ *   ILIAS shows a monochrome Italic 'I' symbol on a grey background.
+ *
+ *   Highlighted:
+ *   ILIAS shows the same symbol, but it's highlighted particularly.
  * ---
  */
 function italic()
