@@ -2737,12 +2737,12 @@ Components are listed alphabetically by their folder name in `components/ILIAS/`
 
 *Belongs to:* Tree
 
-* Authority to Sign off on Conceptual Changes: [Fabian Wolf](https://docu.ilias.de/go/usr/29018)
-* Authority to Sign off on Code Changes: [Fabian Wolf](https://docu.ilias.de/go/usr/29018)
-* Authority to Curate Test Cases: [Fabian Wolf](https://docu.ilias.de/go/usr/29018)
-* Authority to (De-)Assign Authorities: [Fabian Wolf](https://docu.ilias.de/go/usr/29018)
-* Assignee for Issues: [Fabian Wolf](https://docu.ilias.de/go/usr/29018)
-* Assignee for Security Reports: [Fabian Wolf](https://docu.ilias.de/go/usr/29018)
+* Authority to Sign off on Conceptual Changes: [fwolf-ilias](https://docu.ilias.de/go/usr/29018)
+* Authority to Sign off on Code Changes: [fwolf-ilias](https://docu.ilias.de/go/usr/29018)
+* Authority to Curate Test Cases: [fwolf-ilias](https://docu.ilias.de/go/usr/29018)
+* Authority to (De-)Assign Authorities: [fwolf-ilias](https://docu.ilias.de/go/usr/29018)
+* Assignee for Issues: [fwolf-ilias](https://docu.ilias.de/go/usr/29018)
+* Assignee for Security Reports: [fwolf-ilias](https://docu.ilias.de/go/usr/29018)
 
 [//]: # (END Tree)
 
@@ -2755,7 +2755,7 @@ Components are listed alphabetically by their folder name in `components/ILIAS/`
 
 * Authority to Sign off on Conceptual Changes: [thibsy](https://docu.ilias.de/go/usr/81947), [oliversamoila](https://docu.ilias.de/go/usr/26160)
 * Authority to Sign off on Code Changes: [thibsy](https://docu.ilias.de/go/usr/81947), [oliversamoila](https://docu.ilias.de/go/usr/26160)
-* Authority to Curate Test Cases: [Fabian](https://docu.ilias.de/go/usr/27631), [oliversamoila](https://docu.ilias.de/go/usr/26160)
+* Authority to Curate Test Cases: [fab-kru](https://docu.ilias.de/go/usr/27631), [oliversamoila](https://docu.ilias.de/go/usr/26160)
 * Authority to (De-)Assign Authorities: [thibsy](https://docu.ilias.de/go/usr/81947), [oliversamoila](https://docu.ilias.de/go/usr/26160)
 * Assignee for Issues: [oliversamoila](https://docu.ilias.de/go/usr/26160)
 * Assignee for Security Reports: [oliversamoila](https://docu.ilias.de/go/usr/26160)
