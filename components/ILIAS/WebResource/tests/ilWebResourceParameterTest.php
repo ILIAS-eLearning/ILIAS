@@ -128,7 +128,7 @@ class ilWebResourceParameterTest extends TestCase
          */
         $writer->expects($this->exactly(3))
                ->method('xmlElement')
-               ->willReturnCallback(fn($tag, $attrs) => match([$tag, $attrs]) {
+               ->willReturnCallback(fn($tag, $attrs): int => match([$tag, $attrs]) {
                    ['DynamicParameter', [
                        'id' => 7,
                        'name' => 'name1',

@@ -69,13 +69,13 @@ class UploadHandler implements UploadHandlerInterface
 
     public function getInfoResult(string $identifier): ?FileInfoResult
     {
-        return ($this->content)()->map(fn(DocumentContent $c) => new BasicFileInfoResult(
+        return ($this->content)()->map(fn(DocumentContent $c): BasicFileInfoResult => new BasicFileInfoResult(
             $identifier,
             $identifier,
             ($this->txt)('updated_document'),
             strlen($c->value()),
             $c->type()
-        ))->except(fn() => new Ok(null))->value();
+        ))->except(fn(): Ok => new Ok(null))->value();
     }
 
     public function supportsChunkedUploads(): bool

@@ -32,7 +32,7 @@ class Conditions implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilConditionsSetupAgent =>
         new \ilConditionsSetupAgent(
             $pull[\ILIAS\Refinery\Factory::class]
         );

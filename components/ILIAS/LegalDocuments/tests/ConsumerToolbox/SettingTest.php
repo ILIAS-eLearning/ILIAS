@@ -34,7 +34,7 @@ class SettingTest extends TestCase
     public function testValue(): void
     {
         $value = new stdClass();
-        $instance = new Setting(fn() => $value, $this->fail(...));
+        $instance = new Setting(fn(): stdClass => $value, $this->fail(...));
         $this->assertSame($value, $instance->value());
     }
 

@@ -333,7 +333,7 @@ class Repository
     ): \Generator {
         $query_with_answer_forms = array_reduce(
             $this->getAnswerFormTypesForQuestionIds($question_ids),
-            fn(Query $c, AnswerFormDefinition $v) => $v->getTableDefinitions()->completeQuestionQuery(
+            fn(Query $c, AnswerFormDefinition $v): Query => $v->getTableDefinitions()->completeQuestionQuery(
                 $c,
                 $this->answer_form_generic_table_definitions->getIdColumn(
                     $this->core_table_names_builder,

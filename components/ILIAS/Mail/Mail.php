@@ -36,19 +36,19 @@ class Mail implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilMailSetupAgent =>
             new \ilMailSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "ilMailComposeFunctions.js");
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): ComponentCSS =>
             new ComponentCSS($this, '/../../../../templates/default/mail.css');
-        $contribute[User\Settings\UserSettings::class] = fn() =>
+        $contribute[User\Settings\UserSettings::class] = fn(): Mail\UserSettings\Settings =>
             new Mail\UserSettings\Settings();
-        $contribute[User\Profile\ChangeListeners\UserFieldAttributesChangeListener::class] = fn() =>
+        $contribute[User\Profile\ChangeListeners\UserFieldAttributesChangeListener::class] = fn(): Mail\ilMailUserFieldChangeListener =>
             new Mail\ilMailUserFieldChangeListener();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'mail'
         );

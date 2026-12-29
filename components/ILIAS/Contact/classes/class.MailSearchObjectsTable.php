@@ -280,7 +280,7 @@ class MailSearchObjectsTable implements DataRetrieval
     private function sortedRecords(Order $order): array
     {
         $records = $this->records;
-        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         $is_numeric = $this->numericOrdering($order_field);
 
         return ilArrayUtil::stableSortArray($records, $order_field, strtolower($order_direction), $is_numeric);

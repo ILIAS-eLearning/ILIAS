@@ -42,7 +42,7 @@ class AdministrativeNotification implements Component
             new \ilADNAgent(
                 $pull[Factory::class]
             );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'adn'
         );

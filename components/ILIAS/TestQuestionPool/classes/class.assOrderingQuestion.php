@@ -84,7 +84,7 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         }
         $elements = array_filter(
             $elements_list,
-            fn($element) => trim($element->getContent()) != ''
+            fn($element): bool => trim($element->getContent()) != ''
         );
 
         $has_at_least_two_elements = count($elements) > 1;
@@ -1296,7 +1296,7 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
             AdditionalInformationGenerator::KEY_QUESTION_TEXT => $this->formatSAQuestion($this->getQuestion()),
             AdditionalInformationGenerator::KEY_QUESTION_ORDERING_NESTING_TYPE => array_reduce(
                 $this->getOrderingTypeLangVars($this->getOrderingType()),
-                static fn(string $string, string $lang_var) => $string . $additional_info->getTagForLangVar($lang_var),
+                static fn(string $string, string $lang_var): string => $string . $additional_info->getTagForLangVar($lang_var),
                 ''
             ),
             AdditionalInformationGenerator::KEY_QUESTION_REACHABLE_POINTS => $this->getPoints(),

@@ -26,6 +26,7 @@ use ILIAS\Component\Dependencies\Resolver;
 use ILIAS\Component\Dependencies\Renderer;
 use ILIAS\Component\Component;
 use ILIAS\Component\Dependencies\Mocks\EvalLightMockBuilder;
+use ILIAS\Component\Dependencies\OfComponent;
 
 class RendererTest extends TestCase
 {
@@ -47,7 +48,7 @@ class RendererTest extends TestCase
     {
         require_once(__DIR__ . "/scenarios/$scenario_file");
 
-        $components = array_map(fn($c) => $this->reader->read(new $c()), $components);
+        $components = array_map(fn($c): OfComponent => $this->reader->read(new $c()), $components);
         $resolved = $this->resolver->resolveDependencies([], ...$components);
 
         $result = $this->renderer->render(...$resolved);

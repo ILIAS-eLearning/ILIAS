@@ -32,7 +32,7 @@ class JavaScript implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "Basic.js");
     }
 }

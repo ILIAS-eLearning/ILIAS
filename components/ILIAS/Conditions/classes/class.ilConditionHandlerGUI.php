@@ -934,7 +934,7 @@ class ilConditionHandlerGUI
                 ->withValue($num_required > 0 ? $num_required : null)
                 ->withAdditionalTransformation(
                     $this->refinery->custom()->constraint(
-                        fn($val) => $val >= 1,
+                        fn($val): bool => $val >= 1,
                         $this->lng->txt('precondition_number_of_required_materials_lower_than_one')
                     )
                 )
@@ -952,7 +952,7 @@ class ilConditionHandlerGUI
                 )
                 ->withAdditionalTransformation(
                     $this->refinery->custom()->constraint(
-                        fn($val) => $val <= $all_conditions_number - 1,
+                        fn($val): bool => $val <= $all_conditions_number - 1,
                         $this->lng->txt('precondition_number_of_required_materials_bigger_preconditions_number')
                     )
                 );

@@ -218,7 +218,7 @@ class SettingsGUI
     private function buildConvertCurlyBracesTrafo(): Transformation
     {
         return $this->refinery->custom()->transformation(
-            static fn(string $v) => str_replace(['&#123;&#123;', '&#125;&#125;'], ['{{', '}}'], $v)
+            static fn(string $v): string => str_replace(['&#123;&#123;', '&#125;&#125;'], ['{{', '}}'], $v)
         );
     }
 

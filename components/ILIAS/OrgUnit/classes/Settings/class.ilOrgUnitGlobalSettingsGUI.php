@@ -202,7 +202,7 @@ class ilOrgUnitGlobalSettingsGUI
                 $changeable[] = $this->ui_factory->input()->field()->hidden()->withValue('true')
                     ->withAdditionalTransformation(
                         $this->refinery->custom()->transformation(
-                            fn($v) => [true, false, false]
+                            fn($v): array => [true, false, false]
                         )
                     );
             }

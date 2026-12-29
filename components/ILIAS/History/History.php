@@ -35,7 +35,7 @@ class History implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[Agent::class] = static fn() =>
+        $contribute[Agent::class] = static fn(): HistorySetupAgent =>
         new HistorySetupAgent();
     }
 }

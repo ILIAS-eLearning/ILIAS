@@ -87,7 +87,7 @@ class ilPRGActionNoteBuilder
                 $in_progress_with_deadline = $this->sortByDeadline($in_progress);
                 $in_progress_with_deadline = array_filter(
                     $in_progress_with_deadline,
-                    fn($pgs) => $pgs->getDeadline()->format('Y-m-d') >= $now->format('Y-m-d')
+                    fn($pgs): bool => $pgs->getDeadline()->format('Y-m-d') >= $now->format('Y-m-d')
                 );
                 if (count($in_progress_with_deadline) > 0) {
                     $deadline = array_shift($in_progress_with_deadline)->getDeadline();

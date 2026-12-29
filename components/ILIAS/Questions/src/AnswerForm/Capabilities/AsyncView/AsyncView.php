@@ -128,7 +128,7 @@ abstract class AsyncView implements TypeSpecification, Participant
                     $lng->txt('check'),
                     ''
                 )->withAdditionalOnLoadCode(
-                    fn(string $id) => "document.querySelector(`#{$id}`).addEventListener("
+                    fn(string $id): string => "document.querySelector(`#{$id}`).addEventListener("
                 . '"click", (e) => il.questions.asyncView.showFeedback(e, "'
                 . base64_encode(
                     $this->buildFeedbackPanelWithPlaceholders($ui_factory)

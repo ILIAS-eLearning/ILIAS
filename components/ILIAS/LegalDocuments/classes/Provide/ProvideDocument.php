@@ -62,7 +62,7 @@ class ProvideDocument
     public function table(object $gui, ?EditLinks $edit_links = null): DocumentTable
     {
         return new DocumentTable(
-            fn($criterion) => $this->toCondition($criterion)->asComponent(),
+            fn($criterion): Component => $this->toCondition($criterion)->asComponent(),
             $this->document_repository,
             new UI(
                 $this->id,
@@ -91,7 +91,7 @@ class ProvideDocument
     public function documentMatches(Document $document, ilObjUser $user): bool
     {
         return $this->all(
-            fn($c) => $this->toCondition($c->content())->eval($user),
+            fn($c): bool => $this->toCondition($c->content())->eval($user),
             $document->criteria()
         );
     }
@@ -122,7 +122,7 @@ class ProvideDocument
 
         $choices = $this->conditions->choices();
         $groups = array_combine(array_keys($choices), array_map(
-            fn(ConditionDefinition $condition, string $key) => $condition->formGroup($selected[$key] ?? []),
+            fn(ConditionDefinition $condition, string $key): Group => $condition->formGroup($selected[$key] ?? []),
             array_values($choices),
             array_keys($choices)
         ));
@@ -196,6 +196,6 @@ class ProvideDocument
      */
     private function all(Closure $predicate, array $array): bool
     {
-        return !$this->any(static fn($x) => !$predicate($x), $array);
+        return !$this->any(static fn($x): bool => !$predicate($x), $array);
     }
 }

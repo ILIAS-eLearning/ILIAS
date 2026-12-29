@@ -25,6 +25,7 @@ use ILIAS\LegalDocuments\ConsumerToolbox\UserSettings as UserSettingsInterface;
 use ILIAS\LegalDocuments\ConsumerToolbox\SelectSetting;
 use ILIAS\LegalDocuments\ConsumerToolbox\Setting;
 use ILIAS\LegalDocuments\ConsumerToolbox\Marshal;
+use ILIAS\LegalDocuments\ConsumerToolbox\Convert;
 
 class UserSettings implements UserSettingsInterface
 {
@@ -37,7 +38,7 @@ class UserSettings implements UserSettingsInterface
      */
     public function withdrawalRequested(): Setting
     {
-        return $this->user_pref->typed('dpro_withdrawal_requested', fn(Marshal $m) => $m->boolean());
+        return $this->user_pref->typed('dpro_withdrawal_requested', fn(Marshal $m): Convert => $m->boolean());
     }
 
     /**
@@ -45,6 +46,6 @@ class UserSettings implements UserSettingsInterface
      */
     public function agreeDate(): Setting
     {
-        return $this->user_pref->typed('dpro_agree_date', fn(Marshal $m) => $m->nullable($m->dateTime()));
+        return $this->user_pref->typed('dpro_agree_date', fn(Marshal $m): Convert => $m->nullable($m->dateTime()));
     }
 }

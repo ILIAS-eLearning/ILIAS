@@ -179,7 +179,7 @@ class ilTestBaseTestCase extends TestCase
                 'false' => false,
                 'array' => [],
                 'null', 'resource' => null,
-                'Closure' => (static fn() => null),
+                'Closure' => (static fn(): null => null),
                 'object' => (object) [],
                 default => (function ($constructor_parameter_type_name) {
                     if (enum_exists($constructor_parameter_type_name)) {

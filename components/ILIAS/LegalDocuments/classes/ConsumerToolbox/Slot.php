@@ -75,7 +75,7 @@ class Slot
 
     public function modifyFooter(User $user, ?string $goto_target = null): ModifyFooter
     {
-        $link = $goto_target ? static fn() => new URI(ilLink::_getLink(null, 'usr', [], $goto_target)) : null;
+        $link = $goto_target ? static fn(): URI => new URI(ilLink::_getLink(null, 'usr', [], $goto_target)) : null;
         return new ModifyFooter(
             $this->blocks->ui(),
             $user,

@@ -35,12 +35,12 @@ class ScormAicc implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilScormAiccSetupAgent =>
             new \ilScormAiccSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
 
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/ScormAicc/scripts";
@@ -51,7 +51,7 @@ class ScormAicc implements Component\Component
             }
         };
 
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/ScormAicc/templates/default/debug.html";
@@ -62,7 +62,7 @@ class ScormAicc implements Component\Component
             }
         };
 
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/ScormAicc/templates/default/dummy.html";
@@ -72,15 +72,15 @@ class ScormAicc implements Component\Component
                 return "components/ILIAS/ScormAicc/templates/default/dummy.html";
             }
         };
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'scormtrac'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'scov'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'sahs'
         );

@@ -37,7 +37,7 @@ class LSOAdaptiveItemStatusTest extends TestCase
 
         $listing_factory = $this->createStub(ListingFactory::class);
         $listing_factory->method('property')->willReturnCallback(
-            static fn() => new CImpl\Listing\Property()
+            static fn(): \ILIAS\UI\Implementation\Component\Listing\Property => new CImpl\Listing\Property()
         );
 
         $ui_factory = $this->createStub(UIFactory::class);

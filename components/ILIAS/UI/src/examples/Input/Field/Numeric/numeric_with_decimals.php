@@ -90,12 +90,12 @@ function numeric_with_decimals()
     )
     ->withAdditionalTransformation(
         $refinery->custom()->transformation(
-            fn($v) => array_map(fn($val) => $val . ' (' . gettype($val) . ')', $v)
+            fn($v): array => array_map(fn($val): string => $val . ' (' . gettype($val) . ')', $v)
         )
     );
 
     if ($query->has($example_name->getName())
-        && $query->retrieve($example_name->getName(), $refinery->custom()->transformation(fn($v) => $v === 'decimals'))
+        && $query->retrieve($example_name->getName(), $refinery->custom()->transformation(fn($v): bool => $v === 'decimals'))
     ) {
         $form = $form->withRequest($request);
         $result = $form->getData();

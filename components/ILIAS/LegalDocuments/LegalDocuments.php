@@ -35,11 +35,11 @@ class LegalDocuments implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[Setup\Agent::class] = static fn() =>
+        $contribute[Setup\Agent::class] = static fn(): LegalDocuments\Setup\Agent =>
             new LegalDocuments\Setup\Agent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'ldoc'
         );

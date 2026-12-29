@@ -92,7 +92,7 @@ class ilOrgUnitPositionDBRepository implements OrgUnitPositionRepository, Table\
         ?Range $range = null,
         ?Order $order = null
     ): array {
-        $sql_order_part = $order ? $order->join('ORDER BY', fn(...$o) => implode(' ', $o)) : '';
+        $sql_order_part = $order ? $order->join('ORDER BY', fn(...$o): string => implode(' ', $o)) : '';
         $sql_range_part = $range ? sprintf('LIMIT %2$s OFFSET %1$s', ...$range->unpack()) : '';
 
         $query = 'SELECT id, title, description, core_position, core_identifier FROM' . PHP_EOL

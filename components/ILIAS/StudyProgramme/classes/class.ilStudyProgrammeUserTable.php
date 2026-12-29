@@ -151,7 +151,7 @@ class ilStudyProgrammeUserTable
 
         $root_assignemnts = array_filter(
             $data,
-            fn($ass) => $ass->getRootId() === $prg_id
+            fn($ass): bool => $ass->getRootId() === $prg_id
         );
         $root_usr_ids = array_map(fn($r) => $r->getUserid(), $root_assignemnts);
         $cert_ass_ids = $this->assignment_repo->getCertificateRelevantAssignmentIds(
@@ -159,7 +159,7 @@ class ilStudyProgrammeUserTable
             ...$root_usr_ids
         );
 
-        $rows = array_map(fn($ass) => $this->toRow($ass, $prg_id, $cert_ass_ids), $data);
+        $rows = array_map(fn($ass): ilStudyProgrammeUserTableRow => $this->toRow($ass, $prg_id, $cert_ass_ids), $data);
         $rows = $this->postOrder($rows, $order);
         if ($limit) {
             $offset = $offset ?? 0;
@@ -171,7 +171,7 @@ class ilStudyProgrammeUserTable
     public function fetchSingleUserRootAssignments(int $usr_id): array
     {
         $data = $this->assignment_repo->getForUser($usr_id);
-        $row = array_map(fn($ass) => $this->toRow($ass, $ass->getRootId(), []), $data);
+        $row = array_map(fn($ass): ilStudyProgrammeUserTableRow => $this->toRow($ass, $ass->getRootId(), []), $data);
         return $row;
     }
 

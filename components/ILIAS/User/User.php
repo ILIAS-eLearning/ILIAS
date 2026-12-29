@@ -44,27 +44,27 @@ class User implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[SetupAgent::class] = fn() =>
+        $contribute[SetupAgent::class] = fn(): Agent =>
             new Agent(
                 $seek[UserSettings::class],
                 $seek[CustomProfileFieldType::class],
                 $seek[UserFieldAttributesChangeListener::class]
             );
-        $contribute[UserSettings::class] = fn() =>
+        $contribute[UserSettings::class] = fn(): SettingsOfUser =>
             new SettingsOfUser();
-        $contribute[CustomProfileFieldType::class] = fn() =>
+        $contribute[CustomProfileFieldType::class] = fn(): CustomTypeText =>
             new CustomTypeText();
-        $contribute[CustomProfileFieldType::class] = fn() =>
+        $contribute[CustomProfileFieldType::class] = fn(): CustomTypeTextArea =>
             new CustomTypeTextArea();
-        $contribute[CustomProfileFieldType::class] = fn() =>
+        $contribute[CustomProfileFieldType::class] = fn(): CustomTypeSelect =>
             new CustomTypeSelect();
-        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
+        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn(): \ILIAS\User\StaticURLHandler =>
             new \ILIAS\User\StaticURLHandler();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'usr'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'user'
         );

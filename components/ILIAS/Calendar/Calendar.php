@@ -35,20 +35,20 @@ class Calendar implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilCalendarSetupAgent =>
             new \ilCalendarSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "calendar.php");
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "recurrence_input.js");
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "toggle_notification.js");
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "calendar_appointment.js");
-        $contribute[User\Settings\UserSettings::class] = fn() =>
+        $contribute[User\Settings\UserSettings::class] = fn(): Calendar\UserSettings\Settings =>
             new Calendar\UserSettings\Settings();
         /* $contribute[Component\Resource\PublicAsset::class] = fn() =>
             new Component\Resource\NodeModule("moment/min/moment-with-locales.min.js"); */
@@ -56,13 +56,13 @@ class Calendar implements Component\Component
         $contribute[Component\Resource\PublicAsset::class] = fn() =>
             new Component\Resource\NodeModule("eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js");
         */
-        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
+        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn(): \ILIAS\Calendar\URL\CalendarStaticURLHandler =>
             new \ILIAS\Calendar\URL\CalendarStaticURLHandler();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'jscalendar'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'dateplaner'
         );

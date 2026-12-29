@@ -91,7 +91,7 @@ class WebDAV implements Component
             $internal[Config::class]->getEndpoint()
         );
 
-        $internal[SecretKeyRotation::class] = static fn() => SecretKeyRotation::fromArtefact(
+        $internal[SecretKeyRotation::class] = static fn(): SecretKeyRotation => SecretKeyRotation::fromArtefact(
             KeyRotationObjective::PATH()
         );
 

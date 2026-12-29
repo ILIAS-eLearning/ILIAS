@@ -283,7 +283,7 @@ class ComponentHelperTest extends TestCase
         $c->random_data = "C";
         $c->sub_components = [$a, $b];
 
-        $f = fn($c, $res) => [$c->random_data => $res];
+        $f = fn($c, $res): array => [$c->random_data => $res];
         $res = $c->reduceWith($f);
 
         $this->assertEquals(

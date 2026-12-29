@@ -44,7 +44,7 @@ class User
         private readonly Provide $legal_documents,
         private readonly Clock $clock
     ) {
-        $this->matching_document = $this->lazy(fn() => $this->legal_documents->document()->chooseDocumentFor($this->user));
+        $this->matching_document = $this->lazy(fn(): Result => $this->legal_documents->document()->chooseDocumentFor($this->user));
     }
 
     public function isLoggedIn(): bool
@@ -80,7 +80,7 @@ class User
 
     public function didNotAcceptCurrentVersion(): bool
     {
-        $false = fn() => new Ok(false);
+        $false = fn(): Ok => new Ok(false);
         return $this->settings->validateOnLogin()->value() && $this->matchingDocument()->map($this->didNotAccept(...))->except($false)->value();
     }
 
@@ -90,7 +90,7 @@ class User
             return true;
         }
 
-        $true = fn() => new Ok(true);
+        $true = fn(): Ok => new Ok(true);
         $db = $this->legal_documents->history();
 
         return $this->settings->validateOnLogin()->value()

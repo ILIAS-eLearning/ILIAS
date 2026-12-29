@@ -73,7 +73,7 @@ class StartUpStep extends StartUpSequenceStep
     private function allInterceptingPaths(): array
     {
         return array_map(
-            fn($intercept) => strtolower($intercept->target()->guiName()),
+            fn($intercept): string => strtolower($intercept->target()->guiName()),
             array_filter($this->all, fn($i) => $i->intercept())
         );
     }
@@ -84,7 +84,7 @@ class StartUpStep extends StartUpSequenceStep
             fn($x) => $x->intercept(),
             $this->all
         )->except(
-            fn() => new Ok(new NullIntercept())
+            fn(): Ok => new Ok(new NullIntercept())
         )->value();
     }
 

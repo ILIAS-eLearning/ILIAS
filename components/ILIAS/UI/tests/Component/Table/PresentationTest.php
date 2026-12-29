@@ -464,7 +464,7 @@ EXP;
 
     public function testRenderEmptyTableEntry(): void
     {
-        $mapping = fn(PresentationRow $row, mixed $record, \ILIAS\UI\Factory $ui_factory, mixed $environment) => $row;
+        $mapping = fn(PresentationRow $row, mixed $record, \ILIAS\UI\Factory $ui_factory, mixed $environment): PresentationRow => $row;
 
         $table = $this->getTableFactory()->presentation('', [], $mapping);
 

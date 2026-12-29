@@ -112,7 +112,7 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $define[TestInterface::class] = fn() => new class ($use[ILIAS\Component\Service::class]) implements TestInterface {};
+                $define[TestInterface::class] = fn(): object => new class ($use[ILIAS\Component\Service::class]) implements TestInterface {};
             }
         });
     }
@@ -150,7 +150,7 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $implement[TestInterface::class] = fn() => new ImplementsTestInterface();
+                $implement[TestInterface::class] = fn(): ImplementsTestInterface => new ImplementsTestInterface();
             }
         };
         $result = $this->reader->read($component);
@@ -176,7 +176,7 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $implement[TestInterface::class] = fn() => new class () {};
+                $implement[TestInterface::class] = fn(): object => new class () {};
             }
         });
     }
@@ -194,9 +194,9 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $implement[TestInterface::class] = fn() => new ImplementsTestInterface($use[TestInterface::class], $seek[TestInterface::class], $pull[TestInterface::class], $internal["something"]);
+                $implement[TestInterface::class] = fn(): ImplementsTestInterface => new ImplementsTestInterface($use[TestInterface::class], $seek[TestInterface::class], $pull[TestInterface::class], $internal["something"]);
 
-                $internal["something"] = fn() => new Implements2TestInterface();
+                $internal["something"] = fn(): Implements2TestInterface => new Implements2TestInterface();
             }
         };
 
@@ -235,8 +235,8 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $implement[TestInterface::class] = fn() => new ImplementsTestInterface();
-                $implement[TestInterface::class] = fn() => new Implements2TestInterface();
+                $implement[TestInterface::class] = fn(): ImplementsTestInterface => new ImplementsTestInterface();
+                $implement[TestInterface::class] = fn(): Implements2TestInterface => new Implements2TestInterface();
             }
         };
         $result = $this->reader->read($component);
@@ -302,7 +302,7 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $contribute[TestInterface::class] = fn() => new ImplementsTestInterface();
+                $contribute[TestInterface::class] = fn(): ImplementsTestInterface => new ImplementsTestInterface();
             }
         };
         $result = $this->reader->read($component);
@@ -328,7 +328,7 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $contribute[TestInterface::class] = fn() => new class () {};
+                $contribute[TestInterface::class] = fn(): object => new class () {};
             }
         });
     }
@@ -346,8 +346,8 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $contribute[TestInterface::class] = fn() => new ImplementsTestInterface($use[TestInterface::class], $seek[TestInterface::class], $pull[TestInterface::class], $internal["something"]);
-                $internal["something"] = fn() => new Implements2TestInterface();
+                $contribute[TestInterface::class] = fn(): ImplementsTestInterface => new ImplementsTestInterface($use[TestInterface::class], $seek[TestInterface::class], $pull[TestInterface::class], $internal["something"]);
+                $internal["something"] = fn(): Implements2TestInterface => new Implements2TestInterface();
             }
         };
         $result = $this->reader->read($component);
@@ -423,7 +423,7 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $provide[TestInterface::class] = fn() => new ImplementsTestInterface();
+                $provide[TestInterface::class] = fn(): ImplementsTestInterface => new ImplementsTestInterface();
             }
         };
         $result = $this->reader->read($component);
@@ -449,7 +449,7 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $provide[TestInterface::class] = fn() => new class () {};
+                $provide[TestInterface::class] = fn(): object => new class () {};
             }
         });
     }
@@ -467,9 +467,9 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $provide[TestInterface::class] = fn() => new ImplementsTestInterface($use[TestInterface::class], $seek[TestInterface::class], $pull[TestInterface::class], $internal["something"]);
+                $provide[TestInterface::class] = fn(): ImplementsTestInterface => new ImplementsTestInterface($use[TestInterface::class], $seek[TestInterface::class], $pull[TestInterface::class], $internal["something"]);
 
-                $internal["something"] = fn() => new Implements2TestInterface();
+                $internal["something"] = fn(): Implements2TestInterface => new Implements2TestInterface();
             }
         };
         $result = $this->reader->read($component);
@@ -563,7 +563,7 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $provide[TestInterface::class] = fn() => new class (
+                $provide[TestInterface::class] = fn(): object => new class (
                     $this->results,
                     $use[TestInterface::class],
                     $seek[TestInterface::class],
@@ -610,7 +610,7 @@ class ReaderTest extends TestCase
                 array | \ArrayAccess &$pull,
                 array | \ArrayAccess &$internal,
             ): void {
-                $provide[TestInterface::class] = fn() => new class (
+                $provide[TestInterface::class] = fn(): object => new class (
                     $this->results,
                     $internal["foo"],
                     $internal["bar"],

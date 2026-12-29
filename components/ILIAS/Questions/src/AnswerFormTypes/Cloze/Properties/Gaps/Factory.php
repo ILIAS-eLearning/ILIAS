@@ -55,7 +55,7 @@ class Factory
         Language $lng
     ): array {
         return array_map(
-            fn(Type $v) => $lng->txt("{$v->getIdentifier()}_gap"),
+            fn(Type $v): string => $lng->txt("{$v->getIdentifier()}_gap"),
             $this->available_gap_types
         );
     }

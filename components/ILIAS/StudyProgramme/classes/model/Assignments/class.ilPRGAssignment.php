@@ -198,7 +198,7 @@ class ilPRGAssignment
     ): array {
         return array_values(array_filter(
             $this->getProgresses(),
-            fn($pgs) => ! is_null($pgs->getDeadline()) && $pgs->getDeadline() <= $deadline
+            fn($pgs): bool => ! is_null($pgs->getDeadline()) && $pgs->getDeadline() <= $deadline
         ));
     }
 

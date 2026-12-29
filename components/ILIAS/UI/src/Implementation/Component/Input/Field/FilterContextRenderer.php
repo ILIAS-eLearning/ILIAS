@@ -105,7 +105,7 @@ class FilterContextRenderer extends Renderer
 
         $links = array();
         foreach ($input_labels as $label) {
-            $links[] = $f->button()->shy($label, "")->withAdditionalOnLoadCode(fn($id) => "$('#$id').on('click', function(event) {
+            $links[] = $f->button()->shy($label, "")->withAdditionalOnLoadCode(fn($id): string => "$('#$id').on('click', function(event) {
 						il.UI.filter.onAddClick(event, '$id');
 						return false; // stop event propagation
 				});");
@@ -144,7 +144,7 @@ class FilterContextRenderer extends Renderer
         $tpl = $this->getTemplate("tpl.context_filter.html", true, true);
 
         $remove_button = $f->button()->shy('', '')->withSymbol($f->symbol()->glyph()->remove())
-            ->withAdditionalOnLoadCode(fn($id) => "$('#$id').on('click', function(event) {
+            ->withAdditionalOnLoadCode(fn($id): string => "$('#$id').on('click', function(event) {
 							il.UI.filter.onRemoveClick(event, '$id');
 							return false; // stop event propagation
 					});");

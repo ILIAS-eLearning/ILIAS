@@ -79,7 +79,7 @@ class ViewControlInputGenericTest extends ViewControlTestBase
         $this->assertEquals($v, $vc->getValue());
 
         $transform = $this->buildRefinery()->custom()->transformation(
-            fn($v) => ['mod' => $v]
+            fn($v): array => ['mod' => $v]
         );
         $vc = $vc->withAdditionalTransformation($transform);
         $this->assertEquals(

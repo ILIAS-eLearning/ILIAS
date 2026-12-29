@@ -33,7 +33,7 @@ class PCMediaObjectTest extends COPageTestBase
     {
         $object_adapter = $this->createStub(\ILIAS\Repository\Object\ObjectAdapter::class);
         $object_adapter->method("getTypeForObjId")
-                     ->willReturnCallback(fn() => "dummy");
+                     ->willReturnCallback(fn(): string => "dummy");
         return $object_adapter;
     }
 

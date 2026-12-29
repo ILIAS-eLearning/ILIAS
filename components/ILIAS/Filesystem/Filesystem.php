@@ -85,49 +85,49 @@ class Filesystem implements Component
         $define[] = FilesystemFactory::class;
 
         // Implementations
-        $implement[FilenameSanitizer::class] = static fn() => new DefaultFilenameSanitizer(
+        $implement[FilenameSanitizer::class] = static fn(): DefaultFilenameSanitizer => new DefaultFilenameSanitizer(
             $use[FilesystemConfig::class]
         );
 
         $implement[DirectoryPathConfig::class] = static fn(
-        ) => new DirectoryPathConfigFromIni(
+        ): DirectoryPathConfigFromIni => new DirectoryPathConfigFromIni(
             $use[IliasIni::class],
             $use[ClientIni::class],
             $use[ClientIdProvider::class]
         );
-        $implement[FilesystemConfig::class] = static fn() => new DatabaseBackedFilesystemConfig(
+        $implement[FilesystemConfig::class] = static fn(): DatabaseBackedFilesystemConfig => new DatabaseBackedFilesystemConfig(
             $pull[Connection::class],
             $use[UploadRestrictionBypass::class]
         );
 
         $implement[FilesystemFactory::class] = static fn(
-        ) => new DelegatingFilesystemFactory(
+        ): DelegatingFilesystemFactory => new DelegatingFilesystemFactory(
             $use[FilenameSanitizer::class],
             $use[DirectoryPathConfig::class]
         );
 
-        $implement[FilesystemWeb::class] = static fn() => new ConfiguredFilesystemWeb(
+        $implement[FilesystemWeb::class] = static fn(): ConfiguredFilesystemWeb => new ConfiguredFilesystemWeb(
             $use[FilesystemFactory::class]
         );
-        $implement[FilesystemStorage::class] = static fn() => new ConfiguredFilesystemStorage(
+        $implement[FilesystemStorage::class] = static fn(): ConfiguredFilesystemStorage => new ConfiguredFilesystemStorage(
             $use[FilesystemFactory::class]
         );
-        $implement[FilesystemTemp::class] = static fn() => new ConfiguredFilesystemTemp(
+        $implement[FilesystemTemp::class] = static fn(): ConfiguredFilesystemTemp => new ConfiguredFilesystemTemp(
             $use[FilesystemFactory::class]
         );
         $implement[FilesystemCustomizing::class] = static fn(
-        ) => new ConfiguredFilesystemCustomizing(
+        ): ConfiguredFilesystemCustomizing => new ConfiguredFilesystemCustomizing(
             $use[FilesystemFactory::class]
         );
-        $implement[FilesystemLibs::class] = static fn() => new ConfiguredFilesystemLibs(
+        $implement[FilesystemLibs::class] = static fn(): ConfiguredFilesystemLibs => new ConfiguredFilesystemLibs(
             $use[FilesystemFactory::class]
         );
         $implement[FilesystemNodeModules::class] = static fn(
-        ) => new ConfiguredFilesystemNodeModules(
+        ): ConfiguredFilesystemNodeModules => new ConfiguredFilesystemNodeModules(
             $use[FilesystemFactory::class]
         );
 
-        $implement[Filesystems::class] = static fn() => new FilesystemsImpl(
+        $implement[Filesystems::class] = static fn(): FilesystemsImpl => new FilesystemsImpl(
             $use[FilesystemStorage::class],
             $use[FilesystemWeb::class],
             $use[FilesystemTemp::class],
@@ -137,13 +137,13 @@ class Filesystem implements Component
         );
 
         // ASSETS AND AGENTS
-        $contribute[Agent::class] = static fn() => new \ilFileSystemSetupAgent(
+        $contribute[Agent::class] = static fn(): \ilFileSystemSetupAgent => new \ilFileSystemSetupAgent(
             $pull[Factory::class]
         );
 
         // UPLOAD PRE-PROCESSORS
-        $contribute[PreProcessor::class] = static fn() => new FilenameSanitizerPreProcessor();
-        $contribute[PreProcessor::class] = static fn() => new InsecureFilenameSanitizerPreProcessor();
-        $contribute[PreProcessor::class] = static fn() => new SVGBlacklistPreProcessor();
+        $contribute[PreProcessor::class] = static fn(): FilenameSanitizerPreProcessor => new FilenameSanitizerPreProcessor();
+        $contribute[PreProcessor::class] = static fn(): InsecureFilenameSanitizerPreProcessor => new InsecureFilenameSanitizerPreProcessor();
+        $contribute[PreProcessor::class] = static fn(): SVGBlacklistPreProcessor => new SVGBlacklistPreProcessor();
     }
 }

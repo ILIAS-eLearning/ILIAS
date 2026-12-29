@@ -34,7 +34,7 @@ class Confirmation
      */
     public function __construct(private readonly ilLanguage $language, ?Closure $create = null)
     {
-        $this->create = $create ?? static fn() => new ilConfirmationGUI();
+        $this->create = $create ?? static fn(): ilConfirmationGUI => new ilConfirmationGUI();
     }
 
     /**

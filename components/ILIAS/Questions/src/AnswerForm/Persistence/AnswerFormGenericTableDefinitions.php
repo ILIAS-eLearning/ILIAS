@@ -69,7 +69,7 @@ class AnswerFormGenericTableDefinitions
             array_values(
                 array_filter(
                     self::ANSWER_FORM_TABLE_COLUMNS,
-                    fn(string $v) => !in_array($v, $columns_to_skip)
+                    fn(string $v): bool => !in_array($v, $columns_to_skip)
                 )
             )
         );

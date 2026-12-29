@@ -33,7 +33,7 @@ class IncidentTest extends TestCase
 
     public function testAny(): void
     {
-        $this->assertTrue((new Incident())->any(static fn(int $x) => $x === 2, [1, 2, 3]));
+        $this->assertTrue((new Incident())->any(static fn(int $x): bool => $x === 2, [1, 2, 3]));
     }
 
     public function testAnyBreaksAtFirstTrue(): void
@@ -50,6 +50,6 @@ class IncidentTest extends TestCase
 
     public function testAnyReturnsFalse(): void
     {
-        $this->assertFalse((new Incident())->any(static fn(int $x) => false, [1, 2, 3]));
+        $this->assertFalse((new Incident())->any(static fn(int $x): false => false, [1, 2, 3]));
     }
 }

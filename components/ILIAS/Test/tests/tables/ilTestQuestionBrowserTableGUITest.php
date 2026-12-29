@@ -91,7 +91,7 @@ class ilTestQuestionBrowserTableGUITest extends ilTestBaseTestCase
             $this->createMock(ilUIService::class),
             $this->createMock(ILIAS\Data\Factory::class),
             $this->createMock(ILIAS\Taxonomy\DomainService::class),
-            fn(int $questionPoolId) => 'testLink'
+            fn(int $questionPoolId): string => 'testLink'
         );
     }
 

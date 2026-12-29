@@ -795,7 +795,7 @@ class assTextQuestion extends assQuestion implements ilObjQuestionScoringAdjusta
                 $this->getScoringModeLangVar($this->getKeywordRelation())
             ),
             AdditionalInformationGenerator::KEY_QUESTION_CORRECT_ANSWER_OPTIONS => array_map(
-                fn(ASS_AnswerMultipleResponseImage $answer) => [
+                fn(ASS_AnswerMultipleResponseImage $answer): array => [
                     AdditionalInformationGenerator::KEY_QUESTION_ANSWER_OPTION => $answer->getAnswertext(),
                     AdditionalInformationGenerator::KEY_QUESTION_REACHABLE_POINTS => $answer->getPoints() === 0.0 ? '' : $answer->getPoints()
                 ],

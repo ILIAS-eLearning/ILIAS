@@ -56,7 +56,7 @@ class SelfRegistrationTest extends TestCase
             $this->mock(UI::class),
             $this->mockTree(User::class, ['matchingDocument' => new Ok($this->mock(Document::class))]),
             $this->mock(Provide::class),
-            fn() => 'rendered',
+            fn(): string => 'rendered',
             $this->fail(...),
             $this->mock(...)
         );

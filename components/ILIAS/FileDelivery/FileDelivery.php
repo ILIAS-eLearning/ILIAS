@@ -57,30 +57,30 @@ class FileDelivery implements Component
         $define[] = DataSigning::class;
         $define[] = FileDeliveryServices::class;
 
-        $contribute[Agent::class] = static fn() => new \ILIAS\FileDelivery\Setup\Agent(
+        $contribute[Agent::class] = static fn(): \ILIAS\FileDelivery\Setup\Agent => new \ILIAS\FileDelivery\Setup\Agent(
             $pull[Factory::class]
         );
 
-        $contribute[PublicAsset::class] = fn() => new Endpoint($this, "deliver.php");
+        $contribute[PublicAsset::class] = fn(): Endpoint => new Endpoint($this, "deliver.php");
 
         // INITIALIZATION OF SERVICES
         // The delivery method is baked into an artefact at setup time, so the
         // builder is picked without a DB or ini read.
-        $internal[ResponseBuilder::class] = static fn() => ResponseBuilderFactory::fromArtefact();
+        $internal[ResponseBuilder::class] = static fn(): ResponseBuilder => ResponseBuilderFactory::fromArtefact();
 
         // Both the content domain and the ILIAS domain (derived from http_path)
         // are baked into the artefact at setup time, so no ini read is needed.
-        $internal[IsolationConfig::class] = static fn() => IsolationConfig::fromArtefact();
+        $internal[IsolationConfig::class] = static fn(): IsolationConfig => IsolationConfig::fromArtefact();
 
-        $internal[PHPResponseBuilder::class] = (static fn() => new PHPResponseBuilder());
+        $internal[PHPResponseBuilder::class] = (static fn(): PHPResponseBuilder => new PHPResponseBuilder());
 
-        $internal[DataSigning::class] = static fn() => new DataSigner(
+        $internal[DataSigning::class] = static fn(): DataSigner => new DataSigner(
             SecretKeyRotation::fromArtefact(KeyRotationObjective::PATH())
         );
 
         $implement[DataSigning::class] = static fn() => $internal[DataSigning::class];
 
-        $internal[StreamDelivery::class] = (static fn() => new StreamDelivery(
+        $internal[StreamDelivery::class] = (static fn(): StreamDelivery => new StreamDelivery(
             $use[DataSigning::class],
             $use[GlobalHttpState::class],
             $internal[ResponseBuilder::class],
@@ -88,14 +88,14 @@ class FileDelivery implements Component
             $internal[IsolationConfig::class],
         ));
 
-        $internal[LegacyDelivery::class] = (static fn() => new LegacyDelivery(
+        $internal[LegacyDelivery::class] = (static fn(): LegacyDelivery => new LegacyDelivery(
             $use[GlobalHttpState::class],
             $internal[ResponseBuilder::class],
             $internal[PHPResponseBuilder::class],
             $internal[IsolationConfig::class],
         ));
 
-        $internal[FileDeliveryServices::class] = (static fn() => new Services(
+        $internal[FileDeliveryServices::class] = (static fn(): Services => new Services(
             $internal[StreamDelivery::class],
             $internal[LegacyDelivery::class],
             $use[DataSigning::class],
@@ -106,7 +106,7 @@ class FileDelivery implements Component
 
         $implement[FileDeliveryServices::class] = static fn() => $internal[FileDeliveryServices::class];
 
-        $contribute[EntryPoint::class] = static fn() => new \ILIAS\FileDelivery\EntryPoint(
+        $contribute[EntryPoint::class] = static fn(): \ILIAS\FileDelivery\EntryPoint => new \ILIAS\FileDelivery\EntryPoint(
             $internal[FileDeliveryServices::class],
             $use[GlobalHttpState::class],
         );
@@ -116,7 +116,7 @@ class FileDelivery implements Component
          * all of them look alike to their consumers - see the activities of the
          * ResourceStorage.
          */
-        $internal[FilePayloadFactory::class] = static fn() => new FilePayloadFactory();
+        $internal[FilePayloadFactory::class] = static fn(): FilePayloadFactory => new FilePayloadFactory();
         $provide[FilePayloadFactory::class] = static fn() => $internal[FilePayloadFactory::class];
     }
 }

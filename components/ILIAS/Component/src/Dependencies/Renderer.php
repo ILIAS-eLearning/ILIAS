@@ -38,7 +38,7 @@ class Renderer
         return
             $this->renderHeader() .
             join("\n", array_map(
-                fn($c) => $this->renderComponent($component_lookup, $c),
+                fn($c): string => $this->renderComponent($component_lookup, $c),
                 $components
             )) .
             $this->renderEntryPointsSection($component_lookup, ...$components);

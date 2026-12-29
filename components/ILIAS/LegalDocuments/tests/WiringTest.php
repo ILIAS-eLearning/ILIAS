@@ -200,7 +200,7 @@ class WiringTest extends TestCase
     public function testHasPublicPage(): void
     {
         $map = $this->mock(Map::class);
-        $public_page = fn() => null;
+        $public_page = fn(): null => null;
 
         $instance = new Wiring(
             $this->mockTree(SlotConstructor::class, ['id' => 'foo']),
@@ -214,7 +214,7 @@ class WiringTest extends TestCase
     {
         $m = $this->mock(Map::class);
         $map = $this->mockMethod(Map::class, 'add', ['goto'], $m);
-        $public_page = fn() => null;
+        $public_page = fn(): null => null;
 
         $instance = new Wiring(
             $this->mockTree(SlotConstructor::class, ['id' => 'foo']),

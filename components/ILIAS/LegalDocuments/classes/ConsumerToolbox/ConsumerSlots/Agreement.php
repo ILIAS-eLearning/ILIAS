@@ -33,6 +33,7 @@ use ILIAS\LegalDocuments\ConsumerToolbox\Routing;
 use ILIAS\LegalDocuments\ConsumerToolbox\UI;
 use Closure;
 use ILIAS\UI\Component\Input\Container\Form\Form;
+use ILIAS\UI\Component\Legacy\Content;
 
 final class Agreement implements AgreementInterface
 {
@@ -85,8 +86,8 @@ final class Agreement implements AgreementInterface
     {
         return $this->user
             ->matchingDocument()
-            ->map(fn(Document $document) => $this->ui->create()->legacy()->content($document->content()->value()))
-            ->except(fn() => new Ok($this->ui->create()->legacy()->content(sprintf(
+            ->map(fn(Document $document): Content => $this->ui->create()->legacy()->content($document->content()->value()))
+            ->except(fn(): Ok => new Ok($this->ui->create()->legacy()->content(sprintf(
                 $this->ui->txt('no_agreement_description'),
                 'mailto:' . ilLegacyFormElementsUtil::prepareFormOutput(ilSystemSupportContacts::getMailsToAddress())
             ))))->value();

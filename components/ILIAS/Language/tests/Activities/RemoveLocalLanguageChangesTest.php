@@ -82,7 +82,7 @@ class RemoveLocalLanguageChangesTest extends ActivityWithPerformResultContractTe
 
         $activity = $this->createActivity(
             static fn(): array => [],
-            static fn(int $id) => null,
+            static fn(int $id): null => null,
             $rbac,
             42
         );
@@ -97,7 +97,7 @@ class RemoveLocalLanguageChangesTest extends ActivityWithPerformResultContractTe
 
         $activity = $this->createActivity(
             static fn(): array => [],
-            static fn(int $id) => null,
+            static fn(int $id): null => null,
             $rbac
         );
 
@@ -206,7 +206,7 @@ class RemoveLocalLanguageChangesTest extends ActivityWithPerformResultContractTe
         $rbac = $this->createStub(\ilRbacSystem::class);
         $rbac->method('checkAccessOfUser')->willReturn(true);
 
-        $result = $this->createActivity($lng_objects, static fn(int $id) => null, $rbac, repository: $repository)
+        $result = $this->createActivity($lng_objects, static fn(int $id): null => null, $rbac, repository: $repository)
             ->maybePerformAs($this->createRealFieldsUiFactory()->input(), 6, ['language_keys' => 'de']);
 
         $this->assertTrue($result->isError());
@@ -338,7 +338,7 @@ class RemoveLocalLanguageChangesTest extends ActivityWithPerformResultContractTe
     {
         $this->expectException(InvalidInputException::class);
 
-        $this->createActivity(static fn(): array => [], static fn(int $id) => null)->perform($parameters);
+        $this->createActivity(static fn(): array => [], static fn(int $id): null => null)->perform($parameters);
     }
 
     /** Pins InvalidInputException, not just its parent \InvalidArgumentException, which would pass silently. */
@@ -346,7 +346,7 @@ class RemoveLocalLanguageChangesTest extends ActivityWithPerformResultContractTe
     {
         $this->expectException(InvalidInputException::class);
 
-        $this->createActivity(static fn(): array => [], static fn(int $id) => null)->perform('not-an-array');
+        $this->createActivity(static fn(): array => [], static fn(int $id): null => null)->perform('not-an-array');
     }
 
     /** Denied permission short-circuits before perform(): no object is touched. */
@@ -418,7 +418,7 @@ class RemoveLocalLanguageChangesTest extends ActivityWithPerformResultContractTe
         $rbac->method('checkAccessOfUser')->willReturn(true);
 
         $lng_objects = static fn(): array => [];
-        $obj_language_factory = static fn(int $id) => null;
+        $obj_language_factory = static fn(int $id): null => null;
 
         // an empty language_keys value throws inside perform(), after the permission check passed
         $result = $this->createActivity(
@@ -440,7 +440,7 @@ class RemoveLocalLanguageChangesTest extends ActivityWithPerformResultContractTe
 
         $result = $this->createActivity(
             static fn(): array => [],
-            static fn(int $id) => null,
+            static fn(int $id): null => null,
             $rbac
         )->maybePerformAs($this->createRealFieldsUiFactory()->input(), 6, []);
 

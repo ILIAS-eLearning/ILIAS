@@ -39,7 +39,7 @@ trait ProvideUTF8CodepointRange
     private static function oneByteRangeExcept(array $ignore = []): array
     {
         $byte_range = range(0, 0xFE);
-        $set_names = array_map(fn(int $codepoint) => 'Codepoint: ' . $codepoint, $byte_range);
+        $set_names = array_map(fn(int $codepoint): string => 'Codepoint: ' . $codepoint, $byte_range);
 
         return array_combine(
             $set_names,

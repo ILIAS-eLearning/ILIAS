@@ -126,7 +126,7 @@ class Url extends FormInput implements C\Input\Field\Url
      */
     public function getUpdateOnLoadCode(): Closure
     {
-        return fn($id) => "$('#$id').on('input', function(event) {
+        return fn($id): string => "$('#$id').on('input', function(event) {
 				il.UI.input.onFieldUpdate(event, '$id', $('#$id').val());
 			});
 			il.UI.input.onFieldUpdate(event, '$id', $('#$id').val());";

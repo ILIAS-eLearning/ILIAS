@@ -68,8 +68,8 @@ class ilLTIToolForm
     {
         $field = $this->ui_factory->input()->field();
         $row = $this->read();
-        $text = fn(string $column) => (string) ($row[$column] ?? "");
-        $flag = fn(string $column) => (bool) ($row[$column] ?? false);
+        $text = fn(string $column): string => (string) ($row[$column] ?? "");
+        $flag = fn(string $column): bool => (bool) ($row[$column] ?? false);
 
         $general_inputs = [
             "title" => $field->text($this->lng->txt("lti_con_prov_title"))->withRequired(true)->withValue($text("title")),

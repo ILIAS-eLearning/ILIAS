@@ -91,7 +91,7 @@ class TableDefinitions
                         TableTypes::Linking => self::LINKING_TABLE_COLUMNS,
                         TableTypes::MigrationsTable => self::MIGRATIONS_TABLE_COLUMNS
                     },
-                    fn(string $v) => !in_array($v, $columns_to_skip)
+                    fn(string $v): bool => !in_array($v, $columns_to_skip)
                 )
             )
         );

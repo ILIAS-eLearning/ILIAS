@@ -43,7 +43,7 @@ class KeyValueStorage implements Component
         // only one this component cannot store by itself.
         $define[] = KeyValueStorage\SessionRepository::class;
 
-        $implement[KeyValueStorage\Services::class] = static fn() =>
+        $implement[KeyValueStorage\Services::class] = static fn(): KeyValueStorage\Internal\StorageServices =>
             new KeyValueStorage\Internal\StorageServices(
                 $use[KeyValueStorage\SessionRepository::class],
                 $internal[KeyValueStorage\Internal\DatabaseRepository::class],
@@ -58,12 +58,12 @@ class KeyValueStorage implements Component
             );
 
         // components naming subjects contribute themselves as provider, see Subject\SubjectProvider
-        $internal[KeyValueStorage\Internal\SubjectProviders::class] = static fn() =>
+        $internal[KeyValueStorage\Internal\SubjectProviders::class] = static fn(): KeyValueStorage\Internal\SubjectProviders =>
             new KeyValueStorage\Internal\SubjectProviders(
                 $seek[KeyValueStorage\Subject\SubjectProvider::class]
             );
 
-        $internal[KeyValueStorage\Internal\DatabaseRepository::class] = static fn() =>
+        $internal[KeyValueStorage\Internal\DatabaseRepository::class] = static fn(): KeyValueStorage\Internal\DatabaseRepository =>
             new KeyValueStorage\Internal\DatabaseRepository(
                 $pull[Connection::class]
             );

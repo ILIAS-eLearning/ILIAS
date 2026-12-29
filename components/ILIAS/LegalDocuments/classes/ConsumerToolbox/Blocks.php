@@ -164,7 +164,7 @@ class Blocks
                 $input->addSubItem($sub);
 
                 return [$input, $modal];
-            })->except(fn() => new Ok($this->ui()->txt('never')))->value();
+            })->except(fn(): Ok => new Ok($this->ui()->txt('never')))->value();
 
             return [$lang_key => $value];
         };

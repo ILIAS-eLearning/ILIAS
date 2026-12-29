@@ -169,7 +169,7 @@ class Conductor
     public function findGotoLink(string $goto_target): Result
     {
         return $this->find(
-            fn($goto_link) => $goto_link->name() === $goto_target,
+            fn($goto_link): bool => $goto_link->name() === $goto_target,
             $this->internal->all('goto')
         )->map(fn($goto_link) => $goto_link->target());
     }
@@ -199,9 +199,9 @@ class Conductor
                 ...$prev,
                 ...array_map(function ($val) {
                     if (is_array($val)) {
-                        $this->find(fn($x) => $x instanceof Modal, $val)
-                             ->map(fn($modal) => array_push($this->modals, $modal));
-                        return $this->find(fn($x) => $x instanceof ilNonEditableValueGUI, $val)->value();
+                        $this->find(fn($x): bool => $x instanceof Modal, $val)
+                             ->map(fn($modal): int => array_push($this->modals, $modal));
+                        return $this->find(fn($x): bool => $x instanceof ilNonEditableValueGUI, $val)->value();
                     }
                     return $val;
                 }, $f($user))
@@ -254,7 +254,7 @@ class Conductor
      */
     private function all(Closure $predicate, array $array): bool
     {
-        return !$this->any(static fn($x) => !$predicate($x), $array);
+        return !$this->any(static fn($x): bool => !$predicate($x), $array);
     }
 
     private function byQueryParams(string $gui, string $cmd, string $key): Result
@@ -297,7 +297,7 @@ class Conductor
         $clock = (new DataFactory())->clock()->system();
         $action = new UserAction($this->container->user(), $clock);
 
-        return new Internal($this->provide(...), fn(string $id) => new Wiring(new SlotConstructor(
+        return new Internal($this->provide(...), fn(string $id): Wiring => new Wiring(new SlotConstructor(
             $id,
             $this->container,
             $action

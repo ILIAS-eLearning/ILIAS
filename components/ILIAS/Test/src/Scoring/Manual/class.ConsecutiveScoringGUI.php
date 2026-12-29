@@ -286,7 +286,7 @@ class ConsecutiveScoringGUI implements SegmentRetrieval
         return $this->ui_factory->input()->container()->viewControl()->standard($vcs)
             ->withAdditionalTransformation(
                 $this->refinery->custom()->transformation(
-                    fn($v) => new ConsecutiveScoringMode(...$v)
+                    fn($v): ConsecutiveScoringMode => new ConsecutiveScoringMode(...$v)
                 )
             );
     }
@@ -333,7 +333,7 @@ class ConsecutiveScoringGUI implements SegmentRetrieval
             'csfilter_' . (string) $this->object->getRefId(),
             $this->ctrl->getLinkTarget($this, self::CMD_VIEW),
             $filter,
-            array_map(fn() => true, $filter),
+            array_map(fn(): true => true, $filter),
             true,
             true
         );
@@ -546,8 +546,8 @@ class ConsecutiveScoringGUI implements SegmentRetrieval
         ->withByline($this->lng->txt('tst_manscoring_input_of_max') . ' ' . $max_points)
         ->withAdditionalTransformation(
             $this->refinery->custom()->constraint(
-                fn($v) => (float) $v <= $max_points,
-                fn() => sprintf(
+                fn($v): bool => (float) $v <= $max_points,
+                fn(): string => sprintf(
                     $this->lng->txt('tst_manscoring_maxpoints_exceeded_input_alert'),
                     $max_points
                 )
@@ -586,7 +586,7 @@ class ConsecutiveScoringGUI implements SegmentRetrieval
         )
         ->withAdditionalTransformation(
             $this->refinery->custom()->transformation(
-                fn($values) => [
+                fn($values): array => [
                         'qid' => $values[0],
                         'usr_active_id' => $values[1],
                         'attempt_id' => $values[2],
@@ -597,7 +597,7 @@ class ConsecutiveScoringGUI implements SegmentRetrieval
         return $this->ui_factory->input()->container()->form()->standard($action, $inputs)
             ->withAdditionalTransformation(
                 $this->refinery->custom()->transformation(
-                    fn($values) => [
+                    fn($values): array => [
                         'qid' => $values[3]['qid'],
                         'usr_active_id' => $values[3]['usr_active_id'],
                         'attempt' => $values[3]['attempt_id'],

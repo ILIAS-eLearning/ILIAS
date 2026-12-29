@@ -93,7 +93,7 @@ class BuildChat
 
     private function renderLanguageVariables(ilTemplate $room_tpl): void
     {
-        $set_vars = fn($a) => array_map($room_tpl->setVariable(...), array_keys($a), array_values($a));
+        $set_vars = fn($a): array => array_map($room_tpl->setVariable(...), array_keys($a), array_values($a));
 
         $js_translations = [
             'LBL_MAINROOM' => 'chat_mainroom',
@@ -132,7 +132,7 @@ class BuildChat
         ];
 
         $set_vars(array_map(
-            fn($v) => json_encode($this->ilLng->txt($v), JSON_THROW_ON_ERROR),
+            fn($v): string => json_encode($this->ilLng->txt($v), JSON_THROW_ON_ERROR),
             $js_translations
         ));
 

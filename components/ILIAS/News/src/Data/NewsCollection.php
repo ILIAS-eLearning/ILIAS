@@ -366,7 +366,7 @@ class NewsCollection implements \Countable, \IteratorAggregate, \JsonSerializabl
     public function pluck(string $key, bool $wrap = false): array
     {
         $arr = array_column($this->toArray(), $key);
-        return $wrap ? array_map(fn($item) => [$item], $arr) : $arr;
+        return $wrap ? array_map(fn($item): array => [$item], $arr) : $arr;
     }
 
     /**
@@ -427,7 +427,7 @@ class NewsCollection implements \Countable, \IteratorAggregate, \JsonSerializabl
         $filtered = new static();
         $filtered->addNewsItems(array_filter(
             $this->news_items,
-            fn($item) => !in_array($item->getId(), $news_ids)
+            fn($item): bool => !in_array($item->getId(), $news_ids)
         ));
         return $filtered;
     }

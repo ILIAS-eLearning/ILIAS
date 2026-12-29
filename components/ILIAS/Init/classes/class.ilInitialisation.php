@@ -117,7 +117,7 @@ class ilInitialisation
 
     protected static function initUploadPolicies(\ILIAS\DI\Container $dic): void
     {
-        $dic['upload_policy_repository'] = (static fn($dic) => new UploadPolicyDBRepository($dic->database()));
+        $dic['upload_policy_repository'] = (static fn($dic): UploadPolicyDBRepository => new UploadPolicyDBRepository($dic->database()));
 
         $dic['upload_policy_resolver'] = (static fn($dic): UploadPolicyResolver => new UploadPolicyResolver(
             $dic->rbac()->review(),
@@ -599,7 +599,7 @@ class ilInitialisation
 
     protected static function initLegalDocuments(Container $c): void
     {
-        $c['legalDocuments'] = static fn(Container $c) => new Conductor($c);
+        $c['legalDocuments'] = static fn(Container $c): Conductor => new Conductor($c);
     }
 
     protected static function initMail(Container $c): void

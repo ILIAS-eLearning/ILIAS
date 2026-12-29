@@ -143,7 +143,7 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
 
         usort(
             $result_units,
-            static fn(assFormulaQuestionUnit $a, assFormulaQuestionUnit $b) =>
+            static fn(assFormulaQuestionUnit $a, assFormulaQuestionUnit $b): int =>
                 $a->getSequence() <=> $b->getSequence()
         );
 

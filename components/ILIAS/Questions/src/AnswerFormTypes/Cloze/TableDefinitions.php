@@ -135,7 +135,7 @@ class TableDefinitions implements TableDefinitionsInterface
             array_values(
                 array_filter(
                     $column_identifiers,
-                    fn(string $v) => !in_array($v, $columns_to_skip)
+                    fn(string $v): bool => !in_array($v, $columns_to_skip)
                 )
             )
         );

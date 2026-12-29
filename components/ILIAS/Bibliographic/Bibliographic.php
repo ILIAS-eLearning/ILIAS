@@ -42,7 +42,7 @@ class Bibliographic implements Component
             new \ilBibliographicSetupAgent(
                 $pull[Factory::class]
             );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'bibl'
         );

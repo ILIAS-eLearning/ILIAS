@@ -79,10 +79,10 @@ class ilStudyProgrammeDIC
             );
         };
 
-        $dic['Log'] = static fn($dic) =>
+        $dic['Log'] = static fn($dic): ilLogger =>
             ilLoggerFactory::getLogger('prg');
 
-        $dic['mail'] = static fn($dic) =>
+        $dic['mail'] = static fn($dic): ilPRGMail =>
             new ilPRGMail(
                 $dic['Log'],
                 $DIC['user']->getSettings(),
@@ -91,21 +91,21 @@ class ilStudyProgrammeDIC
         $dic['ilAppEventHandler'] = static fn($dic) =>
             $DIC->offsetExists('ilAppEventHandler') ? $DIC['ilAppEventHandler'] : new \ilAppEventHandler();
 
-        $dic['prgEventHandler'] = static fn($dic) => new PRGEventHandler($dic['mail']);
+        $dic['prgEventHandler'] = static fn($dic): PRGEventHandler => new PRGEventHandler($dic['mail']);
 
-        $dic['ilStudyProgrammeEvents'] = static fn($dic) =>
+        $dic['ilStudyProgrammeEvents'] = static fn($dic): ilStudyProgrammeEvents =>
             new ilStudyProgrammeEvents(
                 $dic['Log'],
                 $dic['ilAppEventHandler'],
                 $dic['prgEventHandler']
             );
-        $dic['ilStudyProgrammeDelayedEvents'] = static fn($dic) =>
+        $dic['ilStudyProgrammeDelayedEvents'] = static fn($dic): PRGEventsDelayed =>
             new PRGEventsDelayed($dic['ilStudyProgrammeEvents']);
 
         $dic['ui.factory'] = static fn($dic) => $DIC['ui.factory'];
         $dic['ui.renderer'] = static fn($dic) => $DIC['ui.renderer'];
 
-        $dic['ilStudyProgrammeMailMemberSearchGUI'] = static fn($dic) =>
+        $dic['ilStudyProgrammeMailMemberSearchGUI'] = static fn($dic): ilStudyProgrammeMailMemberSearchGUI =>
              new ilStudyProgrammeMailMemberSearchGUI(
                  $DIC['ilCtrl'],
                  $DIC['tpl'],
@@ -125,7 +125,7 @@ class ilStudyProgrammeDIC
                 $DIC['tpl']
             );
 
-        $dic['DataFactory'] = static fn($dic) => new \ILIAS\Data\Factory();
+        $dic['DataFactory'] = static fn($dic): \ILIAS\Data\Factory => new \ILIAS\Data\Factory();
 
         return $dic;
     }
@@ -136,7 +136,7 @@ class ilStudyProgrammeDIC
         global $DIC;
         $dic = new Container();
 
-        $dic['mail'] = static fn($dic) =>
+        $dic['mail'] = static fn($dic): ilPRGMail =>
             new ilPRGMail(
                 $dic['Log'],
                 $DIC['user']->getSettings(),
@@ -146,18 +146,18 @@ class ilStudyProgrammeDIC
         $dic['ilAppEventHandler'] = static fn($dic) =>
             $DIC->offsetExists('ilAppEventHandler') ? $DIC['ilAppEventHandler'] : new \ilAppEventHandler();
 
-        $dic['prgEventHandler'] = static fn($dic) => new PRGEventHandler($dic['mail']);
+        $dic['prgEventHandler'] = static fn($dic): PRGEventHandler => new PRGEventHandler($dic['mail']);
 
-        $dic['ilStudyProgrammeEvents'] = static fn($dic) =>
+        $dic['ilStudyProgrammeEvents'] = static fn($dic): ilStudyProgrammeEvents =>
             new ilStudyProgrammeEvents(
                 $dic['Log'],
                 $dic['ilAppEventHandler'],
                 $dic['prgEventHandler']
             );
-        $dic['ilStudyProgrammeDelayedEvents'] = static fn($dic) =>
+        $dic['ilStudyProgrammeDelayedEvents'] = static fn($dic): PRGEventsDelayed =>
             new PRGEventsDelayed($dic['ilStudyProgrammeEvents']);
 
-        $dic['repo.assignment'] = static fn($dic) =>
+        $dic['repo.assignment'] = static fn($dic): ilPRGAssignmentDBRepository =>
             new ilPRGAssignmentDBRepository(
                 $DIC['ilDB'],
                 $DIC['tree'],
@@ -168,18 +168,18 @@ class ilStudyProgrammeDIC
             );
 
 
-        $dic['model.Settings.ilStudyProgrammeSettingsRepository'] = static fn($dic) =>
+        $dic['model.Settings.ilStudyProgrammeSettingsRepository'] = static fn($dic): ilStudyProgrammeSettingsDBRepository =>
             new ilStudyProgrammeSettingsDBRepository(
                 $DIC['ilDB']
             );
-        $dic['model.AutoMemberships.ilStudyProgrammeAutoMembershipsRepository'] = static fn($dic) =>
+        $dic['model.AutoMemberships.ilStudyProgrammeAutoMembershipsRepository'] = static fn($dic): ilStudyProgrammeAutoMembershipsDBRepository =>
             new ilStudyProgrammeAutoMembershipsDBRepository(
                 $DIC['ilDB'],
                 (int) $DIC['ilUser']->getId()
             );
-        $dic['model.AutoMemberships.ilStudyProgrammeMembershipSourceReaderFactory'] = static fn($dic) =>
+        $dic['model.AutoMemberships.ilStudyProgrammeMembershipSourceReaderFactory'] = static fn($dic): ilStudyProgrammeMembershipSourceReaderFactory =>
             new ilStudyProgrammeMembershipSourceReaderFactory($DIC);
-        $dic['model.Type.ilStudyProgrammeTypeRepository'] = static fn($dic) =>
+        $dic['model.Type.ilStudyProgrammeTypeRepository'] = static fn($dic): ilStudyProgrammeTypeDBRepository =>
             new ilStudyProgrammeTypeDBRepository(
                 $DIC['ilDB'],
                 $dic['model.Settings.ilStudyProgrammeSettingsRepository'],
@@ -190,12 +190,12 @@ class ilStudyProgrammeDIC
                 $DIC['ui.renderer'],
                 $DIC['resource_storage'],
             );
-        $dic['model.AutoCategories.ilStudyProgrammeAutoCategoriesRepository'] = static fn($dic) =>
+        $dic['model.AutoCategories.ilStudyProgrammeAutoCategoriesRepository'] = static fn($dic): ilStudyProgrammeAutoCategoryDBRepository =>
             new ilStudyProgrammeAutoCategoryDBRepository(
                 $DIC['ilDB'],
                 (int) $DIC['ilUser']->getId()
             );
-        $dic['ilObjStudyProgrammeSettingsGUI'] = static fn($dic) =>
+        $dic['ilObjStudyProgrammeSettingsGUI'] = static fn($dic): ilObjStudyProgrammeSettingsGUI =>
             new ilObjStudyProgrammeSettingsGUI(
                 $DIC['tpl'],
                 $DIC['ilCtrl'],
@@ -211,13 +211,13 @@ class ilStudyProgrammeDIC
                 $DIC->http()->wrapper()->query(),
                 $DIC['learning_object_metadata']
             );
-        $dic['PRGMessages'] = static fn($dic) =>
+        $dic['PRGMessages'] = static fn($dic): ilPRGMessagePrinter =>
             new ilPRGMessagePrinter(
                 new ilPRGMessageCollection(),
                 $DIC['lng'],
                 $DIC['tpl']
             );
-        $dic['ilObjStudyProgrammeMembersGUI'] = static fn($dic) =>
+        $dic['ilObjStudyProgrammeMembersGUI'] = static fn($dic): ilObjStudyProgrammeMembersGUI =>
             new ilObjStudyProgrammeMembersGUI(
                 $DIC['tpl'],
                 $DIC['ilCtrl'],
@@ -237,7 +237,7 @@ class ilStudyProgrammeDIC
                 $DIC['ui.renderer'],
                 $DIC->http()->request(),
             );
-        $dic['ilObjStudyProgrammeAutoMembershipsGUI'] = static fn($dic) =>
+        $dic['ilObjStudyProgrammeAutoMembershipsGUI'] = static fn($dic): ilObjStudyProgrammeAutoMembershipsGUI =>
             new ilObjStudyProgrammeAutoMembershipsGUI(
                 $DIC['tpl'],
                 $DIC['ilCtrl'],
@@ -272,9 +272,9 @@ class ilStudyProgrammeDIC
                 $DIC->http()->wrapper()->query()
             );
 
-        $dic['ilStudyProgrammeRepositorySearchGUI'] = static fn($dic) =>
+        $dic['ilStudyProgrammeRepositorySearchGUI'] = static fn($dic): ilStudyProgrammeRepositorySearchGUI =>
             new ilStudyProgrammeRepositorySearchGUI();
-        $dic['ilObjStudyProgrammeIndividualPlanGUI'] = static fn($dic) =>
+        $dic['ilObjStudyProgrammeIndividualPlanGUI'] = static fn($dic): ilObjStudyProgrammeIndividualPlanGUI =>
             new ilObjStudyProgrammeIndividualPlanGUI(
                 $DIC['tpl'],
                 $DIC['ilCtrl'],
@@ -285,7 +285,7 @@ class ilStudyProgrammeDIC
                 $DIC->http()->wrapper(),
                 $DIC->refinery()
             );
-        $dic['ilObjStudyProgrammeAutoCategoriesGUI'] = static fn($dic) =>
+        $dic['ilObjStudyProgrammeAutoCategoriesGUI'] = static fn($dic): ilObjStudyProgrammeAutoCategoriesGUI =>
             new ilObjStudyProgrammeAutoCategoriesGUI(
                 $DIC['tpl'],
                 $DIC['ilCtrl'],
@@ -300,12 +300,12 @@ class ilStudyProgrammeDIC
                 $DIC->http()->wrapper()->query(),
                 $DIC->refinery()
             );
-        $dic['DataFactory'] = static fn($dic) =>
+        $dic['DataFactory'] = static fn($dic): \ILIAS\Data\Factory =>
             new \ILIAS\Data\Factory();
-        $dic['ilOrgUnitObjectTypePositionSetting'] = static fn($dic) =>
+        $dic['ilOrgUnitObjectTypePositionSetting'] = static fn($dic): ilOrgUnitObjectTypePositionSetting =>
             new ilOrgUnitObjectTypePositionSetting('prg');
 
-        $dic['ilStudyProgrammeChangeExpireDateGUI'] = static fn($dic) =>
+        $dic['ilStudyProgrammeChangeExpireDateGUI'] = static fn($dic): ilStudyProgrammeChangeExpireDateGUI =>
             new ilStudyProgrammeChangeExpireDateGUI(
                 $DIC['ilCtrl'],
                 $DIC['tpl'],
@@ -319,7 +319,7 @@ class ilStudyProgrammeDIC
                 $dic['DataFactory'],
                 $dic['PRGMessages']
             );
-        $dic['ilStudyProgrammeChangeDeadlineGUI'] = static fn($dic) =>
+        $dic['ilStudyProgrammeChangeDeadlineGUI'] = static fn($dic): ilStudyProgrammeChangeDeadlineGUI =>
             new ilStudyProgrammeChangeDeadlineGUI(
                 $DIC['ilCtrl'],
                 $DIC['tpl'],
@@ -355,37 +355,37 @@ class ilStudyProgrammeDIC
             );
         };
 
-        $dic['ilStudyProgrammeCommonSettingsGUI'] = static fn($dic) =>
+        $dic['ilStudyProgrammeCommonSettingsGUI'] = static fn($dic): ilStudyProgrammeCommonSettingsGUI =>
             new ilStudyProgrammeCommonSettingsGUI(
                 $DIC['ilCtrl'],
                 $DIC['tpl'],
                 $DIC['lng'],
                 $DIC->object()
             );
-        $dic['Log'] = static fn($dic) =>
+        $dic['Log'] = static fn($dic): ilLogger =>
             ilLoggerFactory::getLogger('prg');
 
         $dic['current_user'] = static fn($dic) =>
             $DIC['ilUser'];
 
-        $dic['cron.riskyToFail'] = static fn($dic) =>
+        $dic['cron.riskyToFail'] = static fn($dic): ilPrgRiskyToFail =>
             new ilPrgRiskyToFail(
                 $dic['model.Settings.ilStudyProgrammeSettingsRepository'],
                 $dic['ilStudyProgrammeEvents']
             );
-        $dic['cron.notRestarted'] = static fn($dic) =>
+        $dic['cron.notRestarted'] = static fn($dic): ilPrgNotRestarted =>
             new ilPrgNotRestarted(
                 $dic['model.Settings.ilStudyProgrammeSettingsRepository'],
                 $dic['ilStudyProgrammeEvents']
             );
-        $dic['cron.restart'] = static fn($dic) =>
+        $dic['cron.restart'] = static fn($dic): ilPrgRestart =>
             new ilPrgRestart(
                 $dic['model.Settings.ilStudyProgrammeSettingsRepository'],
                 $dic['ilStudyProgrammeEvents']
             );
         $dic['ui.factory'] = static fn($dic) => $DIC['ui.factory'];
 
-        $dic['pc.statusinfo'] = static fn($dic) =>
+        $dic['pc.statusinfo'] = static fn($dic): ilPRGStatusInfoBuilder =>
             new ilPRGStatusInfoBuilder(
                 $DIC['ui.factory'],
                 $DIC['ui.renderer'],
@@ -398,7 +398,7 @@ class ilStudyProgrammeDIC
                 $dic['current_user']->getId()
             );
 
-        $dic['pc.actionnote'] = static fn($dic) =>
+        $dic['pc.actionnote'] = static fn($dic): ilPRGActionNoteBuilder =>
             new ilPRGActionNoteBuilder(
                 $DIC['ui.factory'],
                 $DIC['ui.renderer'],

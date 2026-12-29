@@ -144,7 +144,7 @@ class ForumStatisticsTable implements DataRetrieval
      */
     private function sortedRecords(array $records, Order $order): array
     {
-        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
 
         usort($records, static function ($left, $right) use ($order_field): int {
             if ($order_field === 'ranking') {

@@ -91,7 +91,7 @@ class ilSoapAdministration
         }
 
         $can = $DIC['legalDocuments']->canUseSoapApi()->applyTo(new Ok($ilUser))->except(
-            fn($error) => new Error(is_string($error) ? $error : $error->getMessage())
+            fn($error): Error => new Error(is_string($error) ? $error : $error->getMessage())
         );
         if (!$can->isOk()) {
             $this->setMessage($can->error());

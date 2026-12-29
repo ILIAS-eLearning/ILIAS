@@ -82,7 +82,7 @@ final class ilFooterStandardGroupsProvider extends AbstractStaticFooterProvider
                 $imprint_title
             )
             ->withAvailableCallable(
-                fn() => \ilImprint::isActive()
+                fn(): bool => \ilImprint::isActive()
             )
             ->withAction(new URI(\ilLink::_getStaticLink(0, "impr")))
             ->withParent($this->getIdentificationFor(ilFooterStandardGroups::LEGAL_INFORMATION));
@@ -108,7 +108,7 @@ final class ilFooterStandardGroupsProvider extends AbstractStaticFooterProvider
                 $translation_title
             )
             ->withAvailableCallable(
-                fn() => \ilObjLanguageAccess::_checkTranslate() && !\ilObjLanguageAccess::_isPageTranslation()
+                fn(): bool => \ilObjLanguageAccess::_checkTranslate() && !\ilObjLanguageAccess::_isPageTranslation()
             )
             ->withAction($this->buildURI($translation_url))
             ->withOpenInNewViewport(true)

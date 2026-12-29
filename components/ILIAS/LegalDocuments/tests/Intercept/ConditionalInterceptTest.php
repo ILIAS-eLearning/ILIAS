@@ -43,7 +43,7 @@ class ConditionalInterceptTest extends TestCase
     public function testIntercept(): void
     {
         $instance = new ConditionalIntercept(
-            fn() => true,
+            fn(): true => true,
             'foo',
             $this->mock(Target::class)
         );

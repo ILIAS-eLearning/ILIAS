@@ -113,7 +113,7 @@ class Renderer extends AbstractComponentRenderer
             }
 
             if ($component instanceof Component\Button\LoadingAnimationOnClick && $component->hasLoadingAnimationOnClick()) {
-                $component = $component->withAdditionalOnLoadCode(fn($id) => "$('#$id').click(function(e) { il.UI.button.activateLoadingAnimation('$id')});");
+                $component = $component->withAdditionalOnLoadCode(fn($id): string => "$('#$id').click(function(e) { il.UI.button.activateLoadingAnimation('$id')});");
             }
         } else {
             $tpl->touchBlock("disabled");
@@ -234,7 +234,7 @@ class Renderer extends AbstractComponentRenderer
 
         if ($component->isActive()) {
             $component = $component->withAdditionalOnLoadCode(
-                fn($id) =>
+                fn($id): string =>
                 "$('#$id').on('click', function(event) {
                     il.UI.button.handleToggleClick(event, '$id', '$on_url', '$off_url', $signals);
                     return false; // stop event propagation
@@ -294,7 +294,7 @@ class Renderer extends AbstractComponentRenderer
     {
         $tpl = $this->getTemplate("tpl.month.html", true, true);
 
-        $component = $component->withAdditionalOnLoadCode(fn($id) => "il.UI.button.initMonth('$id');");
+        $component = $component->withAdditionalOnLoadCode(fn($id): string => "il.UI.button.initMonth('$id');");
         $id = $this->bindJavaScript($component);
         $tpl->setVariable("ID", $id);
 

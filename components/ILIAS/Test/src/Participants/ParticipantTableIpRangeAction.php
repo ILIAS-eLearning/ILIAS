@@ -105,7 +105,7 @@ class ParticipantTableIpRangeAction implements TableAction
 
 
         $participant_rows = array_map(
-            fn(Participant $participant) => sprintf(
+            fn(Participant $participant): string => sprintf(
                 '%s, %s',
                 $participant->getUser()->getLastname(),
                 $participant->getUser()->getFirstname()
@@ -181,7 +181,7 @@ class ParticipantTableIpRangeAction implements TableAction
 
         $this->participant_repository->updateIpRange(
             array_map(
-                static fn(Participant $v) => $v->withClientIpFrom($data['ip_range']['from'])
+                static fn(Participant $v): Participant => $v->withClientIpFrom($data['ip_range']['from'])
                     ->withClientIpTo($data['ip_range']['to']),
                 $selected_participants
             )
@@ -222,7 +222,7 @@ class ParticipantTableIpRangeAction implements TableAction
     {
         return count($selected_participants) === 1
             || count(array_unique(array_map(
-                fn(Participant $participant) => $participant->getClientIpFrom() . '-' . $participant->getClientIpTo(),
+                fn(Participant $participant): string => $participant->getClientIpFrom() . '-' . $participant->getClientIpTo(),
                 $selected_participants
             ))) === 1;
     }

@@ -450,7 +450,7 @@ class assErrorText extends assQuestion implements ilObjQuestionScoringAdjustable
     ): string {
         $output_array = [];
         foreach ($this->getParsedErrorText() as $paragraph) {
-            $array_reduce_function = fn(?string $carry, int $position)
+            $array_reduce_function = fn(?string $carry, int $position): string
                 => $carry . $this->generateOutputStringFromPosition(
                     $position,
                     $selections,

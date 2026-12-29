@@ -2802,7 +2802,7 @@ JS;
         $config['autosaveFailureMessage'] = $this->lng->txt('autosave_failed');
 
         // Add the modal signals and parameter name for the follow-up question locks confirmation
-        $config['modalSignals'] = array_map(fn(Signal $signal) => $signal->getId(), $this->modal_signals);
+        $config['modalSignals'] = array_map(fn(Signal $signal): string => $signal->getId(), $this->modal_signals);
         $config['preventConfirmationParam'] = self::FOLLOWUP_QST_LOCKS_PREVENT_CONFIRMATION_PARAM;
 
         $this->tpl->addJavascript('assets/js/ilTestPlayerQuestionEditControl.js');

@@ -172,7 +172,7 @@ class LauncherInlineTest extends ILIAS_UI_TestBase
         $ff = $this->getInputFactory();
         $field = $ff->checkbox('Understood', 'ok');
         $group = $ff->group([$field]);
-        $evaluation = fn(Result $result, Launcher & $launcher) => true;
+        $evaluation = fn(Result $result, Launcher & $launcher): true => true;
         [$instruction] = $this->getMessageBox();
         $l = $this->getLauncher()
             ->withInputs($group, $evaluation, $instruction);
@@ -201,7 +201,7 @@ class LauncherInlineTest extends ILIAS_UI_TestBase
     {
         $ff = $this->getInputFactory();
         $group = $ff->group([$ff->checkbox('Understood', 'ok')]);
-        $evaluation = fn(Result $result, Launcher & $launcher) => true;
+        $evaluation = fn(Result $result, Launcher & $launcher): true => true;
         [$msg, $msg_html] = $this->getMessageBox();
         $icon = $this->getIconFactory()->standard('course', 'some icon');
 

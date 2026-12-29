@@ -299,7 +299,7 @@ class Table implements DataRetrieval
         if (is_array($op)) {
             return array_reduce(
                 $op,
-                fn(string $c, array|int|string $v) => $c === ''
+                fn(string $c, array|int|string $v): string => $c === ''
                     ? $this->getOPCaption($type, $v)
                     : $c . ',' . $this->getOPCaption($type, $v),
                 ''

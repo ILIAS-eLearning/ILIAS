@@ -107,7 +107,7 @@ class Renderer extends AbstractComponentRenderer
             $this->trigger_signals[] = $trigger_signal;
             $btn_removetool = $close_buttons[$entry_id]
                ->withAdditionalOnloadCode(
-                   fn($id) => "il.UI.maincontrols.mainbar.addPartIdAndEntry('$mb_id', 'remover', '$id', true);"
+                   fn($id): string => "il.UI.maincontrols.mainbar.addPartIdAndEntry('$mb_id', 'remover', '$id', true);"
                )
                 ->withOnClick($trigger_signal);
 
@@ -335,14 +335,14 @@ class Renderer extends AbstractComponentRenderer
             $close = $this->getUIFactory()->button()->shy('', '')->withOnClick($signal)->withSymbol($this->getUIFactory()->symbol()->glyph()->close());
             $tpl->setVariable('CLOSE_BUTTON', $default_renderer->render($close));
             $tpl->setVariable('CLOSE_URI', (string) $component->getDismissAction());
-            $component = $component->withAdditionalOnLoadCode(fn($id) => "$(document).on('$signal', function() { il.UI.maincontrols.system_info.close('$id'); });");
+            $component = $component->withAdditionalOnLoadCode(fn($id): string => "$(document).on('$signal', function() { il.UI.maincontrols.system_info.close('$id'); });");
         }
 
         $more = $this->getUIFactory()->button()->shy('', '')
         ->withSymbol($this->getUIFactory()->symbol()->glyph()->more());
         $tpl->setVariable('MORE_BUTTON', $default_renderer->render($more));
 
-        $component = $component->withAdditionalOnLoadCode(fn($id) => "il.UI.maincontrols.system_info.init('$id')");
+        $component = $component->withAdditionalOnLoadCode(fn($id): string => "il.UI.maincontrols.system_info.init('$id')");
 
         $id = $this->bindJavaScript($component);
         $tpl->setVariable('ID', $id);
@@ -486,7 +486,7 @@ class Renderer extends AbstractComponentRenderer
         // maybe render section 3 (links):
         $additional_links = $component->getAdditionalLinks();
         if ([] !== $additional_links) {
-            $links = array_map(static fn($link) => [$link, null], $additional_links);
+            $links = array_map(static fn($link): array => [$link, null], $additional_links);
             $this->parseAdditionalFooterSectionItems(
                 $template,
                 $default_renderer,
@@ -525,7 +525,7 @@ class Renderer extends AbstractComponentRenderer
         // maybe render section 5 (texts):
         $additional_texts = $component->getAdditionalTexts();
         if ([] !== $additional_texts) {
-            $texts = array_map(static fn($text) => [$text, null], $additional_texts);
+            $texts = array_map(static fn($text): array => [$text, null], $additional_texts);
             $this->parseAdditionalFooterSectionItems(
                 $template,
                 $default_renderer,

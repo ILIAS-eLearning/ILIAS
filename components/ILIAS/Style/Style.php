@@ -35,24 +35,24 @@ class Style implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $implement[UI\Implementation\Render\ImagePathResolver::class] = static fn() =>
+        $implement[UI\Implementation\Render\ImagePathResolver::class] = static fn(): \ilImagePathResolver =>
             new \ilImagePathResolver();
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilStyleSetupAgent =>
             new \ilStyleSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ILIAS\Style\Content\Setup\ContentStyleAgent =>
             new \ILIAS\Style\Content\Setup\ContentStyleAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
 
-        $contribute[User\Settings\UserSettings::class] = fn() =>
+        $contribute[User\Settings\UserSettings::class] = fn(): Style\System\UserSettings\Settings =>
             new Style\System\UserSettings\Settings();
-        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
+        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn(): \ilKSDocumentationGotoLink =>
             new \ilKSDocumentationGotoLink();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'style'
         );

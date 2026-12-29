@@ -83,7 +83,7 @@ class DataRetrieval implements DataRetrievalInterface
         mixed $filter_data,
         mixed $additional_parameters
     ): Generator {
-        [$column_name, $direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$column_name, $direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         $answer_ids = $this->getAnswerIds();
         $comparator = null;
         $rows = $this->getRawData();

@@ -43,7 +43,7 @@ class AuthShibboleth implements Component
 
         $contribute[PublicAsset::class] = fn(): Endpoint =>
             new Endpoint($this, "shib_logout.php");
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'shib'
         );

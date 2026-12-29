@@ -2082,7 +2082,7 @@ class ilObjectGUI implements ImplementsCreationCallback
 
         return array_filter(
             $subtypes,
-            fn($key) => $this->access->checkAccess('create_' . $key, '', $this->ref_id, $this->type),
+            fn($key): bool => $this->access->checkAccess('create_' . $key, '', $this->ref_id, $this->type),
             ARRAY_FILTER_USE_KEY
         );
     }
@@ -2164,7 +2164,7 @@ class ilObjectGUI implements ImplementsCreationCallback
             $obj_types_in_group = array_keys(
                 array_filter(
                     $default_groups['items'],
-                    fn($item_group_id) => $item_group_id === $group_id
+                    fn($item_group_id): bool => $item_group_id === $group_id
                 )
             );
             $grouped_types = array_merge($grouped_types, $obj_types_in_group);

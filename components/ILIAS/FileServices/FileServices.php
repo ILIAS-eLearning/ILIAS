@@ -58,90 +58,90 @@ class FileServices implements Component
         $define[] = UploadRestrictionBypass::class;
         $define[] = Download\DownloadLimit::class;
 
-        $implement[UploadRestrictionBypass::class] = static fn() => new UploadRestrictionBypassLegacyProxy();
-        $implement[PhpUploadLimit::class] = static fn() => new FileServicesLegacyInitialisationAdapter(
+        $implement[UploadRestrictionBypass::class] = static fn(): UploadRestrictionBypassLegacyProxy => new UploadRestrictionBypassLegacyProxy();
+        $implement[PhpUploadLimit::class] = static fn(): FileServicesLegacyInitialisationAdapter => new FileServicesLegacyInitialisationAdapter(
         );
         $implement[GlobalUploadLimit::class] = static fn(
-        ) => new FileServicesLegacyInitialisationAdapter();
+        ): FileServicesLegacyInitialisationAdapter => new FileServicesLegacyInitialisationAdapter();
 
-        $contribute[Agent::class] = static fn() => new \ilFileServicesSetupAgent(
+        $contribute[Agent::class] = static fn(): \ilFileServicesSetupAgent => new \ilFileServicesSetupAgent(
             $pull[Factory::class]
         );
 
-        $contribute[PreProcessor::class] = static fn() =>
+        $contribute[PreProcessor::class] = static fn(): FileServicesPreProcessor =>
             new FileServicesPreProcessor($use[FilesystemConfig::class]);
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'fils'
         );
 
-        $contribute[Value::class] = static fn() => new Download\CopyDefinition();
-        $contribute[Task::class] = static fn() =>
+        $contribute[Value::class] = static fn(): Download\CopyDefinition => new Download\CopyDefinition();
+        $contribute[Task::class] = static fn(): Download\CollectFilesJob =>
             new Download\CollectFilesJob(
                 $use[LoggerFactoryInterface::class]->getLazy('cal'),
                 $use[Access::class],
                 $internal[RepositoryTreeProxy::class]
             );
-        $contribute[Task::class] = static fn() =>
+        $contribute[Task::class] = static fn(): Download\CheckSumOfFileSizesJob =>
             new Download\CheckSumOfFileSizesJob(
                 $use[LoggerFactoryInterface::class]->getLazy('cal'),
                 $use[Access::class],
                 $internal[RepositoryTreeProxy::class],
                 $use[Download\DownloadLimit::class]
             );
-        $contribute[Task::class] = static fn() =>
+        $contribute[Task::class] = static fn(): Download\CopyFilesToTempDirectoryJob =>
             new Download\CopyFilesToTempDirectoryJob(
                 $use[LoggerFactoryInterface::class]->getLazy('cal')
             );
-        $contribute[Task::class] = static fn() =>
+        $contribute[Task::class] = static fn(): Download\ZipJob =>
             new Download\ZipJob(
                 $use[LoggerFactoryInterface::class]->getLazy('cal'),
                 new Archives()
             );
-        $contribute[Task::class] = static fn() =>
+        $contribute[Task::class] = static fn(): Download\DownloadZipInteraction =>
             new Download\DownloadZipInteraction(
                 $use[LoggerFactoryInterface::class]->getLazy('cal'),
                 $use[FilesystemTemp::class]
             );
-        $contribute[Task::class] = static fn() =>
+        $contribute[Task::class] = static fn(): Download\SumOfFileSizesTooLargeInteraction =>
             new Download\SumOfFileSizesTooLargeInteraction(
                 $use[Language::class]
             );
 
         // names of buckets created before ILIAS 12, remove with ILIAS 13
-        $contribute[Value::class] = static fn() => new \ilCopyDefinition();
-        $contribute[Task::class] = static fn() =>
+        $contribute[Value::class] = static fn(): \ilCopyDefinition => new \ilCopyDefinition();
+        $contribute[Task::class] = static fn(): \ilCollectFilesJob =>
             new \ilCollectFilesJob(
                 $use[LoggerFactoryInterface::class]->getLazy('cal'),
                 $use[Access::class],
                 $internal[RepositoryTreeProxy::class]
             );
-        $contribute[Task::class] = static fn() =>
+        $contribute[Task::class] = static fn(): \ilCheckSumOfFileSizesJob =>
             new \ilCheckSumOfFileSizesJob(
                 $use[LoggerFactoryInterface::class]->getLazy('cal'),
                 $use[Access::class],
                 $internal[RepositoryTreeProxy::class],
                 $use[Download\DownloadLimit::class]
             );
-        $contribute[Task::class] = static fn() =>
+        $contribute[Task::class] = static fn(): \ilCopyFilesToTempDirectoryJob =>
             new \ilCopyFilesToTempDirectoryJob(
                 $use[LoggerFactoryInterface::class]->getLazy('cal')
             );
-        $contribute[Task::class] = static fn() =>
+        $contribute[Task::class] = static fn(): \ilZipJob =>
             new \ilZipJob(
                 $use[LoggerFactoryInterface::class]->getLazy('cal'),
                 new Archives()
             );
-        $contribute[Task::class] = static fn() =>
+        $contribute[Task::class] = static fn(): \ilDownloadZipInteraction =>
             new \ilDownloadZipInteraction(
                 $use[LoggerFactoryInterface::class]->getLazy('cal'),
                 $use[FilesystemTemp::class]
             );
-        $contribute[Task::class] = static fn() =>
+        $contribute[Task::class] = static fn(): \ilSumOfFileSizesTooLargeInteraction =>
             new \ilSumOfFileSizesTooLargeInteraction(
                 $use[Language::class]
             );
 
-        $internal[RepositoryTreeProxy::class] = static fn() => new RepositoryTreeProxy();
+        $internal[RepositoryTreeProxy::class] = static fn(): RepositoryTreeProxy => new RepositoryTreeProxy();
     }
 }

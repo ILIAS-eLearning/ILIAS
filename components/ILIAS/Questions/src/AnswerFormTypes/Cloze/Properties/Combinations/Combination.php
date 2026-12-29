@@ -314,7 +314,7 @@ class Combination implements Clonable
     {
         return json_encode([
             $this->id->toString() => array_map(
-                fn(MatchingValue $v) => $v->getGap()->getAnswerInputId()->toString(),
+                fn(MatchingValue $v): string => $v->getGap()->getAnswerInputId()->toString(),
                 $this->matching_values
             )
         ]);

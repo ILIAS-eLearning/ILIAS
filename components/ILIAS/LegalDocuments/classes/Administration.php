@@ -69,7 +69,7 @@ class Administration
         ?WrapperFactory $http_wrapper = null,
         ?Factory $refinery = null
     ) {
-        $this->confirmation = $confirmation ?? fn() => new Confirmation($this->container->language());
+        $this->confirmation = $confirmation ?? fn(): Confirmation => new Confirmation($this->container->language());
         $this->http_wrapper = $http_wrapper ?? $this->container->http()->wrapper();
         $this->refinery = $refinery ?? $this->container->refinery();
     }
@@ -79,7 +79,7 @@ class Administration
      */
     public function deleteDocumentsConfirmation(string $form_link, string $submit_command, string $cancel_command, array $documents): string
     {
-        $items = array_column(array_map(fn($x) => [$x->id(), $x->content()->title()], $documents), 1, 0);
+        $items = array_column(array_map(fn($x): array => [$x->id(), $x->content()->title()], $documents), 1, 0);
 
         return (($this->confirmation)())->render(
             $form_link,
@@ -114,7 +114,7 @@ class Administration
         $criterion_id = (int) $criterion_id;
 
         $criterion = $this->find(
-            fn($criterion) => $criterion->id() === $criterion_id,
+            fn($criterion): bool => $criterion->id() === $criterion_id,
             $document->criteria()
         );
         if (!$criterion) {
@@ -207,7 +207,7 @@ class Administration
     {
         $with_doc_id = fn($document) => $then($this->willLinkWith($gui, ['doc_id' => $document->id()]), $document->content()->title(), new NumberId($document), false);
         $with_hash = fn(string $hash) => $then($this->willLinkWith($gui, ['hash' => $hash]), '', new HashId($hash), true);
-        $try_hash = fn() => new Ok($with_hash($this->requireDocumentHash()));
+        $try_hash = fn(): Ok => new Ok($with_hash($this->requireDocumentHash()));
 
         $this->currentDocument()
              ->map($with_doc_id)
@@ -440,7 +440,7 @@ class Administration
         $edit_link = $link('editDocument');
         $content_title = $may_be_new ? 'form_document' : 'form_document_new';
 
-        $require = $this->container->refinery()->custom()->constraint(fn($x) => (bool) $x, $this->ui->txt('title_required'));
+        $require = $this->container->refinery()->custom()->constraint(fn($x): bool => (bool) $x, $this->ui->txt('title_required'));
 
         $section = $field->section([
             'title' => $field->text($this->ui->txt('title'))->withRequired(true, $require)->withValue($title),
@@ -483,7 +483,7 @@ class Administration
             $this->container->refinery()->kindlyTo()->int(),
             $this->container->refinery()->in()->series([
                 $this->container->refinery()->to()->string(),
-                $this->container->refinery()->custom()->transformation(fn($s) => ltrim($s, '0') ?: '0'),
+                $this->container->refinery()->custom()->transformation(fn($s): string => ltrim($s, '0') ?: '0'),
                 $this->container->refinery()->kindlyTo()->int(),
             ]),
         ]);

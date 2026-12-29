@@ -1916,7 +1916,7 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
                 $table_query->getRowIds($this->object),
                 fn() => $this->protectByWritePermission(),
                 fn() => $this->createQuestionpoolTargetObject('copyAndLinkQuestionsToPool'),
-                fn() => $this->getTable()
+                fn(): QuestionsTable => $this->getTable()
             )) {
                 return;
             }

@@ -110,7 +110,7 @@ class ilLSPostConditionDB
         }
 
         $ref_ids = array_map(
-            fn(ilLSPostCondition $condition) => $condition->getRefId(),
+            fn(ilLSPostCondition $condition): int => $condition->getRefId(),
             $ls_post_conditions
         );
 

@@ -55,7 +55,7 @@ class RoutingTest extends TestCase
             $this->mock(ilCtrl::class),
             $this->mock(SelectSetting::class),
             $this->fail(...),
-            fn() => 'dummy logout url'
+            fn(): string => 'dummy logout url'
         ))->logoutUrl());
     }
 

@@ -298,7 +298,7 @@ class Duration extends Group implements C\Input\Field\Duration
      */
     public function getUpdateOnLoadCode(): Closure
     {
-        return static fn($id) => <<<JS
+        return static fn($id): string => <<<JS
           (function () {
             function formatDateTimeValue(value) {
               const date = new Date(value);

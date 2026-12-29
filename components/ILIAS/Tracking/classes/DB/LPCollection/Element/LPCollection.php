@@ -255,7 +255,7 @@ class LPCollection implements LPCollectionInterface
      */
     public function getGroupingIdsGreaterZero(): array
     {
-        return array_filter($this->getGroupingIds(), fn($id) => $id > 0);
+        return array_filter($this->getGroupingIds(), fn($id): bool => $id > 0);
     }
 
     public function getMaxGroupingNumber(): int

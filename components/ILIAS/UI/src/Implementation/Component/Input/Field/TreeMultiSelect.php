@@ -70,7 +70,7 @@ class TreeMultiSelect extends HasDynamicInputs implements C\Input\Field\TreeMult
 
     public function getUpdateOnLoadCode(): \Closure
     {
-        return static fn($id) => '';
+        return static fn($id): string => '';
     }
 
     protected function getConstraintForRequirement(): ?Constraint
@@ -80,7 +80,7 @@ class TreeMultiSelect extends HasDynamicInputs implements C\Input\Field\TreeMult
         }
 
         return $this->refinery->custom()->constraint(
-            static fn($value) => is_array($value) && 1 <= count($value),
+            static fn($value): bool => is_array($value) && 1 <= count($value),
             sprintf($this->language->txt('not_greater_than_or_equal'), 1)
         );
     }

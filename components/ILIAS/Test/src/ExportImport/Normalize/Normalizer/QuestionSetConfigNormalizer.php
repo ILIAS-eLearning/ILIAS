@@ -92,7 +92,7 @@ class QuestionSetConfigNormalizer implements Normalizer
             $normalized[] = [
                 'pool_id' => $this->tt->normalize(new Id($pool_id, 'pool')),
                 'questions' => array_map(
-                    fn($question) => $this->tt->normalize(
+                    fn($question): array|float|bool|int|string|null => $this->tt->normalize(
                         new Id($question, 'question')
                     ),
                     $questions
@@ -127,7 +127,7 @@ class QuestionSetConfigNormalizer implements Normalizer
         }
 
         $definitions = array_map(
-            fn($definition) => $this->denormalizeSourcePoolDefinition($definition, $test_obj),
+            fn($definition): \ilTestRandomQuestionSetSourcePoolDefinition => $this->denormalizeSourcePoolDefinition($definition, $test_obj),
             $value['definitions']
         );
         $staging_pools = $this->denormalizeStagingPools($value['staging_pools']);

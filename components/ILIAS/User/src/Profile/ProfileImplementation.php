@@ -67,7 +67,7 @@ class ProfileImplementation implements Profile
     ): array {
         return array_filter(
             $this->user_fields,
-            static fn(ProfileField $v) => !in_array($v->getSection(), $sections_to_skip)
+            static fn(ProfileField $v): bool => !in_array($v->getSection(), $sections_to_skip)
                     && !in_array($v->getDefinition()::class, $fields_to_skip)
                     && $context->isFieldVisible($v, $user)
                 ? true : false

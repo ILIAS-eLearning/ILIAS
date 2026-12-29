@@ -145,7 +145,7 @@ class ilWebResourceDatabaseRepositoryTest extends TestCase
          */
         $mock_db->expects($this->exactly(3))
                 ->method('insert')
-                ->willReturnCallback(fn($table, $data) => match([$table, $data]) {
+                ->willReturnCallback(fn($table, $data): int => match([$table, $data]) {
                     [
                         ilWebLinkDatabaseRepository::PARAMS_TABLE,
                         [
@@ -268,7 +268,7 @@ class ilWebResourceDatabaseRepositoryTest extends TestCase
          */
         $mock_db->expects($this->exactly(2))
                 ->method('insert')
-                ->willReturnCallback(fn($table, $data) => match([$table, $data]) {
+                ->willReturnCallback(fn($table, $data): int => match([$table, $data]) {
                     [
                         ilWebLinkDatabaseRepository::PARAMS_TABLE,
                         [
@@ -547,7 +547,7 @@ class ilWebResourceDatabaseRepositoryTest extends TestCase
 
         $repo->expects($this->exactly(2))
              ->method('createItem')
-             ->willReturnCallback(fn($item) => match($item) {
+             ->willReturnCallback(fn($item): ilWebLinkItemExternal|ilWebLinkItemInternal => match($item) {
                  $draft_item1 => $item1,
                  $draft_item2 => $item2
              });

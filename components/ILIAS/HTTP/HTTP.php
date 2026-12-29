@@ -69,45 +69,45 @@ class HTTP implements Component
         $define[] = HttpPathProvider::class;
         $define[] = MessageFactory::class;
 
-        $implement[HeaderSettings::class] = static fn() => new HeaderSettingsFromIni(
+        $implement[HeaderSettings::class] = static fn(): HeaderSettingsFromIni => new HeaderSettingsFromIni(
             $use[IliasIni::class]
         );
 
         // the request knows the path best, the artifact written by the setup and
         // ilias.ini.php serve where there is no request, e.g. in cron jobs
-        $implement[HttpPathProvider::class] = static fn() => new CascadingHttpPathProvider(
+        $implement[HttpPathProvider::class] = static fn(): CascadingHttpPathProvider => new CascadingHttpPathProvider(
             new RequestHttpPathProvider(),
             new ArtifactHttpPathProvider(),
             new IniHttpPathProvider($use[IliasIni::class])
         );
 
         // REQUEST FACTORY
-        $implement[RequestFactory::class] = static fn() => new RequestFactoryImpl(
+        $implement[RequestFactory::class] = static fn(): RequestFactoryImpl => new RequestFactoryImpl(
             $use[HeaderSettings::class]
         );
 
         // RESPONSE FACTORY
-        $implement[ResponseFactory::class] = static fn() => new ResponseFactoryImpl();
+        $implement[ResponseFactory::class] = static fn(): ResponseFactoryImpl => new ResponseFactoryImpl();
 
         // COOKIE FACTORY
-        $implement[CookieFactory::class] = static fn() => new CookieFactoryImpl();
+        $implement[CookieFactory::class] = static fn(): CookieFactoryImpl => new CookieFactoryImpl();
 
         // MESSAGE FACTORY
-        $implement[MessageFactory::class] = static fn() => new MessageFactoryImpl();
+        $implement[MessageFactory::class] = static fn(): MessageFactoryImpl => new MessageFactoryImpl();
 
         // COOKIE JAR FACTORY
-        $implement[CookieJarFactory::class] = static fn() => new CookieJarFactoryImpl();
+        $implement[CookieJarFactory::class] = static fn(): CookieJarFactoryImpl => new CookieJarFactoryImpl();
 
         // RESPONSE SENDER STRATEGY
         $internal[ResponseSenderStrategy::class] = static fn(
-        ) => new DefaultResponseSenderStrategy();
+        ): DefaultResponseSenderStrategy => new DefaultResponseSenderStrategy();
 
-        $internal[DurationFactory::class] = static fn() => new DurationFactory(
+        $internal[DurationFactory::class] = static fn(): DurationFactory => new DurationFactory(
             new IncrementFactory()
         );
 
         // GLOBAL HTTP STATE / SERVICE
-        $implement[GlobalHttpState::class] = static fn() => new Services(
+        $implement[GlobalHttpState::class] = static fn(): Services => new Services(
             $use[RequestFactory::class],
             $use[ResponseFactory::class],
             $use[CookieJarFactory::class],
@@ -118,6 +118,6 @@ class HTTP implements Component
         );
 
         // postMessage channel for pages talking to content of another origin, see README
-        $contribute[PublicAsset::class] = fn() => new ComponentJS($this, "js/postmessage/dist/postmessage-channel.js");
+        $contribute[PublicAsset::class] = fn(): ComponentJS => new ComponentJS($this, "js/postmessage/dist/postmessage-channel.js");
     }
 }

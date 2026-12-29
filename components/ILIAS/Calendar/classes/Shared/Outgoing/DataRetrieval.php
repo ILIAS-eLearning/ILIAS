@@ -81,7 +81,7 @@ class DataRetrieval implements DataRetrievalInterface
 
         $order_field = array_keys($order->get())[0];
         $order_direction = $order->get()[$order_field];
-        uasort($data, fn($a, $b) => strtolower((string) $a[$order_field]) <=> strtolower((string) $b[$order_field]));
+        uasort($data, fn($a, $b): int => strtolower((string) $a[$order_field]) <=> strtolower((string) $b[$order_field]));
         if ($order_direction === Order::DESC) {
             $data = array_reverse($data, true);
         }

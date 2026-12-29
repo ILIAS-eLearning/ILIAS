@@ -32,11 +32,11 @@ class Saml implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "saml.php");
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "metadata.php");
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "module.php");
     }
 }

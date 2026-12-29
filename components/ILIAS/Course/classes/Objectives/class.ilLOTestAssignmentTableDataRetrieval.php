@@ -43,7 +43,7 @@ class ilLOTestAssignmentTableDataRetrieval implements ilTableDataRetrievalInterf
         mixed $filter_data,
         mixed $additional_parameters
     ): Generator {
-        [$column_name, $direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$column_name, $direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         if ($column_name === ilLOTestAssignmentTableGUI::TABLE_COL_TITLE) {
             uasort($this->data, function ($a, $b) {
                 return strcmp($a['title'], $b['title']);

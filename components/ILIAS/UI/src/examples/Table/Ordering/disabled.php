@@ -79,7 +79,7 @@ function disabled()
         {
             $r = range(65, 68);
             shuffle($r);
-            return array_map(fn($id) => ['id' => $id,'letter' => chr($id)], $r);
+            return array_map(fn($id): array => ['id' => $id,'letter' => chr($id)], $r);
         }
     };
 

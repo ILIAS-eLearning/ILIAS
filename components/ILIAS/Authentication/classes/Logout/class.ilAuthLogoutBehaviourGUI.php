@@ -96,13 +96,13 @@ class ilAuthLogoutBehaviourGUI
             ->numeric($this->lng->txt('destination_internal_ressource_ref_id'))
             ->withAdditionalTransformation(
                 $this->refinery->custom()->constraint(
-                    fn($value) => $this->configurable_logout_target->isInRepository($value),
+                    fn($value): bool => $this->configurable_logout_target->isInRepository($value),
                     fn(callable $txt, $value) => $txt('logout_behaviour_invalid_ref_id', $value)
                 )
             )
             ->withAdditionalTransformation(
                 $this->refinery->custom()->constraint(
-                    fn($value) => $this->configurable_logout_target->isAnonymousAccessible(
+                    fn($value): bool => $this->configurable_logout_target->isAnonymousAccessible(
                         $value
                     ),
                     fn(callable $txt, $value) => $txt(
@@ -127,7 +127,7 @@ class ilAuthLogoutBehaviourGUI
             ->url($this->lng->txt('destination_external_ressource_url'))
             ->withAdditionalTransformation(
                 $this->refinery->custom()->constraint(
-                    fn($value) => $this->configurable_logout_target->isValidExternalResource(
+                    fn($value): bool => $this->configurable_logout_target->isValidExternalResource(
                         (string) $value
                     ),
                     fn(callable $txt, $value) => $txt('logout_behaviour_invalid_url', $value)

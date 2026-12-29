@@ -53,7 +53,7 @@ class InternalTest extends TestCase
     {
         return new Internal(
             $this->fail(...),
-            fn() => $this->wiring(),
+            fn(): Wiring => $this->wiring(),
             [
                 $this->dummyConsumer()::class
             ]

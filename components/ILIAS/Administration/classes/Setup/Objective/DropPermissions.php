@@ -84,7 +84,7 @@ readonly class DropPermissions implements Objective
         $delete_row = $db->prepare('DELETE FROM rbac_pa WHERE rol_id = ? AND ref_id = ?', [ilDBConstants::T_INTEGER, ilDBConstants::T_INTEGER]);
         foreach ($db->fetchAll($db->queryF('SELECT * FROM rbac_pa WHERE ref_id = %s', [ilDBConstants::T_INTEGER], [$ref_id])) as $row) {
             $ops_id = unserialize($row['ops_id'], ['allowed_classes' => false]);
-            $ops_id = array_values(array_filter($ops_id, fn($op) => !in_array($op, $operations, false)));
+            $ops_id = array_values(array_filter($ops_id, fn($op): bool => !in_array($op, $operations, false)));
             if ($ops_id === []) {
                 $db->execute($delete_row, [$row['rol_id'], $ref_id]);
             } else {

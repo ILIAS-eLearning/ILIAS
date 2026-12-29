@@ -747,7 +747,7 @@ class ilTestRandomQuestionSetConfigGUI
             }
         } elseif ($this->testrequest->isset('derive_pool_ids') && preg_match('/^\d+(\:\d+)*$/', $this->testrequest->raw('derive_pool_ids'))) {
             $pool_ids = array_map(
-                fn(int $id) => (int) $id,
+                fn(int $id): int => (int) $id,
                 explode(':', $this->testrequest->raw('derive_pool_ids'))
             );
         } elseif ($this->testrequest->isset('derive_pool_id') && (int) $this->testrequest->raw('derive_pool_id')) {

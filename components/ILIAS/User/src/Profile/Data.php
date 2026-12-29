@@ -361,9 +361,9 @@ class Data
         return rtrim(
             array_reduce(
                 array_keys($this->additional_fields),
-                fn(string $c, string $field_id) => $c . array_reduce(
+                fn(string $c, string $field_id): string => $c . array_reduce(
                     $this->additional_fields[$field_id],
-                    fn(string $ci, ?string $value) => $value === null
+                    fn(string $ci, ?string $value): string => $value === null
                         ? $ci
                         : $ci . "({$db->quote($this->id, \ilDBConstants::T_INTEGER)}," . PHP_EOL
                             . "{$db->quote($field_id, \ilDBConstants::T_TEXT)}," . PHP_EOL

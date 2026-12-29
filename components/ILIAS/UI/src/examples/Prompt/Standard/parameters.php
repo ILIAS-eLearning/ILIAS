@@ -80,7 +80,7 @@ function parameters()
                 }
                 $buttons = [
                     $factory->button()->standard('OK', '#')->withOnLoadCode(
-                        fn($id) => "$('#$id').on('click', (e)=> {alert('$id');});"
+                        fn($id): string => "$('#$id').on('click', (e)=> {alert('$id');});"
                     )
                 ];
                 \ilSession::set("full_amount", (string) $idx);
@@ -95,7 +95,7 @@ function parameters()
                         ->withParameter($amount_token, (string) \ilSession::get("full_amount"))
                         ->buildURI()->__toString();
                 $back = $factory->button()->standard('back', '#')->withOnLoadCode(
-                    fn($id) => "$('#$id').on('click', (e)=> {
+                    fn($id): string => "$('#$id').on('click', (e)=> {
                         let promptId = e.target.closest('.c-prompt').id;
                         il.UI.Prompt.get(promptId).loadState('$back_uri');
                     });"

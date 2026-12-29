@@ -35,11 +35,11 @@ class DataProtection implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = fn(): \ILIAS\DataProtection\Setup\Agent =>
             new \ILIAS\DataProtection\Setup\Agent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'dpro'
         );

@@ -386,7 +386,7 @@ class ilIndividualAssessmentMemberGUI extends AbstractCtrlAwareUploadHandler
 
     public function getInfoForExistingFiles(array $file_ids): array
     {
-        $file_ids = array_filter($file_ids, fn($id) => $id !== "");
+        $file_ids = array_filter($file_ids, fn($id): bool => $id !== "");
         return array_map(function ($id) {
             $resource_id = $this->irss->manage()->find($identifier);
             if (!$resource_id) {

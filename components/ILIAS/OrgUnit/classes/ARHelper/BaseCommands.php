@@ -221,7 +221,7 @@ abstract class BaseCommands
         if ($this->query->has($this->row_id_token->getName())) {
             return $this->query->retrieve(
                 $this->row_id_token->getName(),
-                $this->refinery->custom()->transformation(fn($v) => (int) array_shift($v))
+                $this->refinery->custom()->transformation(fn($v): int => (int) array_shift($v))
             );
         }
         throw new \Exception('no position-id in query');

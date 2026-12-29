@@ -35,16 +35,16 @@ class Badge implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() => new \ilBadgeSetupAgent(
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilBadgeSetupAgent => new \ilBadgeSetupAgent(
             $pull[\ILIAS\Refinery\Factory::class]
         );
-        $contribute[Component\Resource\PublicAsset::class] = fn() => new Component\Resource\ComponentJS(
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS => new Component\Resource\ComponentJS(
             $this,
             'PublicProfileBadges.js'
         );
-        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
+        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn(): \ILIAS\Badge\URL\StaticUrlHandler =>
             new \ILIAS\Badge\URL\StaticUrlHandler();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'badge'
         );

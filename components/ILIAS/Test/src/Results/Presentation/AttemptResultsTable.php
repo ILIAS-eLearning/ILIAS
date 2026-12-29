@@ -95,21 +95,21 @@ class AttemptResultsTable
     ) {
         switch ($mode) {
             case self::MODE_OPT_CORRECT:
-                $filter = static fn($qr) => $qr->getCorrect() === QuestionResult::CORRECT_FULL;
+                $filter = static fn($qr): bool => $qr->getCorrect() === QuestionResult::CORRECT_FULL;
                 break;
             case self::MODE_OPT_INCORRECT:
-                $filter = static fn($qr) => $qr->getCorrect() !== QuestionResult::CORRECT_FULL;
+                $filter = static fn($qr): bool => $qr->getCorrect() !== QuestionResult::CORRECT_FULL;
                 break;
             case self::MODE_OPT_ALL:
             default:
-                $filter = static fn($qr) => true;
+                $filter = static fn($qr): true => true;
         }
         $question_results = array_filter($question_results, $filter);
 
         if ($sortation === self::SORT_OPT_POSSIBLESCORE) {
             usort(
                 $question_results,
-                static fn(QuestionResult $a, QuestionResult $b) => $a->getQuestionScore() <=> $b->getQuestionScore()
+                static fn(QuestionResult $a, QuestionResult $b): int => $a->getQuestionScore() <=> $b->getQuestionScore()
             );
             $question_results = array_reverse($question_results);
         }

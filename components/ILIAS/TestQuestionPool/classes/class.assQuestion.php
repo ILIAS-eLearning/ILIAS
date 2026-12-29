@@ -1460,7 +1460,7 @@ abstract class assQuestion implements Question
         $notes = $manager->getNotesForRepositoryObjIds([$parent_source_id], Note::PUBLIC);
         $notes = array_filter(
             $notes,
-            fn($n) => $n->getContext()->getSubObjId() === $source_id
+            fn($n): bool => $n->getContext()->getSubObjId() === $source_id
         );
 
         foreach ($notes as $note) {
@@ -1491,7 +1491,7 @@ abstract class assQuestion implements Question
         $notes = $manager->getNotesForRepositoryObjIds([$this->getObjId()], Note::PUBLIC);
         $notes = array_filter(
             $notes,
-            fn($n) => $n->getContext()->getSubObjId() === $source_id
+            fn($n): bool => $n->getContext()->getSubObjId() === $source_id
         );
         foreach ($notes as $note) {
             $repo->deleteNote($note->getId());

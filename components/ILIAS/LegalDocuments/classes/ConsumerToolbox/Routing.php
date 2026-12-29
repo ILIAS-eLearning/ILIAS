@@ -61,6 +61,6 @@ class Routing
 
     private function originalTarget(): Setting
     {
-        return $this->session->typed('orig_request_target', fn(Marshal $m) => $m->nullable($m->string()));
+        return $this->session->typed('orig_request_target', fn(Marshal $m): Convert => $m->nullable($m->string()));
     }
 }

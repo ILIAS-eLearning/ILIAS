@@ -28,6 +28,7 @@ use ILIAS\UI\Renderer as UIRenderer;
 use ILIAS\UI\Factory as UIFactory;
 use ILIAS\UI\URLBuilder;
 use ILIAS\UI\URLBuilderToken;
+use ILIAS\UI\Component\Table\Action\Action;
 
 class PersonalSettingsTableActions
 {
@@ -57,7 +58,7 @@ class PersonalSettingsTableActions
         URLBuilderToken $action_token,
         URLBuilderToken $action_type_token
     ): array {
-        return array_map(fn(TableAction $action) => $action->buildTableAction(
+        return array_map(fn(TableAction $action): Action => $action->buildTableAction(
             $url_builder,
             $row_id_token,
             $action_token,

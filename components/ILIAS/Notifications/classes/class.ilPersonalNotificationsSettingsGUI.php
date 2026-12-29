@@ -203,7 +203,7 @@ readonly class ilPersonalNotificationsSettingsGUI
             $target = $this->dic->ctrl()->getLinkTargetByClass(self::class, 'default');
             $toggle = $this->dic->ui()->factory()->button()->toggle($this->dic->language()->txt('activate'), '', '')
                 ->withEngagedState($auth !== '')
-                ->withAdditionalOnLoadCode(static fn($id) => "il.Notifications.initToggle($id, '$public_key', '$target')");
+                ->withAdditionalOnLoadCode(static fn($id): string => "il.Notifications.initToggle($id, '$public_key', '$target')");
             $this->dic->ui()->mainTemplate()->setContent($this->dic->ui()->renderer()->render($toggle));
         }
 
@@ -219,7 +219,7 @@ readonly class ilPersonalNotificationsSettingsGUI
 
         $this->dic->ui()->mainTemplate()->setContent($this->dic->ui()->renderer()->render(
             $this->dic->ui()->factory()->legacy()->content('')->withOnLoadCode(
-                static fn($id) => "
+                static fn($id): string => "
                     navigator.serviceWorker.ready.then((reg) => {
                         (reg.pushManager || {getSubscription: () => Promise.resolve(null)}).getSubscription().then((sub) => {
                             const form = document.createElement('form');

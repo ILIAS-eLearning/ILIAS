@@ -36,7 +36,7 @@ class PCInteractiveImageTest extends COPageTestBase
         $media_item->setHeight("50");
         $media_object = $this->createStub(ilObjMediaObject::class);
         $media_object->method("getMediaItem")
-                  ->willReturnCallback(fn() => $media_item);
+                  ->willReturnCallback(fn(): ilMediaItem => $media_item);
         return $media_object;
     }
 
@@ -47,7 +47,7 @@ class PCInteractiveImageTest extends COPageTestBase
     {
         $object_adapter = $this->createStub(\ILIAS\Repository\Object\ObjectAdapter::class);
         $object_adapter->method("getTypeForObjId")
-                     ->willReturnCallback(fn() => "dummy");
+                     ->willReturnCallback(fn(): string => "dummy");
         return $object_adapter;
     }
 

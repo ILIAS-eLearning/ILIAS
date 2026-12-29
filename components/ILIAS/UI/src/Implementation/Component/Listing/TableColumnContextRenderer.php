@@ -67,7 +67,7 @@ class TableColumnContextRenderer extends Renderer
         }
 
         $enriched_component = $component->withAdditionalOnLoadCode(
-            static fn($id) => "il.UI.Listing.createExpandableList('$id');",
+            static fn($id): string => "il.UI.Listing.createExpandableList('$id');",
         );
 
         $this->bindAndApplyJavaScript($enriched_component, $template);

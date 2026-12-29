@@ -50,20 +50,20 @@ class FileUpload implements Component
     ): void {
         $define[] = FileUploadInterface::class;
 
-        $internal[PreProcessorCollection::class] = static fn() =>
+        $internal[PreProcessorCollection::class] = static fn(): PreProcessorCollectionImpl =>
             new PreProcessorCollectionImpl($seek[PreProcessor::class]);
 
-        $internal[PreProcessorManagerImpl::class] = static fn() =>
+        $internal[PreProcessorManagerImpl::class] = static fn(): PreProcessorManagerImpl =>
             new PreProcessorManagerImpl($internal[PreProcessorCollection::class]);
 
-        $implement[FileUploadInterface::class] = static fn() =>
+        $implement[FileUploadInterface::class] = static fn(): FileUploadImpl =>
             new FileUploadImpl(
                 $internal[PreProcessorManagerImpl::class],
                 $use[Filesystems::class],
                 $use[GlobalHttpState::class]
             );
 
-        $internal[TempFileStore::class] = static fn() => new TempFileStore(
+        $internal[TempFileStore::class] = static fn(): TempFileStore => new TempFileStore(
             $use[FilesystemTemp::class],
         );
 
@@ -71,7 +71,7 @@ class FileUpload implements Component
          * How an activity reads its other parameters: strictly, with the
          * Refinery, so that no cast makes an answer of a wrong question.
          */
-        $internal[Parameter::class] = static fn() => new Parameter(
+        $internal[Parameter::class] = static fn(): Parameter => new Parameter(
             $pull[Refinery::class],
         );
 
@@ -82,7 +82,7 @@ class FileUpload implements Component
          * with the activity that uses them, and this is the code doing that,
          * shared by all of them. See src/Activities/README.md.
          */
-        $internal[FileParameter::class] = static fn() => new FileParameter(
+        $internal[FileParameter::class] = static fn(): FileParameter => new FileParameter(
             $internal[TempFileStore::class],
             $internal[PreProcessorManagerImpl::class],
             $internal[Parameter::class],

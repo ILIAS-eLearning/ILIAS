@@ -26,6 +26,7 @@ use ILIAS\UI\Component\Listing\Factory as ListingFactory;
 use ILIAS\UI\Component\Symbol\Icon\Icon;
 use ILIAS\UI\Factory as UIFactory;
 use ILIAS\UI\Implementation\Component as CImpl;
+use ILIAS\UI\Component\Image\Image;
 
 class LSChoicePageBuilderTest extends TestCase
 {
@@ -47,7 +48,7 @@ class LSChoicePageBuilderTest extends TestCase
 
         $listing_factory = $this->createStub(ListingFactory::class);
         $listing_factory->method('property')->willReturnCallback(
-            static fn() => new CImpl\Listing\Property()
+            static fn(): \ILIAS\UI\Implementation\Component\Listing\Property => new CImpl\Listing\Property()
         );
 
         $ui_factory = $this->createStub(UIFactory::class);
@@ -61,7 +62,7 @@ class LSChoicePageBuilderTest extends TestCase
             new CImpl\Symbol\Avatar\Factory()
         ));
         $ui_factory->method('deck')->willReturnCallback(
-            static fn(array $cards) => new CImpl\Deck\Deck($cards, CImpl\Deck\Deck::SIZE_S)
+            static fn(array $cards): CImpl\Deck\Deck => new CImpl\Deck\Deck($cards, CImpl\Deck\Deck::SIZE_S)
         );
         $this->ui_factory = $ui_factory;
 
@@ -72,7 +73,7 @@ class LSChoicePageBuilderTest extends TestCase
     {
         $tile_image = $this->createStub(TileImage::class);
         $tile_image->method('getImage')->willReturnCallback(
-            static fn(ILIAS\UI\Component\Image\Factory $image_factory) => $image_factory->responsive('tile.jpg', '')
+            static fn(ILIAS\UI\Component\Image\Factory $image_factory): Image => $image_factory->responsive('tile.jpg', '')
         );
 
         return new class (

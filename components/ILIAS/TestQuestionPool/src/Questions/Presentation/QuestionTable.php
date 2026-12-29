@@ -240,7 +240,7 @@ class QuestionTable extends \ilAssQuestionList implements Table\DataRetrieval
         $nodes = $tree->getChildsByTypeFilter($node_id, ['taxn']);
         usort(
             $nodes,
-            fn($a, $b) => strcmp(
+            fn($a, $b): int => strcmp(
                 (string) $a[$sortfield],
                 (string) $b[$sortfield]
             )
@@ -269,7 +269,7 @@ class QuestionTable extends \ilAssQuestionList implements Table\DataRetrieval
         foreach ($taxnodes as $taxnode) {
             $taxdata = array_filter(
                 $stored_tax_data,
-                fn($data_child) => $data_child['node_id'] === $taxnode['obj_id']
+                fn($data_child): bool => $data_child['node_id'] === $taxnode['obj_id']
             );
 
             foreach (array_keys($taxdata) as $node_obj_id) {

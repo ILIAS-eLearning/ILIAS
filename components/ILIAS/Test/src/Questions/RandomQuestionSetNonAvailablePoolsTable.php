@@ -76,7 +76,7 @@ class RandomQuestionSetNonAvailablePoolsTable implements DataRetrieval
 
     protected function getData(Range $range, Order $order): array
     {
-        $data = array_map(fn($pool) => [
+        $data = array_map(fn($pool): array => [
             'id' => $pool->getId(),
             'title' => $pool->getTitle(),
             'path' => $pool->getPath(),

@@ -64,20 +64,20 @@ class File implements Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $implement[DownloadLimit::class] = static fn() =>
+        $implement[DownloadLimit::class] = static fn(): General =>
             new General(
                 $pull[Connection::class]
             );
 
-        $contribute[Agent::class] = static fn() =>
+        $contribute[Agent::class] = static fn(): \ilFileObjectAgent =>
             new \ilFileObjectAgent(
                 $pull[Factory::class]
             );
 
-        $contribute[PublicAsset::class] = fn() =>
+        $contribute[PublicAsset::class] = fn(): OfComponent =>
             new OfComponent($this, "default_file_icons", "assets");
 
-        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
+        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn(): \ilFileStaticURLHandler =>
             new \ilFileStaticURLHandler();
 
         /**
@@ -85,18 +85,18 @@ class File implements Component
          * file comes with the call, the object is created, put into the tree and
          * given its content - or nothing is left behind.
          */
-        $internal[RepositoryProvider::class] = static fn() => new RepositoryProvider(
+        $internal[RepositoryProvider::class] = static fn(): RepositoryProvider => new RepositoryProvider(
             $use[Access::class],
             $use[RBAC::class],
         );
 
-        $internal[CreateFile::class] = static fn() => new CreateFile(
+        $internal[CreateFile::class] = static fn(): CreateFile => new CreateFile(
             $pull[FileParameter::class],
             $internal[RepositoryProvider::class],
             $pull[Parameter::class],
         );
 
-        $internal[ReplaceFileContent::class] = static fn() => new ReplaceFileContent(
+        $internal[ReplaceFileContent::class] = static fn(): ReplaceFileContent => new ReplaceFileContent(
             $pull[FileParameter::class],
             $internal[RepositoryProvider::class],
             $pull[Parameter::class],
@@ -107,12 +107,12 @@ class File implements Component
          * this component, so it is not contributed as an Activity. It stays as
          * code, because listing files is that listing plus what a file is.
          */
-        $internal[ListContainerContent::class] = static fn() => new ListContainerContent(
+        $internal[ListContainerContent::class] = static fn(): ListContainerContent => new ListContainerContent(
             $internal[RepositoryProvider::class],
             $pull[Parameter::class],
         );
 
-        $internal[ListFiles::class] = static fn() => new ListFiles(
+        $internal[ListFiles::class] = static fn(): ListFiles => new ListFiles(
             $internal[RepositoryProvider::class],
             $internal[ListContainerContent::class],
             $pull[Parameter::class],
@@ -123,7 +123,7 @@ class File implements Component
          * the object; the resource behind it is then delivered by the according
          * activity of the ResourceStorage, which trusts this check.
          */
-        $internal[DeliverFileObject::class] = static fn() => new DeliverFileObject(
+        $internal[DeliverFileObject::class] = static fn(): DeliverFileObject => new DeliverFileObject(
             $internal[RepositoryProvider::class],
             $pull[DeliverResource::class],
             $pull[FilePayloadFactory::class],
@@ -134,33 +134,33 @@ class File implements Component
          * Everything else a file object can do: its data, its versions, where it
          * lives, and whether it lives at all.
          */
-        $internal[UpdateFileMetadata::class] = static fn() => new UpdateFileMetadata(
+        $internal[UpdateFileMetadata::class] = static fn(): UpdateFileMetadata => new UpdateFileMetadata(
             $internal[RepositoryProvider::class],
             $pull[Parameter::class],
         );
 
-        $internal[DeleteFile::class] = static fn() => new DeleteFile(
+        $internal[DeleteFile::class] = static fn(): DeleteFile => new DeleteFile(
             $internal[RepositoryProvider::class],
             $pull[Parameter::class],
         );
 
-        $internal[MoveFile::class] = static fn() => new MoveFile(
+        $internal[MoveFile::class] = static fn(): MoveFile => new MoveFile(
             $internal[RepositoryProvider::class],
             $pull[Parameter::class],
         );
 
-        $internal[CopyFile::class] = static fn() => new CopyFile(
+        $internal[CopyFile::class] = static fn(): CopyFile => new CopyFile(
             $internal[RepositoryProvider::class],
             $pull[Parameter::class],
         );
 
-        $internal[ListFileVersions::class] = static fn() => new ListFileVersions(
+        $internal[ListFileVersions::class] = static fn(): ListFileVersions => new ListFileVersions(
             $internal[RepositoryProvider::class],
             $pull[StorageProvider::class],
             $pull[Parameter::class],
         );
 
-        $internal[DeliverFileVersion::class] = static fn() => new DeliverFileVersion(
+        $internal[DeliverFileVersion::class] = static fn(): DeliverFileVersion => new DeliverFileVersion(
             $internal[RepositoryProvider::class],
             $pull[StorageProvider::class],
             $pull[FilePayloadFactory::class],
@@ -171,7 +171,7 @@ class File implements Component
          * Packing a container performs the listing and the delivery of every
          * single file, so it cannot pack what a user may not read.
          */
-        $internal[DownloadContainerAsZip::class] = static fn() =>
+        $internal[DownloadContainerAsZip::class] = static fn(): DownloadContainerAsZip =>
             new DownloadContainerAsZip(
                 $internal[ListFiles::class],
                 $internal[DeliverFileObject::class],
@@ -206,7 +206,7 @@ class File implements Component
         $contribute[Activity::class] = static fn() => $internal[DeliverFileVersion::class];
         $contribute[Activity::class] = static fn() => $internal[DownloadContainerAsZip::class];
 
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'file'
         );

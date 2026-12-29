@@ -132,7 +132,7 @@ class ilChatroomViewGUI extends ilChatroomGUIHandler
 
         $messages = $room->getSetting('display_past_msgs') ? array_reverse(array_filter(
             $room->getLastMessages($room->getSetting('display_past_msgs'), $chat_user),
-            fn($entry) => $entry->type !== 'notice'
+            fn($entry): bool => $entry->type !== 'notice'
         )) : [];
 
         $is_moderator = ilChatroom::checkUserPermissions('moderate', $ref_id, false);
@@ -190,17 +190,17 @@ class ilChatroomViewGUI extends ilChatroomGUIHandler
     {
         $txt = $this->ilLng->txt(...);
         $js_escape = json_encode(...);
-        $format = fn($format, ...$args) => sprintf($format, ...array_map($js_escape, $args));
-        $register = fn($name, $c) => $c->withOnLoadCode(fn($id) => $format(
+        $format = fn($format, ...$args): string => sprintf($format, ...array_map($js_escape, $args));
+        $register = fn($name, $c) => $c->withOnLoadCode(fn($id): string => $format(
             'il.Chatroom.bus.send(%s, document.getElementById(%s));',
             $name,
             $id
         ));
 
         $b = $this->uiFactory->button();
-        $toggle = fn($label, $enabled) => $b->toggle($label, '#', '#', $enabled)->withAriaLabel($label);
+        $toggle = fn($label, $enabled): Button => $b->toggle($label, '#', '#', $enabled)->withAriaLabel($label);
 
-        $bind = fn($key, $m) => $m->withAdditionalOnLoadCode(fn(string $id) => $format(
+        $bind = fn($key, $m) => $m->withAdditionalOnLoadCode(fn(string $id): string => $format(
             '$(() => il.Chatroom.bus.send(%s, {
                        node: document.getElementById(%s),
                        showModal: () => $(document).trigger(%s, {}),

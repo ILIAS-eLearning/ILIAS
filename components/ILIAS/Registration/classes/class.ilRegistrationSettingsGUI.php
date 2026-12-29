@@ -1132,7 +1132,7 @@ class ilRegistrationSettingsGUI
             }
 
             $codes = array_filter(array_map(
-                static fn($code) => (string) ($code['code'] ?? ''),
+                static fn($code): string => (string) ($code['code'] ?? ''),
                 $codes
             ));
         }

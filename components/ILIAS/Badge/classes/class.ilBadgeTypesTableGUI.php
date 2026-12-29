@@ -116,7 +116,7 @@ class ilBadgeTypesTableGUI implements DataRetrieval
         if ($order) {
             [$order_field, $order_direction] = $order->join(
                 [],
-                fn($ret, $key, $value) => [$key, $value]
+                fn($ret, $key, $value): array => [$key, $value]
             );
 
             usort($records, static function (array $left, array $right) use ($order_field): int {

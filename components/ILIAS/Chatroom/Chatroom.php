@@ -35,8 +35,8 @@ class Chatroom implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() => new \ilChatroomSetupAgent($pull[\ILIAS\Refinery\Factory::class]);
-        $contribute[User\Settings\UserSettings::class] = fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilChatroomSetupAgent => new \ilChatroomSetupAgent($pull[\ILIAS\Refinery\Factory::class]);
+        $contribute[User\Settings\UserSettings::class] = fn(): Chatroom\UserSettings\Settings =>
             new Chatroom\UserSettings\Settings();
 
         $files = [
@@ -49,14 +49,14 @@ class Chatroom implements Component\Component
         foreach ($files as $file) {
             $class = $type[substr($file, strrpos($file, '.') + 1)];
             if (file_exists(__DIR__ . '/resources/' . $file)) {
-                $contribute[Component\Resource\PublicAsset::class] = fn() => new $class($this, $file);
+                $contribute[Component\Resource\PublicAsset::class] = fn(): object => new $class($this, $file);
             }
         }
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'chatroom'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'chatroom_adm'
         );

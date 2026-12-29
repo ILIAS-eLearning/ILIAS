@@ -35,12 +35,12 @@ class Refinery implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $provide[\ILIAS\Refinery\Factory::class] = static fn() =>
+        $provide[\ILIAS\Refinery\Factory::class] = static fn(): \ILIAS\Refinery\Factory =>
             new \ILIAS\Refinery\Factory(
                 $pull[\ILIAS\Data\Factory::class],
                 $use[\ILIAS\Language\Language::class]
             );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'validation'
         );

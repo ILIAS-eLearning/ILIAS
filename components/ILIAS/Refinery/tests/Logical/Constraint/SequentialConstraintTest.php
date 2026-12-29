@@ -117,12 +117,12 @@ class SequentialConstraintTest extends TestCase
         $group = $refinery->custom();
 
         $greater_than_3 = $group->constraint(
-            fn($value) => $value > 3,
+            fn($value): bool => $value > 3,
             'not_greater_than_3'
         );
 
         $less_than_5 = $group->constraint(
-            fn($value) => $value < 5,
+            fn($value): bool => $value < 5,
             'not_less_than_5'
         );
 

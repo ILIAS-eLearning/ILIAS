@@ -62,7 +62,7 @@ class Renderer extends AbstractComponentRenderer
         $close_signal = $component->getCloseSignal();
         $url = $component->getAsyncUrl()->__toString();
         $component = $component->withAdditionalOnLoadCode(
-            fn($id) => "(function() {
+            fn($id): string => "(function() {
                 const prompt = il.UI.Prompt.createPrompt(document.getElementById('$id'));
                 $(document).on('$show_signal', (e, data) => { prompt.loadState(data.options.url); });
                 $(document).on('$close_signal', () => { prompt.close(); });

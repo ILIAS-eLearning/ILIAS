@@ -51,27 +51,27 @@ class Environment implements Component
         $define[] = ServerConfiguration::class;
         $define[] = Directories::class;
 
-        $implement[IliasIni::class] = static fn() => new IliasIniFile(
+        $implement[IliasIni::class] = static fn(): IliasIniFile => new IliasIniFile(
             __DIR__ . '/../../../ilias.ini.php'
         );
 
-        $implement[ClientIdProvider::class] = static fn() => new DefaultClientIdProvider(
+        $implement[ClientIdProvider::class] = static fn(): DefaultClientIdProvider => new DefaultClientIdProvider(
             $use[IliasIni::class],
             $use[GlobalHttpState::class],
         );
 
         // the clients live in public/ since ILIAS 10, older ini files still name the
         // path without it, as ilInitialisation and DirectoryPathConfigFromIni expect
-        $implement[ClientIni::class] = static fn() => new ClientIniFile(
+        $implement[ClientIni::class] = static fn(): ClientIniFile => new ClientIniFile(
             $use[IliasIni::class]->getAbsolutePath()
             . '/public/' . str_replace('public/', '', $use[IliasIni::class]->getClientsPath())
             . '/' . $use[ClientIdProvider::class]->getClientId()->toString()
             . '/' . $use[IliasIni::class]->getClientIniFile()
         );
 
-        $implement[ServerConfiguration::class] = static fn() => new PhpServerConfiguration();
+        $implement[ServerConfiguration::class] = static fn(): PhpServerConfiguration => new PhpServerConfiguration();
 
-        $implement[Directories::class] = static fn() => new WorkingDirectories(
+        $implement[Directories::class] = static fn(): WorkingDirectories => new WorkingDirectories(
             $use[IliasIni::class],
             $use[ClientIdProvider::class],
         );

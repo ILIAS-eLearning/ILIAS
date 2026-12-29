@@ -45,7 +45,7 @@ function base()
         $f->input()->viewControl()->pagination()
             ->withAdditionalTransformation(
                 $refinery->custom()->transformation(
-                    fn($v) => ['vc_range' => $v]
+                    fn($v): array => ['vc_range' => $v]
                 )
             )
             ->withTotalCount(312)
@@ -58,7 +58,7 @@ function base()
             ])
             ->withAdditionalTransformation(
                 $refinery->custom()->transformation(
-                    fn($v) => ['vc_sortation' => $v]
+                    fn($v): array => ['vc_sortation' => $v]
                 )
             )
             ->withValue(['field2', 'ASC']),
@@ -69,7 +69,7 @@ function base()
             ], 'shown columns', 'apply')
             ->withAdditionalTransformation(
                 $refinery->custom()->transformation(
-                    fn($v) => ['vc_columns' => $v]
+                    fn($v): array => ['vc_columns' => $v]
                 )
             )
             ->withValue(['field1','field2']),
@@ -79,7 +79,7 @@ function base()
             ])
             ->withAdditionalTransformation(
                 $refinery->custom()->transformation(
-                    fn($v) => ['vc_mode' => $v]
+                    fn($v): array => ['vc_mode' => $v]
                 )
             )
             ->withValue('mode2'),
@@ -88,7 +88,7 @@ function base()
     $vc_container = $f->input()->container()->viewControl()->standard($vcs)
          ->withAdditionalTransformation(
              $refinery->custom()->transformation(
-                 fn($v) => array_filter(array_values($v)) === [] ? null : array_merge(...array_values($v))
+                 fn($v): ?array => array_filter(array_values($v)) === [] ? null : array_merge(...array_values($v))
              )
          )
         ->withRequest($request);

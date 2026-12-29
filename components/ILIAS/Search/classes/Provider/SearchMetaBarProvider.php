@@ -76,7 +76,7 @@ class SearchMetaBarProvider extends AbstractStaticMetaBarProvider implements Sta
             $user_search_action = $main_search->getUserSearchAction();
 
             return $this->dic->ui()->factory()->legacy()->content($uip->getHTML($html))->withAdditionalOnLoadCode(
-                fn($id) => <<<JS
+                fn($id): string => <<<JS
                 il.SearchMainMenu.init(
                   "$ac_datasource",
                   "$standard_search_action",

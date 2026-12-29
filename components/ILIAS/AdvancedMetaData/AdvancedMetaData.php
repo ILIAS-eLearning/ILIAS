@@ -32,7 +32,7 @@ class AdvancedMetaData implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ILIAS\AdvancedMetaData\Setup\Agent =>
             new \ILIAS\AdvancedMetaData\Setup\Agent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );

@@ -701,7 +701,7 @@ class assTextSubset extends assQuestion implements ilObjQuestionScoringAdjustabl
                 $this->getMatchingMethodLangVar($this->getTextRating())
             ),
             AdditionalInformationGenerator::KEY_QUESTION_ANSWER_OPTIONS => array_map(
-                fn(ASS_AnswerBinaryStateImage $answer) => [
+                fn(ASS_AnswerBinaryStateImage $answer): array => [
                     AdditionalInformationGenerator::KEY_QUESTION_ANSWER_OPTION => $answer->getAnswertext(),
                     AdditionalInformationGenerator::KEY_QUESTION_REACHABLE_POINTS => $answer->getPoints()
                 ],

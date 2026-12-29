@@ -613,7 +613,7 @@ class SettingsMainGUI extends TestSettingsGUI
             $environment
         );
 
-        $inputs = array_filter($inputs, fn($v) => $v !== null);
+        $inputs = array_filter($inputs, fn($v): bool => $v !== null);
 
         if (count($inputs) > 0) {
             $sections[self::ADDITIONAL_FUNCTIONALITY_SETTINGS_LABEL] = $this->ui_factory->input()->field()

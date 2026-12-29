@@ -36,7 +36,7 @@ class WorkspaceFolder implements Component\Component
         array | \ArrayAccess &$internal,
     ): void {
         // ...
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'wfld'
         );

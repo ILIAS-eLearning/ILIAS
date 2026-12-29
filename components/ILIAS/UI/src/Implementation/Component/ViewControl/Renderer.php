@@ -144,7 +144,7 @@ class Renderer extends AbstractComponentRenderer
             $signal = $triggeredSignals[0]->getSignal();
             $component = $component
                 ->withAdditionalOnLoadCode(
-                    fn($id) => "$(document).on('$internal_signal', function(event, signalData) {
+                    fn($id): string => "$(document).on('$internal_signal', function(event, signalData) {
                         il.UI.viewcontrol.sortation.get('$id').onInternalSelect(event, signalData, '$signal');
                         return false;
                     })"
@@ -153,10 +153,10 @@ class Renderer extends AbstractComponentRenderer
 
         $component = $component
             ->withAdditionalOnLoadCode(
-                fn($id) => "il.UI.viewcontrol.sortation.init('$id');"
+                fn($id): string => "il.UI.viewcontrol.sortation.init('$id');"
             )
             ->withAdditionalOnLoadCode(
-                fn($id) =>
+                fn($id): string =>
                 "il.UI.dropdown.init(document.getElementById('{$id}'));"
             );
 
@@ -212,10 +212,10 @@ class Renderer extends AbstractComponentRenderer
             $signal = $triggeredSignals[0]->getSignal();
             $component = $component
                 ->withAdditionalOnLoadCode(
-                    fn($id) => "il.UI.viewcontrol.pagination.init('$id');"
+                    fn($id): string => "il.UI.viewcontrol.pagination.init('$id');"
                 )
                 ->withAdditionalOnLoadCode(
-                    fn($id) => "$(document).on('$internal_signal', function(event, signalData) {
+                    fn($id): string => "$(document).on('$internal_signal', function(event, signalData) {
                         il.UI.viewcontrol.pagination.get('$id').onInternalSelect(event, signalData, '$signal');
                         return false;
                     })"

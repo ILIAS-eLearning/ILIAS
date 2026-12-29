@@ -27,6 +27,7 @@ use ILIAS\UI\Component\Table\Action\Action;
 use ILIAS\UI\URLBuilder;
 use ILIAS\UI\URLBuilderToken;
 use Psr\Http\Message\ServerRequestInterface;
+use ILIAS\UI\Component\Modal\InterruptiveItem\Standard;
 
 class ParticipantTableDeleteResultsAction implements TableAction
 {
@@ -80,7 +81,7 @@ class ParticipantTableDeleteResultsAction implements TableAction
             $url_builder->buildURI()->__toString()
         )->withAffectedItems(
             array_map(
-                fn(Participant $v) => $this->ui_factory->modal()->interruptiveItem()->standard(
+                fn(Participant $v): Standard => $this->ui_factory->modal()->interruptiveItem()->standard(
                     (string) $v->getUser()->getUserId(),
                     $v->getUser()->getDisplayName($this->lng, $this->test_obj->getAnonymity())
                 ),

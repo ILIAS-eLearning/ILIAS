@@ -104,9 +104,9 @@ class ilContactGUITest extends TestCase
             'inv_usr_ids' => [56],
         ];
 
-        $this->container['query']->expects(self::exactly(2))->method('retrieve')->willReturnCallback(fn(string $key) => $query_params[$key]);
+        $this->container['query']->expects(self::exactly(2))->method('retrieve')->willReturnCallback(fn(string $key): int|array => $query_params[$key]);
 
-        $this->container['query']->method('has')->willReturnCallback(fn($key) => isset($query_params[$key]));
+        $this->container['query']->method('has')->willReturnCallback(fn($key): bool => isset($query_params[$key]));
 
         $relations_table_class = get_class(new class () extends RelationsTable {
             public static array $components;

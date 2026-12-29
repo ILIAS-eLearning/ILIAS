@@ -55,25 +55,25 @@ class BackgroundTasks implements Component
                 $seek[Value::class]
             );
 
-        $contribute[Value::class] = static fn() => new Values\ScalarValues\ScalarValue();
-        $contribute[Value::class] = static fn() => new Values\ScalarValues\BooleanValue();
-        $contribute[Value::class] = static fn() => new Values\ScalarValues\FloatValue();
-        $contribute[Value::class] = static fn() => new Values\ScalarValues\IntegerValue();
-        $contribute[Value::class] = static fn() => new Values\ScalarValues\StringValue();
-        $contribute[Value::class] = static fn() => new Values\AggregationValues\ListValue();
-        $contribute[Value::class] = static fn() => new Values\ThunkValue();
-        $contribute[Task::class] = static fn() => new Tasks\Aggregation\ConcatenationJob();
-        $contribute[Task::class] = static fn() => new Tasks\NotFoundUserInteraction();
+        $contribute[Value::class] = static fn(): Values\ScalarValues\ScalarValue => new Values\ScalarValues\ScalarValue();
+        $contribute[Value::class] = static fn(): Values\ScalarValues\BooleanValue => new Values\ScalarValues\BooleanValue();
+        $contribute[Value::class] = static fn(): Values\ScalarValues\FloatValue => new Values\ScalarValues\FloatValue();
+        $contribute[Value::class] = static fn(): Values\ScalarValues\IntegerValue => new Values\ScalarValues\IntegerValue();
+        $contribute[Value::class] = static fn(): Values\ScalarValues\StringValue => new Values\ScalarValues\StringValue();
+        $contribute[Value::class] = static fn(): Values\AggregationValues\ListValue => new Values\AggregationValues\ListValue();
+        $contribute[Value::class] = static fn(): Values\ThunkValue => new Values\ThunkValue();
+        $contribute[Task::class] = static fn(): Tasks\Aggregation\ConcatenationJob => new Tasks\Aggregation\ConcatenationJob();
+        $contribute[Task::class] = static fn(): Tasks\NotFoundUserInteraction => new Tasks\NotFoundUserInteraction();
 
         $contribute[Agent::class] = static fn(): Agent =>
             new \ILIAS\BackgroundTasks\Setup\Agent(
                 $pull[Factory::class]
             );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'bgtask'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'background_tasks'
         );

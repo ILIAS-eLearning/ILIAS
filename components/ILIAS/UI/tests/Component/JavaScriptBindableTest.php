@@ -83,8 +83,8 @@ class JavaScriptBindableTest extends TestCase
 
         $java_script_bindable = $this
             ->mock
-            ->withOnLoadCode(static fn($id) => $java_script_code_1 . $id)
-            ->withAdditionalOnLoadCode(static fn($id) => $java_script_code_2 . $id);
+            ->withOnLoadCode(static fn($id): string => $java_script_code_1 . $id)
+            ->withAdditionalOnLoadCode(static fn($id): string => $java_script_code_2 . $id);
 
         $java_script_binder = $java_script_bindable->getOnLoadCode();
         $this->assertInstanceOf(Closure::class, $java_script_binder);

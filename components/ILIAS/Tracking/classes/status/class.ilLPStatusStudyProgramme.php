@@ -37,7 +37,7 @@ class ilLPStatusStudyProgramme extends ilLPStatus
         $assignments = $repo->getAllForNodeIsContained((int) $obj_id, $usr_id);
 
         //restarted assignments will lose validity for LPStatus
-        $assignments = array_filter($assignments, fn($ass) => !$ass->isRestarted());
+        $assignments = array_filter($assignments, fn($ass): bool => !$ass->isRestarted());
 
         return $assignments;
     }

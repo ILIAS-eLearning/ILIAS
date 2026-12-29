@@ -37,7 +37,7 @@ class Authentication implements Component\Component
     ): void {
         $define[] = Authentication\Domain\AuthenticatedUser::class;
 
-        $implement[Authentication\Domain\AuthenticatedUser::class] = static fn() =>
+        $implement[Authentication\Domain\AuthenticatedUser::class] = static fn(): Authentication\Infrastructure\SessionAuthenticatedUser =>
             new Authentication\Infrastructure\SessionAuthenticatedUser(
                 new \ReflectionClass(\ilAuthSession::class)->newLazyProxy(
                     static fn(): \ilAuthSession => $GLOBALS['DIC']['ilAuthSession']
@@ -46,34 +46,34 @@ class Authentication implements Component\Component
 
         $define[] = Authentication\Domain\AuthenticatedSubjectResolver::class;
 
-        $implement[Authentication\Domain\AuthenticatedSubjectResolver::class] = static fn() =>
+        $implement[Authentication\Domain\AuthenticatedSubjectResolver::class] = static fn(): Authentication\KeyValueStorage\SessionAuthenticatedSubjectResolver =>
             new Authentication\KeyValueStorage\SessionAuthenticatedSubjectResolver(
                 $use[Authentication\Domain\AuthenticatedUser::class],
                 $internal[Authentication\KeyValueStorage\AuthenticatedUserSubjectProvider::class]
             );
 
-        $internal[Authentication\KeyValueStorage\AuthenticatedUserSubjectProvider::class] = static fn() =>
+        $internal[Authentication\KeyValueStorage\AuthenticatedUserSubjectProvider::class] = static fn(): Authentication\KeyValueStorage\AuthenticatedUserSubjectProvider =>
             new Authentication\KeyValueStorage\AuthenticatedUserSubjectProvider();
         $contribute[KeyValueStorage\Subject\SubjectProvider::class] = static fn() =>
             $internal[Authentication\KeyValueStorage\AuthenticatedUserSubjectProvider::class];
 
-        $implement[KeyValueStorage\SessionRepository::class] = static fn() =>
+        $implement[KeyValueStorage\SessionRepository::class] = static fn(): Authentication\KeyValueStorage\SessionRepository =>
             new Authentication\KeyValueStorage\SessionRepository();
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilAuthenticationSetupAgent =>
             new \ilAuthenticationSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, 'sessioncheck.php');
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, 'js/dist/SessionReminder.min.js');
-        $contribute[User\Settings\UserSettings::class] = fn() =>
+        $contribute[User\Settings\UserSettings::class] = fn(): Authentication\UserSettings\Settings =>
             new Authentication\UserSettings\Settings();
-        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
+        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn(): \ILIAS\Authentication\StaticUrlHandler =>
             new \ILIAS\Authentication\StaticUrlHandler();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'auth'
         );

@@ -58,7 +58,7 @@ function server(): string
 
     $trigger = $factory->button()->standard('start making progress', '#');
     $trigger = $trigger->withAdditionalOnLoadCode(
-        static fn(string $id) => "
+        static fn(string $id): string => "
             document.getElementById('$id')?.addEventListener('click', (event) => {
                 // always 'kick off' async progress bars with an indeterminate state.
                 il.UI.Progress.Bar.indeterminate('{$progress_bar->getUpdateSignal()}', 'Estimating...');

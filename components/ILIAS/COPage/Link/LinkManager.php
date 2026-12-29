@@ -40,7 +40,7 @@ class LinkManager
 
     protected function getDefaultMediaCollector(): \Closure
     {
-        return fn(int $id) => \ilMediaItem::_getMapAreasIntLinks($id);
+        return fn(int $id): array => \ilMediaItem::_getMapAreasIntLinks($id);
     }
 
     public function getInternalLinks(
@@ -180,7 +180,7 @@ class LinkManager
 
     protected function getDefaultLMTypeLookuper(): \Closure
     {
-        return fn(int $id) => \ilLMObject::_lookupType($id);
+        return fn(int $id): string => \ilLMObject::_lookupType($id);
     }
 
     /**

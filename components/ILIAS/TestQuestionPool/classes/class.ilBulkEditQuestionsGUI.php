@@ -114,7 +114,7 @@ class ilBulkEditQuestionsGUI
             return [];
         }
         $trafo = $this->refinery->custom()->transformation(
-            fn($v) => array_map('intval', explode(',', $v))
+            fn($v): array => array_map('intval', explode(',', $v))
         );
         return $this->request_wrapper->retrieve(self::PARAM_IDS, $trafo);
     }

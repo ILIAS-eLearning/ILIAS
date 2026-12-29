@@ -52,9 +52,9 @@ final class ModifyFooter
     public function __invoke(Closure $footer): Closure
     {
         return $this->user->acceptedVersion()->map(
-            fn($document) => $this->footer($footer, $this->renderModal($document))
+            fn($document): Closure => $this->footer($footer, $this->renderModal($document))
         )->except(
-            fn() => new Ok(
+            fn(): Ok => new Ok(
                 !$this->goto_link || $this->user->isLoggedIn() ?
                     $this->footer($footer, null) :
                     $this->footer($footer, ($this->goto_link)())

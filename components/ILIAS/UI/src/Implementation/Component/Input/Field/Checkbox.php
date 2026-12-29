@@ -128,7 +128,7 @@ class Checkbox extends FormInput implements C\Input\Field\Checkbox, C\Changeable
      */
     public function getUpdateOnLoadCode(): Closure
     {
-        return fn($id) => "$('#$id').on('input', function(event) {
+        return fn($id): string => "$('#$id').on('input', function(event) {
 			    il.UI.input.onFieldUpdate(event, '$id', $('#$id').prop('checked').toString());
 		    });
 		    il.UI.input.onFieldUpdate(event, '$id', $('#$id').prop('checked').toString());";

@@ -1205,7 +1205,7 @@ class ilObjLanguageExtGUITest extends TestCase
             }
         );
         $request_wrapper->method('retrieve')->willReturnCallback(
-            static fn(string $name, $trafo) => match ($name) {
+            static fn(string $name, $trafo): string|array|null => match ($name) {
                 'table_action' => $action_value,
                 'entry_names' => $row_ids,
                 default => null,

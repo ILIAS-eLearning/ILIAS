@@ -46,24 +46,24 @@ class PublicApiTest extends TestCase
 
     public function testAgreed(): void
     {
-        $this->assertTrueFalseForMethod('agreed', fn(bool $b) => ['neverAgreed' => !$b]);
+        $this->assertTrueFalseForMethod('agreed', fn(bool $b): array => ['neverAgreed' => !$b]);
     }
 
     public function testEverAgreed(string $method = 'everAgreed'): void
     {
-        $this->assertTrueFalseForMethod('agreed', fn(bool $b) => ['neverAgreed' => !$b]);
+        $this->assertTrueFalseForMethod('agreed', fn(bool $b): array => ['neverAgreed' => !$b]);
     }
 
     public function testAgreedToCurrentlyMatchingDocument(): void
     {
-        $this->assertTrueFalseForMethod('agreedToCurrentlyMatchingDocument', fn(bool $b) => [
+        $this->assertTrueFalseForMethod('agreedToCurrentlyMatchingDocument', fn(bool $b): array => [
             'needsToAcceptNewDocument' => !$b,
         ]);
     }
 
     public function testCanAgree(): void
     {
-        $this->assertTrueFalseForMethod('canAgree', fn(bool $b) => [
+        $this->assertTrueFalseForMethod('canAgree', fn(bool $b): array => [
             'cannotAgree' => !$b,
         ]);
     }

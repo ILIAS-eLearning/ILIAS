@@ -46,7 +46,7 @@ class ilWebResourceItemTest extends TestCase
          */
         $writer->expects($this->exactly(3))
                ->method('xmlElement')
-               ->willReturnCallback(fn($tag, $attrs, $data) => match([$tag, $attrs, $data]) {
+               ->willReturnCallback(fn($tag, $attrs, $data): int => match([$tag, $attrs, $data]) {
                    ['Title', [], 'title'] => 1,
                    ['Description', [], 'description'] => 2,
                    ['Target', [], 'target'] => 3

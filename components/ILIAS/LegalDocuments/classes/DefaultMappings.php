@@ -28,6 +28,7 @@ use ILIAS\LegalDocuments\ConsumerToolbox\UI;
 use ILIAS\DI\Container;
 use ILIAS\UI\Component\Component;
 use ILIAS\LegalDocuments\Value\DocumentContent;
+use ILIAS\UI\Component\Legacy\Content;
 
 class DefaultMappings
 {
@@ -69,7 +70,7 @@ class DefaultMappings
     public function contentAsComponent(): array
     {
         return [
-            'html' => fn($x) => $this->container->ui()->factory()->legacy()->content($x->value()),
+            'html' => fn($x): Content => $this->container->ui()->factory()->legacy()->content($x->value()),
         ];
     }
 }

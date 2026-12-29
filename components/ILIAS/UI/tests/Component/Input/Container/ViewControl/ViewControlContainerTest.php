@@ -153,7 +153,7 @@ class ViewControlContainerTest extends ILIAS_UI_TestBase
     public function testViewControlContainerTransforms(): void
     {
         $transform = $this->buildRefinery()->custom()->transformation(
-            fn($v) => ['modified' => 'transformed']
+            fn($v): array => ['modified' => 'transformed']
         );
 
         $request = $this->createMock(ServerRequestInterface::class);

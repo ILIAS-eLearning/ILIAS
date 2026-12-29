@@ -227,7 +227,7 @@ abstract class ilDashboardBlockGUI extends ilBlockGUI implements ilDesktopItemHa
     {
         $this->data = array_filter(
             array_map(
-                static fn($group) => array_filter($group, static fn($item) => $item instanceof BlockDTO),
+                static fn($group): array => array_filter($group, static fn($item): bool => $item instanceof BlockDTO),
                 $a_data
             )
         );
@@ -380,9 +380,9 @@ abstract class ilDashboardBlockGUI extends ilBlockGUI implements ilDesktopItemHa
             $this->manual_sort_modal = $this->ui->factory()->modal()->roundtrip(
                 $this->lng->txt('dash_manual_sorting_title'),
                 [$this->manually()]
-            )->withAdditionalOnLoadCode(fn($id) => "document.getElementById('$id').addEventListener('close', () => {window.location = window.location;});");
+            )->withAdditionalOnLoadCode(fn($id): string => "document.getElementById('$id').addEventListener('close', () => {window.location = window.location;});");
 
-            $this->manual_sort_modal = $this->manual_sort_modal->withAdditionalOnLoadCode(fn($id) => (
+            $this->manual_sort_modal = $this->manual_sort_modal->withAdditionalOnLoadCode(fn($id): string => (
                 "il.Dashboard.moveModalButtons($id)"
             ));
         }
@@ -422,7 +422,7 @@ abstract class ilDashboardBlockGUI extends ilBlockGUI implements ilDesktopItemHa
                 $this->ctrl->getLinkTargetByClass([ilDashboardGUI::class, $this::class], 'confirmedRemove')
             )->withSubmitLabel($this->lng->txt('dash_' . $this->getBlockType() . '_remove'));
 
-            $modal = $modal->withOnLoadCode(static fn($id) => "il.Dashboard.confirmModal($id)");
+            $modal = $modal->withOnLoadCode(static fn($id): string => "il.Dashboard.confirmModal($id)");
         } else {
             $modal = $this->ui->factory()->modal()->roundtrip(
                 $this->lng->txt('dash_' . $this->getBlockType() . '_remove_multiple'),
@@ -528,7 +528,7 @@ abstract class ilDashboardBlockGUI extends ilBlockGUI implements ilDesktopItemHa
             $this->ui->factory()->symbol()->icon()->custom(ilObject::_getIcon($obj_id), '')
         );
 
-        $records = array_map(fn($x) => [
+        $records = array_map(fn($x): array => [
             'id' => $x->getRefId(),
             'title' => $icon_for($x->getObjId()) . $x->getTitle(),
         ], array_values($this->sortManually($this->getItemGroups())));
@@ -545,7 +545,7 @@ abstract class ilDashboardBlockGUI extends ilBlockGUI implements ilDesktopItemHa
         $modal_signals = json_encode(['manually' => (string) $show]);
         $url = json_encode($this->ctrl->getLinkTarget($this, 'changePDItemSorting'));
         $signal = $this->signal_generator->create();
-        $code = fn($id) => "il.Dashboard.showModalOnSort($id, $url, '$signal', $modal_signals)";
+        $code = fn($id): string => "il.Dashboard.showModalOnSort($id, $url, '$signal', $modal_signals)";
         $compontents = array_map(
             fn($x) => $x instanceof Sortation ? $x->withOnSort($signal)->withAdditionalOnLoadCode($code) : $x,
             parent::getViewControlsForPanel()
@@ -694,7 +694,7 @@ abstract class ilDashboardBlockGUI extends ilBlockGUI implements ilDesktopItemHa
         $new_at_botton = 'bot' === ($this->view_settings->getEffectiveSortingOptions()['new_items'] ?? 'bot');
         $default = $new_at_botton ? INF : -INF;
         $manual_sorting = $this->view_settings->getEffectiveSortingData();
-        usort($data, fn(BlockDTO $l, BlockDTO $r) => (
+        usort($data, fn(BlockDTO $l, BlockDTO $r): int => (
             ($manual_sorting[$l->getRefId()] ?? $default) <=> ($manual_sorting[$r->getRefId()] ?? $default)
         ));
 

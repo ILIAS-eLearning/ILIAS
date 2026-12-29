@@ -68,7 +68,7 @@ class ilIndividualAssessmentMembersTableGUI
     {
         $this->data = array_filter(
             $data,
-            fn($record) =>
+            fn($record): bool =>
                  $this->iass_access->mayEditMembers()
                  || $this->iass_access->mayGradeUser($record->id())
                  || $this->iass_access->mayViewUser($record->id())

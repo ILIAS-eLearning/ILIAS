@@ -28,6 +28,7 @@ use ILIAS\LegalDocuments\ConsumerToolbox\Convert;
 use ILIAS\LegalDocuments\ConsumerToolbox\Setting;
 use ILIAS\Refinery\Factory as Refinery;
 use DateTimeImmutable;
+use ILIAS\Refinery\ByTrying;
 
 class UserSettings implements UserSettingsInterface
 {
@@ -43,7 +44,7 @@ class UserSettings implements UserSettingsInterface
      */
     public function withdrawalRequested(): Setting
     {
-        return $this->user_pref->typed('consent_withdrawal_requested', fn(Marshal $m) => $m->boolean());
+        return $this->user_pref->typed('consent_withdrawal_requested', fn(Marshal $m): Convert => $m->boolean());
     }
 
     /**
@@ -68,7 +69,7 @@ class UserSettings implements UserSettingsInterface
     private function convert(): Convert
     {
         $custom = $this->refinery->custom()->transformation(...);
-        $null_or = fn($next) => $this->refinery->byTrying([$this->refinery->null(), $next]);
+        $null_or = fn($next): ByTrying => $this->refinery->byTrying([$this->refinery->null(), $next]);
 
         return new Convert(
             $null_or($this->refinery->to()->dateTime()),

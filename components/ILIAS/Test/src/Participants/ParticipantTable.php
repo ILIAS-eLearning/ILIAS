@@ -199,16 +199,16 @@ class ParticipantTable implements DataRetrieval
     private function getPostLoadFilters(): array
     {
         return [
-            'solution' => fn(string $value, Participant $record) =>
+            'solution' => fn(string $value, Participant $record): bool =>
                 $value === 'true' ? $record->hasAnsweredQuestionsForScoredAttempt() : !$record->hasAnsweredQuestionsForScoredAttempt(),
-            'status_of_attempt' => fn(array $value, Participant $record) =>
+            'status_of_attempt' => fn(array $value, Participant $record): bool =>
                 (in_array(StatusOfAttempt::NOT_YET_STARTED->value, $value)
                     && $record->getAttemptOverviewInformation()?->getStatusOfAttempt() === null)
                 || in_array($record->getAttemptOverviewInformation()?->getStatusOfAttempt()->value, $value),
-            'test_passed' => fn(string $value, Participant $record) => $value === 'true'
+            'test_passed' => fn(string $value, Participant $record): bool => $value === 'true'
                 ? $record->getAttemptOverviewInformation()?->hasPassingMark() === true
                 : $record->getAttemptOverviewInformation()?->hasPassingMark() !== true,
-            'scoring_finalized' => fn(string $value, Participant $record) => $value === 'true'
+            'scoring_finalized' => fn(string $value, Participant $record): bool => $value === 'true'
                 ? $record->isScoringFinalized() == true
                 : $record->isScoringFinalized() === false
         ];
@@ -223,38 +223,38 @@ class ParticipantTable implements DataRetrieval
         $reset_time_on_new_attempt = $this->test_object->getResetProcessingTime();
 
         return [
-            'attempt_started_at' => static fn(Participant $a, Participant $b) => $a->getFirstAccess() <=> $b->getFirstAccess(),
+            'attempt_started_at' => static fn(Participant $a, Participant $b): int => $a->getFirstAccess() <=> $b->getFirstAccess(),
             'total_duration' => static fn(
                 Participant $a,
                 Participant $b
-            ) => $a->getTotalDuration($processing_time) <=> $b->getTotalDuration($processing_time),
+            ): int => $a->getTotalDuration($processing_time) <=> $b->getTotalDuration($processing_time),
             'remaining_duration' => static fn(
                 Participant $a,
                 Participant $b
-            ) => $a->getRemainingDuration($processing_time, $reset_time_on_new_attempt)
+            ): int => $a->getRemainingDuration($processing_time, $reset_time_on_new_attempt)
                 <=> $b->getRemainingDuration($processing_time, $reset_time_on_new_attempt),
-            'last_access' => static fn(Participant $a, Participant $b) => $a->getLastAccess() <=> $b->getLastAccess(),
+            'last_access' => static fn(Participant $a, Participant $b): int => $a->getLastAccess() <=> $b->getLastAccess(),
             'status_of_attempt' => fn(
                 Participant $a,
                 Participant $b
-            ) => strcmp(
+            ): int => strcmp(
                 $a->getAttemptOverviewInformation()?->getStatusOfAttempt()?->getTranslation($this->lng) ?? StatusOfAttempt::NOT_YET_STARTED->getTranslation($this->lng),
                 $b->getAttemptOverviewInformation()?->getStatusOfAttempt()?->getTranslation($this->lng) ?? StatusOfAttempt::NOT_YET_STARTED->getTranslation($this->lng)
             ),
             'reached_points' => static fn(
                 Participant $a,
                 Participant $b
-            ) => $a->getAttemptOverviewInformation()?->getReachedPoints()
+            ): int => $a->getAttemptOverviewInformation()?->getReachedPoints()
                 <=> $b->getAttemptOverviewInformation()?->getReachedPoints(),
             'nr_of_answered_questions' => static fn(
                 Participant $a,
                 Participant $b
-            ) => $a->getAttemptOverviewInformation()?->getNrOfAnsweredQuestions()
+            ): int => $a->getAttemptOverviewInformation()?->getNrOfAnsweredQuestions()
                 <=> $b->getAttemptOverviewInformation()?->getNrOfAnsweredQuestions(),
             'percent_of_available_points' => static fn(
                 Participant $a,
                 Participant $b
-            ) => $a->getAttemptOverviewInformation()?->getReachedPointsInPercent()
+            ): int => $a->getAttemptOverviewInformation()?->getReachedPointsInPercent()
                 <=> $b->getAttemptOverviewInformation()?->getReachedPointsInPercent(),
             // Mantis #46955 always move not yet attempted passes to the end of the list.
             'test_passed' => static function (
@@ -285,19 +285,19 @@ class ParticipantTable implements DataRetrieval
             'mark' => static fn(
                 Participant $a,
                 Participant $b
-            ) => $a->getAttemptOverviewInformation()?->getMark() <=> $b->getAttemptOverviewInformation()?->getMark(),
+            ): int => $a->getAttemptOverviewInformation()?->getMark() <=> $b->getAttemptOverviewInformation()?->getMark(),
             'matriculation' => static fn(
                 Participant $a,
                 Participant $b
-            ) => $a->getUser()->getMatriculation() <=> $b->getUser()->getMatriculation(),
+            ): int => $a->getUser()->getMatriculation() <=> $b->getUser()->getMatriculation(),
             'id_of_attempt' => static fn(
                 Participant $a,
                 Participant $b
-            ) => $a->getAttemptOverviewInformation()?->getExamId() <=> $b->getAttemptOverviewInformation()?->getExamId(),
+            ): int => $a->getAttemptOverviewInformation()?->getExamId() <=> $b->getAttemptOverviewInformation()?->getExamId(),
             'total_time_on_task' => static fn(
                 Participant $a,
                 Participant $b
-            ) => $a->getAttemptOverviewInformation()?->getTotalTimeOnTask() <=> $b->getAttemptOverviewInformation()?->getTotalTimeOnTask()
+            ): int => $a->getAttemptOverviewInformation()?->getTotalTimeOnTask() <=> $b->getAttemptOverviewInformation()?->getTotalTimeOnTask()
         ];
     }
 
@@ -560,7 +560,7 @@ class ParticipantTable implements DataRetrieval
         $access_results_access_filter = $this->participant_access_filter
             ->getAccessResultsUserFilter($this->test_object->getRefId());
         $participant_ids = array_map(
-            fn(Participant $participant) => $participant->getUser()->getUserId(),
+            fn(Participant $participant): int => $participant->getUser()->getUserId(),
             $records
         );
         return $manage_access_filter($participant_ids) + $access_results_access_filter($participant_ids);
@@ -607,7 +607,7 @@ class ParticipantTable implements DataRetrieval
                 continue;
             }
 
-            $post_load_filter = $post_load_filters[$key] ?? fn() => true;
+            $post_load_filter = $post_load_filters[$key] ?? fn(): true => true;
             $allow = $allow && $post_load_filter($value, $record);
         }
 
@@ -621,7 +621,7 @@ class ParticipantTable implements DataRetrieval
 
         uasort($records, static function (Participant $a, Participant $b) use ($order, $post_load_order_fields) {
             foreach ($order->get() as $subject => $direction) {
-                $post_load_order_field = $post_load_order_fields[$subject] ?? fn() => 0;
+                $post_load_order_field = $post_load_order_fields[$subject] ?? fn(): int => 0;
                 $index = $post_load_order_field($a, $b, $direction);
 
                 if ($index !== 0) {

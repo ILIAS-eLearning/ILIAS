@@ -231,7 +231,7 @@ class ilLTIToolTable implements DataRetrieval
         mixed $filter_data,
         mixed $additional_parameters
     ): Generator {
-        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         $order_columns = [
             "title" => "p.title",
             "description" => "p.description",

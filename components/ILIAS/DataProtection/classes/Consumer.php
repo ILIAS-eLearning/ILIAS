@@ -61,7 +61,7 @@ final class Consumer implements ConsumerInterface
         $default = $blocks->defaultMappings();
         $global_settings = new Settings($blocks->selectSettingsFrom($blocks->readOnlyStore($blocks->globalStore())));
         $is_active = $global_settings->enabled()->value();
-        $build_user = fn(ilObjUser $user) => $blocks->user($global_settings, new UserSettings(
+        $build_user = fn(ilObjUser $user): User => $blocks->user($global_settings, new UserSettings(
             $blocks->selectSettingsFrom($blocks->userStore($user))
         ), $user);
         $public_api = new PublicApi($is_active, $build_user);
@@ -92,7 +92,7 @@ final class Consumer implements ConsumerInterface
                          ->hasOnlineStatusFilter($blocks->slot()->onlineStatusFilter($this->usersWhoDidntAgree($this->container->database())))
                          ->hasUserManagementFields($blocks->userManagementAgreeDateField($build_user, 'dpro_agree_date', 'dpro'))
                          ->canReadInternalMails($blocks->slot()->canReadInternalMails($build_user))
-                         ->canUseSoapApi($constraint(fn($u) => !$public_api->needsToAgree($u), 'Data Protection not agreed.'));
+                         ->canUseSoapApi($constraint(fn($u): bool => !$public_api->needsToAgree($u), 'Data Protection not agreed.'));
         }
 
         return $slot;
@@ -116,7 +116,7 @@ final class Consumer implements ConsumerInterface
 
             return $user->matchingDocument()
                         ->map($render)
-                        ->except(fn() => new Ok($footer))->value();
+                        ->except(fn(): Ok => new Ok($footer))->value();
         };
     }
 

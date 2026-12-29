@@ -73,7 +73,7 @@ class DataRetrieval implements DataRetrievalInterface
         mixed $filter_data,
         mixed $additional_parameters
     ): Generator {
-        [$column_name, $direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$column_name, $direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         $titles = $descriptions = $last_updates = $status = [];
         foreach ($this->getSCTasks() as $task) {
             $task_handler = ilSCComponentTaskFactory::getComponentTask($task->getId());
@@ -98,7 +98,7 @@ class DataRetrieval implements DataRetrievalInterface
             Handler::TABLE_COL_STATUS => function (ilSCTask $f1, ilSCTask $f2) use ($status) {
                 return $status[$f1->getId()] - $status[$f2->getId()];
             },
-            default => fn(ilSCTask $f1, ilSCTask $f2) => 0
+            default => fn(ilSCTask $f1, ilSCTask $f2): int => 0
         };
         $sc_tasks = $this->getSCTasks();
         uasort($sc_tasks, $comparator);

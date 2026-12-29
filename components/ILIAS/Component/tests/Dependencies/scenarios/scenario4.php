@@ -40,7 +40,7 @@ class ComponentA implements Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[Contribution::class] = fn() => new ContributionImplementation();
+        $contribute[Contribution::class] = fn(): ContributionImplementation => new ContributionImplementation();
     }
 }
 
@@ -56,8 +56,8 @@ class ComponentB implements Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[Contribution::class] = fn() => new ContributionImplementation();
-        $contribute[Contribution::class] = fn() => new ContributionImplementation();
+        $contribute[Contribution::class] = fn(): ContributionImplementation => new ContributionImplementation();
+        $contribute[Contribution::class] = fn(): ContributionImplementation => new ContributionImplementation();
     }
 }
 

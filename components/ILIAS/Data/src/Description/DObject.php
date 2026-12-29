@@ -119,11 +119,11 @@ class DObject extends Description
 
     protected function camelCased(string $name): string
     {
-        return preg_replace_callback("/_(\w)/", fn($v) => strtoupper($v[1]), $name);
+        return preg_replace_callback("/_(\w)/", fn($v): string => strtoupper($v[1]), $name);
     }
 
     protected function snakeCased(string $name): string
     {
-        return preg_replace_callback("/[A-Z]/", fn($v) => "_" . strtolower($v[0]), $name);
+        return preg_replace_callback("/[A-Z]/", fn($v): string => "_" . strtolower($v[0]), $name);
     }
 }

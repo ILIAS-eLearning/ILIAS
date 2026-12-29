@@ -219,7 +219,7 @@ class ilTestEvaluationData
 
     private function orderParticipants(array $participants): array
     {
-        uasort($participants, static fn($a, $b) => $a->getName() <=> $b->getName());
+        uasort($participants, static fn($a, $b): int => $a->getName() <=> $b->getName());
         return $participants;
     }
 }

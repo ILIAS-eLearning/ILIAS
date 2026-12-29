@@ -285,7 +285,7 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
 
         $output_conditions = array_filter(
             $conditions,
-            fn($condition) => $condition instanceof OutputConditionInterface
+            fn($condition): bool => $condition instanceof OutputConditionInterface
         );
 
         if ($output_conditions !== []) {
@@ -318,7 +318,7 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
 
         return array_all(
             $items,
-            fn($item_ref_id) => $this->isItemCompleted($item_ref_id)
+            fn($item_ref_id): bool => $this->isItemCompleted($item_ref_id)
         );
     }
 
@@ -331,7 +331,7 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
     {
         return array_any(
             $this->getItems(),
-            fn($item_ref_id) => $this->isItemCompleted($item_ref_id)
+            fn($item_ref_id): bool => $this->isItemCompleted($item_ref_id)
         );
     }
 

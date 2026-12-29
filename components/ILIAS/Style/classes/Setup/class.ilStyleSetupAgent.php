@@ -106,12 +106,12 @@ class ilStyleSetupAgent implements Setup\Agent
         return [
             'buildUIFrameworkExampleTestCases.update' => new Setup\ObjectiveConstructor(
                 'builds an import file for testrail for all KNOWN ids.',
-                fn() => new ilUITestRailExampleTestCasesObjective(false)
+                fn(): ilUITestRailExampleTestCasesObjective => new ilUITestRailExampleTestCasesObjective(false)
             ),
 
             'buildUIFrameworkExampleTestCases.new' => new Setup\ObjectiveConstructor(
                 'builds an import file for testrail with ONLY NEW cases.',
-                fn() => new ilUITestRailExampleTestCasesObjective(true)
+                fn(): ilUITestRailExampleTestCasesObjective => new ilUITestRailExampleTestCasesObjective(true)
             ),
 
 

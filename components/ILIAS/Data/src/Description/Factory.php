@@ -70,7 +70,7 @@ class Factory
     public function object(SimpleDocumentMarkdown $description, array $fields)
     {
         return new DObject($description, ...array_map(
-            fn($k, $v) => new Field($k, $v),
+            fn($k, $v): Field => new Field($k, $v),
             array_keys($fields),
             array_values($fields)
         ));

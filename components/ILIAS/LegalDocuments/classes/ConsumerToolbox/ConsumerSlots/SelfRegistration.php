@@ -54,12 +54,12 @@ final class SelfRegistration implements SelfRegistrationInterface
         private readonly Closure $build_user,
         ?Closure $create_input = null
     ) {
-        $this->create_input = $create_input ?? fn(string $class, ...$args) => new $class(...$args);
+        $this->create_input = $create_input ?? fn(string $class, ...$args): object => new $class(...$args);
     }
 
     public function legacyInputGUIs(): array
     {
-        return $this->user->matchingDocument()->map($this->guis(...))->except(fn() => new Ok([]))->value();
+        return $this->user->matchingDocument()->map($this->guis(...))->except(fn(): Ok => new Ok([]))->value();
     }
 
     public function saveLegacyForm(ilPropertyFormGUI $form): bool
