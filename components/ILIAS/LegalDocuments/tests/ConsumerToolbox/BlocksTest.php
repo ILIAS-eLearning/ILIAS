@@ -194,7 +194,7 @@ class BlocksTest extends TestCase
         $form->expects($this->once())->method('getData')->willReturn($data);
 
         $instance = new Blocks('foo', $container, $this->mock(Provide::class));
-        $this->assertSame($form, $instance->withRequest($form, function ($x) use ($data, &$called) {
+        $this->assertSame($form, $instance->withRequest($form, function ($x) use ($data, &$called): void {
             $this->assertSame($data, $x);
             $called = true;
         }));

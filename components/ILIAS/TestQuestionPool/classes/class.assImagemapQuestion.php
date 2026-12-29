@@ -497,7 +497,7 @@ class assImagemapQuestion extends assQuestion implements ilObjAnswerScoringAdjus
         }
 
         $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(
-            function () use ($active_id, $pass, $authorized) {
+            function () use ($active_id, $pass, $authorized): void {
                 if ($authorized) {
                     // remove the dummy record of the intermediate solution
                     $this->deleteDummySolutionRecord($active_id, $pass);

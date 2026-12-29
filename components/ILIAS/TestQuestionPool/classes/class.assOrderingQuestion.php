@@ -675,7 +675,7 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         }
 
         $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(
-            function () use ($active_id, $pass, $authorized) {
+            function () use ($active_id, $pass, $authorized): void {
                 $this->removeCurrentSolution($active_id, $pass, $authorized);
 
                 foreach ($this->getSolutionListFromPostSubmit() as $orderingElement) {

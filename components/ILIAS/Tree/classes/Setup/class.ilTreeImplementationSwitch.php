@@ -77,7 +77,7 @@ class ilTreeImplementationSwitch extends ilSetupObjective
 
             $settings_factory->settingsFor('common')->set('main_tree_impl', 'mp');
         } elseif ($this->mode === self::MATERIALIZED_PATH_TO_NESTED_SET && !$is_nested_set) {
-            $renumber_callable = function (ilDBInterface $db) {
+            $renumber_callable = function (ilDBInterface $db): void {
                 $this->renumberNestedSet($db, 1, 1);
             };
             $ilAtomQuery = $db->buildAtomQuery();

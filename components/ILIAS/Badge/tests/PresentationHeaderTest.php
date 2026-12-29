@@ -67,7 +67,7 @@ class PresentationHeaderTest extends TestCase
             ->expects($this->exactly($additional + 1))
             ->method('addStickyItem')
             ->willReturnCallback(
-                function ($component) use (&$consecutive_expected) {
+                function ($component) use (&$consecutive_expected): void {
                     $expected = array_shift($consecutive_expected);
                     $this->assertEquals($expected, $component);
                 }

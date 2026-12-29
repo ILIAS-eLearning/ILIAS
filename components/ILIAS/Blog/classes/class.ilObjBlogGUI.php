@@ -306,7 +306,7 @@ class ilObjBlogGUI extends ilObject2GUI implements ilDesktopItemHandling
                 $gui = $this->gui->presentation()->presentationGUI(
                     $this->blog_context,
                     $this->content_style_domain,
-                    function () {
+                    function (): void {
                         $this->addPresentationHeaderAction();
                     }
                 );

@@ -115,7 +115,7 @@ trait Triggerer
     private function flattenArray(array $array): array
     {
         $flatten = array();
-        array_walk_recursive($array, function ($a) use (&$flatten) {
+        array_walk_recursive($array, function ($a) use (&$flatten): void {
             $flatten[] = $a;
         });
         return $flatten;

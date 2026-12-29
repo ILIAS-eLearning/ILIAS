@@ -101,7 +101,7 @@ final class Agreement implements AgreementInterface
                                   ->withOption('no', $this->ui->txt('deny_usr_agreement_btn'))
         ]);
 
-        return ($this->with_request)($form, function (array $data) {
+        return ($this->with_request)($form, function (array $data): void {
             $accept = $data['accept?'] ?? '';
             if ($accept === 'no') {
                 $this->routing->ctrl()->redirectToURL($this->routing->logoutUrl());

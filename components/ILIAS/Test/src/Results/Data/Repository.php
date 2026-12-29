@@ -110,7 +110,7 @@ class Repository
         );
 
         $result = $this->buildTestResultObject($attempt_result);
-        $callback = function () use ($result) {
+        $callback = function () use ($result): void {
             $values = [
                 'active_fi' => [\ilDBConstants::T_INTEGER, $result->getActiveId()],
                 'pass' => [\ilDBConstants::T_INTEGER, $result->getAttempt()],
@@ -193,7 +193,7 @@ class Repository
             $test_obj_id
         );
 
-        $callback = function () use ($result_object, $attempt) {
+        $callback = function () use ($result_object, $attempt): void {
             $this->db->replace(
                 'tst_pass_result',
                 [

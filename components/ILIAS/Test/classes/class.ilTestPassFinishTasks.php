@@ -36,7 +36,7 @@ class ilTestPassFinishTasks
 
     public function performFinishTasks(ilTestProcessLocker $process_locker, StatusOfAttempt $status_of_attempt)
     {
-        $process_locker->executeTestFinishOperation(function () use ($status_of_attempt) {
+        $process_locker->executeTestFinishOperation(function () use ($status_of_attempt): void {
             $pass = $this->test_session->getPass();
 
             if (!$this->test_session->isSubmitted()) {

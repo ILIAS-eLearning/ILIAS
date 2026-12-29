@@ -70,7 +70,7 @@ class ShowOnLoginPageTest extends TestCase
             ->expects($this->exactly(2))
             ->method('setVariable')
             ->willReturnCallback(
-                function (string $k, string $v) use (&$expected) {
+                function (string $k, string $v) use (&$expected): void {
                     [$ek, $ev] = array_shift($expected);
                     $this->assertEquals($ek, $k);
                     $this->assertEquals($ev, $v);

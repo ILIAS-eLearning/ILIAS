@@ -389,7 +389,7 @@ class ilChangeEvent
             $ilAtomQuery->addTableLock('obj_stat_tmp');
 
             $ilAtomQuery->addQueryCallable(
-                function (ilDBInterface $ilDB) use ($a_now, $a_minimum, &$ret) {
+                function (ilDBInterface $ilDB) use ($a_now, $a_minimum, &$ret): void {
                     // if other process was transferring, we had to wait for the lock and
                     // the source table should now have less than minimum/needed entries
                     $set = $ilDB->query(
@@ -432,7 +432,7 @@ class ilChangeEvent
                 $ilAtomQuery->addTableLock('obj_stat');
 
                 $ilAtomQuery->addQueryCallable(
-                    function (ilDBInterface $ilDB) use ($a_now, $a_minimum) {
+                    function (ilDBInterface $ilDB) use ($a_now, $a_minimum): void {
                         // process log data (timestamp is not needed anymore)
                         $sql = "SELECT obj_id, obj_type, yyyy, mm, dd, hh, SUM(read_count) AS read_count," .
                             " SUM(childs_read_count) AS childs_read_count, SUM(spent_seconds) AS spent_seconds," .

@@ -207,7 +207,7 @@ final class ilObjDataProtectionGUI extends ilObject2GUI
 
         if (!$this->config->editable()) {
             $form = $form->withSubmitLabel($this->lng->txt('refresh'));
-            return $this->legal_documents->admin()->withFormData($form, function () {
+            return $this->legal_documents->admin()->withFormData($form, function (): void {
                 $this->ctrl->redirect($this, 'settings');
             });
         }

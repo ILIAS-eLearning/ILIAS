@@ -49,7 +49,7 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
         $settingsMock = $this->getMockBuilder('ilSetting')->disableOriginalConstructor()->onlyMethods(['set', 'get', 'delete'])->getMock();
 
         $settingsMock->method('set')->willReturnCallback(
-            function ($key, $value) {
+            function ($key, $value): void {
                 $this->storage[$key] = $value;
             }
         );
@@ -61,7 +61,7 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
         );
 
         $settingsMock->method('delete')->willReturnCallback(
-            function ($key) {
+            function ($key): void {
                 if (isset($this->storage[$key])) {
                     unset($this->storage[$key]);
                 }

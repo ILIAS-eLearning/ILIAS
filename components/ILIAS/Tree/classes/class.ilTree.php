@@ -1632,7 +1632,7 @@ class ilTree
      */
     public function renumber(int $node_id = 1, int $i = 1): int
     {
-        $renumber_callable = function (ilDBInterface $db) use ($node_id, $i, &$return) {
+        $renumber_callable = function (ilDBInterface $db) use ($node_id, $i, &$return): void {
             $return = $this->__renumber($node_id, $i);
         };
 

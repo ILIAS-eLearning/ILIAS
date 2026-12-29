@@ -130,10 +130,10 @@ class Handler extends TestCase
         $db_wrapper_mock->method("getElements")->with($key_collection_mock01)->willReturnCallback(function ($x) {
             return $this->mockDBWrapperGetElements($x);
         });
-        $db_wrapper_mock->method("deleteElements")->with($key_collection_mock01)->willReturnCallback(function ($x) {
+        $db_wrapper_mock->method("deleteElements")->with($key_collection_mock01)->willReturnCallback(function ($x): void {
             $this->mockDBWrapperDeleteElements($x);
         });
-        $db_wrapper_mock->method("store")->with($element_complete_mock)->willReturnCallback(function ($x) {
+        $db_wrapper_mock->method("store")->with($element_complete_mock)->willReturnCallback(function ($x): void {
             $this->mockDBWrapperStore($x);
         });
         try {

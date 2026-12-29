@@ -38,7 +38,7 @@ trait ObjectiveHelper
         $iterator = new ObjectiveIterator($environment, $objective);
         $current = null;
 
-        register_shutdown_function(static function () use (&$current) {
+        register_shutdown_function(static function () use (&$current): void {
             if (null !== $current) {
                 throw new \RuntimeException("Objective '{$current->getLabel()}' failed because it halted the program.");
             }

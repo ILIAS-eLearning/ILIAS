@@ -86,7 +86,7 @@ class ilAssQuestionProcessLockerDb extends ilAssQuestionProcessLocker
     protected function executeOperation(callable $operation): void
     {
         if ($this->atom_query !== null) {
-            $this->atom_query->addQueryCallable(function (ilDBInterface $ilDB) use ($operation) {
+            $this->atom_query->addQueryCallable(function (ilDBInterface $ilDB) use ($operation): void {
                 $operation();
             });
             $this->atom_query->run();

@@ -47,7 +47,7 @@ class HasDynamicInputsTest extends TestCase
         $this->input = new class ($this->language, $this->data_factory, $this->refinery, $this->getTestInputTemplate(), 'test_input_name', 'test_byline') extends HasDynamicInputs {
             public function getUpdateOnLoadCode(): Closure
             {
-                return static function () {
+                return static function (): void {
                 };
             }
 
@@ -165,7 +165,7 @@ class HasDynamicInputsTest extends TestCase
         return new class ($this->data_factory, $this->refinery, 'input_template_name', 'input_template_byline') extends \ILIAS\UI\Implementation\Component\Input\Field\FormInput {
             public function getUpdateOnLoadCode(): Closure
             {
-                return static function () {
+                return static function (): void {
                 };
             }
 

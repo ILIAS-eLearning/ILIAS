@@ -72,7 +72,7 @@ class ProvideWithdrawalTest extends TestCase
             $ctrl,
             $auth_session,
             $this->fail(...),
-            function (int $x) use (&$called) {
+            function (int $x) use (&$called): void {
                 $this->assertSame(ilSession::SESSION_CLOSE_USER, $x);
                 $called = true;
             }

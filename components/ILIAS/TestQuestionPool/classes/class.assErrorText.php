@@ -283,7 +283,7 @@ class assErrorText extends assQuestion implements ilObjQuestionScoringAdjustable
         }
 
         $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(
-            function () use ($active_id, $pass, $authorized) {
+            function () use ($active_id, $pass, $authorized): void {
                 $selected = $this->getAnswersFromRequest();
                 $this->removeCurrentSolution($active_id, $pass, $authorized);
                 foreach ($selected as $position) {

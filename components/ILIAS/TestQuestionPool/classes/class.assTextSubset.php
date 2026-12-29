@@ -378,7 +378,7 @@ class assTextSubset extends assQuestion implements ilObjQuestionScoringAdjustabl
 
         $solution_submit = $this->getSolutionSubmit();
         $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(
-            function () use ($active_id, $pass, $authorized, $solution_submit) {
+            function () use ($active_id, $pass, $authorized, $solution_submit): void {
                 $this->removeCurrentSolution($active_id, $pass, $authorized);
 
                 foreach ($solution_submit as $value) {

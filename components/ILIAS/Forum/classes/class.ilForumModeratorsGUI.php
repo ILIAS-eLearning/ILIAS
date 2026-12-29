@@ -177,7 +177,7 @@ class ilForumModeratorsGUI implements ilCtrlSecurityInterface
 
         foreach ($usr_ids as $usr_id) {
             $this->frm_moderators->detachModeratorRole($usr_id);
-            $participants_result->map(function (ilParticipants $participants) use ($tmp_frm_noti, $usr_id, $obj_id) {
+            $participants_result->map(function (ilParticipants $participants) use ($tmp_frm_noti, $usr_id, $obj_id): void {
                 if (!$participants->isAssigned($usr_id)) {
                     $tmp_frm_noti->setUserId($usr_id);
                     $tmp_frm_noti->setForumId($obj_id);

@@ -94,7 +94,7 @@ class ilCertificateTemplateImportAction
     ): bool {
         $import_path = $this->createArchiveDirectory($installation_id);
 
-        $clean_up_import_dir = function () use (&$import_path) {
+        $clean_up_import_dir = function () use (&$import_path): void {
             try {
                 if ($this->filesystem->hasDir($import_path)) {
                     $this->filesystem->deleteDir($import_path);

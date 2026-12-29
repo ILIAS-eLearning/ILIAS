@@ -49,7 +49,7 @@ class Lightbox extends Modal implements Component\Modal\Lightbox
         $types = array(LightboxPage::class);
         $this->checkArgListElements('pages', $pages, $types);
         // if there is at least one image page, the lightbox is in dark mode.
-        array_walk($pages, function (LightboxPage $page) {
+        array_walk($pages, function (LightboxPage $page): void {
             if ($page instanceof Component\Modal\LightboxImagePage) {
                 $this->scheme = self::SCHEME_DARK;
             }

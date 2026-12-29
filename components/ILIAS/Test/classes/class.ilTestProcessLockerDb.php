@@ -86,7 +86,7 @@ class ilTestProcessLockerDb extends ilTestProcessLocker
      */
     protected function executeOperation(callable $operation)
     {
-        $this->atom_query ->addQueryCallable(function (ilDBInterface $ilDB) use ($operation) {
+        $this->atom_query ->addQueryCallable(function (ilDBInterface $ilDB) use ($operation): void {
             $operation();
         });
         $this->atom_query->run();

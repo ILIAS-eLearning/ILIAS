@@ -341,7 +341,7 @@ class TestScreenGUI
         $launcher = $this->ui_factory->launcher()->inline($this->getModalLauncherLink())
             ->withInputs(
                 $this->ui_factory->input()->field()->group($this->getModalLauncherInputs()),
-                function (Result $result) {
+                function (Result $result): void {
                     $this->evaluateLauncherModalForm($result);
                 },
                 $this->getModalLauncherMessageBox()

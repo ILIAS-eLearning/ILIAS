@@ -109,28 +109,28 @@ class ilComponentDefinitionReaderTest extends TestCase
         $processor1_stack = [];
         $this->processor1
             ->method("beginComponent")
-            ->willReturnCallback(function ($s1, $s2) use (&$processor1_stack) {
+            ->willReturnCallback(function ($s1, $s2) use (&$processor1_stack): void {
                 $processor1_stack[] = "beginComponent";
                 $processor1_stack[] = $s1;
                 $processor1_stack[] = $s2;
             });
         $this->processor1
             ->method("endComponent")
-            ->willReturnCallback(function ($s1, $s2) use (&$processor1_stack) {
+            ->willReturnCallback(function ($s1, $s2) use (&$processor1_stack): void {
                 $processor1_stack[] = "endComponent";
                 $processor1_stack[] = $s1;
                 $processor1_stack[] = $s2;
             });
         $this->processor1
             ->method("beginTag")
-            ->willReturnCallback(function ($s1, $s2) use (&$processor1_stack) {
+            ->willReturnCallback(function ($s1, $s2) use (&$processor1_stack): void {
                 $processor1_stack[] = "beginTag";
                 $processor1_stack[] = $s1;
                 $processor1_stack[] = $s2;
             });
         $this->processor1
             ->method("endTag")
-            ->willReturnCallback(function ($s1) use (&$processor1_stack) {
+            ->willReturnCallback(function ($s1) use (&$processor1_stack): void {
                 $processor1_stack[] = "endTag";
                 $processor1_stack[] = $s1;
             });
@@ -138,28 +138,28 @@ class ilComponentDefinitionReaderTest extends TestCase
         $processor2_stack = [];
         $this->processor2
             ->method("beginComponent")
-            ->willReturnCallback(function ($s1, $s2) use (&$processor2_stack) {
+            ->willReturnCallback(function ($s1, $s2) use (&$processor2_stack): void {
                 $processor2_stack[] = "beginComponent";
                 $processor2_stack[] = $s1;
                 $processor2_stack[] = $s2;
             });
         $this->processor2
             ->method("endComponent")
-            ->willReturnCallback(function ($s1, $s2) use (&$processor2_stack) {
+            ->willReturnCallback(function ($s1, $s2) use (&$processor2_stack): void {
                 $processor2_stack[] = "endComponent";
                 $processor2_stack[] = $s1;
                 $processor2_stack[] = $s2;
             });
         $this->processor2
             ->method("beginTag")
-            ->willReturnCallback(function ($s1, $s2) use (&$processor2_stack) {
+            ->willReturnCallback(function ($s1, $s2) use (&$processor2_stack): void {
                 $processor2_stack[] = "beginTag";
                 $processor2_stack[] = $s1;
                 $processor2_stack[] = $s2;
             });
         $this->processor2
             ->method("endTag")
-            ->willReturnCallback(function ($s1) use (&$processor2_stack) {
+            ->willReturnCallback(function ($s1) use (&$processor2_stack): void {
                 $processor2_stack[] = "endTag";
                 $processor2_stack[] = $s1;
             });

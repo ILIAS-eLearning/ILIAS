@@ -101,7 +101,7 @@ class ilAssQuestionUserSolutionAdopter
             $this->process_locker_factory->setQuestionId($question_id);
             $processLocker = $this->process_locker_factory->getLocker();
 
-            $processLocker->executeUserTestResultUpdateLockOperation(function () use ($question_id) {
+            $processLocker->executeUserTestResultUpdateLockOperation(function () use ($question_id): void {
                 $this->adoptQuestionAnswer($question_id);
             });
         }

@@ -569,7 +569,7 @@ class assFileUpload extends assQuestion implements ilObjQuestionScoringAdjustabl
         $rids_to_delete = $this->resolveRIDStoDelete();
 
         $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(
-            function () use ($upload_handling_required, $active_id, $pass, $authorized, $rid) {
+            function () use ($upload_handling_required, $active_id, $pass, $authorized, $rid): void {
                 if ($authorized === false) {
                     $this->forceExistingIntermediateSolution($active_id, $pass, true);
                 }

@@ -80,7 +80,7 @@ class ColorSelect extends FormInput implements C\Input\Field\ColorSelect
      */
     public function getUpdateOnLoadCode(): Closure
     {
-        return static function () {
+        return static function (): void {
         };
     }
 }

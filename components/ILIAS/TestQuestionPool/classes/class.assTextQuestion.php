@@ -397,7 +397,7 @@ class assTextQuestion extends assQuestion implements ilObjQuestionScoringAdjusta
 
         $answer = $this->getSolutionSubmit();
         $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(
-            function () use ($answer, $active_id, $pass, $authorized) {
+            function () use ($answer, $active_id, $pass, $authorized): void {
                 $this->removeCurrentSolution($active_id, $pass, $authorized);
 
                 if ($answer !== '') {

@@ -147,7 +147,7 @@ class File extends HasDynamicInputs implements C\Input\Field\File
 
     public function getUpdateOnLoadCode(): Closure
     {
-        return static function () {
+        return static function (): void {
         };
     }
 

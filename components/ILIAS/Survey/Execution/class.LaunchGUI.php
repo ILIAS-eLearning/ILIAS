@@ -253,7 +253,7 @@ class LaunchGUI
             if (count($this->launch_inputs) > 0) {
                 $launcher = $launcher->withInputs(
                     $f->input()->field()->group($this->launch_inputs),
-                    function () {
+                    function (): void {
                     },
                     null
                 )->withModalSubmitLabel($this->launch_title);

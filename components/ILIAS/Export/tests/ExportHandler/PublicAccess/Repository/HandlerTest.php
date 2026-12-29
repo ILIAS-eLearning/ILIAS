@@ -139,7 +139,7 @@ class HandlerTest extends TestCase
         $key_factory_mock->method("collection")->willReturn($key_collection_empty_mock);
 
         $db_wrapper_mock = $this->createStub(ilExportHandlerPublicAccessRepositoryDBWrapperInterface::class);
-        $db_wrapper_mock->method("storeElement")->willReturnCallback(function ($x) {
+        $db_wrapper_mock->method("storeElement")->willReturnCallback(function ($x): void {
             $this->mockDBWrapperStore($x);
         });
         ;
@@ -147,7 +147,7 @@ class HandlerTest extends TestCase
             return $this->mockDBWrapperGetElementsByKeyCollection($x);
         });
         ;
-        $db_wrapper_mock->method("deleteElements")->willReturnCallback(function ($x) {
+        $db_wrapper_mock->method("deleteElements")->willReturnCallback(function ($x): void {
             $this->mockDBWrapperRemoveByKeyCollection($x);
         });
         ;

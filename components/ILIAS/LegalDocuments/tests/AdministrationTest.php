@@ -169,7 +169,7 @@ class AdministrationTest extends TestCase
 
         $called = false;
         $instance = new Administration($config, $container, $ui);
-        $instance->withDocumentAndCriterion(function ($d, $c) use ($document, $criterion, &$called) {
+        $instance->withDocumentAndCriterion(function ($d, $c) use ($document, $criterion, &$called): void {
             $this->assertSame($document, $d);
             $this->assertSame($criterion, $c);
             $called = true;
