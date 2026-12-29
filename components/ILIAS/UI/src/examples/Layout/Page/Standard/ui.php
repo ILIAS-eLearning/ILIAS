@@ -86,33 +86,6 @@ use ILIAS\DI\Container;
  *     role "navigation" is available.
  *   - Use a screenreader: the screenreader tells you that you are operating the ARIA landmark role "navigation" area. The
  *     output might be something like "Navigation", "Point of Reference" etc.
- *
- *   Mobile Revision Metabar:
- *   - Notification Counter:
- *     - The disclosure glyph has got two counters: on the top the number of new messages in the notification center are
- *        displayed. Below the number of users are displayed, but only those who are visible by the Who-is-online feature.
- *     - Some other versions:
- *        1. The counter does not change.
- *        2. The counter's number changes because a new message is available in the notification center.
- *   - Opening subentries:
- *     Step 1: The metabar's drawer opens including the main entries.
- *     Step 2: The drawer's content is exchanged with the search function.
- *     Step 3: The drawer's content is exchanged with the main entries (e.g. notification center and search).
- *     Step 4: The drawer closes.
- *
- *   Mobile Revision Breadcrumb:
- *   - Using breadcrumbs:
- *     Step 1: The course title will be displayed with a prefixed ">". It's centered in the top of the metabar.
- *     Step 2: A drawer on the top is opened. The complete path/breadcrumb is displayed.
- *     Step 3: The user is redirected to the appropriate page. The drawer closes.
- *
- *   Desktop Revision Metabar:
- *   - Breadcrumb: The user is redirected to the appropriate page.
- *   - Invoke entries:
- *     Step 1: A small "drawer" opens up including the service's contents.
- *     Step 2: The drawer closes.
- *     Step 3: The search drawer opens.
- *     Step 4: The drawer closes.
  * ---
  */
 function ui(): string
