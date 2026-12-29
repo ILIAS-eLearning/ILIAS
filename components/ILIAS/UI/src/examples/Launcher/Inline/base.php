@@ -24,6 +24,25 @@ namespace ILIAS\UI\examples\Launcher\Inline;
  * ---
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   Base A: 
+ *   A Launcher with a glyph and a description labeled 'Start Test' is shown.
+ *   Above the Launcher, a context information is given.
+ *   The target of the Launcher is the current page, so clicking on the Launcher will reload the page.
+ * 
+ *   Base B:
+ *   A Launcher with a glyph and a description labeled 'Course is locked' is shown. 
+ *   The Launcher is disabled and a failure message box with two links is shown above the Launcher.
+ *   Both links are not functional – nothing will happen when clicking on them.
+ * 
+ *   Base C:
+ *   A Launcher with a glyph and a description labeled 'Continue Survey' is shown.
+ *   A progress meter and an info message box is shown above the Launcher.
+ *   The target of the Launcher is the current page, so clicking on the Launcher will reload the page.
+ * 
+ *   Base D:
+ *   A Launcher with a glyph and a description labeled 'Repeat Test' is shown.
+ *   A success message box is shown above the Launcher.
+ *   The target of the Launcher is the current page, so clicking on the Launcher will reload the page.
  * ---
  */
 function base()
