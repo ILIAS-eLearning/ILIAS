@@ -20,12 +20,12 @@ declare(strict_types=1);
 
 namespace ILIAS\Badge\test;
 
-use ILIAS\Badge\Sorting;
 use ilBadge;
 use ilBadgeAssignment;
+use ILIAS\Badge\Sorting;
 use PHPUnit\Framework\TestCase;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class SortingTest extends TestCase
 {
@@ -71,8 +71,8 @@ class SortingTest extends TestCase
 
     private function pair(string $what, string $method, $value): array
     {
-        $badge = $this->getMockBuilder(ilBadge::class)->disableOriginalConstructor()->getMock();
-        $assignment = $this->getMockBuilder(ilBadgeAssignment::class)->disableOriginalConstructor()->getMock();
+        $badge = $this->createStub(ilBadge::class);
+        $assignment = $this->createStub(ilBadgeAssignment::class);
 
         $pair = [
             'badge' => $badge,

@@ -43,10 +43,10 @@ class TileTest extends TestCase
 {
     public function testConstruct(): void
     {
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
-        $parent = $this->getMockBuilder(BadgeParent::class)->disableOriginalConstructor()->getMock();
-        $modal = $this->getMockBuilder(Modal::class)->disableOriginalConstructor()->getMock();
-        $format_date = static fn(int $x): string => '';
+        $container = $this->createStub(Container::class);
+        $parent = $this->createStub(BadgeParent::class);
+        $modal = $this->createStub(Modal::class);
+        $format_date = static fn (int $x): string => '';
 
         $this->assertInstanceOf(Tile::class, new Tile($container, $parent, $modal, $format_date));
     }
@@ -55,17 +55,17 @@ class TileTest extends TestCase
     public function testAs(string $method, array $expected_components): void
     {
         $badge_image_rid_name = '43242-324234-324234-234233';
-        $badge = $this->getMockBuilder(ilBadge::class)->disableOriginalConstructor()->getMock();
-        $modal_content = $this->getMockBuilder(ModalContent::class)->disableOriginalConstructor()->getMock();
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
-        $parent = $this->getMockBuilder(BadgeParent::class)->disableOriginalConstructor()->getMock();
-        $modal = $this->getMockBuilder(Modal::class)->disableOriginalConstructor()->getMock();
-        $ui = $this->getMockBuilder(UIServices::class)->disableOriginalConstructor()->getMock();
-        $ctrl = $this->getMockBuilder(ilCtrl::class)->disableOriginalConstructor()->getMock();
-        $language = $this->getMockBuilder(ilLanguage::class)->disableOriginalConstructor()->getMock();
-        $resource_storage = $this->getMockBuilder(Services::class)->disableOriginalConstructor()->getMock();
+        $badge = $this->createStub(ilBadge::class);
+        $modal_content = $this->createStub(ModalContent::class);
+        $container = $this->createStub(Container::class);
+        $parent = $this->createStub(BadgeParent::class);
+        $modal = $this->createStub(Modal::class);
+        $ui = $this->createStub(UIServices::class);
+        $ctrl = $this->createStub(ilCtrl::class);
+        $language = $this->createStub(ilLanguage::class);
+        $resource_storage = $this->createStub(Services::class);
         $language->method('txt')->willReturnCallback(
-            static fn(string $lang_key) => 'Translated: ' . $lang_key
+            static fn (string $lang_key) => 'Translated: ' . $lang_key
         );
         $container->method('ui')->willReturn($ui);
         $container->method('ctrl')->willReturn($ctrl);
