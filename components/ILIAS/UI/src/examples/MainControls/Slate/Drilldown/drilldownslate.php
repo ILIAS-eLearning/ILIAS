@@ -26,7 +26,10 @@ namespace ILIAS\UI\examples\MainControls\Slate\Drilldown;
  *   Pressing the slate reveals a drilldown component.
  *
  * expected output: >
- *   ILIAS shows the rendered Component.
+ *   ILIAS shows the rendered Components.
+ *   ILIAS shows one button with a glyph and description that triggers the slate to open and close.
+ *   The slate contains a drilldown component.
+ *   This component is the same as the drilldown menu component, but it is rendered inside a slate. See UIComponent\Menu\Drilldown.
  * ---
  */
 function drilldownslate()
