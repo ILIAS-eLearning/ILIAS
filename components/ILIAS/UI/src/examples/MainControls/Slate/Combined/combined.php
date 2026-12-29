@@ -27,6 +27,8 @@ namespace ILIAS\UI\examples\MainControls\Slate\Combined;
  *
  * expected output: >
  *   ILIAS shows the rendered Component.
+ *   ILIAS shows one button with a glyph and description that triggers the slate to open and close.
+ *   The slate contains two legacy slates, a bulky button and a horizontal divider with text.
  * ---
  */
 function combined()
