@@ -42,8 +42,9 @@ use ILIAS\UI\URLBuilder;
  *       [3] => 10.7 (double)
  *   )
  *
- *   If you insert one or more non-numeric numbers into the field the input field will get highlighted in red. Saving
- *   those inputs results in displaying an error message right next to the required field.
+ *   If you insert one or more non-numeric characters into the field the input field will get highlighted in red. 
+ *   There are exaptions to this rule, for example 'e' or '.' or ',' oder '-' are allowed characters in numeric inputs.
+ *   Saving those inputs results in displaying an error message right next to the required field.
  * ---
  */
 function numeric_with_decimals()
