@@ -23,6 +23,7 @@ namespace ILIAS\UI\Implementation\Component\Input\Field;
 use ILIAS\UI\Implementation\Component\Input\UploadLimitResolver;
 use ILIAS\Data;
 use ILIAS\UI\Component\Input\Container\Form\FormInput;
+use ILIAS\UI\NotImplementedException;
 use ILIAS\UI\Component\Input\Field as I;
 use ILIAS\UI\Component\Input\Field\UploadHandler;
 use ILIAS\UI\Implementation\Component\SignalGeneratorInterface;
@@ -231,6 +232,15 @@ class Factory implements I\Factory
             $label,
             $byline,
         );
+    }
+
+    public function captcha(string $label, ?string $byline = null): I\Captcha
+    {
+        throw new NotImplementedException(sprintf(
+            'captcha is not implemented yet (label: %s, byline: %s).',
+            $label,
+            $byline ?? ''
+        ));
     }
 
     public function node(): Node\Factory
