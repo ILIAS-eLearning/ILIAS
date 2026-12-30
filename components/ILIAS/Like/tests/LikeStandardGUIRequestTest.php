@@ -27,13 +27,14 @@ class LikeStandardGUIRequestTest extends TestCase
     {
     }
 
-    protected function getRequest(array $get, array $post): \ILIAS\Like\StandardGUIRequest
+    protected function getRequest(array $get, array $post): ILIAS\Like\StandardGUIRequest
     {
-        $http_mock = $this->createMock(ILIAS\HTTP\Services::class);
-        $lng_mock = $this->createMock(ilLanguage::class);
-        $data = new \ILIAS\Data\Factory();
-        $refinery = new \ILIAS\Refinery\Factory($data, $lng_mock);
-        return new \ILIAS\Like\StandardGUIRequest(
+        $http_mock = $this->createStub(ILIAS\HTTP\Services::class);
+        $lng_mock = $this->createStub(ilLanguage::class);
+        $data = new ILIAS\Data\Factory();
+        $refinery = new ILIAS\Refinery\Factory($data, $lng_mock);
+
+        return new ILIAS\Like\StandardGUIRequest(
             $http_mock,
             $refinery,
             $get,
@@ -45,7 +46,7 @@ class LikeStandardGUIRequestTest extends TestCase
     {
         $request = $this->getRequest(
             [
-                "val" => "5"
+                'val' => '5'
             ],
             []
         );
@@ -60,7 +61,7 @@ class LikeStandardGUIRequestTest extends TestCase
     {
         $request = $this->getRequest(
             [
-                "exp" => "2"
+                'exp' => '2'
             ],
             []
         );
@@ -75,13 +76,13 @@ class LikeStandardGUIRequestTest extends TestCase
     {
         $request = $this->getRequest(
             [
-                "modal_show_sig_id" => "yxc12"
+                'modal_show_sig_id' => 'yxc12'
             ],
             []
         );
 
         $this->assertEquals(
-            "yxc12",
+            'yxc12',
             $request->getModalSignalId()
         );
     }
