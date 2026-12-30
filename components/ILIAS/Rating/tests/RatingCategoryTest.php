@@ -36,26 +36,26 @@ class RatingCategoryTest extends TestCase
      */
     public function testRatingCategoryProperties(): void
     {
-        $database = $this->getMockBuilder(ilDBInterface::class)->getMock();
+        $database = $this->createStub(ilDBInterface::class);
 
         $rating_category = new ilRatingCategory(
             null,
             $database
         );
 
-        $rating_category->setTitle("title");
-        $rating_category->setDescription("description");
+        $rating_category->setTitle('title');
+        $rating_category->setDescription('description');
         $rating_category->setId(1);
         $rating_category->setParentId(2);
         $rating_category->setPosition(10);
 
         $this->assertEquals(
-            "title",
+            'title',
             $rating_category->getTitle()
         );
 
         $this->assertEquals(
-            "description",
+            'description',
             $rating_category->getDescription()
         );
 
