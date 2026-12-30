@@ -34,9 +34,9 @@ namespace ILIAS\UI\examples\Image\Responsive;
  *   The effect is best seen on desktop devices:
  *   Open the browser's developer tools ("Inspect" or F12). Select a screen
  *   width (very small, medium, large, extra-large) one after the other, reload
- *   the page each time and check the image source (img src) of the image.
- *   Depending on the screen width, different versions of the image are loaded
- *   here (144w, 301w, 602w, original).
+ *   the page each time and check the image source (Folder: assets/ui-examples/images/Image/)
+ *   of the image. Depending on the screen width, different versions of the image are loaded
+ *   here (for example, though not necessarily all of the following: 144w, 301w, 602w, original).
  * ---
  */
 function with_additional_high_resolution_source(): string
