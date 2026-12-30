@@ -48,7 +48,7 @@ class ilMultipleImagesAdditionalIndexLevelRemover implements ilFormValuesManipul
         return $inputValues;
     }
 
-    #[AllowSuperglobalWrite('normalises the shape of $_FILES[postVar], because the inherited getInput() reads it back from there.', 12)]
+    #[AllowSuperglobalWrite('normalises the shape of $_FILES[postVar], because the inherited getInput() reads it back from there.', 13)]
     public function manipulateFormSubmitValues(array $submitValues): array
     {
         $submitValues = $this->removeAdditionalSubFieldsLevelFromSubmitValues($submitValues);
