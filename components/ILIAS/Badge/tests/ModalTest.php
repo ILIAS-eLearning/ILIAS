@@ -41,27 +41,27 @@ class ModalTest extends TestCase
 {
     public function testConstruct(): void
     {
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
+        $container = $this->createStub(Container::class);
         $modal = new Modal($container);
         $this->assertInstanceOf(Modal::class, $modal);
     }
 
     public function testComponents(): void
     {
-        $badge = $this->getMockBuilder(ilBadge::class)->disableOriginalConstructor()->getMock();
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
-        $content = $this->getMockBuilder(ModalContent::class)->disableOriginalConstructor()->getMock();
+        $badge = $this->createStub(ilBadge::class);
+        $container = $this->createStub(Container::class);
+        $content = $this->createStub(ModalContent::class);
         $divider = $this->getMockBuilder(Divider::class)->getMock();
-        $divider_component = $this->getMockBuilder(Horizontal::class)->getMock();
-        $factory = $this->getMockBuilder(UI::class)->disableOriginalConstructor()->getMock();
-        $group = $this->getMockBuilder(Group::class)->getMock();
+        $divider_component = $this->createStub(Horizontal::class);
+        $factory = $this->createStub(UI::class);
+        $group = $this->createStub(Group::class);
         $image = $this->getMockBuilder(ImageFactory::class)->getMock();
-        $image_component = $this->getMockBuilder(Image::class)->getMock();
-        $item = $this->getMockBuilder(ItemFactory::class)->getMock();
+        $image_component = $this->createStub(Image::class);
+        $item = $this->createStub(ItemFactory::class);
         $item_component = $this->getMockBuilder(Item::class)->getMock();
-        $language = $this->getMockBuilder(ilLanguage::class)->disableOriginalConstructor()->getMock();
-        $listing = $this->getMockBuilder(Listing::class)->getMock();
-        $ui = $this->getMockBuilder(UIServices::class)->disableOriginalConstructor()->getMock();
+        $language = $this->createStub(ilLanguage::class);
+        $listing = $this->createStub(Listing::class);
+        $ui = $this->createStub(UIServices::class);
 
         $factory->method('image')->willReturn($image);
         $factory->method('listing')->willReturn($listing);

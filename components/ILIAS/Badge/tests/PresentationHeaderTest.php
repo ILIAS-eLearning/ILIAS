@@ -20,24 +20,24 @@ declare(strict_types=1);
 
 namespace ILIAS\Badge\test;
 
-use ILIAS\Badge\PresentationHeader;
-use PHPUnit\Framework\TestCase;
-use ILIAS\DI\Container;
-use ilToolbarGUI;
-use ILIAS\UI\Factory as UI;
-use ILIAS\DI\UIServices;
-use ILIAS\UI\Component\ViewControl\Factory as ViewControl;
-use ILIAS\UI\Component\ViewControl\Mode;
 use ilCtrl;
-use ILIAS\UI\Component\Component;
 use ilLanguage;
+use ilToolbarGUI;
+use ILIAS\DI\Container;
+use ILIAS\DI\UIServices;
+use ILIAS\UI\Factory as UI;
+use PHPUnit\Framework\TestCase;
+use ILIAS\UI\Component\Component;
+use ILIAS\Badge\PresentationHeader;
+use ILIAS\UI\Component\ViewControl\Mode;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ILIAS\UI\Component\ViewControl\Factory as ViewControl;
 
 class PresentationHeaderTest extends TestCase
 {
     public function testConstruct(): void
     {
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
+        $container = $this->createStub(Container::class);
         $head = new PresentationHeader($container, 'Some class.');
         $this->assertInstanceOf(PresentationHeader::class, $head);
     }
@@ -57,7 +57,7 @@ class PresentationHeaderTest extends TestCase
         $additional_component = [];
         $consecutive_expected = [$mode];
         if ($additional) {
-            $mock = $this->getMockBuilder(Component::class)->getMock();
+            $mock = $this->createStub(Component::class);
             $additional_component[] = [$mock];
             $consecutive_expected[] = $mock;
         }
@@ -73,11 +73,10 @@ class PresentationHeaderTest extends TestCase
                 }
             );
 
-
         $factory = $this->getMockBuilder(UI::class)->disableOriginalConstructor()->getMock();
         $factory->expects($this->once())->method('viewControl')->willReturn($view_control);
 
-        $ui = $this->getMockBuilder(UIServices::class)->disableOriginalConstructor()->getMock();
+        $ui = $this->createStub(UIServices::class);
         $ui->method('factory')->willReturn($factory);
 
         $consecutive = [
@@ -93,12 +92,13 @@ class PresentationHeaderTest extends TestCase
                     list($expected_class, $expected_cmd, $ret) = array_shift($consecutive);
                     $this->assertEquals($class, $expected_class);
                     $this->assertEquals($cmd, $expected_cmd);
+
                     return $ret;
                 }
             );
 
-        $language = $this->getMockBuilder(ilLanguage::class)->disableOriginalConstructor()->getMock();
-        $language->method('txt')->willReturnCallback(static fn(string $name): string => $name);
+        $language = $this->createStub(ilLanguage::class);
+        $language->method('txt')->willReturnCallback(static fn (string $name): string => $name);
 
         $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
         $container->expects($this->once())->method('toolbar')->willReturn($toolbar);

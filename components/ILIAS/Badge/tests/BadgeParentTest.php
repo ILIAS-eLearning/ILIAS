@@ -20,26 +20,26 @@ declare(strict_types=1);
 
 namespace ILIAS\Badge\test;
 
-use PHPUnit\Framework\TestCase;
-use ILIAS\DI\Container;
-use ILIAS\Badge\BadgeParent;
-use ILIAS\UI\Component\Listing\Descriptive;
-use ILIAS\UI\Component\Legacy;
 use ilBadge;
-use ILIAS\UI\Factory as UI;
-use ILIAS\DI\UIServices;
-use ilLanguage;
 use ilAccess;
-use ILIAS\UI\Component\Listing\Factory as Listing;
+use ilLanguage;
 use ILIAS\UI\Renderer;
+use ILIAS\DI\Container;
+use ILIAS\DI\UIServices;
+use ILIAS\UI\Factory as UI;
+use ILIAS\Badge\BadgeParent;
+use ILIAS\UI\Component\Legacy;
+use PHPUnit\Framework\TestCase;
+use ILIAS\UI\Component\Listing\Descriptive;
 use ILIAS\UI\Component\Link\Factory as Link;
+use ILIAS\UI\Component\Listing\Factory as Listing;
 use ILIAS\UI\Component\Link\Standard as StandardLink;
 
 class BadgeParentTest extends TestCase
 {
     public function testConstruct(): void
     {
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
+        $container = $this->createStub(Container::class);
         $parent = new BadgeParent($container);
         $this->assertInstanceOf(BadgeParent::class, $parent);
     }
@@ -49,20 +49,20 @@ class BadgeParentTest extends TestCase
         $rendered = 'Rendered components';
 
         $access = $this->getMockBuilder(ilAccess::class)->disableOriginalConstructor()->getMock();
-        $badge = $this->getMockBuilder(ilBadge::class)->disableOriginalConstructor()->getMock();
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
-        $descriptive = $this->getMockBuilder(Descriptive::class)->getMock();
+        $badge = $this->createStub(ilBadge::class);
+        $container = $this->createStub(Container::class);
+        $descriptive = $this->createStub(Descriptive::class);
         $factory = $this->getMockBuilder(UI::class)->disableOriginalConstructor()->getMock();
-        $language = $this->getMockBuilder(ilLanguage::class)->disableOriginalConstructor()->getMock();
-        $legacy = $this->getMockBuilder(Legacy\Content::class)->disableOriginalConstructor()->getMock();
+        $language = $this->createStub(ilLanguage::class);
+        $legacy = $this->createStub(Legacy\Content::class);
         $legacy_factory = $this->getMockBuilder(Legacy\Factory::class)->disableOriginalConstructor()->getMock();
         $link = $this->getMockBuilder(Link::class)->disableOriginalConstructor()->getMock();
         $listing = $this->getMockBuilder(Listing::class)->disableOriginalConstructor()->getMock();
         $renderer = $this->getMockBuilder(Renderer::class)->disableOriginalConstructor()->getMock();
-        $standard_link = $this->getMockBuilder(StandardLink::class)->disableOriginalConstructor()->getMock();
-        $ui = $this->getMockBuilder(UIServices::class)->disableOriginalConstructor()->getMock();
+        $standard_link = $this->createStub(StandardLink::class);
+        $ui = $this->createStub(UIServices::class);
 
-        $language->method('txt')->willReturnCallback(static fn(string $name): string => $name . ' translated');
+        $language->method('txt')->willReturnCallback(static fn (string $name): string => $name . ' translated');
 
         $listing->expects($this->once())->method('descriptive')->with([
             'object translated' => $legacy,
@@ -96,13 +96,15 @@ class BadgeParentTest extends TestCase
 
         $icon = function (int $id, string $size, string $type): string {
             $this->assertSame([6879, 'big', 'crs'], [$id, $size, $type]);
+
             return 'Some image path.';
         };
 
-        $references_of = static fn(): array => [89];
+        $references_of = static fn (): array => [89];
 
         $link_to = function (int $ref_id): string {
             $this->assertSame(89, $ref_id);
+
             return 'Some URL.';
         };
 
@@ -115,18 +117,18 @@ class BadgeParentTest extends TestCase
         $rendered = 'Rendered components';
 
         $access = $this->getMockBuilder(ilAccess::class)->disableOriginalConstructor()->getMock();
-        $badge = $this->getMockBuilder(ilBadge::class)->disableOriginalConstructor()->getMock();
-        $container = $this->getMockBuilder(Container::class)->disableOriginalConstructor()->getMock();
-        $descriptive = $this->getMockBuilder(Descriptive::class)->getMock();
-        $factory = $this->getMockBuilder(UI::class)->disableOriginalConstructor()->getMock();
-        $language = $this->getMockBuilder(ilLanguage::class)->disableOriginalConstructor()->getMock();
-        $legacy = $this->getMockBuilder(Legacy\Content::class)->disableOriginalConstructor()->getMock();
-        $legacy_factory = $this->getMockBuilder(Legacy\Factory::class)->disableOriginalConstructor()->getMock();
+        $badge = $this->createStub(ilBadge::class);
+        $container = $this->createStub(Container::class);
+        $descriptive = $this->createStub(Descriptive::class);
+        $factory = $this->createStub(UI::class);
+        $language = $this->createStub(ilLanguage::class);
+        $legacy = $this->createStub(Legacy\Content::class);
+        $legacy_factory = $this->createStub(Legacy\Factory::class);
         $listing = $this->getMockBuilder(Listing::class)->disableOriginalConstructor()->getMock();
         $renderer = $this->getMockBuilder(Renderer::class)->disableOriginalConstructor()->getMock();
-        $ui = $this->getMockBuilder(UIServices::class)->disableOriginalConstructor()->getMock();
+        $ui = $this->createStub(UIServices::class);
 
-        $language->method('txt')->willReturnCallback(static fn(string $name): string => $name . ' translated');
+        $language->method('txt')->willReturnCallback(static fn (string $name): string => $name . ' translated');
 
         $listing->expects($this->once())->method('descriptive')->with([
             'object translated' => $legacy,
@@ -157,13 +159,15 @@ class BadgeParentTest extends TestCase
 
         $icon = function (int $id, string $size, string $type): string {
             $this->assertSame([6879, 'big', 'crs'], [$id, $size, $type]);
+
             return 'Some image path.';
         };
 
-        $references_of = static fn(): array => [89];
+        $references_of = static fn (): array => [89];
 
         $link_to = function (int $ref_id): string {
             $this->assertSame(89, $ref_id);
+
             return 'Some URL.';
         };
 
