@@ -38,6 +38,10 @@ class ilMultipleChoiceWizardInputGUITest extends assBaseTestCase
         $this->addGlobal_uiFactory();
         $this->addGlobal_uiRenderer();
         $this->addGlobal_uiUploadLimitResolver();
+        $this->setGlobalVariable(
+            'refinery',
+            new \ILIAS\Refinery\Factory(new \ILIAS\Data\Factory(), $this->createMock(ilLanguage::class))
+        );
 
         $this->object = new ilMultipleChoiceWizardInputGUI();
     }
@@ -45,5 +49,43 @@ class ilMultipleChoiceWizardInputGUITest extends assBaseTestCase
     public function testConstruct(): void
     {
         $this->assertInstanceOf(ilMultipleChoiceWizardInputGUI::class, $this->object);
+    }
+
+    public function testSetValueResolvesAnImageHashToTheStoredImage(): void
+    {
+        $this->object->setQuestionObject($this->buildQuestionWithAnswerImage('stored.png'));
+
+        $this->object->setValue([
+            'answer' => ['Answer A'],
+            'imagenamehash' => [0 => md5('stored.png')],
+            'points' => [0 => '1'],
+            'points_unchecked' => [0 => '0']
+        ]);
+
+        $this->assertSame('stored.png', $this->object->getValues()[0]->getImage());
+    }
+
+    public function testSetValueWithAnUnknownImageHashKeepsTheAnswerWithoutImage(): void
+    {
+        $this->object->setQuestionObject($this->buildQuestionWithAnswerImage('stored.png'));
+
+        $this->object->setValue([
+            'answer' => ['Answer A'],
+            'imagenamehash' => [0 => md5('../../../../other.php')],
+            'points' => [0 => '1'],
+            'points_unchecked' => [0 => '0']
+        ]);
+
+        $this->assertSame('Answer A', $this->object->getValues()[0]->getAnswertext());
+        $this->assertNull($this->object->getValues()[0]->getImage());
+    }
+
+    private function buildQuestionWithAnswerImage(string $image): assMultipleChoice
+    {
+        $answer = new ASS_AnswerMultipleResponseImage('Answer A', 1.0, 0, 1);
+        $answer->setImage($image);
+        $question = $this->createMock(assMultipleChoice::class);
+        $question->method('getAnswers')->willReturn([$answer]);
+        return $question;
     }
 }

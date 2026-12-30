@@ -552,7 +552,7 @@ class assSingleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringA
         $this->object->setShuffle($this->request_data_collector->bool('shuffle') ?? false);
 
         $choice = $this->request_data_collector->raw('choice');
-        if (isset($choice['imagename']) && is_array($choice['imagename']) && $is_multi_line === '1') {
+        if (isset($choice['imagenamehash']) && $is_multi_line === '1') {
             $this->object->setIsSingleline(true);
             $this->tpl->setOnScreenMessage('info', $this->lng->txt('info_answer_type_change'), true);
         } else {
@@ -666,9 +666,7 @@ class assSingleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringA
 
         foreach ($choice['answer'] as $index => $answertext) {
             $answertext = htmlentities($answertext);
-            $picturefile = isset($choice['imagenamehash'][$index])
-                ? $picturefiles[$choice['imagenamehash'][$index]]
-                : null;
+            $picturefile = $picturefiles[$choice['imagenamehash'][$index] ?? ''] ?? null;
             $file_org_name = $_FILES['choice']['name']['image'][$index] ?? '';
             $file_temp_name = $_FILES['choice']['tmp_name']['image'][$index] ?? '';
 

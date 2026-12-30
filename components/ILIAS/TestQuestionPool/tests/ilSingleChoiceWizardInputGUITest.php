@@ -38,6 +38,10 @@ class ilSingleChoiceWizardInputGUITest extends assBaseTestCase
         $this->addGlobal_uiFactory();
         $this->addGlobal_uiRenderer();
         $this->addGlobal_uiUploadLimitResolver();
+        $this->setGlobalVariable(
+            'refinery',
+            new \ILIAS\Refinery\Factory(new \ILIAS\Data\Factory(), $this->createMock(ilLanguage::class))
+        );
 
         $this->object = new ilSingleChoiceWizardInputGUI();
     }
@@ -45,5 +49,42 @@ class ilSingleChoiceWizardInputGUITest extends assBaseTestCase
     public function testConstruct(): void
     {
         $this->assertInstanceOf(ilSingleChoiceWizardInputGUI::class, $this->object);
+    }
+
+    public function testSetValueResolvesAnImageHashToTheStoredImage(): void
+    {
+        $this->object->setQuestionObject($this->buildQuestionWithAnswerImage('stored.png'));
+
+        $this->object->setValue([
+            'answer' => ['Answer A'],
+            'imagenamehash' => [0 => md5('stored.png')],
+            'points' => [0 => '1'],
+            'answer_id' => [0 => '1']
+        ]);
+
+        $this->assertSame('stored.png', $this->object->getValues()[0]->getImage());
+    }
+
+    public function testSetValueWithAnUnknownImageHashKeepsTheAnswerWithoutImage(): void
+    {
+        $this->object->setQuestionObject($this->buildQuestionWithAnswerImage('stored.png'));
+
+        $this->object->setValue([
+            'answer' => ['Answer A'],
+            'imagenamehash' => [0 => md5('../../../../other.php')],
+            'points' => [0 => '1'],
+            'answer_id' => [0 => '1']
+        ]);
+
+        $this->assertSame('Answer A', $this->object->getValues()[0]->getAnswertext());
+        $this->assertNull($this->object->getValues()[0]->getImage());
+    }
+
+    private function buildQuestionWithAnswerImage(string $image): assSingleChoice
+    {
+        $answer = new ASS_AnswerBinaryStateImage('Answer A', 1.0, 0, true, $image, 1);
+        $question = $this->createMock(assSingleChoice::class);
+        $question->method('getAnswers')->willReturn([$answer]);
+        return $question;
     }
 }
