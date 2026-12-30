@@ -28,6 +28,8 @@ namespace ILIAS\UI\examples\Input\Field\Group;
  *   validation errors. This is context dependent.
  *
  * expected output: >
+ *   Remark: The forms of both examples are being sent while confirming one of the two forms.
+ *   
  *   ILIAS shows a group of two input fields titled "Left" and "Right". You can insert numbers. Clicking "Save" reloads
  *   the page. If the addition of both the inserted numbers equals 10 ILIAS will display following:
  *
