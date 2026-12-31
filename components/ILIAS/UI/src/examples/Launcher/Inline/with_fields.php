@@ -51,7 +51,7 @@ function with_fields()
     $group = $ui_factory->input()->field()->group([
             $ui_factory->input()->field()->checkbox('Understood', 'ok')
     ]);
-    $evaluation = function (Result $result, Launcher &$launcher) use ($ctrl, $ui_factory) {
+    $evaluation = function (Result $result, Launcher &$launcher) use ($ctrl, $ui_factory): void {
         if ($result->isOK() && $result->value()[0]) {
             $ctrl->redirectToURL(
                 (string) $launcher->getTarget()->getURL()->withParameter('launcher_redirect', 'terms accepted (' . $launcher->getButtonLabel() . ')')
@@ -94,7 +94,7 @@ function with_fields()
     $group = $ui_factory->input()->field()->group([
             $ui_factory->input()->field()->password('pwd', 'Password')
     ]);
-    $evaluation = function (Result $result, Launcher &$launcher) use ($ctrl, $ui_factory) {
+    $evaluation = function (Result $result, Launcher &$launcher) use ($ctrl, $ui_factory): void {
         if ($result->isOK() && $result->value()[0]->toString() === 'ilias') {
             $ctrl->redirectToURL(
                 (string) $launcher->getTarget()->getURL()->withParameter('launcher_redirect', 'password protected')

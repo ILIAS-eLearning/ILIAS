@@ -120,7 +120,7 @@ class TestResultRepositoryTest extends \ilTestBaseTestCase
         // Ensure the database is not queried again
         $this->adaptDICServiceMock(
             \ilDBInterface::class,
-            function (\ilDBInterface|MockObject $mock) {
+            function (\ilDBInterface|MockObject $mock): void {
                 $mock->expects($this->exactly(0))->method('queryF');
                 $mock->expects($this->exactly(0))->method('fetchAssoc');
             }
@@ -344,7 +344,7 @@ class TestResultRepositoryTest extends \ilTestBaseTestCase
     {
         $this->adaptDICServiceMock(
             \ilDBInterface::class,
-            function (\ilDBInterface|MockObject $mock) use ($fetch_all_return) {
+            function (\ilDBInterface|MockObject $mock) use ($fetch_all_return): void {
                 $mock
                     ->expects($this->once())
                     ->method('queryF')
@@ -381,7 +381,7 @@ class TestResultRepositoryTest extends \ilTestBaseTestCase
     {
         $this->adaptDICServiceMock(
             \ilDBInterface::class,
-            function (\ilDBInterface|MockObject $mock) use ($table, $fetch_assoc_return) {
+            function (\ilDBInterface|MockObject $mock) use ($table, $fetch_assoc_return): void {
                 $mock
                     ->expects($this->once())
                     ->method('queryF');
@@ -401,7 +401,7 @@ class TestResultRepositoryTest extends \ilTestBaseTestCase
     {
         $this->adaptDICServiceMock(
             \ilDBInterface::class,
-            function (\ilDBInterface|MockObject $mock) use ($fetch_assoc_return) {
+            function (\ilDBInterface|MockObject $mock) use ($fetch_assoc_return): void {
                 $mock->expects($this->atLeastOnce())->method('queryF');
                 $mock->expects($this->atLeastOnce())->method('fetchAssoc')->willReturn($fetch_assoc_return);
             }
@@ -415,7 +415,7 @@ class TestResultRepositoryTest extends \ilTestBaseTestCase
     {
         $this->adaptDICServiceMock(
             \ilDBInterface::class,
-            function (\ilDBInterface|MockObject $mock) use ($fetch_all_return) {
+            function (\ilDBInterface|MockObject $mock) use ($fetch_all_return): void {
                 $mock->expects($this->once())
                     ->method('query')
                     ->with($this->equalTo("SELECT user_fi FROM tst_active WHERE\n"));
@@ -431,7 +431,7 @@ class TestResultRepositoryTest extends \ilTestBaseTestCase
     {
         $this->adaptDICServiceMock(
             \ilDBInterface::class,
-            function (\ilDBInterface|MockObject $mock) use ($test_attempt_result) {
+            function (\ilDBInterface|MockObject $mock) use ($test_attempt_result): void {
                 // Ensures that the check whether results are available is mocked
                 $mocked_stmt = $this->createConfiguredMock(\ilDBStatement::class, [
                     'numRows' => 1,
@@ -463,7 +463,7 @@ class TestResultRepositoryTest extends \ilTestBaseTestCase
 
         $this->adaptDICServiceMock(
             \ilDBInterface::class,
-            function (\ilDBInterface|MockObject $mock) use ($fetch_assoc_mocks) {
+            function (\ilDBInterface|MockObject $mock) use ($fetch_assoc_mocks): void {
                 // Ensures that the check whether results are available is mocked
                 $mocked_stmt = $this->createConfiguredMock(\ilDBStatement::class, [
                     'numRows' => 1,

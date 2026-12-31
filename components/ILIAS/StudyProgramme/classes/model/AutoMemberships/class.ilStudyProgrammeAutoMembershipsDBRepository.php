@@ -110,7 +110,7 @@ class ilStudyProgrammeAutoMembershipsDBRepository implements ilStudyProgrammeAut
         $ilAtomQuery->addTableLock(self::TABLE);
         $current_usr_id = $this->current_usr_id;
         $ilAtomQuery->addQueryCallable(
-            function (ilDBInterface $db) use ($ams, $current_usr_id) {
+            function (ilDBInterface $db) use ($ams, $current_usr_id): void {
                 $query = 'DELETE FROM ' . self::TABLE
                     . PHP_EOL . 'WHERE prg_obj_id = ' . $ams->getPrgObjId()
                     . PHP_EOL . 'AND ' . self::FIELD_SOURCE_TYPE . ' = ' . $this->db->quote($ams->getSourceType(), 'string')

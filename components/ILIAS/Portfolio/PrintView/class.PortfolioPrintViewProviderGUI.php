@@ -142,7 +142,7 @@ class PortfolioPrintViewProviderGUI extends Export\AbstractPrintViewProvider
         $resource_injector = new COPage\ResourcesInjector($resource_collector);
 
         return [
-            function ($tpl) use ($resource_injector) {
+            function ($tpl) use ($resource_injector): void {
                 $resource_injector->inject($tpl);
             }
         ];

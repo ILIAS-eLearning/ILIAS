@@ -163,7 +163,7 @@ class ilStudyProgrammeIndividualPlanTableGUI extends ilTable2GUI
         $plan = array();
 
         $prg->applyToSubTreeNodes(
-            function ($node) use ($prg_id, $ass_id, $usr_id, &$plan, $prg) {
+            function ($node) use ($prg_id, $ass_id, $usr_id, &$plan, $prg): void {
                 $progress = $this->assignment->getProgressForNode($node->getId());
                 $completion_by = $progress->getCompletionBy();
 

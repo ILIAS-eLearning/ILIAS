@@ -888,7 +888,7 @@ class ilExPeerReviewGUI
             string $type,
             string $action,
             int $note_id
-        ) use ($giver_id, $peer_id) {
+        ) use ($giver_id, $peer_id): void {
             $this->observeMessageAction(
                 $giver_id,
                 $peer_id,

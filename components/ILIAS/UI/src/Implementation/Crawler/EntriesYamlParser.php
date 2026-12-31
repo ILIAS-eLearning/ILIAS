@@ -238,7 +238,7 @@ class EntriesYamlParser implements YamlParser
         }
 
 
-        array_walk_recursive($entries, function (&$item) {
+        array_walk_recursive($entries, function (&$item): void {
             if (!is_null($item)) {
                 $item = rtrim($item, PHP_EOL);
             } else {

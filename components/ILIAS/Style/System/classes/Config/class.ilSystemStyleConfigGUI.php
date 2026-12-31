@@ -263,7 +263,7 @@ class ilSystemStyleConfigGUI
                                ->withRequired(true)
                                ->withValue($skin->getId())
                                ->withAdditionalTransformation($this->refinery->custom()->transformation(
-                                   function ($v) use ($skin) {
+                                   function ($v) use ($skin): void {
                                        $skin->setId($v);
                                    }
                                ));
@@ -272,7 +272,7 @@ class ilSystemStyleConfigGUI
                                ->withRequired(true)
                                ->withValue($skin->getName())
                                ->withAdditionalTransformation($this->refinery->custom()->transformation(
-                                   function ($v) use ($skin) {
+                                   function ($v) use ($skin): void {
                                        $skin->setName($v);
                                    }
                                ));
@@ -285,7 +285,7 @@ class ilSystemStyleConfigGUI
                                    ->withDisabled(true)
                                    ->withValue($skin->getVersion())
                                    ->withAdditionalTransformation($this->refinery->custom()->transformation(
-                                       function ($v) use ($skin) {
+                                       function ($v) use ($skin): void {
                                            $skin->getVersionStep($v);
                                        }
                                    ));
@@ -297,7 +297,7 @@ class ilSystemStyleConfigGUI
                       ->withRequired(true)
                       ->withValue($style->getId())
                       ->withAdditionalTransformation($this->refinery->custom()->transformation(
-                          function ($v) use ($style) {
+                          function ($v) use ($style): void {
                               $style->setId($v);
                               $style->setCssFile($v);
                           }
@@ -306,28 +306,28 @@ class ilSystemStyleConfigGUI
                         ->withRequired(true)
                         ->withValue($style->getName())
                         ->withAdditionalTransformation($this->refinery->custom()->transformation(
-                            function ($v) use ($style) {
+                            function ($v) use ($style): void {
                                 $style->setName($v);
                             }
                         ));
         $image_dir = $f->field()->text($this->lng->txt('image_dir'), $this->lng->txt('image_dir_description'))
                        ->withValue($style->getImageDirectory())
                        ->withAdditionalTransformation($this->refinery->custom()->transformation(
-                           function ($v) use ($style) {
+                           function ($v) use ($style): void {
                                $style->setImageDirectory($v);
                            }
                        ));
         $font_dir = $f->field()->text($this->lng->txt('font_dir'), $this->lng->txt('font_dir_description'))
                       ->withValue($style->getFontDirectory())
                       ->withAdditionalTransformation($this->refinery->custom()->transformation(
-                          function ($v) use ($style) {
+                          function ($v) use ($style): void {
                               $style->setFontDirectory($v);
                           }
                       ));
         $sound_dir = $f->field()->text($this->lng->txt('sound_dir'), $this->lng->txt('sound_dir_description'))
                        ->withValue($style->getSoundDirectory())
                        ->withAdditionalTransformation($this->refinery->custom()->transformation(
-                           function ($v) use ($style) {
+                           function ($v) use ($style): void {
                                $style->setSoundDirectory($v);
                            }
                        ));

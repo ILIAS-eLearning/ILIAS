@@ -110,7 +110,7 @@ class RemoveLocalLanguageChangesTest extends ActivityWithPerformResultContractTe
         $lng_objects = static function (): array {
             throw new \LogicException('lng_objects must never be called by isAllowedToPerform()');
         };
-        $obj_language_factory = static function (int $id) {
+        $obj_language_factory = static function (int $id): void {
             throw new \LogicException('obj_language_factory must never be called by isAllowedToPerform()');
         };
 
@@ -252,7 +252,7 @@ class RemoveLocalLanguageChangesTest extends ActivityWithPerformResultContractTe
     {
         $lng_objects = static fn(): array => [];
         $factory_calls = [];
-        $obj_language_factory = static function (int $id) use (&$factory_calls) {
+        $obj_language_factory = static function (int $id) use (&$factory_calls): void {
             $factory_calls[] = $id;
             throw new \LogicException('must never be called for an unknown language key');
         };

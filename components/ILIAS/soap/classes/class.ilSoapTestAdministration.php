@@ -155,14 +155,14 @@ class ilSoapTestAdministration extends ilSoapAdministration
             $question_id,
             $pass,
             $solution
-        ) {
+        ): void {
             $processLocker->executeUserSolutionUpdateLockOperation(function () use (
                 &$totalrows,
                 $active_id,
                 $question_id,
                 $pass,
                 $solution
-            ) {
+            ): void {
                 $ilDB = $GLOBALS['DIC']['ilDB'];
                 if (($active_id > 0) && ($question_id > 0) && ($pass > 0)) {
                     $affectedRows = $ilDB->manipulateF(

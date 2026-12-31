@@ -2349,7 +2349,7 @@ class ilLMPresentationGUI implements ilCtrlBaseClassInterface, ilCtrlSecurityInt
             $this->user,
             $this->lng,
             $this->tpl,
-            function ($additional_content) {
+            function ($additional_content): void {
                 $this->additional_content[] = $additional_content;
             }
         );

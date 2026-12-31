@@ -413,7 +413,7 @@ class assMultipleChoice extends assQuestion implements ilObjAnswerScoringAdjusta
 
         $answer = $this->getSolutionSubmit();
         $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(
-            function () use ($answer, $active_id, $pass, $authorized) {
+            function () use ($answer, $active_id, $pass, $authorized): void {
                 $this->removeCurrentSolution($active_id, $pass, $authorized);
 
                 foreach ($answer as $value) {

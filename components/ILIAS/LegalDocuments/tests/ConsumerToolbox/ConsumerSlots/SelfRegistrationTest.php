@@ -127,7 +127,7 @@ class SelfRegistrationTest extends TestCase
     {
         $user = $this->mock(ilObjUser::class);
         $ldoc_user = $this->mock(User::class);
-        $ldoc_user->expects($this->once())->method('acceptMatchingDocument')->willReturnCallback(function () {
+        $ldoc_user->expects($this->once())->method('acceptMatchingDocument')->willReturnCallback(function (): void {
             throw new \ILIAS\Data\NotOKException('This is not ok.');
         });
 

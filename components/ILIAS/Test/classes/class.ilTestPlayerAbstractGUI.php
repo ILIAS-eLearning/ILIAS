@@ -699,7 +699,7 @@ abstract class ilTestPlayerAbstractGUI extends ilTestServiceGUI
         $testStartLock = $this->getLockParameter();
         $isFirstTestStartRequest = false;
 
-        $this->process_locker->executeTestStartLockOperation(function () use ($testStartLock, &$isFirstTestStartRequest) {
+        $this->process_locker->executeTestStartLockOperation(function () use ($testStartLock, &$isFirstTestStartRequest): void {
             if ($this->test_session->lookupTestStartLock() !== $testStartLock) {
                 $this->test_session->persistTestStartLock($testStartLock);
                 $isFirstTestStartRequest = true;
@@ -2979,7 +2979,7 @@ JS;
         $sourcePoolDefinitionList = new ilTestRandomQuestionSetSourcePoolDefinitionList($this->db, $this->object, $sourcePoolDefinitionFactory);
         $sourcePoolDefinitionList->loadDefinitions();
 
-        $this->process_locker->executeRandomPassBuildOperation(function () use ($questionSetConfig, $sourcePoolDefinitionList) {
+        $this->process_locker->executeRandomPassBuildOperation(function () use ($questionSetConfig, $sourcePoolDefinitionList): void {
             if (!$this->performTearsAndAngerBrokenConfessionChecks()) {
                 $stagingPoolQuestionList = new ilTestRandomQuestionSetStagingPoolQuestionList($this->db, $this->component_repository);
 

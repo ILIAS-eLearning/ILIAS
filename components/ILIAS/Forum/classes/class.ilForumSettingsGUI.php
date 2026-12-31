@@ -400,7 +400,7 @@ class ilForumSettingsGUI implements ilForumObjectConstants, ilCtrlSecurityInterf
 
     private function notificationSettings(): never
     {
-        $send_bad_request = function () {
+        $send_bad_request = function (): void {
             $this->http->saveResponse(
                 $this->http->response()
                            ->withStatus(400)

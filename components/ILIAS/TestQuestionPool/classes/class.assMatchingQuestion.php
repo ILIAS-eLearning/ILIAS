@@ -1020,7 +1020,7 @@ class assMatchingQuestion extends assQuestion implements ilObjAnswerScoringAdjus
         }
 
         $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(
-            function () use ($submitted_matchings, $active_id, $pass, $authorized) {
+            function () use ($submitted_matchings, $active_id, $pass, $authorized): void {
                 $this->removeCurrentSolution($active_id, $pass, $authorized);
                 foreach ($submitted_matchings as $definition => $terms) {
                     foreach ($terms as $i => $term) {

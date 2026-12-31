@@ -48,7 +48,7 @@ class OrderingQuestionDatabaseRepository
         $atom_query->addTableLock(self::TABLE_NAME_ANSWERS . '_seq');
 
         $atom_query->addQueryCallable(
-            function (\ilDBInterface $db) use ($list) {
+            function (\ilDBInterface $db) use ($list): void {
                 $this->deleteOrderingElements($list->getQuestionId());
                 foreach ($list->getElements() as $order_element) {
                     $this->insertOrderingElement($order_element, $list->getQuestionId());

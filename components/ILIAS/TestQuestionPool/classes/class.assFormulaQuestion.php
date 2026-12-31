@@ -907,7 +907,7 @@ class assFormulaQuestion extends assQuestion implements iQuestionCondition, Ques
 
         $answer = $this->getSolutionSubmit();
         $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(
-            function () use ($answer, $active_id, $pass, $authorized) {
+            function () use ($answer, $active_id, $pass, $authorized): void {
                 foreach ($answer as $key => $value) {
                     $matches = null;
                     if (preg_match('/^result_(\$r\d+)$/', $key, $matches) === 1) {

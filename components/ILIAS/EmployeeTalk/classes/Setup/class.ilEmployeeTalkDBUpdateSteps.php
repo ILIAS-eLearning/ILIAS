@@ -58,7 +58,7 @@ final class ilEmployeeTalkDBUpdateSteps implements \ilDatabaseUpdateSteps
 
     public function step_2(): void
     {
-        $this->useTransaction(function (\ilDBInterface $db) {
+        $this->useTransaction(function (\ilDBInterface $db): void {
             $etalTableName = 'etal_data';
 
             if (!$db->tableExists($etalTableName)) {
@@ -82,7 +82,7 @@ final class ilEmployeeTalkDBUpdateSteps implements \ilDatabaseUpdateSteps
 
     public function step_3(): void
     {
-        $this->useTransaction(function (\ilDBInterface $db) {
+        $this->useTransaction(function (\ilDBInterface $db): void {
             $etalTableName = 'etal_data';
 
             if (!$db->tableColumnExists($etalTableName, 'standalone_date')) {
@@ -107,7 +107,7 @@ final class ilEmployeeTalkDBUpdateSteps implements \ilDatabaseUpdateSteps
 
     public function step_5(): void
     {
-        $this->useTransaction(function (\ilDBInterface $db) {
+        $this->useTransaction(function (\ilDBInterface $db): void {
             $table_name = 'etal_serie';
 
             if (!$db->tableExists($table_name)) {
@@ -123,7 +123,7 @@ final class ilEmployeeTalkDBUpdateSteps implements \ilDatabaseUpdateSteps
 
     public function step_6(): void
     {
-        $this->useTransaction(function (\ilDBInterface $db) {
+        $this->useTransaction(function (\ilDBInterface $db): void {
             $table_name = 'etal_data';
             $column_name = 'template_id';
 

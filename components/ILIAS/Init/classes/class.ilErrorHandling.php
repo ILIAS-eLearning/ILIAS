@@ -253,7 +253,7 @@ class ilErrorHandling implements ErrorHandling\Application\ContextErrorHandlerPr
 
     protected function defaultHandler(): HandlerInterface
     {
-        return new CallbackHandler(function ($exception, Inspector $inspector, Run $run) {
+        return new CallbackHandler(function ($exception, Inspector $inspector, Run $run): void {
             global $DIC;
 
             $message = 'Sorry, an error occured.';
@@ -362,7 +362,7 @@ class ilErrorHandling implements ErrorHandling\Application\ContextErrorHandlerPr
 
     protected function loggingHandler(): HandlerInterface
     {
-        return new CallbackHandler(function ($exception, Inspector $inspector, Run $run) {
+        return new CallbackHandler(function ($exception, Inspector $inspector, Run $run): void {
             /**
              * Don't move this out of this callable
              * @var ilLogger $ilLog

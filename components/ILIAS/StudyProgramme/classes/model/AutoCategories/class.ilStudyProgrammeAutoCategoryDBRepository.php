@@ -103,7 +103,7 @@ class ilStudyProgrammeAutoCategoryDBRepository implements ilStudyProgrammeAutoCa
 
         $current_usr_id = $this->current_usr_id;
         $ilAtomQuery->addQueryCallable(
-            function (ilDBInterface $db) use ($ac, $current_usr_id) {
+            function (ilDBInterface $db) use ($ac, $current_usr_id): void {
                 $query =
                       'DELETE FROM ' . self::TABLE . PHP_EOL
                      . 'WHERE prg_obj_id = ' . $ac->getPrgObjId() . PHP_EOL

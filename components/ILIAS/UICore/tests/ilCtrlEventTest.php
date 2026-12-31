@@ -103,7 +103,7 @@ class ilCtrlEventTest extends TestCase
             ->expects($this->exactly(2))
             ->method('update')
             ->willReturnCallback(
-                function ($event, $cmd) use (&$consecutive) {
+                function ($event, $cmd) use (&$consecutive): void {
                     $expected = array_shift($consecutive);
                     $this->assertEquals($expected, [$event, $cmd]);
                 }

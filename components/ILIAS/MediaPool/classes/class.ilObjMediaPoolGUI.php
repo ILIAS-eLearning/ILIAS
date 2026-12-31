@@ -276,15 +276,15 @@ class ilObjMediaPoolGUI extends ilObject2GUI
                 //$ilTabs->activateTab("content");
                 //$this->addContentSubTabs("manage");
                 $med_type = [];
-                $creation = new ilMediaCreationGUI([ilMediaCreationGUI::TYPE_ALL], function ($mob_id) {
+                $creation = new ilMediaCreationGUI([ilMediaCreationGUI::TYPE_ALL], function ($mob_id): void {
                     $this->afterUpload($mob_id);
-                }, function ($mob_id, $long_desc) {
+                }, function ($mob_id, $long_desc): void {
                     $this->afterUrlSaving($mob_id, $long_desc);
-                }, function ($mob_ids) {
+                }, function ($mob_ids): void {
                     $this->afterPoolInsert($mob_ids);
-                }, function ($mob_id) {
+                }, function ($mob_id): void {
                     $this->finishSingleUpload($mob_id);
-                }, function ($mob_id) {
+                }, function ($mob_id): void {
                     $this->onMobUpdate($mob_id);
                 });
                 $this->ctrl->forwardCommand($creation);

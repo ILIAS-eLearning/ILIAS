@@ -79,7 +79,7 @@ class BadgeNotificationProvider extends AbstractNotificationProvider
                 )
                 ->withNewAmount($new_badges)
             )
-            ->withOpenedCallable(static function () {
+            ->withOpenedCallable(static function (): void {
                 // Stuff we do, when the notification is opened
             });
 

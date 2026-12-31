@@ -324,7 +324,7 @@ class ilAccountRegistrationGUI
         }
 
         // We should use the HTTP request stretching mechanisms here, according to Mantis #32037
-        $username_checked_and_register_callback = function () use (&$form_valid, $login, $login_obj, $valid_role) {
+        $username_checked_and_register_callback = function () use (&$form_valid, $login, $login_obj, $valid_role): void {
             if ($form_valid) {
                 if (ilObjUser::_loginExists($login)) {
                     $login_obj->setAlert($this->lng->txt('login_exists'));

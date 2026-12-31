@@ -55,7 +55,7 @@ class HiddenList extends HasDynamicInputs implements CI\Field\HiddenList
 
     public function getUpdateOnLoadCode(): Closure
     {
-        return static function () {
+        return static function (): void {
         };
     }
 

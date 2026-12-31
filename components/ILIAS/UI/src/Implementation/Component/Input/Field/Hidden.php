@@ -37,7 +37,7 @@ class Hidden extends FormInput implements \ILIAS\UI\Component\Input\Field\Hidden
 
     public function getUpdateOnLoadCode(): Closure
     {
-        return static function () {
+        return static function (): void {
         };
     }
 

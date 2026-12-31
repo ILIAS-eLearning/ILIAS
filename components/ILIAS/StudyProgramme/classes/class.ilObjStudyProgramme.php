@@ -456,7 +456,7 @@ class ilObjStudyProgramme extends ilContainer
         $ret = array();
         $root = self::getInstanceByRefId($a_ref_id);
         $root_id = $root->getId();
-        $root->applyToSubTreeNodes(function (ilObjStudyProgramme $prg) use (&$ret, $root_id) {
+        $root->applyToSubTreeNodes(function (ilObjStudyProgramme $prg) use (&$ret, $root_id): void {
             // exclude root node of subtree.
             if ($prg->getId() === $root_id) {
                 return;
@@ -470,7 +470,7 @@ class ilObjStudyProgramme extends ilContainer
     {
         $ret = [];
         $this->applyToSubTreeNodes(
-            function (ilObjStudyProgramme $prg) use (&$ret) {
+            function (ilObjStudyProgramme $prg) use (&$ret): void {
                 if ($prg->getId() === $this->getId()) {
                     return;
                 }

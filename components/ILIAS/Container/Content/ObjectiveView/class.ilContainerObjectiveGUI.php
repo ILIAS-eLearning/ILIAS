@@ -165,7 +165,7 @@ class ilContainerObjectiveGUI extends ilContainerContentGUI
         parent::initRenderer();
         $this->loc_settings = ilLOSettings::getInstanceByObjId($this->getContainerObject()->getId());
         $this->objective_map = $this->buildObjectiveMap();
-        $this->renderer->setItemModifierClosure(function (ilObjectListGUI $a_item_list_gui, array $a_item) {
+        $this->renderer->setItemModifierClosure(function (ilObjectListGUI $a_item_list_gui, array $a_item): void {
             $this->addItemDetails($a_item_list_gui, $a_item);
         });
     }

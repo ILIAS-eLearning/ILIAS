@@ -50,7 +50,7 @@ class Map
 
     public function append(self $other): self
     {
-        array_map(function ($mine, $other) {
+        array_map(function ($mine, $other): void {
             $mine ??= [];
             $other ??= [];
             if (count($mine) + count($other) !== count(array_merge($mine, $other))) {

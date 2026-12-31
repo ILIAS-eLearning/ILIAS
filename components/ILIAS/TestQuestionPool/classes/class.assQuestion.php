@@ -572,7 +572,7 @@ abstract class assQuestion implements Question
         $existing_solutions = $this->lookupForExistingSolutions($active_id, $pass);
 
         $this->getProcessLocker()->executeUserQuestionResultUpdateOperation(
-            function () use ($active_id, $pass, $reached_points, $existing_solutions) {
+            function () use ($active_id, $pass, $reached_points, $existing_solutions): void {
                 $query = "
                     DELETE FROM		tst_test_result
 
@@ -631,7 +631,7 @@ abstract class assQuestion implements Question
 
         $saveStatus = false;
 
-        $this->getProcessLocker()->executePersistWorkingStateLockOperation(function () use ($active_id, $pass, $authorized, &$saveStatus) {
+        $this->getProcessLocker()->executePersistWorkingStateLockOperation(function () use ($active_id, $pass, $authorized, &$saveStatus): void {
             if ($pass === null) {
                 $pass = ilObjTest::_getPass($active_id);
             }
@@ -2435,7 +2435,7 @@ abstract class assQuestion implements Question
 
     public function removeIntermediateSolution(int $active_id, int $pass): void
     {
-        $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(function () use ($active_id, $pass) {
+        $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(function () use ($active_id, $pass): void {
             $this->removeCurrentSolution($active_id, $pass, false);
         });
     }

@@ -100,7 +100,7 @@ class DeletionTest extends TestCase
              });
 
         $mock->method('useCache')
-             ->willReturnCallback(function (bool $a_use) {
+             ->willReturnCallback(function (bool $a_use): void {
              });
 
         // getSubTree acts only on tree $tree_id
@@ -157,7 +157,7 @@ class DeletionTest extends TestCase
 
         // Configure the deleteTree method
         $mock->method('deleteTree')
-             ->willReturnCallback(function (array $node_data) use ($mock, $tree_id) {
+             ->willReturnCallback(function (array $node_data) use ($mock, $tree_id): void {
                  foreach ($mock->getSubTree($node_data) as $subnode) {
                      unset($this->tree_data[$tree_id][$subnode["child"]]);
                  }
@@ -196,7 +196,7 @@ class DeletionTest extends TestCase
 
         // Configure the revokePermission method
         $mock->method('revokePermission')
-             ->willReturnCallback(function (int $ref_id) {
+             ->willReturnCallback(function (int $ref_id): void {
              });
 
         // Configure the getRefIdsWithoutDeletePermission method to return a filtered list of ids
@@ -224,7 +224,7 @@ class DeletionTest extends TestCase
 
         // Configure the delete method
         $mock->method('delete')
-             ->willReturnCallback(function () use ($ref_id, $failing_obj_ids) {
+             ->willReturnCallback(function () use ($ref_id, $failing_obj_ids): void {
                  if (in_array($ref_id, $failing_obj_ids)) {
                      throw new \Exception("Failed to do something");
                  }
@@ -269,40 +269,40 @@ class DeletionTest extends TestCase
 
         // Configure the beforeMoveToTrash method
         $mock->method('beforeMoveToTrash')
-             ->willReturnCallback(function (int $ref_id, array $subnodes) {
+             ->willReturnCallback(function (int $ref_id, array $subnodes): void {
                  $this->log('beforeMoveToTrash: ' . $ref_id);
                  // No return value as the method is void
              });
 
         // Configure the afterMoveToTrash method
         $mock->method('afterMoveToTrash')
-             ->willReturnCallback(function (int $ref_id, int $old_parent_ref_id) {
+             ->willReturnCallback(function (int $ref_id, int $old_parent_ref_id): void {
                  // No return value as the method is void
              });
 
         // Configure the beforeSubtreeRemoval method
         $mock->method('beforeSubtreeRemoval')
-             ->willReturnCallback(function (int $obj_id) {
+             ->willReturnCallback(function (int $obj_id): void {
                  $this->log('beforeSubtreeRemoval: ' . $obj_id);
                  // No return value as the method is void
              });
 
         // Configure the beforeObjectRemoval method
         $mock->method('beforeObjectRemoval')
-             ->willReturnCallback(function (int $obj_id, int $ref_id, string $type, string $title) {
+             ->willReturnCallback(function (int $obj_id, int $ref_id, string $type, string $title): void {
                  $this->log('beforeObjectRemoval: ' . $obj_id);
                  // No return value as the method is void
              });
 
         // Configure the afterObjectRemoval method
         $mock->method('afterObjectRemoval')
-             ->willReturnCallback(function (int $obj_id, int $ref_id, string $type, int $old_parent_ref_id) {
+             ->willReturnCallback(function (int $obj_id, int $ref_id, string $type, int $old_parent_ref_id): void {
                  // No return value as the method is void
              });
 
         // Configure the afterTreeDeletion method
         $mock->method('afterTreeDeletion')
-             ->willReturnCallback(function (int $tree_id, int $child) {
+             ->willReturnCallback(function (int $tree_id, int $child): void {
                  $this->log('afterTreeDeletion: ' . $tree_id . ", " . $child);
                  // No return value as the method is void
              });

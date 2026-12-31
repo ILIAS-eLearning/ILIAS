@@ -132,7 +132,7 @@ class ilLegalDocumentsAdministrationGUI
         $url = $this->admin->targetWithDoc($this, $document, 'addCriterion', 'getFormAction');
         $form = $this->admin->criterionForm($url, $document);
 
-        $form = $this->admin->withFormData($form, function (array $x) use ($document) {
+        $form = $this->admin->withFormData($form, function (array $x) use ($document): void {
             $content = new CriterionContent(...$x[0]['content']);
             $this->returnWithResult($this->config->legalDocuments()->document()->validateCriteriaContent($document->criteria(), $content)->map(
                 fn() => $this->config->legalDocuments()->document()->repository()->createCriterion($document, $content)
@@ -145,11 +145,11 @@ class ilLegalDocumentsAdministrationGUI
     public function editCriterion(): void
     {
         $this->admin->requireEditable();
-        $this->admin->withDocumentAndCriterion(function (Document $document, Criterion $criterion) {
+        $this->admin->withDocumentAndCriterion(function (Document $document, Criterion $criterion): void {
             $this->container->language()->loadLanguageModule('meta');
             $url = $this->admin->targetWithDocAndCriterion($this, $document, $criterion, 'editCriterion', 'getFormAction');
             $form = $this->admin->criterionForm($url, $document, $criterion->content());
-            $form = $this->admin->withFormData($form, function (array $data) use ($document, $criterion) {
+            $form = $this->admin->withFormData($form, function (array $data) use ($document, $criterion): void {
                 $content = new CriterionContent(...$data[0]['content']);
                 $criteria = array_filter($document->criteria(), fn(Criterion $other) => $other->id() !== $criterion->id());
                 $this->returnWithResult($this->config->legalDocuments()->document()->validateCriteriaContent($criteria, $content)->map(
@@ -168,7 +168,7 @@ class ilLegalDocumentsAdministrationGUI
     public function deleteCriterion(): void
     {
         $this->admin->requireEditable();
-        $this->admin->withDocumentAndCriterion(function (Document $document, Criterion $criterion) {
+        $this->admin->withDocumentAndCriterion(function (Document $document, Criterion $criterion): void {
             $this->config->legalDocuments()->document()->repository()->deleteCriterion($criterion->id());
             $this->returnWithMessage('doc_crit_detached', 'documents');
         });
@@ -177,7 +177,7 @@ class ilLegalDocumentsAdministrationGUI
     public function upload(): void
     {
         $this->admin->requireEditable();
-        $this->admin->idOrHash($this, function (Closure $link, string $title, DocumentId $id) {
+        $this->admin->idOrHash($this, function (Closure $link, string $title, DocumentId $id): void {
             $raw_content = $this->admin->uploadContent();
             $sanitised_value = trim((new HTMLPurifier())->purify($raw_content));
             if ($this->admin->isInvalidHTML($sanitised_value)) {
@@ -225,10 +225,10 @@ class ilLegalDocumentsAdministrationGUI
     {
         $this->admin->requireEditable();
         $this->container->tabs()->clearTargets();
-        $this->admin->idOrHash($this, function (Closure $link, string $title, DocumentId $id, bool $may_be_new) {
+        $this->admin->idOrHash($this, function (Closure $link, string $title, DocumentId $id, bool $may_be_new): void {
             $content = fn() => $this->config->legalDocuments()->document()->repository()->findId($id)->map(fn($d) => $d->content());
             $form = $this->admin->documentForm($link, $title, $content, $may_be_new);
-            $form = $this->admin->withFormData($form, function ($data) use (/* $edit_link, */$id) {
+            $form = $this->admin->withFormData($form, function ($data) use (/* $edit_link, */$id): void {
                 $this->config->legalDocuments()->document()->repository()->updateDocumentTitle($id, $data[0]['title']);
                 $this->returnWithMessage('saved_successfully', 'documents');
             });

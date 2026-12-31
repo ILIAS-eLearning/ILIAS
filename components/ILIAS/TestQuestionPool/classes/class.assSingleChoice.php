@@ -370,7 +370,7 @@ class assSingleChoice extends assQuestion implements ilObjQuestionScoringAdjusta
         }
 
         $this->getProcessLocker()->executeUserSolutionUpdateLockOperation(
-            function () use ($active_id, $pass, $authorized) {
+            function () use ($active_id, $pass, $authorized): void {
                 $result = $this->getCurrentSolutionResultSet($active_id, $pass, $authorized);
 
                 $update = -1;

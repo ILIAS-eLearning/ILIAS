@@ -61,7 +61,7 @@ class NotificationsToastProvider extends AbstractToastProvider
                 )
                 ->withIcon($this->getIconByType($notification->getType()))
                 ->withDescription($notification->getObject()->shortDescription)
-                ->withClosedCallable(static function () use ($osd_repository, $notification) {
+                ->withClosedCallable(static function () use ($osd_repository, $notification): void {
                     $osd_repository->deleteOSDNotificationById($notification->getId());
                 });
 

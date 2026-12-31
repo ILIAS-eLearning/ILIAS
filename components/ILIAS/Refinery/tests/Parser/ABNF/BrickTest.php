@@ -218,7 +218,7 @@ class BrickTest extends TestCase
     public static function characterProvider(): array
     {
         $alpha = array_fill(ord('a'), ord('z') - ord('a') + 1, '');
-        array_walk($alpha, function (&$value, int $i) {
+        array_walk($alpha, function (&$value, int $i): void {
             $value = chr($i);
         });
         $alpha = implode('', $alpha);

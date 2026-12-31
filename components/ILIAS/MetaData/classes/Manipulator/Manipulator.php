@@ -429,14 +429,14 @@ class Manipulator implements ManipulatorInterface
      */
     protected function markElementsCreateOrUpdate(array $target_elements, array $values): void
     {
-        array_map(function (ElementInterface $element, ?string $value) {
+        array_map(function (ElementInterface $element, ?string $value): void {
             $element->mark($this->marker_factory, Action::CREATE_OR_UPDATE, $value);
         }, $target_elements, $values);
     }
 
     protected function markElementsDelete(array $target_elements): void
     {
-        array_map(function (ElementInterface $element) {
+        array_map(function (ElementInterface $element): void {
             $element->mark($this->marker_factory, Action::DELETE);
         }, $target_elements);
     }
