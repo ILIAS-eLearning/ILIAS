@@ -38,9 +38,6 @@ class ilObjGroupReferenceListGUI extends ilObjGroupListGUI
         parent::__construct();
     }
 
-    /**
-     * @return string
-     */
     public function getIconImageType(): string
     {
         return 'grpr';

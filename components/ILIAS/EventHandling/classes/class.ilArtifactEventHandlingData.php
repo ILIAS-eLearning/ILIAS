@@ -27,7 +27,6 @@ class ilArtifactEventHandlingData
 
     /**
      * Read the event data stored in the artifact
-     * @return array
      */
     protected function readEventHandlingData(): array
     {

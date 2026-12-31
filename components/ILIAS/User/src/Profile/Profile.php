@@ -70,7 +70,6 @@ interface Profile
 
     /**
      *
-     * @param array $usr_ids
      * @return \Generator<int, Data>
      */
     public function getDataForMultiple(

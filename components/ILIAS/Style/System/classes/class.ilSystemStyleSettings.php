@@ -278,7 +278,6 @@ class ilSystemStyleSettings
 
     /**
      * Gets default Skin of the System
-     * @return string
      */
     public static function getCurrentDefaultSkin(): string
     {

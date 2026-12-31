@@ -134,7 +134,6 @@ class Dataset
     }
 
     /**
-     * @param string $measurement_item_label
      * @param array<string, string> $values key: Dimension name, value: Alternative text as string value or null
      * @return $this
      */

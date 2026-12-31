@@ -49,9 +49,6 @@ class assSingleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringA
         }
     }
 
-    /**
-     * @return bool
-     */
     public function hasInlineFeedback(): bool
     {
         return $this->object->feedbackOBJ->isSpecificAnswerFeedbackAvailable($this->object->getId());
@@ -77,7 +74,6 @@ class assSingleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringA
      * - The settings of an already saved question is preferred
      * - A new question will use the setting of the last edited question by the user
      * @param bool	$checkonly	get the setting for checking a POST
-     * @return bool
      */
     protected function getEditAnswersSingleLine(bool $checkonly = false): bool
     {
@@ -791,11 +787,6 @@ class assSingleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringA
         return $this->ui->renderer()->render($answer_elements);
     }
 
-    /**
-     * @param $aggregate
-     *
-     * @return ilTemplate
-     */
     public function renderAggregateView($aggregate): ilTemplate
     {
         $tpl = new ilTemplate('tpl.il_as_aggregated_answers_table.html', true, true, 'components/ILIAS/TestQuestionPool');
@@ -874,9 +865,6 @@ class assSingleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScoringA
         $form->addItem($choices);
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function saveCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         $input = $form->getItemByPostVar('choice');

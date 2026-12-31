@@ -165,7 +165,6 @@ final class ilLTI1p1ConsumerLaunchParameterBuilder
      * Signs the launch data with OAuth 1.
      *
      * @param array $a_params sign_method, key, secret, token, callback, http_method, url and data
-     * @return array
      * @throws Exception
      */
     public static function signOAuth(array $a_params): array

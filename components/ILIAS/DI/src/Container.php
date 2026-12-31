@@ -167,9 +167,6 @@ class Container extends ServiceContainer
     }
 
 
-    /**
-     * @return \ILIAS\HTTP\Services
-     */
     public function http(): \ILIAS\HTTP\Services
     {
         return $this['http'];

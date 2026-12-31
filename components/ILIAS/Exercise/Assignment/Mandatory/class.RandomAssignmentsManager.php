@@ -171,7 +171,6 @@ class RandomAssignmentsManager
     /**
      * Get mandatory assignments of user
      *
-     * @param int $user_id
      * @return int[] assignment ids
      */
     public function getMandatoryAssignmentsOfUser(int $user_id): array
@@ -214,10 +213,6 @@ class RandomAssignmentsManager
 
     /**
      * Is assignment visible for user
-     *
-     * @param int $ass_id
-     * @param int $user_id
-     * @return bool
      */
     public function isAssignmentVisible(
         int $ass_id,

@@ -59,8 +59,6 @@ class ilECSCmsCourseCommandQueueHandler implements ilECSCommandQueueHandler
 
     /**
      * Check if course allocation is activated for one recipient of the
-     * @param ilECSSetting $server
-     * @param              $a_content_id
      * @return bool
      */
     public function checkAllocationActivation(ilECSSetting $server, $a_content_id): ?bool

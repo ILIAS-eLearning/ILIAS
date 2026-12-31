@@ -441,7 +441,6 @@ class ilPrivacySettings
 
     /**
      * Enable comments export
-     * @return bool
      */
     public function enabledCommentsExport(): bool
     {

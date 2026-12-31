@@ -37,15 +37,10 @@ interface ilAssLacManufacturerInterface
      */
     public function manufacture(string $attribute): ilAssLacAbstractComposite;
 
-    /**
-     * @return string
-     */
     public function getPattern(): string;
 
     /**
      * Matches a delivered string with a the pattern returned by getPattern implemented in the explicit Manufacturer
-     * @param string $subject
-     * @return array
      *@see ManufacturerInterface::getPattern()
      */
     public function match(string $subject): array;

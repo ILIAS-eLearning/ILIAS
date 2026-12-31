@@ -44,9 +44,6 @@ class ilCmiXapiDateDurationInputGUI extends ilDateDurationInputGUI
         return $duration;
     }
 
-    /**
-     * @return ilCmiXapiDateTime|null
-     */
     public function getStartXapiDateTime(): ?ilCmiXapiDateTime
     {
         $xapiDateTime = null;
@@ -60,9 +57,6 @@ class ilCmiXapiDateDurationInputGUI extends ilDateDurationInputGUI
         return $xapiDateTime;
     }
 
-    /**
-     * @return ilCmiXapiDateTime|null
-     */
     public function getEndXapiDateTime(): ?ilCmiXapiDateTime
     {
         $xapiDateTime = null;

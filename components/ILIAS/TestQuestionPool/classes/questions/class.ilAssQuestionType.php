@@ -67,9 +67,6 @@ class ilAssQuestionType
         $this->plugin_name = $plugin_name;
     }
 
-    /**
-     * @return bool
-     */
     public function isImportable(): bool
     {
         if (!$this->is_plugin) {

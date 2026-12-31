@@ -58,7 +58,6 @@ class ilDateTime
      * Create new date object
      * @param int|string following the format given as the second parameter
      * @param int format
-     * @param string
      * @throws ilDateTimeException
      */
     public function __construct($a_date = null, int $a_format = 0, string $a_tz = '')
@@ -97,7 +96,6 @@ class ilDateTime
 
     /**
      * Check if a date is null (Datetime == '0000-00-00 00:00:00', unixtime == 0,...)
-     * @return bool
      */
     public function isNull(): bool
     {
@@ -129,11 +127,8 @@ class ilDateTime
      * compare two dates and check start is before end
      * This method does not consider tz offsets.
      * So you have to take care that both dates are defined in the the same timezone
-     * @param ilDateTime
-     * @param ilDateTime
      * @param string field used for comparison. E.g <code>IL_CAL_YEAR</code> checks if start is one or more years earlier than end
      * @param string timezone
-     * @return bool
      */
     public static function _before(
         ilDateTime $start,
@@ -163,11 +158,8 @@ class ilDateTime
 
     /**
      * Check if two date are equal
-     * @param ilDateTime
-     * @param ilDateTime
      * @param string field used for comparison. E.g <code>IL_CAL_YEAR</code> checks if start is the same years than end
      * @param string timzone
-     * @return bool
      */
     public static function _equals(
         ilDateTime $start,
@@ -200,11 +192,8 @@ class ilDateTime
      * This method does not consider tz offsets.
      * So you have to take care that both dates are defined in the the same timezone
      * @access public
-     * @param ilDateTime
-     * @param ilDateTime
      * @param string field used for comparison. E.g <code>IL_CAL_YEAR</code> checks if start is one or more years after than end
      * @param string timezone
-     * @return bool
      */
     public static function _after(
         ilDateTime $start,
@@ -258,9 +247,6 @@ class ilDateTime
     }
 
     /**
-     * @param string $a_type
-     * @param int    $a_count
-     * @return int|null
      * @todo refactor return type
      */
     public function increment(string $a_type, int $a_count = 1): ?int

@@ -67,7 +67,6 @@ class ilLuceneHighlighterResultParser
 
     /**
      * parse
-     * @return bool
      */
     public function parse(): bool
     {

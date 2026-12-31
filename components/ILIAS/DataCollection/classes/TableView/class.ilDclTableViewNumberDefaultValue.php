@@ -21,7 +21,6 @@ declare(strict_types=1);
 class ilDclTableViewNumberDefaultValue extends ilDclTableViewBaseDefaultValue
 {
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_unique        true
      * @db_is_primary       true
@@ -32,7 +31,6 @@ class ilDclTableViewNumberDefaultValue extends ilDclTableViewBaseDefaultValue
      */
     protected ?int $id;
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        integer
@@ -40,7 +38,6 @@ class ilDclTableViewNumberDefaultValue extends ilDclTableViewBaseDefaultValue
      */
     protected int $tview_set_id;
     /**
-     * @var int
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           4

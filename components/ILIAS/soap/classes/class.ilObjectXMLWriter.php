@@ -219,7 +219,6 @@ class ilObjectXMLWriter extends ilXmlWriter
     /**
      * Append time target settings for items inside of courses
      * @param int $ref_id Reference id of object
-     * @return void
      */
     private function appendTimeTargets(int $a_ref_id): void
     {

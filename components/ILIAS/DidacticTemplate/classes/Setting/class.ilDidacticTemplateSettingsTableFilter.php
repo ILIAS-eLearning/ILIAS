@@ -51,9 +51,6 @@ class ilDidacticTemplateSettingsTableFilter
     private string $target_url;
     private ?ILIAS\UI\Component\Input\Container\Filter\Filter $filter = null;
 
-    /**
-     * @var array
-     */
     private array $filter_values = [];
 
     public function __construct(string $target_url)

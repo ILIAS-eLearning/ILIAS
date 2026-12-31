@@ -25,17 +25,10 @@ declare(strict_types=1);
  */
 class ilCtrlSingleClassPath extends ilCtrlAbstractPath
 {
-    /**
-     * @var ilCtrlContextInterface
-     */
     private ilCtrlContextInterface $context;
 
     /**
      * ilCtrlSingleClassPath Constructor
-     *
-     * @param ilCtrlStructureInterface $structure
-     * @param ilCtrlContextInterface   $context
-     * @param string                   $target_class
      */
     public function __construct(ilCtrlStructureInterface $structure, ilCtrlContextInterface $context, string $target_class)
     {
@@ -57,8 +50,6 @@ class ilCtrlSingleClassPath extends ilCtrlAbstractPath
      * If the given class cannot be reached from the context's
      * baseclass this instance must be given a class array instead.
      *
-     * @param string $target_class
-     * @return string
      * @throws ilCtrlException if the class has no relations or cannot
      *                         reach the baseclass of this context.
      */

@@ -123,10 +123,6 @@ trait ilTestBaseTestCaseTrait
         }
     }
 
-    /**
-     * @param string $name
-     * @param mixed  $value
-     */
     protected function setGlobalVariable(string $name, mixed $value): void
     {
         global $DIC;

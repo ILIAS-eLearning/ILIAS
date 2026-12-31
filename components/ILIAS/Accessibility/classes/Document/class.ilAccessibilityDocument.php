@@ -24,7 +24,6 @@ class ilAccessibilityDocument extends ActiveRecord implements ilAccessibilitySig
     public const TABLE_NAME = 'acc_documents';
 
     /**
-     * @var int
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           4
@@ -34,7 +33,6 @@ class ilAccessibilityDocument extends ActiveRecord implements ilAccessibilitySig
     protected ?int $id;
 
     /**
-     * @var int
      * @con_has_field   true
      * @con_fieldtype   integer
      * @con_length      4
@@ -42,7 +40,6 @@ class ilAccessibilityDocument extends ActiveRecord implements ilAccessibilitySig
     protected ?int $creation_ts = 0;
 
     /**
-     * @var int
      * @con_has_field   true
      * @con_fieldtype   integer
      * @con_length      4
@@ -50,7 +47,6 @@ class ilAccessibilityDocument extends ActiveRecord implements ilAccessibilitySig
     protected ?int $modification_ts = 0;
 
     /**
-     * @var int
      * @con_has_field   true
      * @con_fieldtype   integer
      * @con_length      4
@@ -58,7 +54,6 @@ class ilAccessibilityDocument extends ActiveRecord implements ilAccessibilitySig
     protected ?int $owner_usr_id = 0;
 
     /**
-     * @var int
      * @con_has_field   true
      * @con_fieldtype   integer
      * @con_length      4
@@ -66,7 +61,6 @@ class ilAccessibilityDocument extends ActiveRecord implements ilAccessibilitySig
     protected ?int $last_modified_usr_id = 0;
 
     /**
-     * @var int
      * @con_has_field   true
      * @con_fieldtype   integer
      * @con_length      4
@@ -74,7 +68,6 @@ class ilAccessibilityDocument extends ActiveRecord implements ilAccessibilitySig
     protected ?int $sorting = 0;
 
     /**
-     * @var string
      * @db_has_field        true
      * @db_fieldtype        text
      * @db_length           255
@@ -82,7 +75,6 @@ class ilAccessibilityDocument extends ActiveRecord implements ilAccessibilitySig
     protected ?string $title = '';
 
     /**
-     * @var string
      * @db_has_field        true
      * @db_fieldtype        clob
      */

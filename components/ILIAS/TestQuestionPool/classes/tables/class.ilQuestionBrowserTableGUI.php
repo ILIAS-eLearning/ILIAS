@@ -172,17 +172,11 @@ class ilQuestionBrowserTableGUI extends ilTable2GUI
         }
     }
 
-    /**
-     * @return bool
-     */
     public function isQuestionCommentingEnabled(): bool
     {
         return $this->questionCommentingEnabled;
     }
 
-    /**
-     * @param bool $questionCommentingEnabled
-     */
     public function setQuestionCommentingEnabled(bool $questionCommentingEnabled): void
     {
         $this->questionCommentingEnabled = $questionCommentingEnabled;
@@ -359,7 +353,6 @@ class ilQuestionBrowserTableGUI extends ilTable2GUI
      * fill row
      * @access public
      * @param
-     * @return void
      */
     public function fillRow(array $a_set): void
     {
@@ -527,10 +520,6 @@ class ilQuestionBrowserTableGUI extends ilTable2GUI
         return $this->writeAccess;
     }
 
-    /**
-     * @param string $a_field
-     * @return bool
-     */
     public function numericOrdering(string $a_field): bool
     {
         if (in_array($a_field, ['points', 'created', 'tstamp', 'comments'])) {

@@ -196,9 +196,6 @@ class ilLTIAdvantagePlatformConnection extends Platform
         return $this->getMessagePage($url, self::MESSAGE_DEEP_LINKING_REQUEST, $parameters, $state, true);
     }
 
-    /**
-     * @param array $parameters
-     */
     private function getMessagePage(string $url, string $type, array $parameters, string $hint, bool $embedded): string
     {
         self::$browserStorageFrame = $embedded ? self::STORAGE_FRAME_PARENT : null;
@@ -206,12 +203,6 @@ class ilLTIAdvantagePlatformConnection extends Platform
         return $this->sendMessage($url, $type, $parameters, '', (string) $parameters['user_id'], $hint);
     }
 
-    /**
-     * @param string $url
-     * @param string $loginHint
-     * @param string|null $ltiMessageHint
-     * @param array $params
-     */
     protected function onInitiateLogin(string &$url, string &$loginHint, ?string &$ltiMessageHint, array $params): void
     {
         self::getLogins()->add((string) $ltiMessageHint, [

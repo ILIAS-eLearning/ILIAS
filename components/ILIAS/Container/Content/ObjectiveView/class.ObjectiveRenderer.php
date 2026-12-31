@@ -402,11 +402,7 @@ class ObjectiveRenderer
     }*/
 
     /**
-     * @param int                 $a_objective_id
-     * @param bool                $a_has_lo_page
      * @param \ilAccordionGUI|null $a_accordion if not given, returned as string
-     * @param array|null          $a_lo_result
-     * @return string
      * @throws \ilTemplateException
      */
     protected function renderObjective(
@@ -642,19 +638,8 @@ class ObjectiveRenderer
 
     /**
      * Render progress meter
-     * @param int|null    $a_perc_result
-     * @param int|null    $a_perc_limit
-     * @param int|null    $a_compare_value
-     * @param string|null $a_caption
-     * @param string|null $a_url
      * @param string|null $a_tt_id (deprecated, does not seem to be used)
      * @param string|null $a_tt_txt (deprecated, does not seem to be used)
-     * @param string|null $a_next_step
-     * @param bool        $a_sub
-     * @param int         $a_sub_style
-     * @param string      $a_main_text
-     * @param string      $a_required_text
-     * @return string
      */
     public static function renderProgressMeter(
         ?int $a_perc_result = null,

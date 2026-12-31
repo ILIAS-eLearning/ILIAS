@@ -110,7 +110,6 @@ class ilAssQuestionLifecycle implements ToNormalized, FromNormalized
     }
 
     /**
-     * @param ilLanguage $lng
      * @return array<string, string>
      */
     public function getSelectOptions(ilLanguage $lng): array

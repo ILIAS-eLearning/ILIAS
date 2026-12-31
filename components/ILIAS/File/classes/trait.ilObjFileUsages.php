@@ -23,8 +23,6 @@
 trait ilObjFileUsages
 {
     /**
-     * @param        $a_type
-     * @param        $a_id
      * @deprecated
      */
     // FSX
@@ -57,9 +55,6 @@ trait ilObjFileUsages
     }
 
     /**
-     * @param        $a_file_id
-     * @param        $a_type
-     * @param        $a_id
      * @deprecated
      */
     public static function _saveUsage(

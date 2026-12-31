@@ -51,9 +51,6 @@ class ilAssLacLegendGUI
 
     /**
      * ilAssLacLegendGUI constructor.
-     * @param ilGlobalTemplateInterface $pageTemplate
-     * @param ilLanguage $lng
-     * @param \ILIAS\UI\Factory $uiFactory
      */
     public function __construct(
         ilGlobalTemplateInterface $pageTemplate,
@@ -79,9 +76,6 @@ class ilAssLacLegendGUI
         $this->questionOBJ = $questionOBJ;
     }
 
-    /**
-     * @return \ILIAS\UI\Component\Modal\Modal
-     */
     public function get(): \ILIAS\UI\Component\Modal\Modal
     {
         $this->pageTemplate->addCss('assets/css/lac_legend.css');
@@ -101,7 +95,6 @@ class ilAssLacLegendGUI
     }
 
     /**
-     * @return ilTemplate
      * @throws ilTemplateException
      */
     protected function getTemplate(): ilTemplate
@@ -114,9 +107,6 @@ class ilAssLacLegendGUI
         );
     }
 
-    /**
-     * @param ilTemplate $tpl
-     */
     private function renderCommonLegendPart(ilTemplate $tpl): void
     {
         $tpl->setVariable(
@@ -132,9 +122,6 @@ class ilAssLacLegendGUI
         }
     }
 
-    /**
-     * @param ilTemplate $tpl
-     */
     private function renderQuestSpecificLegendPart(ilTemplate $tpl): void
     {
         $tpl->setVariable(
@@ -152,9 +139,6 @@ class ilAssLacLegendGUI
         }
     }
 
-    /**
-     * @param ilTemplate $tpl
-     */
     private function renderQuestSpecificExamples(ilTemplate $tpl): void
     {
         $tpl->setVariable(
@@ -173,8 +157,6 @@ class ilAssLacLegendGUI
     }
 
     /**
-     * @param string $questionType
-     * @param string $exampleCode
      * @return string[]
      */
     private function buildLangVarsByExampleCode(string $questionType, string $exampleCode): array
@@ -184,11 +166,6 @@ class ilAssLacLegendGUI
         return [$langVar . '_e', $langVar . '_d'];
     }
 
-    /**
-     * @param ilTemplate $tpl
-     * @param string $langVarE
-     * @param string $langVarD
-     */
     private function renderExample(ilTemplate $tpl, string $langVarE, string $langVarD): void
     {
         $tpl->setCurrentBlock('quest_specific_examples');
@@ -261,9 +238,7 @@ class ilAssLacLegendGUI
     }
 
     /**
-     * @param ilTemplate $tpl
      * @param string[] $examples
-     * @param string $questionType
      */
     private function renderExamples(ilTemplate $tpl, array $examples, string $questionType): void
     {

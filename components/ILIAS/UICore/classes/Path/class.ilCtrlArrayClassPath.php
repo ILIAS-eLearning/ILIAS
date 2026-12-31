@@ -25,16 +25,11 @@ declare(strict_types=1);
  */
 class ilCtrlArrayClassPath extends ilCtrlAbstractPath
 {
-    /**
-     * @var ilCtrlContextInterface
-     */
     private ilCtrlContextInterface $context;
 
     /**
      * ilCtrlArrayClassPath Constructor
      *
-     * @param ilCtrlStructureInterface $structure
-     * @param ilCtrlContextInterface   $context
      * @param string[]                 $target_classes
      */
     public function __construct(ilCtrlStructureInterface $structure, ilCtrlContextInterface $context, array $target_classes)
@@ -57,7 +52,6 @@ class ilCtrlArrayClassPath extends ilCtrlAbstractPath
      * path an according exception will be thrown.
      *
      * @param string[] $target_classes
-     * @return string
      * @throws ilCtrlException if classes within the classes array
      *                         are not related.
      */

@@ -388,7 +388,6 @@ class ilAppointmentPresentationGUI implements ilCalendarAppointmentPresentation
     }
 
     /**
-     * @param int $a_obj_id
      * @return int[]
      */
     public function getReadableRefIds(int $a_obj_id): array

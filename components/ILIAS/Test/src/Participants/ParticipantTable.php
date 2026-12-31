@@ -322,8 +322,6 @@ class ParticipantTable implements DataRetrieval
     }
 
     /**
-     * @param FieldFactory $field_factory
-     *
      * @return array<string, FilterInput>
      */
     private function getFilterFields(FieldFactory $field_factory): array

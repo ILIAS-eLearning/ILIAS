@@ -52,7 +52,6 @@ class ilAssLacResultOfAnswerOfCurrentQuestionExpression extends ilAssLacAbstract
 
     /**
      * Get the Pattern to match relevant informations for an Expression
-     * @return string
      */
     public function getPattern(): string
     {
@@ -79,9 +78,6 @@ class ilAssLacResultOfAnswerOfCurrentQuestionExpression extends ilAssLacAbstract
         return null;
     }
 
-    /**
-     * @return int
-     */
     public function getAnswerIndex(): int
     {
         return $this->answer_index;
@@ -89,7 +85,6 @@ class ilAssLacResultOfAnswerOfCurrentQuestionExpression extends ilAssLacAbstract
 
     /**
      * Get the value of this Expression
-     * @return string
      */
     public function getValue(): string
     {
@@ -98,7 +93,6 @@ class ilAssLacResultOfAnswerOfCurrentQuestionExpression extends ilAssLacAbstract
 
     /**
      * Get a human readable description of the Composite element
-     * @return string
      */
     public function getDescription(): string
     {

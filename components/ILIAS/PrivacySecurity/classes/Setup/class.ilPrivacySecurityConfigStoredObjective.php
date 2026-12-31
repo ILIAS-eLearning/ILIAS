@@ -25,9 +25,6 @@ use ILIAS\Setup;
  */
 class ilPrivacySecurityConfigStoredObjective implements Setup\Objective
 {
-    /**
-     * @var    ilPrivacySecuritySetupConfig
-     */
     protected ilPrivacySecuritySetupConfig $config;
 
     public function __construct(ilPrivacySecuritySetupConfig $config)

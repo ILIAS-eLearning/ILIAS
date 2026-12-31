@@ -180,7 +180,6 @@ readonly class ilSessionReminderCheck
 
     /**
      * @param mixed $data
-     * @return ResponseInterface
      */
     private function toJsonResponse($data): ResponseInterface
     {

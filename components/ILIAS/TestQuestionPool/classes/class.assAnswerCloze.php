@@ -43,8 +43,6 @@ class assAnswerCloze extends ASS_AnswerSimple
      *
      * A string value defining the upper bound
      * of a numeric value
-     *
-     * @var string
      */
     protected ?string $upperBound;
 
@@ -119,8 +117,6 @@ class assAnswerCloze extends ASS_AnswerSimple
 
     /**
      * Returns the lower bound
-     *
-     * @return null|string
      */
     public function getLowerBound(): ?string
     {
@@ -129,25 +125,17 @@ class assAnswerCloze extends ASS_AnswerSimple
 
     /**
      * Returns the upper bound
-     *
-     * @return null|string
      */
     public function getUpperBound(): ?string
     {
         return $this->upperBound;
     }
 
-    /**
-     * @param int $gap_size
-     */
     public function setGapSize(int $gap_size): void
     {
         $this->gap_size = $gap_size;
     }
 
-    /**
-     * @return int
-     */
     public function getGapSize(): int
     {
         return $this->gap_size;

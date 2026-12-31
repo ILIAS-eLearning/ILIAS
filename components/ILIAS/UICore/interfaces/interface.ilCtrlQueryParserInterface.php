@@ -23,7 +23,6 @@ interface ilCtrlQueryParserInterface
 {
     /**
      * Must return an associative array of key => value pairs from the given query string.
-     * @param string $query_string
      * @return array<string, string>
      */
     public function parseQueriesOfURL(string $query_string): array;

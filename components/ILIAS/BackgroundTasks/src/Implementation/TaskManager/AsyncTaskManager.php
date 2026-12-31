@@ -81,9 +81,6 @@ class AsyncTaskManager extends BasicTaskManager
         $DIC->logger()->bgtk()->info("Calling webserver successful");
     }
 
-    /**
-     * @return bool|null
-     */
     public function runAsync(): ?bool
     {
         global $DIC, $ilIliasIniFile;

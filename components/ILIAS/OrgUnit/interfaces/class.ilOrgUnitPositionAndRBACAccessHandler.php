@@ -24,17 +24,14 @@
 interface ilOrgUnitPositionAndRBACAccessHandler
 {
     /**
-     * @param string $rbac_perm
      * @param string $pos_perm           See the list of
      *                                   available permissions in interface
      *                                   ilOrgUnitPositionAccessHandler
      * @param int    $ref_id             Reference-ID of the desired Object in the tree
-     * @return bool
      */
     public function checkRbacOrPositionPermissionAccess(string $rbac_perm, string $pos_perm, int $ref_id): bool;
 
     /**
-     * @param string $rbac_perm
      * @param string $pos_perm           See the list of
      *                                   available permissions in interface
      *                                   ilOrgUnitPositionAccessHandler

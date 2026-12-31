@@ -56,7 +56,6 @@ class Factory
      * Get an error result.
      *
      * @param string|\Exception $e
-     * @return Result
      */
     public function error($e): Result
     {

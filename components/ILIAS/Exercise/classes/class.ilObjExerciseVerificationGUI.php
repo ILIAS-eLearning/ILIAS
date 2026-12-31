@@ -163,10 +163,6 @@ class ilObjExerciseVerificationGUI extends ilObject2GUI
         $ctrl->redirectByClass("ilsharedresourceGUI");
     }
 
-    /**
-     * @param mixed $default
-     * @return mixed|null
-     */
     protected function getRequestValue(string $key, mixed $default = null): mixed
     {
         if (isset($this->request->getQueryParams()[$key])) {

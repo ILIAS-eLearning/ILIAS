@@ -34,9 +34,7 @@ class ilUnitTableGUI extends ilTable2GUI
     private RequestDataCollector $request;
 
     /**
-     * @param ilUnitConfigurationGUI         $controller
      * @param string                         $default_cmd
-     * @param assFormulaQuestionUnitCategory $category
      */
     public function __construct(ilUnitConfigurationGUI $controller, $default_cmd, assFormulaQuestionUnitCategory $category)
     {
@@ -87,9 +85,6 @@ class ilUnitTableGUI extends ilTable2GUI
         $this->setRowTemplate('tpl.unit_row_html', 'components/ILIAS/TestQuestionPool');
     }
 
-    /**
-     * @param array $a_set
-     */
     public function fillRow(array $a_set): void
     {
         /**

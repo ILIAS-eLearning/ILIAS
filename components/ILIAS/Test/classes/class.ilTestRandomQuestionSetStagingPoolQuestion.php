@@ -46,17 +46,11 @@ class ilTestRandomQuestionSetStagingPoolQuestion
      */
     protected $question_id;
 
-    /**
-     * @param ilDBInterface $db
-     */
     public function __construct(ilDBInterface $db)
     {
         $this->db = $db;
     }
 
-    /**
-     * @return int
-     */
     public function getTestId(): int
     {
         return $this->test_id;

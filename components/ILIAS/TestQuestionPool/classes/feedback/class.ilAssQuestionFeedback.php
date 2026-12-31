@@ -68,10 +68,6 @@ abstract class ilAssQuestionFeedback
      *
      * @final
      * @access public
-     * @param assQuestion $questionOBJ
-     * @param ilCtrl $ctrl
-     * @param ilDBInterface $db
-     * @param ilLanguage $lng
      */
     final public function __construct(assQuestion $questionOBJ, ilCtrl $ctrl, ilDBInterface $db, ilLanguage $lng)
     {
@@ -139,7 +135,6 @@ abstract class ilAssQuestionFeedback
      *
      * @abstract
      * @access public
-     * @param ilPropertyFormGUI $form
      */
     abstract public function completeSpecificFormProperties(ilPropertyFormGUI $form): void;
 

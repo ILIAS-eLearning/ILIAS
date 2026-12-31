@@ -43,8 +43,6 @@ abstract class ilMathBaseAdapterTestCase extends TestCase
      * In PHPUnit 8 the ScalarComparators uses a strict string comparison, so numbers with a different amount of trailing
      * 0 decimals are not equal anymore
      * @see \SebastianBergmann\Comparator\ScalarComparator
-     * @param string $expected
-     * @param string $actual
      */
     private function assertEqualNumbers(string $expected, string $actual): void
     {
@@ -132,9 +130,6 @@ abstract class ilMathBaseAdapterTestCase extends TestCase
         $this->mathAdapter->mod(1, 0);
     }
 
-    /**
-     * @return array
-     */
     public static function addData(): array
     {
         return [
@@ -142,9 +137,6 @@ abstract class ilMathBaseAdapterTestCase extends TestCase
         ];
     }
 
-    /**
-     * @return array
-     */
     public static function subData(): array
     {
         return [
@@ -152,9 +144,6 @@ abstract class ilMathBaseAdapterTestCase extends TestCase
         ];
     }
 
-    /**
-     * @return array
-     */
     public static function mulData(): array
     {
         return [
@@ -164,9 +153,6 @@ abstract class ilMathBaseAdapterTestCase extends TestCase
         ];
     }
 
-    /**
-     * @return array
-     */
     public static function divData(): array
     {
         return [
@@ -176,9 +162,6 @@ abstract class ilMathBaseAdapterTestCase extends TestCase
         ];
     }
 
-    /**
-     * @return array
-     */
     public static function modData(): array
     {
         return [
@@ -186,9 +169,6 @@ abstract class ilMathBaseAdapterTestCase extends TestCase
         ];
     }
 
-    /**
-     * @return array
-     */
     public static function sqrtData(): array
     {
         return [
@@ -199,9 +179,6 @@ abstract class ilMathBaseAdapterTestCase extends TestCase
         ];
     }
 
-    /**
-     * @return array
-     */
     public static function powData(): array
     {
         return [
@@ -209,9 +186,6 @@ abstract class ilMathBaseAdapterTestCase extends TestCase
         ];
     }
 
-    /**
-     * @return array
-     */
     public static function equalsData(): array
     {
         return [

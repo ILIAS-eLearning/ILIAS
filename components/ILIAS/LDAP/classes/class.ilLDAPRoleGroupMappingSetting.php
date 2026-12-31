@@ -213,7 +213,6 @@ class ilLDAPRoleGroupMappingSetting
 
     /**
      * set Member Attribute Value is DN
-     * @param bool $a_value
      */
     public function setMemberISDN(bool $a_value): void
     {

@@ -40,8 +40,6 @@ final class ilLTIAdvantagePlatformMembershipService
     /**
      * The parameters of a launch that give the tool the membership URL of the context, which celtic/lti turns
      * into the claim of the service. None when the tool may not read the members or the context has none.
-     *
-     * @return array
      */
     public static function getLaunchParameters(ilObjLTITool $object, int $context_ref_id): array
     {
@@ -127,8 +125,6 @@ final class ilLTIAdvantagePlatformMembershipService
     /**
      * The roles of the members by user, as a launch gives them: admins and tutors are instructors, members
      * are learners, and everybody is a learner for a tool that always gets learners.
-     *
-     * @return array
      */
     private function getRoles(ilParticipants $participants, ilLTITool $tool): array
     {
@@ -151,9 +147,6 @@ final class ilLTIAdvantagePlatformMembershipService
 
     /**
      * The member as the tool knows the user, null when the tool cannot know them.
-     *
-     * @param array $roles
-     * @return array|null
      */
     private function getMember(ilObjLTITool $object, int $usr_id, array $roles, bool $blocked): ?array
     {

@@ -53,26 +53,16 @@ class ilAssLacOperatorNotSupportedByExpression extends ilAssLacException impleme
         ));
     }
 
-    /**
-     * @return string
-     */
     public function getExpression(): string
     {
         return $this->expression;
     }
 
-    /**
-     * @return string
-     */
     public function getOperator(): string
     {
         return $this->operator;
     }
 
-    /**
-     * @param ilLanguage $lng
-     * @return string
-     */
     public function getFormAlert(ilLanguage $lng): string
     {
         return sprintf(

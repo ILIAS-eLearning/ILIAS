@@ -100,8 +100,6 @@ final class ilLTILibraryLogger extends AbstractLogger
 
     /**
      * The ids that tell a request apart in the logs of both sides, as key=value, without the empty ones.
-     *
-     * @param array $ids
      */
     public static function describe(array $ids): string
     {

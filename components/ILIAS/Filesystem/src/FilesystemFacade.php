@@ -42,10 +42,6 @@ final class FilesystemFacade implements Filesystem
      * FilesystemFacade constructor.
      *
      * Creates a new instance of the facade with the provided access classes.
-     *
-     * @param FileStreamAccess $fileStreamAccess
-     * @param FileAccess       $fileAccess
-     * @param DirectoryAccess  $directoryAccess
      */
     public function __construct(
         private FileStreamAccess $fileStreamAccess,

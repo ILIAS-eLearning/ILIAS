@@ -29,14 +29,6 @@ abstract class ilRepositoryObjectPlugin extends ilPlugin
      * Only very little classes seem to care about this:
      *    - Services/Repository/classes/class.ilRepositoryObjectPlugin.php
      *    - Modules/OrgUnit/classes/Extension/class.ilOrgUnitExtensionPlugin.php
-     *
-     * @param string $a_ctype
-     * @param string $a_cname
-     * @param string $a_slot_id
-     * @param string $a_pname
-     * @param string $a_img
-     *
-     * @return string
      */
     public static function _getImagePath(string $a_ctype, string $a_cname, string $a_slot_id, string $a_pname, string $a_img): string
     {

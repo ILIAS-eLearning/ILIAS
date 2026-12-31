@@ -146,8 +146,6 @@ class ilExcIndividualDeadline
     /**
      * Get starting timestamp data for an assignment.
      * This is mainly used by ilExAssignment to determine the calculated deadlines
-     * @param int $a_ass_id
-     * @return array
      */
     public static function getStartingTimestamps(int $a_ass_id): array
     {

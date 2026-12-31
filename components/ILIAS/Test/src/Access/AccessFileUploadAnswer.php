@@ -144,11 +144,7 @@ class AccessFileUploadAnswer implements SimpleAccess
     }
 
     /**
-     * @param int $test_id
      * @param int[] $references
-     * @param string $file
-     *
-     * @return bool
      */
     private function roleBasedCheck(int $test_id, array $references, string $file): bool
     {
@@ -156,11 +152,7 @@ class AccessFileUploadAnswer implements SimpleAccess
     }
 
     /**
-     * @param int $test_id
      * @param int[] $references
-     * @param string $file
-     *
-     * @return bool
      */
     private function canAccessResults(int $test_id, array $references, string $file): bool
     {
@@ -175,8 +167,6 @@ class AccessFileUploadAnswer implements SimpleAccess
     }
 
     /**
-     * @param string $path
-     *
      * @return null|array{test: int, path: string}
      */
     private function pathAndTestId(string $path): ?array

@@ -42,9 +42,6 @@ class ilLTIConsumerResultService
      */
     protected int $availability = 0;
 
-    /**
-     * @var float
-     */
     protected float $mastery_score = 1;
 
     /**
@@ -272,9 +269,6 @@ class ilLTIConsumerResultService
 
     /**
      * Answers with a response template, with the placeholders every response shares and the given ones replaced.
-     *
-     * @param string $a_name
-     * @param array $replacements
      */
     private function respond(string $a_name, array $replacements = []): void
     {

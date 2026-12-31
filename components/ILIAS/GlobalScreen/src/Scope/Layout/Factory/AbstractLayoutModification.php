@@ -83,10 +83,6 @@ abstract class AbstractLayoutModification implements LayoutModification
         return $clone;
     }
 
-    /**
-     * @param Closure $closure
-     * @return LayoutModification|ContentModification|MainBarModification|MetaBarModification|BreadCrumbsModification|LogoModification|FooterModification
-     */
     final public function withModification(Closure $closure): LayoutModification
     {
         $clone = clone $this;
@@ -118,9 +114,6 @@ abstract class AbstractLayoutModification implements LayoutModification
         }
     }
 
-    /**
-     * @return bool
-     */
     private function checkClosure(): bool
     {
         $closure = $this->modification;

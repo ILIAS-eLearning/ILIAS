@@ -34,7 +34,6 @@ abstract class ilUnitCategoryTableGUI extends ilTable2GUI
     private \ILIAS\Refinery\Factory $refinery;
 
     /**
-     * @param ilUnitConfigurationGUI $controller
      * @param string                 $cmd
      */
     public function __construct(ilUnitConfigurationGUI $controller, $cmd)
@@ -85,9 +84,6 @@ abstract class ilUnitCategoryTableGUI extends ilTable2GUI
 
     abstract protected function populateTitle(): void;
 
-    /**
-     * @param array $row
-     */
     public function fillRow(array $row): void
     {
         global $DIC;

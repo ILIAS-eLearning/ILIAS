@@ -74,7 +74,6 @@ class ilShellUtil
      * Parse convert version string, e.g. 6.3.8-3, into integer
      *
      * @param string $a_version w.x.y-z
-     * @return int
      */
     protected static function processConvertVersion(string $a_version): int
     {
@@ -190,7 +189,6 @@ class ilShellUtil
     /**
      * execute convert command
      *
-     * @param string $args
      * @static
      *
      */

@@ -88,7 +88,6 @@ class InternalGUIService
     /**
      * Get request wrapper. If dummy data is provided the usual http wrapper will
      * not be used.
-     * @return GUIRequest
      */
     public function request(
         ?array $query_params = null,

@@ -115,8 +115,7 @@ class ilObjBibliographic extends ilObject2
 
     /**
      * Create object
-     *
-     * @param bool $clone_mode*/
+     */
     protected function doCreate(bool $clone_mode = false): void
     {
         if ($this->upload_service->hasUploads()) {

@@ -58,7 +58,6 @@ class Sorting
     /**
      * @param array{badge: ilBadge, assignment: ilBadgeAssignment} $badge_and_assignment
      * @param array{badge: ilBadge, assignment: ilBadgeAssignment} $other
-     * @return int
      */
     public function compare(array $badge_and_assignment, array $other): int
     {

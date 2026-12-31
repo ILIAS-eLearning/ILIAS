@@ -168,9 +168,6 @@ class ilAnswerWizardInputGUI extends ilTextInputGUI
         return $this->allowMove;
     }
 
-    /**
-     * @return bool
-     */
     public function isAddRemoveAllowed(): bool
     {
         return $this->allowAddRemove;
@@ -364,7 +361,6 @@ class ilAnswerWizardInputGUI extends ilTextInputGUI
     }
 
     /**
-     * @param $lng
      * @return mixed
      */
     protected function getTextInputLabel($lng)
@@ -373,7 +369,6 @@ class ilAnswerWizardInputGUI extends ilTextInputGUI
     }
 
     /**
-     * @param $lng
      * @return mixed
      */
     protected function getPointsInputLabel($lng)
@@ -381,9 +376,6 @@ class ilAnswerWizardInputGUI extends ilTextInputGUI
         return $lng->txt('points');
     }
 
-    /**
-     * @return string
-     */
     protected function getTemplate(): string
     {
         return "tpl.prop_answerwizardinput.html";

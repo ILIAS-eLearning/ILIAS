@@ -28,9 +28,6 @@ class NullPluginIdentification implements IdentificationInterface
 {
     /**
      * NullPluginIdentification constructor.
-     * @param string $plugin_id
-     * @param string $identification
-     * @param string $internal_identifier
      */
     public function __construct(private string $plugin_id, private string $identification = "", private string $internal_identifier = "")
     {

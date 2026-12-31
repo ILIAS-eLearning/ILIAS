@@ -70,18 +70,11 @@ class ilAssLacExpressionNotSupportedByQuestion extends ilAssLacException impleme
         return $this->question_index;
     }
 
-    /**
-     * @return string
-     */
     public function getExpression(): string
     {
         return $this->expression;
     }
 
-    /**
-     * @param ilLanguage $lng
-     * @return string
-     */
     public function getFormAlert(ilLanguage $lng): string
     {
         if ($this->getQuestionIndex() === null) {

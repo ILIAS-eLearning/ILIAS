@@ -37,7 +37,6 @@ class ilObjectMetaDataBlockGUI extends ilBlockGUI
      * Takes as an optional second input an array consisting of the object
      * that the method that should be called back to belongs to, and
      * a string with the name of the method.
-     * @param ilAdvancedMDRecord                    $record
      * @param null|array{0: ilObject, 1: string}    $decorator_callback
      */
     public function __construct(ilAdvancedMDRecord $record, ?array $decorator_callback = null)

@@ -86,8 +86,6 @@ class SettingsDBRepository
 
     /**
      * Unix time from survey date
-     * @param string
-     * @return int
      */
     protected function toUnixTS(
         string $date

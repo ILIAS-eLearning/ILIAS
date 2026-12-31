@@ -24,9 +24,6 @@ declare(strict_types=1);
  */
 class ilADTLocalizedTextDefinition extends ilADTDefinition
 {
-    /**
-     * @var array
-     */
     private array $active_languages = [];
     private string $default_language = '';
     private ?int $max_length = null;
@@ -74,25 +71,16 @@ class ilADTLocalizedTextDefinition extends ilADTDefinition
         return $a_adt instanceof ilADTLocalizedText;
     }
 
-    /**
-     * @return string
-     */
     public function getDefaultLanguage(): string
     {
         return $this->default_language;
     }
 
-    /**
-     * @param string $default_language
-     */
     public function setDefaultLanguage(string $default_language): void
     {
         $this->default_language = $default_language;
     }
 
-    /**
-     * @return bool
-     */
     public function supportsTranslations(): bool
     {
         return strlen($this->getDefaultLanguage()) > 0;

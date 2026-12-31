@@ -41,7 +41,6 @@ interface FeatureConfig
     /**
      * If raters rate single persons (appraisees) this mode is activated.
      * Otherwise the participants screen will be shown
-     * @return bool
      */
     public function usesAppraisees(): bool;
 }

@@ -172,9 +172,6 @@ class ilPortfolioAccessHandler implements ilWACCheckingClass
 
     /**
      * Set permissions after creating node/object
-     *
-     * @param int $a_parent_node_id
-     * @param int $a_node_id
      */
     public function setPermissions(
         int $a_parent_node_id,

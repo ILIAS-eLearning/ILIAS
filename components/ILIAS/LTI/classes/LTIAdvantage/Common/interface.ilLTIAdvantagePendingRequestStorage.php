@@ -33,8 +33,6 @@ interface ilLTIAdvantagePendingRequestStorage
 
     /**
      * Keeps the request, replacing one with the same session, kind and key.
-     *
-     * @param array $request
      */
     public function write(string $session, string $kind, string $key, array $request, int $created): void;
 

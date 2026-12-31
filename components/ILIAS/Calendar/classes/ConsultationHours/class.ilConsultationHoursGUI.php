@@ -318,9 +318,6 @@ class ilConsultationHoursGUI
 
     /**
      * Assign users to an appointment
-     * @param array $users
-     * @param int   $a_app
-     * @param bool  $a_redirect
      * @return int[] $unassigned_users
      * @throws ilCtrlException
      */

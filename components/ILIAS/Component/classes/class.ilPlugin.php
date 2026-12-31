@@ -38,9 +38,6 @@ abstract class ilPlugin
     protected ProviderCollection $provider_collection;
     protected string $message = '';
 
-    /**
-     * @return string
-     */
     public function getMessage(): string
     {
         return $this->message;
@@ -105,8 +102,6 @@ abstract class ilPlugin
     /**
      * Only very little classes seem to care about this:
      *     - Services/COPage/classes/class.ilPCPluggedGUI.php
-     *
-     * @return string
      */
     public function getVersion(): string
     {

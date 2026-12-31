@@ -676,9 +676,6 @@ class assMultipleChoice extends assQuestion implements ilObjAnswerScoringAdjusta
         $this->answers = $answers;
     }
 
-    /**
-     * @param ilAssSelfAssessmentMigrator $migrator
-     */
     protected function lmMigrateQuestionTypeSpecificContent(ilAssSelfAssessmentMigrator $migrator): void
     {
         foreach ($this->getAnswers() as $answer) {
@@ -775,8 +772,6 @@ class assMultipleChoice extends assQuestion implements ilObjAnswerScoringAdjusta
      * 1 - Feedback is shown for all answer options.
      * 2 - Feedback is shown for all checked/selected options.
      * 3 - Feedback is shown for all correct options.
-     *
-     * @return integer
      */
     public function getSpecificFeedbackSetting(): int
     {

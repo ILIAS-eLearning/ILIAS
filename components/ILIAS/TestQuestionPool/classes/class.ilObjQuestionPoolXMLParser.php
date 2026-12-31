@@ -31,10 +31,6 @@ class ilObjQuestionPoolXMLParser extends ilSaxParser
     private bool $description_processed = false;
     private string $cdata = "";
 
-    /**
-     * @param ilObjQuestionPool $poolOBJ
-     * @param $xmlFile
-     */
     public function __construct(ilObjQuestionPool $poolOBJ, ?string $xmlFile)
     {
         $this->poolOBJ = $poolOBJ;

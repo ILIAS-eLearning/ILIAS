@@ -63,9 +63,6 @@ class ilPCTableGUI extends ilPageContentGUI
             "Cell3" => "Cell3", "Cell4" => "Cell4"));
     }
 
-    /**
-     * @return mixed
-     */
     public function executeCommand(): mixed
     {
         $this->getCharacteristicsOfCurrentStyle(["table"]);	// scorm-2004

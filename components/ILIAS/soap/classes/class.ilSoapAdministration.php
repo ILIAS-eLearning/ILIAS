@@ -189,7 +189,6 @@ class ilSoapAdministration
     }
 
     /**
-     * @param string $a_message
      * @param string|int $a_code
      * @return soap_fault|SoapFault|null
      */

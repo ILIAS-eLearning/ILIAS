@@ -85,9 +85,7 @@ class ilECSEventQueueReader
     /**
      * Get all resource ids by resource type
      *
-     * @param ilECSSetting $server
      * @param string[] $a_types
-     * @param bool $a_sender_only
      * @return array{int,int[]} type => ids
      */
     protected static function getAllResourceIds(ilECSSetting $server, array $a_types, bool $a_sender_only = false): array

@@ -121,7 +121,6 @@ class ilRestFileStorage extends ilFileSystemAbstractionStorage
 
     /**
      * Send 403
-     * @param \Slim\Http\Response $response
      * @return \Slim\Http\Response $response
      */
     protected function responeNotFound(Response $response): Response

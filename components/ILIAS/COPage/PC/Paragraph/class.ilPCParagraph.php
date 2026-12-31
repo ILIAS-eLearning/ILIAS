@@ -1627,7 +1627,6 @@ class ilPCParagraph extends ilPageContent
      * Update page object
      * (it would be better to have this centralized and to change the constructors
      * and pass the page object instead the dom object)
-     * @return array|bool
      * @throws ilDateTimeException
      */
     public function updatePage(ilPageObject $a_page): array|bool

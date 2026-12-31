@@ -285,7 +285,6 @@ interface GlobalTemplate
 
     /**
      * check if block exists in actual template
-     * @param string $block_name
      */
     public function blockExists(string $block_name): bool;
 }

@@ -419,7 +419,6 @@ abstract class ilContainerContentGUI
 
     /**
      * Add embedded block
-     * @param string $block_type
      * @param string|int $block_parameter
      */
     public function addEmbeddedBlock(

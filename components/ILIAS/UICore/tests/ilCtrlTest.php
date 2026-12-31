@@ -220,8 +220,6 @@ class ilCtrlTest extends TestCase
     /**
      * Helper function that returns an ilCtrl instance with mocked
      * dependencies.
-     *
-     * @return ilCtrlInterface
      */
     private function getMockedCtrl(): ilCtrlInterface
     {

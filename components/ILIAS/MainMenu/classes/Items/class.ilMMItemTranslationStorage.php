@@ -26,12 +26,6 @@ use ILIAS\GlobalScreen\Identification\IdentificationInterface;
  */
 class ilMMItemTranslationStorage extends CachedActiveRecord
 {
-    /**
-     * @param IdentificationInterface $identification
-     * @param string                  $language_key
-     * @param string                  $translation
-     * @return ilMMItemTranslationStorage
-     */
     public static function storeTranslation(IdentificationInterface $identification, string $language_key, string $translation): self
     {
         if ($translation === "-") {
@@ -53,20 +47,11 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         return $mt;
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     * @param string                  $translation
-     * @return ilMMItemTranslationStorage
-     */
     public static function storeDefaultTranslation(IdentificationInterface $identification, string $translation): self
     {
         return self::storeTranslation($identification, self::getDefaultLanguage(), $translation);
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     * @return string
-     */
     public static function getDefaultTranslation(IdentificationInterface $identification): string
     {
         if (!self::hasDefaultTranslation($identification)) {
@@ -84,10 +69,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         return "";
     }
 
-    /**
-     * @param IdentificationInterface $identification
-     * @return bool
-     */
     public static function hasDefaultTranslation(IdentificationInterface $identification): bool
     {
         $lng = self::getDefaultLanguage();
@@ -96,9 +77,6 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
         return self::find($key) instanceof self;
     }
 
-    /**
-     * @return string
-     */
     public static function getDefaultLanguage(): string
     {
         static $default_language;
@@ -136,70 +114,43 @@ class ilMMItemTranslationStorage extends CachedActiveRecord
      * @con_length     8
      */
     protected string $language_key = '';
-    /**
-     * @var string
-     */
     protected string $connector_container_name = "il_mm_translation";
 
-    /**
-     * @return string
-     */
     public function getId(): string
     {
         return $this->id;
     }
 
-    /**
-     * @param string $id
-     */
     public function setId(string $id): void
     {
         $this->id = $id;
     }
 
-    /**
-     * @return string
-     */
     public function getIdentification(): string
     {
         return $this->identification;
     }
 
-    /**
-     * @param string $identification
-     */
     public function setIdentification(string $identification): void
     {
         $this->identification = $identification;
     }
 
-    /**
-     * @return string
-     */
     public function getTranslation(): string
     {
         return $this->translation;
     }
 
-    /**
-     * @param string $translation
-     */
     public function setTranslation(string $translation): void
     {
         $this->translation = $translation;
     }
 
-    /**
-     * @return string
-     */
     public function getLanguageKey(): string
     {
         return $this->language_key;
     }
 
-    /**
-     * @param string $language_key
-     */
     public function setLanguageKey(string $language_key): void
     {
         $this->language_key = $language_key;

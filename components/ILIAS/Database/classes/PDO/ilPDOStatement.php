@@ -35,7 +35,6 @@ class ilPDOStatement implements ilDBStatement
 
 
     /**
-     * @return mixed
      * @throws ilDatabaseException
      */
     public function fetchRow(int $fetch_mode = ilDBConstants::FETCHMODE_ASSOC): mixed
@@ -52,9 +51,6 @@ class ilPDOStatement implements ilDBStatement
     }
 
 
-    /**
-     * @return mixed
-     */
     public function fetch(int $fetch_mode = ilDBConstants::FETCHMODE_ASSOC): mixed
     {
         return $this->fetchRow($fetch_mode);

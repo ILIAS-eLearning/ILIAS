@@ -91,7 +91,6 @@ final class LearningProgressOutputAwareCondition extends AbstractCondition imple
     /**
      * Get the subtype of the learning progress condition.
      *
-     * @return string
      * @throws LogicException if the subtype is not set or not stored
      */
     public function getSubtype(): string
@@ -173,8 +172,6 @@ final class LearningProgressOutputAwareCondition extends AbstractCondition imple
     /**
      * Get the label for a given subtype.
      *
-     * @param string $subtype
-     * @return string
      * @throws LogicException if the subtype is unknown
      */
     public function getSubtypeLabel(string $subtype): string
@@ -204,7 +201,6 @@ final class LearningProgressOutputAwareCondition extends AbstractCondition imple
     /**
      * Require the subtype to be set, otherwise throw an exception.
      *
-     * @return string
      * @throws LogicException if the subtype is not set
      */
     private function requireSubtype(): string
@@ -218,8 +214,6 @@ final class LearningProgressOutputAwareCondition extends AbstractCondition imple
 
     /**
      * Check if the learning progress status is "not attempted" for the current user and object.
-     *
-     * @return bool
      */
     private function isNotAttempted(): bool
     {
@@ -231,8 +225,6 @@ final class LearningProgressOutputAwareCondition extends AbstractCondition imple
 
     /**
      * Check if the learning progress status is "in progress" for the current user and object.
-     *
-     * @return bool
      */
     private function isInProgress(): bool
     {
@@ -244,8 +236,6 @@ final class LearningProgressOutputAwareCondition extends AbstractCondition imple
 
     /**
      * Check if the learning progress status is "completed" for the current user and object.
-     *
-     * @return bool
      */
     private function isCompleted(): bool
     {
@@ -257,8 +247,6 @@ final class LearningProgressOutputAwareCondition extends AbstractCondition imple
 
     /**
      * Check if the learning progress status is "failed" for the current user and object.
-     *
-     * @return bool
      */
     private function isFailed(): bool
     {

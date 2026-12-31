@@ -63,7 +63,6 @@ class ilAssLacAnswerOfCurrentQuestionExpression extends ilAssLacAbstractExpressi
 
     /**
      * Get the value of this Expression
-     * @return string
      */
     public function getValue(): string
     {
@@ -72,7 +71,6 @@ class ilAssLacAnswerOfCurrentQuestionExpression extends ilAssLacAbstractExpressi
 
     /**
      * Get a human readable description of the Composite element
-     * @return string
      */
     public function getDescription(): string
     {
@@ -81,7 +79,6 @@ class ilAssLacAnswerOfCurrentQuestionExpression extends ilAssLacAbstractExpressi
 
     /**
      * Get the Pattern to match relevant informations for an Expression
-     * @return string
      */
     protected function getPattern(): string
     {

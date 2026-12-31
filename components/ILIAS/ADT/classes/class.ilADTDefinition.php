@@ -33,7 +33,6 @@ abstract class ilADTDefinition
 
     /**
      * Get type (from class/instance)
-     * @return string
      */
     public function getType(): string
     {
@@ -55,7 +54,6 @@ abstract class ilADTDefinition
 
     /**
      * Toggle null allowed status
-     * @param bool $a_value
      */
     public function setAllowNull(bool $a_value): void
     {
@@ -74,8 +72,6 @@ abstract class ilADTDefinition
 
     /**
      * Check if given ADT is comparable to self
-     * @param ilADT $a_adt
-     * @return bool
      */
     abstract public function isComparableTo(ilADT $a_adt): bool;
 }

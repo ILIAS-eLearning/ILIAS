@@ -29,9 +29,6 @@ class ilCtrlExistingPath extends ilCtrlAbstractPath
 {
     /**
      * ilCtrlExistingPath Constructor
-     *
-     * @param ilCtrlStructureInterface $structure
-     * @param string                   $cid_path
      */
     public function __construct(ilCtrlStructureInterface $structure, string $cid_path)
     {

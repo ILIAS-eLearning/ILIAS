@@ -46,8 +46,6 @@ final class XSendfile implements ilFileDeliveryType
 
     /**
      * PHP constructor.
-     *
-     * @param Services $httpService
      */
     public function __construct(private Services $httpService)
     {

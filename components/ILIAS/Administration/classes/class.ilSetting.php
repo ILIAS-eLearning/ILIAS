@@ -212,7 +212,6 @@ class ilSetting implements \ILIAS\Administration\Setting
     /**
      * change the type of the value column in the database
      * @param string $a_new_type 'text' or 'clob'
-     * @return bool
      * @throws ilDatabaseException
      */
     public static function _changeValueType(

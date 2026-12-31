@@ -46,15 +46,11 @@ interface MessageBox extends Component, IsPromptContent
 
     /**
      * Get the buttons of the Message Box.
-     *
-     * @return array
      */
     public function getButtons(): array;
 
     /**
      * Get the links of the Message Box.
-     *
-     * @return array
      */
     public function getLinks(): array;
 

@@ -547,10 +547,6 @@ class ilDclTable
         return $this->fields;
     }
 
-    /**
-     * @param bool $creation_mode
-     * @return array
-     */
     public function getEditableFields(bool $creation_mode): array
     {
         $fields = $this->getRecordFields();
@@ -589,7 +585,6 @@ class ilDclTable
     /**
      * @param $ref_id int the reference id of the current datacollection object
      * @param $record ilDclBaseRecordModel the record which will be edited
-     * @return bool
      */
     public function hasPermissionToEditRecord(int $ref_id, ilDclBaseRecordModel $record): bool
     {
@@ -646,10 +641,6 @@ class ilDclTable
         return false;
     }
 
-    /**
-     * @param $ref_id
-     * @return bool
-     */
     public function hasPermissionToDeleteRecords(int $ref_id): bool
     {
         if ($this->getObjId() != ilObjDataCollection::_lookupObjectId($ref_id)) {

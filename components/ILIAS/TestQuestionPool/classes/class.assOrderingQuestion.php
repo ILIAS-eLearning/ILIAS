@@ -402,11 +402,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         return $solution_ordering_list;
     }
 
-    /**
-     * @param $active_id
-     * @param $pass
-     * @return ilAssOrderingElementList
-     */
     public function getShuffledOrderingElementList(): ilAssOrderingElementList
     {
         $shuffledRandomIdentifierIndex = $this->getShuffler()->transform(
@@ -420,9 +415,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         return $shuffledElementList;
     }
 
-    /**
-     * @return ilAssOrderingElementList
-     */
     public function getOrderingElementList(): ilAssOrderingElementList
     {
         return $this->getRepository()->getOrderingList($this->getId());
@@ -452,7 +444,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
      * Returns the ordering element from the given position.
      *
      * @param int $position
-     * @return ilAssOrderingElement|null
      */
     public function getAnswer(int $index = 0): ?ilAssOrderingElement
     {
@@ -913,18 +904,12 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         }
     }
 
-    /**
-     * @param ilFormPropertyGUI $formField
-     */
     public function initOrderingElementFormFieldLabels(ilFormPropertyGUI $formField): void
     {
         $formField->setInfo($this->lng->txt('ordering_answer_sequence_info'));
         $formField->setTitle($this->lng->txt('answers'));
     }
 
-    /**
-     * @return ilAssOrderingTextsInputGUI
-     */
     public function buildOrderingTextsInputGui(): ilAssOrderingTextsInputGUI
     {
         $formDataConverter = $this->buildOrderingTextsFormDataConverter();
@@ -940,9 +925,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         return $orderingElementInput;
     }
 
-    /**
-     * @return ilAssOrderingImagesInputGUI
-     */
     public function buildOrderingImagesInputGui(): ilAssOrderingImagesInputGUI
     {
         $formDataConverter = $this->buildOrderingImagesFormDataConverter();
@@ -960,9 +942,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         return $orderingElementInput;
     }
 
-    /**
-     * @return ilAssNestedOrderingElementsInputGUI
-     */
     public function buildNestedOrderingElementInputGui(): ilAssNestedOrderingElementsInputGUI
     {
         $form_data_converter = $this->buildNestedOrderingFormDataConverter();
@@ -1154,7 +1133,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
     // fau: testNav - new function getTestQuestionConfig()
     /**
      * Get the test question configuration
-     * @return ilTestQuestionConfig
      */
     // hey: refactored identifiers
     public function buildTestPresentationConfig(): ilTestQuestionConfig
@@ -1175,9 +1153,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         }
     }
 
-    /**
-     * @return array
-     */
     public function fetchSolutionSubmit(array $form_submission_data_structure): array
     {
         $solution_submit = [];
@@ -1231,9 +1206,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         return $solution_submit;
     }
 
-    /**
-     * @return ilAssOrderingFormValuesObjectsConverter
-     */
     protected function buildOrderingElementFormDataConverter(): ilAssOrderingFormValuesObjectsConverter
     {
         $converter = new ilAssOrderingFormValuesObjectsConverter();
@@ -1242,9 +1214,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         return $converter;
     }
 
-    /**
-     * @return ilAssOrderingFormValuesObjectsConverter
-     */
     protected function buildOrderingImagesFormDataConverter(): ilAssOrderingFormValuesObjectsConverter
     {
         $formDataConverter = $this->buildOrderingElementFormDataConverter();
@@ -1261,9 +1230,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         return $formDataConverter;
     }
 
-    /**
-     * @return ilAssOrderingFormValuesObjectsConverter
-     */
     protected function buildOrderingTextsFormDataConverter(): ilAssOrderingFormValuesObjectsConverter
     {
         $form_data_converter = $this->buildOrderingElementFormDataConverter();
@@ -1271,9 +1237,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
         return $form_data_converter;
     }
 
-    /**
-     * @return ilAssOrderingFormValuesObjectsConverter
-     */
     protected function buildNestedOrderingFormDataConverter(): ilAssOrderingFormValuesObjectsConverter
     {
         $form_data_converter = $this->buildOrderingElementFormDataConverter();
@@ -1372,7 +1335,6 @@ class assOrderingQuestion extends assQuestion implements ilObjQuestionScoringAdj
     /**
      *
      * @param array<ilAssOrderingElement> $elements
-     * @return array
      */
     private function getElementArrayWithIdentationsForTextOutput(array $elements): array
     {

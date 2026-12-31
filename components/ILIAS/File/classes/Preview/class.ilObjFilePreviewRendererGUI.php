@@ -254,9 +254,6 @@ class ilObjFilePreviewRendererGUI implements ilCtrlBaseClassInterface
         };
     }
 
-    /**
-     * @return mixed
-     */
     protected function resolveRidString(?int $object_id): string
     {
         if ($object_id !== null) {

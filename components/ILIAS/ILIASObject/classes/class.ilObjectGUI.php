@@ -119,9 +119,6 @@ class ilObjectGUI implements ImplementsCreationCallback
 
     /**
      * @param mixed $data
-     * @param int $id
-     * @param bool $call_by_reference
-     * @param bool $prepare_output
      * @throws ilCtrlException
      */
     public function __construct($data, int $id = 0, bool $call_by_reference = true, bool $prepare_output = true)

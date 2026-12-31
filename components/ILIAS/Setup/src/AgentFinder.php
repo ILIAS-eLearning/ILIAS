@@ -47,7 +47,6 @@ interface AgentFinder
      *
      * Throws an exception if the class doesn't exists.
      *
-     * @param string $class_name
      * @return AgentCollection
      * @throws \InvalidArgumentException
      */

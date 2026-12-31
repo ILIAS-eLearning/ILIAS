@@ -94,8 +94,6 @@ class ilNoteGUI
      * @param int    $a_obj_id sub-object id (0 for repository items, user id for personal desktop)
      * @param string $a_obj_type "pd" for personal desktop
      * @param bool   $a_include_subobjects include all subobjects of rep object (e.g. pages)
-     * @param int    $a_news_id
-     * @param bool   $ajax
      * @throws ilCtrlException
      */
     public function __construct(

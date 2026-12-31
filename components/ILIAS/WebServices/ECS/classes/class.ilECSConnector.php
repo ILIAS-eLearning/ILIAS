@@ -57,8 +57,6 @@ class ilECSConnector
     // Header methods
     /**
      * Add Header
-     * @param string $a_name
-     * @param string $a_value
      */
     public function addHeader(string $a_name, string $a_value): void
     {

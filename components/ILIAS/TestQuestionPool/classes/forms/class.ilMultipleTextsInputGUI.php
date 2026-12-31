@@ -76,9 +76,6 @@ abstract class ilMultipleTextsInputGUI extends ilIdentifiedMultiValuesInputGUI
         $this->editElementOccuranceEnabled = $editElementOccuranceEnabled;
     }
 
-    /**
-     * @return boolean
-     */
     public function isEditElementOrderEnabled(): bool
     {
         return $this->editElementOrderEnabled;
@@ -186,10 +183,6 @@ abstract class ilMultipleTextsInputGUI extends ilIdentifiedMultiValuesInputGUI
         return $tpl->get();
     }
 
-    /**
-     * @param $value
-     * @return bool
-     */
     protected function valueHasContentText($value): bool
     {
         if ($value === null || is_array($value) || is_object($value)) {

@@ -205,8 +205,6 @@ class FilterManager
      *
      * This can be removed, once all objects use the central online/offline property
      * @param int[] $obj_ids
-     * @param array $objects
-     * @param int   $val
      * @return int[]
      */
     protected function legacyOnlineFilter(

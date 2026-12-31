@@ -94,9 +94,6 @@ class assOrderingHorizontal extends assQuestion implements ilObjQuestionScoringA
         parent::saveToDb();
     }
 
-    /**
-     * @return string
-     */
     public function getAnswerSeparator(): string
     {
         return $this->answer_separator;

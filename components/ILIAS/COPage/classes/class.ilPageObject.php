@@ -650,7 +650,6 @@ s     */
      * Handle content before deletion
      * This currently treats only plugged content
      * If no node is given, then the whole dom will be scanned
-     * @param DOMNode|null $a_node
      */
     public function handleDeleteContent(?DOMNode $a_node = null, $move_operation = false): void
     {
@@ -1243,7 +1242,6 @@ s     */
 
     /**
      * update complete page content in db (dom xml content is used)
-     * @return array|bool
      * @throws ilDateTimeException
      * @throws ilWACException
      */
@@ -1621,7 +1619,6 @@ s     */
 
     /**
      * delete content object with hierarchical id $a_hid
-     * @return array|bool
      * @throws ilDateTimeException
      * @throws ilWACException
      */
@@ -1643,7 +1640,6 @@ s     */
      * Delete multiple content objects
      * @param bool $a_update    update page in db (note: update deletes all
      *                          hierarchical ids in DOM!)
-     * @return array|bool
      * @throws ilDateTimeException
      */
     public function deleteContents(
@@ -1662,7 +1658,6 @@ s     */
 
     /**
      * Copy contents to clipboard and cut them from the page
-     * @return array|bool
      * @throws ilDateTimeException
      */
     public function cutContents(array $a_hids): array|bool
@@ -1687,7 +1682,6 @@ s     */
 
     /**
      * Paste contents from pc clipboard
-     * @return array|bool
      * @throws ilDateTimeException
      */
     public function pasteContents(
@@ -1707,7 +1701,6 @@ s     */
 
     /**
      * (De-)activate elements
-     * @return array|bool
      * @throws ilCOPageUnknownPCTypeException
      * @throws ilDateTimeException
      * @throws ilWACException
@@ -1768,11 +1761,6 @@ s     */
     /**
      * move content object from position $a_source before position $a_target
      * (both hierarchical content ids)
-     * @param string $a_source
-     * @param string $a_target
-     * @param string $a_spcid
-     * @param string $a_tpcid
-     * @return array|bool
      * @throws ilCOPagePCEditException
      * @throws ilCOPageUnknownPCTypeException
      * @throws ilDateTimeException
@@ -2171,8 +2159,6 @@ s     */
     /**
      * Copy page
      * @param int    $a_id              target page id (new page)
-     * @param string $a_parent_type
-     * @param int    $a_new_parent_id
      * @param false  $a_clone_mobs
      * @param int    $obj_copy_id       copy wizard id
      */
@@ -2568,7 +2554,6 @@ s     */
 
     /**
      * Get page component model
-     * @return array
      */
     public function getPCModel(): array
     {
@@ -2607,7 +2592,6 @@ s     */
 
     /**
      * Assign characteristic
-     * @return array|bool
      * @throws ilCOPagePCEditException
      * @throws ilCOPageUnknownPCTypeException
      * @throws ilDateTimeException

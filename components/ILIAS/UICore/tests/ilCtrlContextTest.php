@@ -28,14 +28,8 @@ use ILIAS\Refinery\Factory as Refinery;
  */
 class ilCtrlContextTest extends TestCase
 {
-    /**
-     * @var ArrayBasedRequestWrapper
-     */
     private ArrayBasedRequestWrapper $request;
 
-    /**
-     * @var ilCtrlPathFactory
-     */
     private ilCtrlPathFactory $factory;
 
     /**
@@ -43,9 +37,6 @@ class ilCtrlContextTest extends TestCase
      */
     private \PHPUnit\Framework\MockObject\Stub $refinery;
 
-    /**
-     * @var array
-     */
     private array $values;
 
     /**
@@ -65,10 +56,6 @@ class ilCtrlContextTest extends TestCase
             });
     }
 
-    /**
-     * @param string|null $cid_path
-     * @return ilCtrlPathInterface
-     */
     protected function getPath(?string $cid_path = null): ilCtrlPathInterface
     {
         return new class ($cid_path) extends ilCtrlAbstractPath {
@@ -81,10 +68,6 @@ class ilCtrlContextTest extends TestCase
         };
     }
 
-    /**
-     * @param array|null $request_values
-     * @return ilCtrlContextInterface
-     */
     protected function getContextWithManualAdoption(?array $request_values = null): ilCtrlContextInterface
     {
         $this->values = $request_values ?? [];

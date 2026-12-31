@@ -45,7 +45,6 @@ class ilAdvancedMDRecordObjectOrderings
 
     /**
      * @param ilAdvancedMDRecord[] $records
-     * @param ?int                 $obj_id
      * @return ilAdvancedMDRecord[]
      */
     public function sortRecords(array $records, ?int $obj_id = null): array
@@ -83,11 +82,6 @@ class ilAdvancedMDRecordObjectOrderings
         return $records;
     }
 
-    /**
-     * @param ilAdvancedMDRecord $a
-     * @param ilAdvancedMDRecord $b
-     * @return int
-     */
     public function compareRecords(ilAdvancedMDRecord $a, ilAdvancedMDRecord $b): int
     {
         if ($a->getGlobalPosition() == null) {
@@ -106,11 +100,6 @@ class ilAdvancedMDRecordObjectOrderings
         return 0;
     }
 
-    /**
-     * @param ilAdvancedMDRecord $a
-     * @param ilAdvancedMDRecord $b
-     * @return int
-     */
     public function compareLocalRecords(ilAdvancedMDRecord $a, ilAdvancedMDRecord $b): int
     {
         $local_pos_a = $this->record_position_map[$a->getRecordId()] ??

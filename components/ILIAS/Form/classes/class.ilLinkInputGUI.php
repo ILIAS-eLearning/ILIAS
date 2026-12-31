@@ -191,7 +191,6 @@ class ilLinkInputGUI extends ilFormPropertyGUI
 
     /**
      * Set Value.
-     * @param string $a_value
      */
     public function setValue(string $a_value): void
     {
@@ -200,7 +199,6 @@ class ilLinkInputGUI extends ilFormPropertyGUI
 
     /**
      * Get Value.
-     * @return string
      */
     public function getValue(): string
     {

@@ -266,9 +266,6 @@ class ilTestServiceGUI
         return $data;
     }
 
-    /**
-     * @param ilTestObjectiveOrientedContainer $objective_oriented_container
-     */
     public function setObjectiveOrientedContainer(ilTestObjectiveOrientedContainer $objective_oriented_container)
     {
         $this->objective_oriented_container = $objective_oriented_container;

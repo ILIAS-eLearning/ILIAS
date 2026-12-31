@@ -28,9 +28,6 @@ class MessageBox implements C\MessageBox\MessageBox
 {
     use ComponentHelper;
 
-    /**
-     * @var array
-     */
     private static array $types = [
         self::FAILURE,
         self::SUCCESS,

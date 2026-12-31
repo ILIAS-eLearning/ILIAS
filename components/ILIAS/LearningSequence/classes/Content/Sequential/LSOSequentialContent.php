@@ -39,24 +39,15 @@ class LSOSequentialContent implements LSOContentController
 {
     use LSOContentDeletion;
 
-    /** @var \ilObjLearningSequenceContentGUI */
     protected \ilObjLearningSequenceContentGUI $parent_gui;
-    /** @var Factory */
     protected Factory $ui_factory;
-    /** @var Renderer */
     protected Renderer $ui_renderer;
-    /** @var \ilLanguage */
     protected \ilLanguage $lng;
-    /** @var \ilCtrl */
     protected \ilCtrl $ctrl;
-    /** @var ServerRequestInterface */
     protected ServerRequestInterface $request;
-    /** @var \ilGlobalTemplateInterface */
     protected \ilGlobalTemplateInterface $tpl;
 
-    /** @var int */
     protected int $ref_id;
-    /** @var int */
     protected int $obj_id;
 
     /**

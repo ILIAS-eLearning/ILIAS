@@ -272,7 +272,6 @@ class ilPCAMDPageList extends ilPageContent
     /**
      * Migrate search/filter values on advmd change. In the mapping, keys are
      * indices of old options, and values indices of associated new options.
-     * @param int   $a_field_id
      * @param string[] $mapping
      */
     public static function migrateField(

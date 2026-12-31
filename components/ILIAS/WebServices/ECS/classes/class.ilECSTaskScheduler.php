@@ -67,7 +67,6 @@ class ilECSTaskScheduler
 
     /**
      * Get server setting
-     * @return ilECSSetting
      */
     public function getServer(): \ilECSSetting
     {

@@ -62,8 +62,6 @@ interface UploadHandler
     public function getExistingFileInfoURL(): string;
 
     /**
-     * @param array $file_ids
-     *
      * @return BasicFileInfoResult[]
      */
     public function getInfoForExistingFiles(array $file_ids): array;

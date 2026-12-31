@@ -30,9 +30,6 @@ use ILIAS\UI\Implementation\Component\Image\Factory;
  */
 class ImageTest extends ILIAS_UI_TestBase
 {
-    /**
-     * @return Factory
-     */
     public function getImageFactory(): Factory
     {
         return new Factory();

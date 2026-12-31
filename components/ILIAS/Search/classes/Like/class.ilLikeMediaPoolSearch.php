@@ -54,7 +54,6 @@ class ilLikeMediaPoolSearch extends ilMediaPoolSearch
 
     /**
      * Condition for mob keyword search
-     * @return string
      */
     public function __createKeywordAndCondition(): string
     {

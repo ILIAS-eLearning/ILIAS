@@ -84,9 +84,6 @@ class ilTestSubmissionReviewGUI extends ilTestServiceGUI
         }
     }
 
-    /**
-     * @return ilToolbarGUI
-     */
     protected function buildToolbar($toolbarId): ilToolbarGUI
     {
         $toolbar = new ilToolbarGUI();

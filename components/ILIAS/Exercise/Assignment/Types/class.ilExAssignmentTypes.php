@@ -94,7 +94,6 @@ class ilExAssignmentTypes
 
     /**
      * Get all allowed types for an exercise for an exercise
-     * @param ilObjExercise $exc
      * @return ilExAssignmentTypeInterface[]
      * @throws ilExcUnknownAssignmentTypeException
      */
@@ -119,7 +118,6 @@ class ilExAssignmentTypes
      * by initial consts definition.
      *
      * @param int $a_id type id
-     * @return ilExAssignmentTypeInterface
      * @throws ilExcUnknownAssignmentTypeException
      */
     public function getById(int $a_id): ilExAssignmentTypeInterface
@@ -149,7 +147,6 @@ class ilExAssignmentTypes
 
     /**
      * Get assignment type IDs for given submission type
-     * @param string $a_submission_type
      * @return int[]
      * @throws ilExcUnknownAssignmentTypeException
      */

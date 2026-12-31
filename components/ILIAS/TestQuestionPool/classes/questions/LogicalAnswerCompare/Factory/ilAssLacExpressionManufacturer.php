@@ -51,8 +51,6 @@ class ilAssLacExpressionManufacturer extends ilAssLacAbstractManufacturer
     /**
      * /**
      * Create a new specific Composite object which is representing the delivered Attribute
-     * @param string $attribute
-     * @return ilAssLacAbstractComposite
      * @throws ilAssLacUnsupportedExpression
      */
     public function manufacture(string $attribute): ilAssLacAbstractComposite
@@ -118,8 +116,6 @@ class ilAssLacExpressionManufacturer extends ilAssLacAbstractManufacturer
      * #n#       /#[0-9]+#/
      * ~TEXT~    /~.*?~/				Hier gibt es noch Probleme, wenn im Text ein ~ enthalten ist
      * </pre>
-     *
-     * @return string
      */
     public function getPattern(): string
     {

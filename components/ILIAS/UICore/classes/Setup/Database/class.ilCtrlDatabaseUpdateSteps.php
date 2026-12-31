@@ -26,9 +26,6 @@ declare(strict_types=1);
  */
 class ilCtrlDatabaseUpdateSteps implements ilDatabaseUpdateSteps
 {
-    /**
-     * @var ilDBInterface|null
-     */
     private ?ilDBInterface $database = null;
 
     /**

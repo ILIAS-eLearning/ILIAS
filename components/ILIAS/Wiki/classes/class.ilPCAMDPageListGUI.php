@@ -33,9 +33,6 @@ class ilPCAMDPageListGUI extends ilPageContentGUI
         parent::__construct($a_pg_obj, $a_content_obj, $a_hier_id, $a_pc_id);
     }
 
-    /**
-     * @return mixed
-     */
     public function executeCommand(): mixed
     {
         // get next class that processes or forwards current command

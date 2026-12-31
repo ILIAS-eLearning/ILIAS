@@ -30,9 +30,6 @@ abstract class ilAssLacAbstractOperation extends ilAssLacAbstractComposite
      */
     protected $negated = false;
 
-    /**
-     * @return string
-     */
     abstract public function getPattern(): string;
 
     /**
@@ -43,9 +40,6 @@ abstract class ilAssLacAbstractOperation extends ilAssLacAbstractComposite
         $this->negated = $negated;
     }
 
-    /**
-     * @return boolean
-     */
     public function isNegated(): bool
     {
         return $this->negated;

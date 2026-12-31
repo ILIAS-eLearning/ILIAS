@@ -197,10 +197,6 @@ class CollectFilesJob extends AbstractJob
 
 
     /**
-     * @param $ref_id
-     * @param $title
-     * @param $tmpdir
-     *
      * @return mixed[]
      */
     private function recurseFolder($a_ref_id, string $a_folder_name, string $a_temp_dir, int|float $a_num_recursions, $a_initiated_by_folder_action): array

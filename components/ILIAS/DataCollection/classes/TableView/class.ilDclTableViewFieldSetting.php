@@ -21,7 +21,6 @@ declare(strict_types=1);
 class ilDclTableViewFieldSetting extends ActiveRecord
 {
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_unique        true
      * @db_is_primary       true
@@ -32,7 +31,6 @@ class ilDclTableViewFieldSetting extends ActiveRecord
      */
     protected ?int $id;
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        integer
@@ -40,7 +38,6 @@ class ilDclTableViewFieldSetting extends ActiveRecord
      */
     protected int $tableview_id;
     /**
-     * @var string
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        text
@@ -48,14 +45,12 @@ class ilDclTableViewFieldSetting extends ActiveRecord
      */
     protected string $field = "";
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           1
      */
     protected bool $visible = false;
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           1
@@ -69,35 +64,30 @@ class ilDclTableViewFieldSetting extends ActiveRecord
      */
     protected $filter_value = "";
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           1
      */
     protected bool $filter_changeable = false;
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           1
      */
     protected bool $required_create = false;
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           1
      */
     protected bool $locked_create = false;
     /**
-     * @var string
      * @db_has_field        true
      * @db_fieldtype        text
      * @db_length           255
      */
     protected ?string $default_value = null;
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_is_notnull       true
@@ -105,7 +95,6 @@ class ilDclTableViewFieldSetting extends ActiveRecord
      */
     protected bool $visible_create = false;
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_is_notnull       true
@@ -113,14 +102,12 @@ class ilDclTableViewFieldSetting extends ActiveRecord
      */
     protected bool $visible_edit = false;
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           1
      */
     protected bool $required_edit = false;
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           1
@@ -151,9 +138,6 @@ class ilDclTableViewFieldSetting extends ActiveRecord
         return $this->field;
     }
 
-    /**
-     * @param $field
-     */
     public function setField(string $field): void
     {
         $this->field = $field;
@@ -392,8 +376,6 @@ class ilDclTableViewFieldSetting extends ActiveRecord
     }
 
     /**
-     * @param $tableview_id
-     * @param $field_id
      * @return ActiveRecord|self
      */
     public static function getInstance(int $tableview_id, int $field_id): ActiveRecord

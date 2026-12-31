@@ -137,8 +137,6 @@ abstract class ilRemoteObjectBase extends ilObject2
 
     /**
      * set local information
-     *
-     * @param string $a_info
      */
     public function setLocalInformation(string $a_info): void
     {
@@ -332,9 +330,7 @@ abstract class ilRemoteObjectBase extends ilObject2
     /**
      * create remote object from ECSContent object
      *
-     * @param ilECSSetting $a_server
      * @param object $a_ecs_content object with object settings
-     * @param int $a_owner
      */
     public function createFromECSEContent(ilECSSetting $a_server, object $a_ecs_content, int $a_owner): void
     {
@@ -483,7 +479,6 @@ abstract class ilRemoteObjectBase extends ilObject2
     /**
      * update remote object settings from ecs content
      *
-     * @param ilECSSetting $a_server
      * @param object $a_ecs_content object with object settings
      */
     protected function updateCustomFromECSContent(ilECSSetting $a_server, $ecs_content): void
@@ -492,8 +487,6 @@ abstract class ilRemoteObjectBase extends ilObject2
 
     /**
      * Is remote object from same installation?
-     *
-     * @return boolean
      */
     public function isLocalObject(): bool
     {

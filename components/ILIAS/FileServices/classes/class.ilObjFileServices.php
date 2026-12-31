@@ -28,8 +28,6 @@ class ilObjFileServices extends ilObject
 
     /**
      * ilObjFileServices constructor.
-     * @param int  $id
-     * @param bool $call_by_reference
      */
     public function __construct(int $id = 0, bool $call_by_reference = true)
     {

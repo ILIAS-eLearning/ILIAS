@@ -52,7 +52,6 @@ class ilOrgUnitTypeTranslation
      * Returns object from cache or from database, returns null if no object was found
      * @param int    $a_orgu_type_id ID of an ilOrgUnitType object
      * @param string $a_lang_code    Language code
-     * @return ilOrgUnitTypeTranslation|null
      */
     public static function getInstance(int $a_orgu_type_id, string $a_lang_code): ?ilOrgUnitTypeTranslation
     {
@@ -76,8 +75,6 @@ class ilOrgUnitTypeTranslation
 
     /**
      * Get all translation objects for a given OrgUnit type ID
-     * @param int $a_orgu_type_id
-     * @return array
      */
     public static function getAllTranslations(int $a_orgu_type_id): array
     {
@@ -104,11 +101,6 @@ class ilOrgUnitTypeTranslation
     /**
      * Checks if there exists a translation for a given member/value/lang triple
      * for any other OrgUnit than the OrgUnit ID provided.
-     * @param int    $a_orgu_type_id
-     * @param string $a_member
-     * @param string $a_value
-     * @param string $a_lang
-     * @return bool
      */
     public static function exists(int $a_orgu_type_id, string $a_member, string $a_lang, string $a_value): bool
     {
@@ -129,7 +121,6 @@ class ilOrgUnitTypeTranslation
     /**
      * Get translated value for a member, returns null if no translation exists.
      * @param string $a_member Name of the variable, e.g. title,description
-     * @return string|null
      */
     public function getMember(string $a_member): ?string
     {

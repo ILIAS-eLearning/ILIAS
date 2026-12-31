@@ -265,9 +265,6 @@ class ilAdvancedMDSettingsGUI
         return [];
     }
 
-    /**
-     * @return ilAdvancedMDPermissionHelper
-     */
     protected function getPermissions(): ilAdvancedMDPermissionHelper
     {
         return $this->permissions;

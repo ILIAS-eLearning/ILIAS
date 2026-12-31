@@ -89,10 +89,6 @@ class ilTestPlayerCommands
         self::REDIRECT_AFTER_QUESTION_LIST
     ];
 
-    /**
-     * @param $cmd
-     * @return bool
-     */
     public static function isTestExecutionCommand($cmd): bool
     {
         return !in_array($cmd, self::$nonExecutionCommands);

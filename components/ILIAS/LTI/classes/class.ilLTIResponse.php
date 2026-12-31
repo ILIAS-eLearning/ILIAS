@@ -57,7 +57,6 @@ final class ilLTIResponse
     }
 
     /**
-     * @param array $data
      * @param array $headers further headers by name
      */
     public static function json(int $status, array $data, array $headers = []): never

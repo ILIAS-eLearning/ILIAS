@@ -65,7 +65,6 @@ class ilCourseReferenceXmlWriter extends ilContainerReferenceXmlWriter
 
     /**
      * Build xml header
-     * @return void
      *@global <type> $ilSetting
      */
     protected function buildHeader(): void

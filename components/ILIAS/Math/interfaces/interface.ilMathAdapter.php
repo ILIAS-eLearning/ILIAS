@@ -26,7 +26,6 @@ interface ilMathAdapter
      * Adds two numbers
      * @param mixed $left_operand
      * @param mixed $right_operand
-     * @param int|null $scale
      * @return mixed
      */
     public function add($left_operand, $right_operand, ?int $scale = null);
@@ -35,7 +34,6 @@ interface ilMathAdapter
      * Subtracts two numbers
      * @param mixed $left_operand
      * @param mixed $right_operand
-     * @param int|null $scale
      * @return mixed
      */
     public function sub($left_operand, $right_operand, ?int $scale = null);
@@ -44,7 +42,6 @@ interface ilMathAdapter
      * Multiplies two numbers
      * @param mixed $left_operand
      * @param mixed $right_operand
-     * @param int|null $scale
      * @return mixed
      */
     public function mul($left_operand, $right_operand, ?int $scale = null);
@@ -53,7 +50,6 @@ interface ilMathAdapter
      * Divides two numbers
      * @param mixed $left_operand
      * @param mixed $right_operand
-     * @param int|null $scale
      * @return mixed
      * @throws ilMathDivisionByZeroException
      */
@@ -72,7 +68,6 @@ interface ilMathAdapter
      * Raises a number to another
      * @param mixed $left_operand
      * @param mixed $right_operand
-     * @param int|null $scale
      * @return mixed
      */
     public function pow($left_operand, $right_operand, ?int $scale = null);
@@ -80,7 +75,6 @@ interface ilMathAdapter
     /**
      * Gets the square root of a number
      * @param  mixed $operand
-     * @param int|null $scale
      * @return mixed
      */
     public function sqrt($operand, ?int $scale = null);
@@ -90,7 +84,6 @@ interface ilMathAdapter
      * Compares two numbers
      * @param mixed $left_operand
      * @param mixed $right_operand
-     * @param int|null $scale
      * @return mixed
      */
     public function comp($left_operand, $right_operand, ?int $scale = null);
@@ -99,15 +92,12 @@ interface ilMathAdapter
      * Checks whether or not two numbers are identical
      * @param mixed $left_operand
      * @param mixed $right_operand
-     * @param int|null $scale
-     * @return bool
      */
     public function equals($left_operand, $right_operand, ?int $scale = null): bool;
 
     /**
      * This method adapts the behaviour of bcscale()
      * @param mixed $left_operand
-     * @param int|null $scale
      * @return mixed
      */
     public function applyScale($left_operand, ?int $scale = null);

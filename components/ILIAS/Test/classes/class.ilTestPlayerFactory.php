@@ -37,8 +37,6 @@ class ilTestPlayerFactory
 
     /**
      * constructor
-     *
-     * @param ilObjTest $testOBJ
      */
     public function __construct(ilObjTest $testOBJ)
     {

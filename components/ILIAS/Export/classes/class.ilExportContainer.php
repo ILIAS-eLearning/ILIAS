@@ -35,7 +35,6 @@ class ilExportContainer extends ilExport
 
     /**
      * Constructor
-     * @param ilExportOptions $eo
      */
     public function __construct(ilExportOptions $eo)
     {

@@ -61,7 +61,6 @@ class ilPCQuestionGUI extends ilPageContentGUI
     }
 
     /**
-     * @return mixed
      * @throws ilCtrlException
      */
     public function executeCommand(): mixed
@@ -303,7 +302,6 @@ class ilPCQuestionGUI extends ilPageContentGUI
     }
 
     /**
-     * @return mixed
      * @throws ilCtrlException
      */
     public function feedback(): mixed

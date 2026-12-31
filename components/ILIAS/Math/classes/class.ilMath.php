@@ -177,7 +177,6 @@ class ilMath
 
     /**
      * Backward compatibility: Map all static calls to an equivalent instance method of the adapter
-     * @param string $method
      * @param mixed $args
      * @return mixed
      */

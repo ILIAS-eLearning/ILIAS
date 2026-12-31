@@ -250,11 +250,6 @@ class ilRating
 
     /**
      * Get export data
-     *
-     * @param int $a_obj_id
-     * @param string $a_obj_type
-     * @param ?array $a_category_ids
-     * @return array
      */
     public static function getExportData(
         int $a_obj_id,

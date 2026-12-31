@@ -306,10 +306,6 @@ class ilLTIToolForm
         return $this->lng->txt($this->tool_id === 0 ? "lti_con_version_1.3_before_id" : "lti13_hints");
     }
 
-    /**
-     * @param array $row
-     * @return array
-     */
     private function get1p1Inputs(array $row): array
     {
         $field = $this->ui_factory->input()->field();
@@ -327,10 +323,6 @@ class ilLTIToolForm
         ];
     }
 
-    /**
-     * @param array $data
-     * @return array
-     */
     private function get1p1Fields(array $data): array
     {
         return [
@@ -341,10 +333,6 @@ class ilLTIToolForm
         ];
     }
 
-    /**
-     * @param array $row
-     * @return array
-     */
     private function getAdvantageInputs(array $row): array
     {
         $field = $this->ui_factory->input()->field();
@@ -415,10 +403,6 @@ class ilLTIToolForm
         ];
     }
 
-    /**
-     * @param array $data
-     * @return array
-     */
     private function getAdvantageFields(array $data): array
     {
         [$key_type, $key_data] = $data["key_type"];
@@ -438,9 +422,6 @@ class ilLTIToolForm
         ];
     }
 
-    /**
-     * @return array
-     */
     private function read(): array
     {
         return $this->tool_id === 0 ? [] : ilLTITool::read($this->tool_id);

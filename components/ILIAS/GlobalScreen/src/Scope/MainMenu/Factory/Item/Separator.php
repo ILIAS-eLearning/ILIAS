@@ -34,7 +34,6 @@ class Separator extends AbstractChildItem implements hasTitle, isChild
     protected string $title = '';
 
     /**
-     * @param string $title
      * @return Separator
      */
     public function withTitle(string $title): hasTitle
@@ -45,9 +44,6 @@ class Separator extends AbstractChildItem implements hasTitle, isChild
         return $clone;
     }
 
-    /**
-     * @return string
-     */
     public function getTitle(): string
     {
         return $this->title;
@@ -61,9 +57,6 @@ class Separator extends AbstractChildItem implements hasTitle, isChild
         return $clone;
     }
 
-    /**
-     * @return bool
-     */
     public function isTitleVisible(): bool
     {
         return $this->visible_title;

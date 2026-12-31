@@ -34,8 +34,6 @@ class DecoratedPageBuilder implements PageBuilder
 {
     /**
      * DecoratedPageBuilder constructor.
-     * @param PageBuilder $original
-     * @param Closure     $deco
      */
     public function __construct(private PageBuilder $original, private Closure $deco)
     {

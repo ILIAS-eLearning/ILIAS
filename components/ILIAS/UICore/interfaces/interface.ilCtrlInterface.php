@@ -66,7 +66,6 @@ interface ilCtrlInterface
      * If no baseclass is provided as an argument, the current GET
      * request MUST contain ilCtrlInterface::PARAM_BASE_CLASS
      *
-     * @param string|null $a_base_class
      * @throws ilCtrlException if no valid baseclass is provided.
      */
     public function callBaseClass(?string $a_base_class = null): void;
@@ -78,7 +77,6 @@ interface ilCtrlInterface
      * If any output was generated in that method, it will be
      * returned by this method as well.
      *
-     * @param object $a_gui_object
      * @return mixed
      * @throws ilCtrlException if executeCommand() cannot be invoked.
      */
@@ -88,9 +86,6 @@ interface ilCtrlInterface
      * Returns the HTML output of another GUI object by invoking
      * getHTML() with optional parameters on it.
      *
-     * @param object     $a_gui_object
-     * @param array|null $a_parameters
-     * @return string
      * @throws ilCtrlException if getHTML() cannot be invoked.
      */
     public function getHTML(object $a_gui_object, ?array $a_parameters = null): string;
@@ -98,17 +93,12 @@ interface ilCtrlInterface
     /**
      * Returns the command passed with the current POST or GET request
      * and fires an according ilCtrlEvent.
-     *
-     * @param string|null $fallback_command
-     * @return string|null
      */
     public function getCmd(?string $fallback_command = null): ?string;
 
     /**
      * Returns the fully-qualified classname of the requested command class.
      * Note this will be lowercase for backwards compatibility.
-     *
-     * @return string|null
      */
     public function getCmdClass(): ?string;
 
@@ -117,7 +107,6 @@ interface ilCtrlInterface
      * Note this will be lowercase for backwards compatibility.
      *
      * @param object|string|null $a_gui_class
-     * @return string|null
      * @throws ilCtrlException if an invalid parameter name is given.
      */
     public function getNextClass($a_gui_class = null): ?string;
@@ -127,7 +116,6 @@ interface ilCtrlInterface
      *
      * @see ilCtrlInterface::saveParameterByClass()
      *
-     * @param object          $a_gui_obj
      * @param string|string[] $a_parameter
      * @throws ilCtrlException if an invalid parameter name is given.
      */
@@ -144,7 +132,6 @@ interface ilCtrlInterface
      *
      * @see ilCtrlInterface::getLinkTargetByClass(), ilCtrlInterface::getFormActionByClass()
      *
-     * @param string          $a_class
      * @param string|string[] $a_parameter
      * @throws ilCtrlException if an invalid parameter name is given.
      */
@@ -155,8 +142,6 @@ interface ilCtrlInterface
      *
      * @see ilCtrlInterface::setParameterByClass()
      *
-     * @param object $a_gui_obj
-     * @param string $a_parameter
      * @param mixed  $a_value
      * @throws ilCtrlException if an invalid parameter name is given.
      */
@@ -169,8 +154,6 @@ interface ilCtrlInterface
      * given value for future link generation method calls, instead of using the
      * value already given.
      *
-     * @param string $a_class
-     * @param string $a_parameter
      * @param mixed  $a_value
      * @throws ilCtrlException if an invalid parameter name is given.
      */
@@ -179,8 +162,6 @@ interface ilCtrlInterface
     /**
      * Returns all parameters that have been saved or set for a GUI object.
      *
-     * @param object $a_gui_obj
-     * @return array
      * @throws ilCtrlException if the given object cannot be found.
      */
     public function getParameterArray(object $a_gui_obj): array;
@@ -188,7 +169,6 @@ interface ilCtrlInterface
     /**
      * Returns all parameters that have been saved or set for a given GUI class.
      *
-     * @param string $a_class
      * @return array<string, mixed>
      * @throws ilCtrlException if the given class cannot be found.
      */
@@ -196,35 +176,22 @@ interface ilCtrlInterface
 
     /**
      * Removes all currently set or saved parameters for the given GUI object.
-     *
-     * @param object $a_gui_obj
      */
     public function clearParameters(object $a_gui_obj): void;
 
     /**
      * Removes all currently set or saved parameters for the given GUI class.
-     *
-     * @param string $a_class
      */
     public function clearParametersByClass(string $a_class): void;
 
     /**
      * Removes a specific parameter of a specific class that is currently set or saved.
-     *
-     * @param string $a_class
-     * @param string $a_parameter
      */
     public function clearParameterByClass(string $a_class, string $a_parameter): void;
 
     /**
      * Returns a link target for the given information.
      *
-     * @param object      $a_gui_obj
-     * @param string|null $a_cmd
-     * @param string|null $a_anchor
-     * @param bool        $is_async
-     * @param bool        $has_xml_style
-     * @return string
      * @throws ilCtrlException if the provided class cannot be found.
      */
     public function getLinkTarget(
@@ -239,11 +206,6 @@ interface ilCtrlInterface
      * Returns a link target for the given information.
      *
      * @param string|string[] $a_class
-     * @param string|null     $a_cmd
-     * @param string|null     $a_anchor
-     * @param bool            $is_async
-     * @param bool            $has_xml_style
-     * @return string
      * @throws ilCtrlException if a provided class cannot be found.
      */
     public function getLinkTargetByClass(
@@ -256,12 +218,6 @@ interface ilCtrlInterface
 
     /**
      * Returns a form action link for the given information.
-     * @param object      $a_gui_obj
-     * @param string|null $a_fallback_cmd
-     * @param string|null $a_anchor
-     * @param bool        $is_async
-     * @param bool        $has_xml_style
-     * @return string
      * @throws ilCtrlException if the provided class cannot be found.
      */
     public function getFormAction(
@@ -276,11 +232,6 @@ interface ilCtrlInterface
      * Returns a form action link for the given information.
      *
      * @param string|string[] $a_class
-     * @param string|null     $a_fallback_cmd
-     * @param string|null     $a_anchor
-     * @param bool            $is_async
-     * @param bool            $has_xml_style
-     * @return string
      * @throws ilCtrlException if a provided class cannot be found.
      */
     public function getFormActionByClass(
@@ -294,10 +245,6 @@ interface ilCtrlInterface
     /**
      * Redirects to another GUI object.
      *
-     * @param object      $a_gui_obj
-     * @param string|null $a_cmd
-     * @param string|null $a_anchor
-     * @param bool        $is_async
      * @throws ilCtrlException if the provided class cannot be found.
      */
     public function redirect(
@@ -311,9 +258,6 @@ interface ilCtrlInterface
      * Redirects to the provided GUI class.
      *
      * @param string|string[] $a_class
-     * @param string|null     $a_cmd
-     * @param string|null     $a_anchor
-     * @param bool            $is_async
      * @throws ilCtrlException if a provided class cannot be found.
      */
     public function redirectByClass(
@@ -325,8 +269,6 @@ interface ilCtrlInterface
 
     /**
      * Redirects to the given target URL.
-     *
-     * @param string $target_url
      */
     public function redirectToURL(string $target_url): void;
 
@@ -335,9 +277,6 @@ interface ilCtrlInterface
      *
      * @deprecated setParameterByClass, setParameter, saveParameterByClass
      *             or saveParameter should be used.
-     *
-     * @param int    $obj_id
-     * @param string $obj_type
      */
     public function setContextObject(int $obj_id, string $obj_type): void;
 
@@ -346,8 +285,6 @@ interface ilCtrlInterface
      *
      * @deprecated setParameterByClass, setParameter, saveParameterByClass
      *             or saveParameter should be used.
-     *
-     * @return int|null
      */
     public function getContextObjId(): ?int;
 
@@ -356,8 +293,6 @@ interface ilCtrlInterface
      *
      * @deprecated setParameterByClass, setParameter, saveParameterByClass
      *             or saveParameter should be used.
-     *
-     * @return string|null
      */
     public function getContextObjType(): ?string;
 
@@ -372,8 +307,6 @@ interface ilCtrlInterface
      * Get class path that can be used in include statements
      * for a given class name.
      *
-     * @param string $a_class
-     * @return string
      * @throws ilCtrlException if the class cannot be found.
      */
     public function lookupClassPath(string $a_class): string;
@@ -393,32 +326,23 @@ interface ilCtrlInterface
      *             lookupClassPath already, which means you already
      *             know the classname.
      *
-     * @param string $a_class_path
-     * @return string
      * @throws ilCtrlException in the future.
      */
     public function getClassForClasspath(string $a_class_path): string;
 
     /**
      * Sets the current ilCtrl target script (default ilias.php).
-     *
-     * @param string $a_target_script
      */
     public function setTargetScript(string $a_target_script): void;
 
     /**
      * Returns whether the current request is an asynchronous one.
-     *
-     * @return bool
      */
     public function isAsynch(): bool;
 
     /**
      * Sets the return command of a given GUI object.
      *
-     * @param object      $a_gui_obj
-     * @param string|null $a_cmd
-     * @return mixed
      * @throws ilCtrlException if a provided class cannot be found.
      */
     public function setReturn(object $a_gui_obj, ?string $a_cmd = null): void;
@@ -426,9 +350,6 @@ interface ilCtrlInterface
     /**
      * Sets the return command of a given class.
      *
-     * @param string      $a_class
-     * @param string|null $a_cmd
-     * @return mixed
      * @throws ilCtrlException if a provided class cannot be found.
      */
     public function setReturnByClass(string $a_class, ?string $a_cmd = null): void;
@@ -438,9 +359,6 @@ interface ilCtrlInterface
      *
      * @deprecated Used in conjunction with ilTabs->setBackTarget and
      *             ilBlockGUI->addHeaderCommand.
-     *
-     * @param object $a_gui_obj
-     * @return string|null
      */
     public function getParentReturn(object $a_gui_obj): ?string;
 
@@ -448,9 +366,6 @@ interface ilCtrlInterface
      * @see ilCtrlInterface::getReturnClass().
      *
      * @deprecated @see ilCtrlInterface::getParentReturn().
-     *
-     * @param string $a_class
-     * @return string|null
      */
     public function getParentReturnByClass(string $a_class): ?string;
 
@@ -459,16 +374,12 @@ interface ilCtrlInterface
      *
      * @deprecated @see ilCtrlInterface::getParentReturn().
      *
-     * @param object      $a_gui_obj
-     * @param string|null $a_anchor
      * @throws ilCtrlException if the object was not yet provided with a return target.
      */
     public function returnToParent(object $a_gui_obj, ?string $a_anchor = null): void;
 
     /**
      * Returns the current redirect source.
-     *
-     * @return string|null
      */
     public function getRedirectSource(): ?string;
 
@@ -482,7 +393,6 @@ interface ilCtrlInterface
      *
      * @param object|string $a_parent
      * @param object|string $a_child
-     * @param string        $a_comp_prefix
      * @throws ilCtrlException due to deprecation.
      */
     public function insertCtrlCalls($a_parent, $a_child, string $a_comp_prefix): void;
@@ -490,16 +400,12 @@ interface ilCtrlInterface
     /**
      * Check if current CID trace contains a certain gui class.
      *
-     * @param string $gui_class
-     * @return bool
      * @throws ilCtrlException
      */
     public function checkCurrentPathForClass(string $gui_class): bool;
 
     /**
      * Get current class path as array of class file names.
-     *
-     * @return array
      */
     public function getCurrentClassPath(): array;
 

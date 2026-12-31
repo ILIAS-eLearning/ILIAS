@@ -25,9 +25,6 @@
 class ilObjCommentsSettingsGUI extends ilObjectGUI
 {
     protected ilRbacSystem $rbacsystem;
-    /**
-     * @var ilTabsGUI
-     */
     protected ilTabsGUI $tabs;
     protected \ILIAS\DI\UIServices $ui;
     protected ilSetting $setting;

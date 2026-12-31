@@ -35,9 +35,6 @@ class ilAssLacNotEqualsOperation extends ilAssLacAbstractOperation
         return "nicht mit ";
     }
 
-    /**
-     * @return string
-     */
     public function getPattern(): string
     {
         return self::$pattern;

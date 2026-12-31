@@ -48,7 +48,6 @@ class ilTestQuestionConfig
 
     /**
      * Return if the saving of an unchanged answer is supported with an additional checkbox
-     * @return bool
      */
     public function isUnchangedAnswerPossible(): bool
     {
@@ -58,7 +57,6 @@ class ilTestQuestionConfig
     /**
      * Set if the saving of an unchanged answer is supported with an additional checkbox
      * @param 	bool 	$isUnchangedAnswerPossible
-     * @return  ilTestQuestionConfig
      */
     public function setIsUnchangedAnswerPossible($isUnchangedAnswerPossible): ilTestQuestionConfig
     {
@@ -68,7 +66,6 @@ class ilTestQuestionConfig
 
     /**
      * Return the label to be used for the 'use unchanged answer' checkbox
-     * @return string
      */
     public function getUseUnchangedAnswerLabel(): string
     {
@@ -78,7 +75,6 @@ class ilTestQuestionConfig
     /**
      * Return the label to be used for the 'use unchanged answer' checkbox
      * @param 	string 	$useUnchangedAnswerLabel
-     * @return 	ilTestQuestionConfig
      */
     public function setUseUnchangedAnswerLabel($useUnchangedAnswerLabel): ilTestQuestionConfig
     {
@@ -88,7 +84,6 @@ class ilTestQuestionConfig
 
     /**
      * Return if the detection of form changes is enabled
-     * @return bool
      */
     public function isFormChangeDetectionEnabled(): bool
     {
@@ -98,7 +93,6 @@ class ilTestQuestionConfig
     /**
      * Set if the detection of form changes is enabled
      * @param 	bool 	$enableFormChangeDetection
-     * @return	ilTestQuestionConfig
      */
     public function setFormChangeDetectionEnabled($enableFormChangeDetection): ilTestQuestionConfig
     {
@@ -108,7 +102,6 @@ class ilTestQuestionConfig
 
     /**
      * Return if the detection of background changes is enabled
-     * @return bool
      */
     public function isBackgroundChangeDetectionEnabled(): bool
     {
@@ -116,9 +109,6 @@ class ilTestQuestionConfig
     }
 
     // hey: prevPassSolutions - extension or fix or anything sensefull in the current fixing work :-D
-    /**
-     * @return bool
-     */
     public function isPreviousPassSolutionReuseAllowed(): bool
     {
         return $this->previousPassSolutionReuseAllowed;
@@ -134,9 +124,6 @@ class ilTestQuestionConfig
     // hey.
 
     // hey: prevPassSolutions - previous solution adopted
-    /**
-     * @return bool
-     */
     public function isSolutionInitiallyPrefilled(): bool
     {
         return $this->solutionInitiallyPrefilled;
@@ -156,9 +143,6 @@ class ilTestQuestionConfig
         // hey.
     }
 
-    /**
-     * @return bool
-     */
     public function isScoreEmptyMcSolutionsEnabled(): bool
     {
         return $this->scoreEmptyMcSolutionsEnabled;
@@ -172,9 +156,6 @@ class ilTestQuestionConfig
         $this->scoreEmptyMcSolutionsEnabled = $scoreEmptyMcSolutionsEnabled;
     }
 
-    /**
-     * @return bool
-     */
     public function isWorkedThrough(): bool
     {
         return $this->workedThrough;

@@ -610,7 +610,6 @@ class ilBookingReservation
     /**
      * Batch update reservation status
      * @param int[] $a_ids reservation ids
-     * @param int $a_status
      * @return int number of changed entries
      */
     public static function changeStatus(

@@ -53,9 +53,6 @@ final readonly class ilLTIAdvantagePendingRequests
         $this->session = $session_id !== false && $session_id !== '' ? hash('sha256', $session_id) : '';
     }
 
-    /**
-     * @param array $request
-     */
     public function add(string $key, array $request): void
     {
         if ($this->session === '') {

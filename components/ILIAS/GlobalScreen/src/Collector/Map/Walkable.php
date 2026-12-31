@@ -28,8 +28,5 @@ use Closure;
  */
 interface Walkable
 {
-    /**
-     * @param Closure $c
-     */
     public function walk(Closure $c): void;
 }

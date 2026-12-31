@@ -35,16 +35,12 @@ class ilAssQuestionSkillAssignmentRegistry
 
     /**
      * ilAssQuestionSkillAssignmentRegistry constructor.
-     * @param \ilSetting $setting
      */
     public function __construct(\ilSetting $setting)
     {
         $this->settings = $setting;
     }
 
-    /**
-     * @return int
-     */
     public function getChunkSize(): int
     {
         return $this->chunkSize;
@@ -65,7 +61,6 @@ class ilAssQuestionSkillAssignmentRegistry
 
     /**
      * @param string $key
-     * @return int
      */
     protected function getNumberOfChunksByKey($key): int
     {

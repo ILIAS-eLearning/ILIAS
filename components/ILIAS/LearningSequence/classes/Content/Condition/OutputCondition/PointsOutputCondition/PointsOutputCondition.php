@@ -101,9 +101,6 @@ final class PointsOutputCondition extends AbstractCondition implements OutputCon
         return sprintf('%s: %d', $this->lang->txt('condition_points'), $this->getPoints());
     }
 
-    /**
-     * @param array $data
-     */
     public function applyAdditionalFormData(array $data): void
     {
         $points = array_shift($data);
@@ -117,8 +114,6 @@ final class PointsOutputCondition extends AbstractCondition implements OutputCon
 
     /**
      * Returns the points that are awarded when this object is completed.
-     *
-     * @return int
      */
     public function getPoints(): int
     {
@@ -147,7 +142,6 @@ final class PointsOutputCondition extends AbstractCondition implements OutputCon
     /**
      * Sets the points that are awarded when this object is completed.
      *
-     * @param int $points
      * @throws LogicException if the points are negative
      */
     public function setPoints(int $points): void
@@ -210,7 +204,6 @@ final class PointsOutputCondition extends AbstractCondition implements OutputCon
     /**
      * Returns the points that are required to be set.
      *
-     * @return int
      * @throws LogicException if the points are not set
      */
     private function requirePoints(): int

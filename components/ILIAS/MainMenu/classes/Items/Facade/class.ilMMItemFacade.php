@@ -44,9 +44,6 @@ class ilMMItemFacade extends ilMMAbstractItemFacade implements ilMMItemFacadeInt
     protected $type;
 
 
-    /**
-     * @return bool
-     */
     public function isCustom(): bool
     {
         return false;

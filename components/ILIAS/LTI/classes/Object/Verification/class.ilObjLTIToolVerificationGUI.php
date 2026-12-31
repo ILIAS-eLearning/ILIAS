@@ -137,9 +137,6 @@ class ilObjLTIToolVerificationGUI extends ilObject2GUI implements DataRetrieval
         return count($this->getCertificates());
     }
 
-    /**
-     * @return array
-     */
     private function getCertificates(): array
     {
         return new ilUserCertificateRepository()->fetchActiveCertificatesByTypeForPresentation($this->user->getId(), 'lti');

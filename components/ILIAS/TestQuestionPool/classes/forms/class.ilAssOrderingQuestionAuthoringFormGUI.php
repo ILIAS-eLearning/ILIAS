@@ -84,7 +84,6 @@ class ilAssOrderingQuestionAuthoringFormGUI extends ilAssQuestionAuthoringFormGU
     }
 
     /**
-     * @param assOrderingQuestion $questionOBJ
      * @throws ilTestQuestionPoolException
      */
     protected function renewOrderingElementInput(assOrderingQuestion $questionOBJ): void

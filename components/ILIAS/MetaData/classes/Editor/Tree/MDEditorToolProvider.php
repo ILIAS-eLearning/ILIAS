@@ -53,7 +53,6 @@ class MDEditorToolProvider extends AbstractDynamicToolProvider
     }
 
     /**
-     * @param CalledContexts $called_contexts
      * @return Tool[]
      */
     public function getToolsForContextStack(

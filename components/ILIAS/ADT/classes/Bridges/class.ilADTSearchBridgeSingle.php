@@ -37,7 +37,6 @@ abstract class ilADTSearchBridgeSingle extends ilADTSearchBridge
 
     /**
      * Get ADT
-     * @return ilADT|null
      */
     public function getADT(): ?ilADT
     {

@@ -70,7 +70,6 @@ class Textarea extends FormInput implements C\Input\Field\Textarea, HasMustacheV
 
     /**
      * get maximum limit of characters
-     * @return mixed
      */
     public function getMaxLimit(): ?int
     {
@@ -94,7 +93,6 @@ class Textarea extends FormInput implements C\Input\Field\Textarea, HasMustacheV
 
     /**
      * get minimum limit of characters
-     * @return mixed
      */
     public function getMinLimit(): ?int
     {

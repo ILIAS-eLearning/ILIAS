@@ -45,7 +45,6 @@ class ilMultiFilesSubmitRecursiveSlashesStripper implements ilFormValuesManipula
     }
 
     /**
-     * @param array $inputValues
      * @return array $inputValues
      */
     public function manipulateFormInputValues(array $inputValues): array
@@ -54,7 +53,6 @@ class ilMultiFilesSubmitRecursiveSlashesStripper implements ilFormValuesManipula
     }
 
     /**
-     * @param array $submitValues
      * @return array $submitValues
      */
     public function manipulateFormSubmitValues(array $submitValues): array

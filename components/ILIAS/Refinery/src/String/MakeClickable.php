@@ -82,7 +82,6 @@ class MakeClickable implements Transformation
 
     /**
      * @param mixed $maybeHTML
-     * @return void
      */
     private function requireString($maybeHTML): void
     {

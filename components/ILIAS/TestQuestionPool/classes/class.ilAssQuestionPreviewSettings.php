@@ -87,17 +87,11 @@ class ilAssQuestionPreviewSettings
         return $this->contextRefId;
     }
 
-    /**
-     * @return bool
-     */
     public function isReachedPointsEnabled(): bool
     {
         return $this->reachedPointsEnabled;
     }
 
-    /**
-     * @param bool $reachedPointsEnabled
-     */
     public function setReachedPointsEnabled(bool $reachedPointsEnabled): void
     {
         $this->reachedPointsEnabled = $reachedPointsEnabled;

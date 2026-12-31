@@ -30,7 +30,6 @@ class ILIAS
     public string $INI_FILE;
 
     /**
-     * @var string
      * @deprecated
      */
     public string $client_id = '';

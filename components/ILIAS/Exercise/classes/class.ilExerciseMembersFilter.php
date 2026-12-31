@@ -30,8 +30,6 @@ class ilExerciseMembersFilter
     protected int $user_id;
 
     /**
-     * @param int   $a_exc_ref_id
-     * @param array $a_participants_ids
      * @param int   $a_user_id      // id of the executioner, can come from CRON JOBS
      */
     public function __construct(

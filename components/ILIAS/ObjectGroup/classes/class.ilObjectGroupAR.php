@@ -37,8 +37,6 @@ class ilObjectGroupAR extends ActiveRecord
     }
 
     /**
-     * @var int
-     *
      * @con_is_primary true
      * @con_is_unique  true
      * @con_has_field  true
@@ -50,8 +48,6 @@ class ilObjectGroupAR extends ActiveRecord
     protected ?int $id;
 
     /**
-     * @var string
-     *
      * @con_has_field true
      * @con_fieldtype text
      * @con_length    255
@@ -60,8 +56,6 @@ class ilObjectGroupAR extends ActiveRecord
     protected ?string $display = self::DISPLAY_WITH_TITLE;
 
     /**
-     * @var string
-     *
      * @con_has_field true
      * @con_fieldtype text
      * @con_length    255
@@ -70,8 +64,6 @@ class ilObjectGroupAR extends ActiveRecord
     protected ?string $toggleable_initially = self::DISPLAY_WITH_TITLE_AND_TOGGLEABLE_INITIALLY_OPEN;
 
     /**
-     * @var string
-     *
      * @con_has_field true
      * @con_fieldtype text
      * @con_length    10
@@ -80,8 +72,6 @@ class ilObjectGroupAR extends ActiveRecord
     protected ?string $list_presentation = "";
 
     /**
-     * @var int
-     *
      * @con_has_field true
      * @con_fieldtype integer
      * @con_length    1

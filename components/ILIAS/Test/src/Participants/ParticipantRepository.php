@@ -31,10 +31,7 @@ class ParticipantRepository
     }
 
     /**
-     * @param int $test_id
      * @param array<string, mixed> $filter
-     *
-     * @return int
      */
     public function countParticipants(int $test_id, ?array $filter): int
     {
@@ -273,8 +270,6 @@ class ParticipantRepository
      * @param array<int, string> $where
      * @param array<int, string> $types
      * @param array<int, mixed> $values
-     *
-     * @return array
      */
     private function applyFilter(
         ?array $filter,
@@ -397,9 +392,6 @@ class ParticipantRepository
         );
     }
 
-    /**
-     * @return string
-     */
     private function getActiveParticipantsQuery(): string
     {
         return "
@@ -436,9 +428,6 @@ class ParticipantRepository
         ";
     }
 
-    /**
-     * @return string
-     */
     private function getInvitedParticipantsQuery(): string
     {
         return "

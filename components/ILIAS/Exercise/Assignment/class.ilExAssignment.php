@@ -140,7 +140,6 @@ class ilExAssignment
     }
 
     /**
-     * @param int $a_exc_id
      * @return ilExAssignment[]
      * @throws ilExcUnknownAssignmentTypeException
      */
@@ -171,7 +170,6 @@ class ilExAssignment
     }
 
     /**
-     * @param array $a_file_data
      * @param int   $a_ass_id assignment id
      * @return int[]
      */
@@ -672,7 +670,6 @@ class ilExAssignment
 
     /**
      * Import DB record
-     * @param array $a_set
      * @throws ilExcUnknownAssignmentTypeException
      */
     protected function initFromDB(array $a_set): void

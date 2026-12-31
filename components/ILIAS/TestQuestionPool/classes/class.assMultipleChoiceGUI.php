@@ -51,9 +51,6 @@ class assMultipleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScorin
         }
     }
 
-    /**
-     * @return bool
-     */
     public function hasInlineFeedback(): bool
     {
         return $this->object->feedbackOBJ->isSpecificAnswerFeedbackAvailable($this->object->getId());
@@ -83,7 +80,6 @@ class assMultipleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScorin
      * - The settings of an already saved question is preferred
      * - A new question will use the setting of the last edited question by the user
      * @param bool	$checkonly	get the setting for checking a POST
-     * @return bool
      */
     protected function getEditAnswersSingleLine(bool $checkonly = false): bool
     {
@@ -674,8 +670,6 @@ class assMultipleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScorin
 
     /**
      * Create the key index numbers for the array of choices
-     *
-     * @return array
      */
     public function getChoiceKeys(): array
     {
@@ -1016,9 +1010,6 @@ class assMultipleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScorin
     // moved functionality to ilTestQuestionPresentationConfig
     // fau.
 
-    /**
-     * @return ilPropertyFormGUI
-     */
     protected function buildEditForm(bool $is_singleline = true): ilPropertyFormGUI
     {
         $form = new ilPropertyFormGUI();
@@ -1058,9 +1049,6 @@ class assMultipleChoiceGUI extends assQuestionGUI implements ilGuiQuestionScorin
         $form->addItem($choices);
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function saveCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         $input = $form->getItemByPostVar('choice');

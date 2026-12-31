@@ -35,13 +35,9 @@ interface ItemCollector extends Collector
 
     public function prepareItemsForUIRepresentation(): void;
 
-    /**
-     * @return Generator
-     */
     public function getItemsForUIRepresentation(): Generator;
 
     /**
-     * @return bool
      * @throws LogicException if collectOnce() has not been run first
      */
     public function hasItems(): bool;

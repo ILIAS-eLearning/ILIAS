@@ -40,8 +40,6 @@ class ilCmiXapiStatementsTableGUI extends ilTable2GUI
 
     /**
      * @param ilCmiXapiStatementsGUI|ilLTIToolXapiStatementsGUI $a_parent_obj
-     * @param string                                                $a_parent_cmd
-     * @param bool                                                  $isMultiActorReport
      * @throws ilCtrlException
      */
     public function __construct(?object $a_parent_obj, string $a_parent_cmd, bool $isMultiActorReport)

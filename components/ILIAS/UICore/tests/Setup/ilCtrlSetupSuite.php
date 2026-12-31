@@ -26,9 +26,6 @@ use PHPUnit\Framework\TestSuite;
  */
 class ilCtrlSetupSuite extends TestSuite
 {
-    /**
-     * @return self
-     */
     public static function suite(): self
     {
         $suite = new self();

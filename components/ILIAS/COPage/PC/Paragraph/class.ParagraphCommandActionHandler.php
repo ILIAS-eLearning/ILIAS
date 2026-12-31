@@ -92,7 +92,6 @@ class ParagraphCommandActionHandler implements Server\CommandActionHandler
 
     /**
      * Insert paragraph
-     * @return array|bool|string
      * @throws \ilCOPagePCEditException
      * @throws \ilCOPageUnknownPCTypeException
      */
@@ -136,7 +135,6 @@ class ParagraphCommandActionHandler implements Server\CommandActionHandler
 
     /**
      * Update paragraph
-     * @return array|bool|string
      * @throws \ilCOPagePCEditException
      * @throws \ilCOPageUnknownPCTypeException
      */

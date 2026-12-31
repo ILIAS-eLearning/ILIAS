@@ -31,11 +31,6 @@ class ilDataCollectionImporter extends ilXmlImporter
 
     /**
      * Executes the Import
-     * @param string          $a_entity
-     * @param string          $a_id
-     * @param string          $a_xml
-     * @param ilImportMapping $a_mapping
-     * @return void
      */
     public function importXmlRepresentation(
         string $a_entity,
@@ -48,7 +43,6 @@ class ilDataCollectionImporter extends ilXmlImporter
 
     /**
      * Called before finishing the import
-     * @param ilImportMapping $a_mapping
      */
     public function finalProcessing(ilImportMapping $a_mapping): void
     {

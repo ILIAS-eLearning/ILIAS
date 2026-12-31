@@ -33,9 +33,6 @@ class ilDclPluginFieldModel extends ilDclBaseFieldModel
         return [];
     }
 
-    /**
-     * @return bool
-     */
     public function allowFilterInListView(): bool
     {
         return false;

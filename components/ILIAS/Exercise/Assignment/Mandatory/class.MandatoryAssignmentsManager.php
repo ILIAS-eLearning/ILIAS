@@ -64,7 +64,6 @@ class MandatoryAssignmentsManager
     /**
      * Get mandatory assignments for user
      *
-     * @param int $user_id
      * @return int[] assigment ids
      */
     public function getMandatoryAssignmentsOfUser(

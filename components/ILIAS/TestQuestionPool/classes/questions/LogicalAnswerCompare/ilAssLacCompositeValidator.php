@@ -211,8 +211,6 @@ class ilAssLacCompositeValidator
 
     /**
      * @param ilAssLacExpressionInterface $expression
-     *
-     * @return bool
      */
     private function isResultOfAnswerExpression($expression): bool
     {

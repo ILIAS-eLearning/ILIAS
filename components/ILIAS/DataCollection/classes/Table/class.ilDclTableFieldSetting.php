@@ -21,7 +21,6 @@ declare(strict_types=1);
 class ilDclTableFieldSetting extends ActiveRecord
 {
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_unique        true
      * @db_is_primary       true
@@ -32,7 +31,6 @@ class ilDclTableFieldSetting extends ActiveRecord
      */
     protected ?int $id;
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        integer
@@ -40,7 +38,6 @@ class ilDclTableFieldSetting extends ActiveRecord
      */
     protected int $table_id;
     /**
-     * @var string
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        text
@@ -48,14 +45,12 @@ class ilDclTableFieldSetting extends ActiveRecord
      */
     protected string $field;
     /**
-     * @var int
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           8
      */
     protected int $field_order = 0;
     /**
-     * @var bool
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           1

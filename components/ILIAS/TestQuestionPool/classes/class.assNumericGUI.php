@@ -310,7 +310,6 @@ class assNumericGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjust
     /**
      * @param int $active_id
      * @param int $pass
-     * @return string
      */
     public function getSpecificFeedbackOutput(array $userSolution): string
     {
@@ -474,9 +473,6 @@ class assNumericGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjust
         }
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function saveCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         $this->object->setPoints((float) str_replace(',', '.', $form->getInput('points')));

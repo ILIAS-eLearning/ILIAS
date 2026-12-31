@@ -73,10 +73,6 @@ class ilCalendarScheduleFilterBookingPool implements ilCalendarScheduleFilter
         return [];
     }
 
-    /**
-     * @param $a_cat_id
-     * @return null|ilCalendarCategory
-     */
     protected function isBookingPoolCategory(int $a_cat_id): ?ilCalendarCategory
     {
         $category = ilCalendarCategory::getInstanceByCategoryId($a_cat_id);

@@ -28,9 +28,6 @@ class MailRecordData
     public const string STATUS_READ = 'read';
     public const string STATUS_UNREAD = 'unread';
 
-    /**
-     * @param null|MailAttachments $attachments
-     */
     public function __construct(
         private readonly int $mail_id,
         private readonly int $user_id,

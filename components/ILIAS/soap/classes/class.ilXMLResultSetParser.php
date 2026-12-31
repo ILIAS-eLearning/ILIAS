@@ -49,7 +49,6 @@ class ilXMLResultSetParser extends ilSaxParser
      * @param XMLParser|resource $a_xml_parser xml parser
      * @param string $a_name element name
      * @param array $a_attribs element attributes array
-     * @return void
      */
     public function handlerBeginTag($a_xml_parser, string $a_name, array $a_attribs): void
     {
@@ -76,7 +75,6 @@ class ilXMLResultSetParser extends ilSaxParser
      * Handler for end of element
      * @param XMLParser|resource $a_xml_parser xml parser
      * @param string $a_name element name
-     * @return void
      */
     public function handlerEndTag($a_xml_parser, string $a_name): void
     {
@@ -93,7 +91,6 @@ class ilXMLResultSetParser extends ilSaxParser
      * Handler for character data
      * @param XMLParser|resource $a_xml_parser xml parser
      * @param string $a_data character data
-     * @return void
      */
     public function handlerCharacterData($a_xml_parser, string $a_data): void
     {

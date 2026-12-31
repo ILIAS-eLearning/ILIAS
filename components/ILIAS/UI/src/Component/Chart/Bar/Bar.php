@@ -39,9 +39,6 @@ interface Bar extends Component, JavaScriptBindable
      */
     public function withDataset(Dataset $dataset): self;
 
-    /**
-     * @return Dataset
-     */
     public function getDataset(): Dataset;
 
     /**

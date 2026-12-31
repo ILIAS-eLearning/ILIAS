@@ -51,7 +51,6 @@ class ilObjectLP
     }
 
     /**
-     * @param int $obj_id
      * @return ilObjectLP|mixed
      */
     public static function getInstance(int $obj_id)

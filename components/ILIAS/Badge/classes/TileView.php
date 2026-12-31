@@ -129,7 +129,6 @@ class TileView
     }
 
     /**
-     * @param Sorting $sort
      * @param array{badge: ilBadge, assignment: ilBadgeAssignment}[] $badges_and_assignments
      * @return array{badge: ilBadge, assignment: ilBadgeAssignment}[]
      */

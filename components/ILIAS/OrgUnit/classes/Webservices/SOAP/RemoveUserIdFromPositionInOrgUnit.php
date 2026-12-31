@@ -59,9 +59,6 @@ class RemoveUserIdFromPositionInOrgUnit extends Base
         return true;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return "removeUserFromPositionInOrgUnit";

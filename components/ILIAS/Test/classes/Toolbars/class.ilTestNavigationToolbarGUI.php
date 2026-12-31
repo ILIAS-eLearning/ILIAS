@@ -45,9 +45,6 @@ class ilTestNavigationToolbarGUI extends ilToolbarGUI
         parent::__construct();
     }
 
-    /**
-     * @return boolean
-     */
     public function isSuspendTestButtonEnabled(): bool
     {
         return $this->suspendTestButtonEnabled;
@@ -94,9 +91,6 @@ class ilTestNavigationToolbarGUI extends ilToolbarGUI
         $this->finishTestButtonEnabled = $finishTestButtonEnabled;
     }
 
-    /**
-     * @return string
-     */
     public function getFinishTestCommand(): string
     {
         return $this->finishTestCommand;
@@ -110,9 +104,6 @@ class ilTestNavigationToolbarGUI extends ilToolbarGUI
         $this->finishTestCommand = $finishTestCommand;
     }
 
-    /**
-     * @return boolean
-     */
     public function isFinishTestButtonPrimary(): bool
     {
         return $this->finishTestButtonPrimary;
@@ -126,9 +117,6 @@ class ilTestNavigationToolbarGUI extends ilToolbarGUI
         $this->finishTestButtonPrimary = $finishTestButtonPrimary;
     }
 
-    /**
-     * @return boolean
-     */
     public function isDisabledStateEnabled(): bool
     {
         return $this->disabledStateEnabled;

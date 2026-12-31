@@ -54,10 +54,6 @@ class ilCtrlStructureMapper
      * If a class has referenced another one as child or parent,
      * this method adds a vise-versa mapping if it doesn't already
      * exist.
-     *
-     * @param string $class_name
-     * @param string $key_ref_from
-     * @param string $key_ref_to
      */
     private function addViseVersaMappingByClass(string $class_name, string $key_ref_from, string $key_ref_to): void
     {
@@ -142,7 +138,6 @@ class ilCtrlStructureMapper
      * structure is valid or not.
      *
      * @param string|int $index
-     * @return bool
      */
     private function isStructureEntryValid($index): bool
     {

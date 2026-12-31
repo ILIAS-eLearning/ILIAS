@@ -111,9 +111,6 @@ class ilAdvancedMDFieldDefinitionFloat extends ilAdvancedMDFieldDefinitionIntege
 
     /**
      * Add input elements to definition form
-     * @param ilPropertyFormGUI $a_form
-     * @param bool              $a_disabled
-     * @param string            $language
      */
     protected function addCustomFieldToDefinitionForm(
         ilPropertyFormGUI $a_form,

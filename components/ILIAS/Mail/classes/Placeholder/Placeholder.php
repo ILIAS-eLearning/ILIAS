@@ -29,7 +29,6 @@ interface Placeholder
     public function getLabel(): string;
 
     /**
-     * @param Signature $signature
      * @return array<string, string>|null
      */
     public function handle(Signature $signature): ?array;

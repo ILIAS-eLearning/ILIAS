@@ -88,7 +88,6 @@ class ilLuceneSearcher
 
     /**
      * @param int[] $a_obj_ids
-     * @return ilLuceneHighlighterResultParser|null
      */
     public function highlight(array $a_obj_ids): ?ilLuceneHighlighterResultParser
     {

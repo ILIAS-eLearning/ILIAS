@@ -78,9 +78,6 @@ class ilCtrlStructure implements ilCtrlStructureInterface
 
     /**
      * ilCtrlStructure Constructor
-     * @param array $ctrl_structure
-     * @param array $base_classes
-     * @param array $security_info
      */
     public function __construct(
         array $ctrl_structure,
@@ -366,8 +363,6 @@ class ilCtrlStructure implements ilCtrlStructureInterface
     /**
      * Returns a stored structure value of the given key from the
      * corresponding class mapped by CID.
-     * @param string $identifier_key
-     * @param string $cid
      * @return array|string|null
      */
     private function getValueForKeyByCid(string $identifier_key, string $cid)
@@ -389,8 +384,6 @@ class ilCtrlStructure implements ilCtrlStructureInterface
     /**
      * Returns a stored structure value of the given key from the
      * corresponding class mapped by name.
-     * @param string $identifier_key
-     * @param string $class_name
      * @return array|string|null
      */
     private function getValueForKeyByName(string $identifier_key, string $class_name)
@@ -405,8 +398,6 @@ class ilCtrlStructure implements ilCtrlStructureInterface
 
     /**
      * Helper function to lowercase strings.
-     * @param string $string
-     * @return string
      */
     private function lowercase(string $string): string
     {

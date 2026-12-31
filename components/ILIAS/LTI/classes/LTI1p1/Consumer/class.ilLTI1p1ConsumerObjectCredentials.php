@@ -59,9 +59,6 @@ final class ilLTI1p1ConsumerObjectCredentials
         }
     }
 
-    /**
-     * @return array
-     */
     public function getDbFields(): array
     {
         return [

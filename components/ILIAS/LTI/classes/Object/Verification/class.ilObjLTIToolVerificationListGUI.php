@@ -38,9 +38,6 @@ class ilObjLTIToolVerificationListGUI extends ilObjectListGUI
         $this->commands = ilObjLTIToolVerificationAccess::_getCommands();
     }
 
-    /**
-     * @return array
-     */
     public function getProperties(): array
     {
         global $DIC;

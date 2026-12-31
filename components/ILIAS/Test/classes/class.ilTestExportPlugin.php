@@ -153,14 +153,11 @@ abstract class ilTestExportPlugin extends ilPlugin implements Exporter
      * A unique identifier which describes your export type, e.g. imsm
      * There is currently no mapping implemented concerning the filename.
      * Feel free to create csv, xml, zip files ....
-     *
-     * @return string
      */
     abstract protected function getFormatIdentifier(): string;
 
     /**
      * This method should return a human readable label for your export
-     * @return string
      */
     abstract public function getFormatLabel(): string;
 }

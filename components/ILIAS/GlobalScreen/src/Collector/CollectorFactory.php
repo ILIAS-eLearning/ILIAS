@@ -46,14 +46,12 @@ class CollectorFactory
 
     /**
      * CollectorFactory constructor.
-     * @param ProviderFactory $provider_factory
      */
     public function __construct(private ProviderFactory $provider_factory)
     {
     }
 
     /**
-     * @return MainMenuMainCollector
      * @throws Throwable
      */
     public function mainmenu(): MainMenuMainCollector

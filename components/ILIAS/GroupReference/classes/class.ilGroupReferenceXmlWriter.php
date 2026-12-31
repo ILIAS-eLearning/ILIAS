@@ -28,7 +28,6 @@ class ilGroupReferenceXmlWriter extends ilContainerReferenceXmlWriter
 {
     /**
      * ilGroupReferenceXmlWriter constructor.
-     * @param ilObjGroupReference|null $ref
      */
     public function __construct(?ilObjGroupReference $ref = null)
     {

@@ -50,9 +50,6 @@ class arConnectorDB extends arConnector
         return is_object($this->returnDB());
     }
 
-    /**
-     * @return mixed
-     */
     public function nextID(ActiveRecord $activeRecord): int
     {
         return $this->returnDB()->nextId($activeRecord->getConnectorContainerName());
@@ -289,9 +286,6 @@ class arConnectorDB extends arConnector
         return $q;
     }
 
-    /**
-     * @param        $value
-     */
     public function quote($value, string $type): string
     {
         $ilDB = $this->returnDB();

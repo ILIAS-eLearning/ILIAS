@@ -35,7 +35,6 @@ class Deletion
     /**
      * Delete: If trash is enabled, objects are moved to the trash. If trash is disabled,
      * objects are removed from system directly.
-     * @return int[]
      */
     public function deleteObjectsByRefIds(array $ids): void
     {

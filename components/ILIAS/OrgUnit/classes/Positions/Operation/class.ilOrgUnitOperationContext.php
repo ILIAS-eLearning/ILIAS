@@ -33,9 +33,6 @@ class ilOrgUnitOperationContext
     public const CONTEXT_PRG = "prg";
     public const CONTEXT_ETAL = "etal";
 
-    /**
-     * @var array
-     */
     public static array $available_contexts = [
         self::CONTEXT_OBJECT,
         self::CONTEXT_CRS,

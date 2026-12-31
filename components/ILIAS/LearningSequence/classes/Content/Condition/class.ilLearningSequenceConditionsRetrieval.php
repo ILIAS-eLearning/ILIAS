@@ -113,12 +113,6 @@ class ilLearningSequenceConditionsRetrieval implements DataRetrieval
         }
     }
 
-    /**
-     * @param mixed $additional_viewcontrol_data
-     * @param mixed $filter_data
-     * @param mixed $additional_parameters
-     * @return int|null
-     */
     public function getTotalRowCount(
         mixed $additional_viewcontrol_data,
         mixed $filter_data,

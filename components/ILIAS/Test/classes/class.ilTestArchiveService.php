@@ -150,11 +150,6 @@ class ilTestArchiveService
         unlink($filename);
     }
 
-    /**
-     * @param $activeId
-     * @param $pass
-     * @return string
-     */
     private function renderOverviewContent($activeId, $pass): string
     {
         $results = $this->test_obj->getTestResult(
@@ -180,11 +175,6 @@ class ilTestArchiveService
         );
     }
 
-    /**
-     * @param $activeId
-     * @param $pass
-     * @return string
-     */
     private function buildOverviewFilename($activeId, $pass): string
     {
         $tmpFileName = ilFileUtils::ilTempnam();

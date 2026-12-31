@@ -89,7 +89,6 @@ class ilUserQuestionResult
     /**
      * @param string $identifier
      *
-     * @return array
      * @throws Exception
      */
     public function getUserSolutionsByIdentifier($identifier): array
@@ -108,9 +107,6 @@ class ilUserQuestionResult
         return $solutions;
     }
 
-    /**
-     * @return array
-     */
     public function getSolutions(): array
     {
         return $this->solutions;
@@ -139,17 +135,11 @@ class ilUserQuestionResult
         $this->reached_percentage = $reached_percentage;
     }
 
-    /**
-     * @return int
-     */
     public function getReachedPercentage(): int
     {
         return $this->reached_percentage;
     }
 
-    /**
-     * @return boolean
-     */
     public function hasSolutions(): bool
     {
         return count($this->solutions) > 0;

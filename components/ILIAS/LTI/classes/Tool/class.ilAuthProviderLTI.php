@@ -155,10 +155,6 @@ class ilAuthProviderLTI extends ilAuthProvider
      * registration of lti2_consumer for a single object (ref_id > 0) is for that object. The registration of
      * an LTI Advantage platform (ref_id 0) is for the object its target link names; the target links of
      * earlier releases name none, then the object is the one registered with the same ids.
-     *
-     * @param int $record_id
-     * @param array $parameters
-     * @return array|null
      */
     private function lookupRelease(int $record_id, array $parameters): ?array
     {
@@ -196,9 +192,6 @@ class ilAuthProviderLTI extends ilAuthProvider
     /**
      * The account is only valid as long as a session, it is extended with every launch.
      *
-     * @param array $release
-     * @param array $parameters
-     * @return int
      * @throws ilDateTimeException
      */
     private function syncUser(array $release, array $parameters): int
@@ -262,8 +255,6 @@ class ilAuthProviderLTI extends ilAuthProvider
      * Members the platform reports as inactive or deleted lose the roles of the release, and keep their
      * account. Members that are not in the list at all keep their roles: the same object may be linked from
      * other contexts of the platform. A platform that does not answer does not stop the launch.
-     *
-     * @param array $release
      */
     private function syncMembers(ilLTILaunchReceiver $receiver, array $release): void
     {
@@ -322,11 +313,6 @@ class ilAuthProviderLTI extends ilAuthProvider
     /**
      * A value of the profile the platform sent, or the default when it sent none or one longer than ILIAS
      * keeps (128 characters for names and email).
-     *
-     * @param array $parameters
-     * @param string $name
-     * @param string $default
-     * @return string
      */
     private function getProfileValue(array $parameters, string $name, string $default): string
     {
@@ -388,9 +374,6 @@ class ilAuthProviderLTI extends ilAuthProvider
 
     /**
      * The object an LTI Advantage launch is for, from the target link ILIAS gives out: lti.php?ref_id=N.
-     *
-     * @param array $parameters
-     * @return int
      */
     private function getTargetRefId(array $parameters): int
     {
@@ -399,10 +382,6 @@ class ilAuthProviderLTI extends ilAuthProvider
         return (int) ($query['ref_id'] ?? 0);
     }
 
-    /**
-     * @param bool $active_only
-     * @return array
-     */
     private static function lookupPlatformIds(bool $active_only): array
     {
         global $DIC;

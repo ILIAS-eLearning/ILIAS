@@ -39,7 +39,6 @@ class ilRTE
 
     /**
      * RTE root block element which surrounds the generated html
-     * @var string|null
      */
     protected ?string $root_block_element = null;
 
@@ -117,8 +116,6 @@ class ilRTE
 
     /**
      * Adds custom support for an RTE in an ILIAS form
-     * @param int $obj_id
-     * @param string $obj_type
      * @param string[] $tags
      */
     public function addCustomRTESupport(int $obj_id, string $obj_type, array $tags): void
@@ -222,7 +219,6 @@ class ilRTE
      * Replaces image source from mob image urls with the mob id or replaces mob id with the correct image source
      * @param string $a_text text, including media object tags
      * @param integer $a_direction 0 to replace image src => mob id, 1 to replace mob id => image src
-     * @param string $nic
      * @return string The text containing the replaced media object src
      */
     public static function _replaceMediaObjectImageSrc(
@@ -307,7 +303,6 @@ class ilRTE
     /**
      * Sets buttons which should be disabled in the RTE
      * @param string[]|string $a_button Either a button string or an array of button strings
-     * @return self
      */
     public function disableButtons($a_button): self
     {

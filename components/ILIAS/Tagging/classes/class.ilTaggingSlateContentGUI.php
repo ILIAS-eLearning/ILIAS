@@ -92,7 +92,6 @@ class ilTaggingSlateContentGUI implements ilCtrlBaseClassInterface
 
     /**
      * Render
-     * @return string
      * @throws ilTemplateException
      */
     public function render(): string
@@ -302,7 +301,6 @@ class ilTaggingSlateContentGUI implements ilCtrlBaseClassInterface
 
     /**
      * Send
-     * @param string $output
      * @throws ResponseSendingException
      */
     protected function send(string $output): void

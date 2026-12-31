@@ -54,7 +54,6 @@ abstract class ilADTBasedObject
 
     /**
      * Init properties (aka set ADT definition)
-     * @return ilADT
      */
     abstract protected function initProperties(): ilADT;
 
@@ -68,7 +67,6 @@ abstract class ilADTBasedObject
 
     /**
      * Validate
-     * @return bool
      */
     public function isValid(): bool
     {
@@ -107,32 +105,27 @@ abstract class ilADTBasedObject
 
     /**
      * Parse incoming primary key
-     * @param array $a_args
      * @see __construct()
      */
     abstract protected function parsePrimary(array $a_args): void;
 
     /**
      * Check if currently has primary
-     * @return bool
      */
     abstract protected function hasPrimary(): bool;
 
     /**
      * Create new primary key, e.g. sequence
-     * @return bool
      */
     abstract protected function createPrimaryKeyb(): bool;
 
     /**
      * Init (properties) DB bridge
-     * @param ilADTDBBridge $a_adt_db
      */
     abstract protected function initDBBridge(ilADTDBBridge $a_adt_db): void;
 
     /**
      * Init active record helper for current table, primary and properties
-     * @return ilADTActiveRecord
      */
     protected function initActiveRecordInstance(): ilADTActiveRecord
     {
@@ -154,7 +147,6 @@ abstract class ilADTBasedObject
 
     /**
      * Read record
-     * @return bool
      */
     public function read(): bool
     {
@@ -167,7 +159,6 @@ abstract class ilADTBasedObject
 
     /**
      * Create record (only if valid)
-     * @return bool
      */
     public function create(): bool
     {
@@ -192,7 +183,6 @@ abstract class ilADTBasedObject
 
     /**
      * Update record (only if valid)
-     * @return bool
      */
     public function update(): bool
     {
@@ -215,7 +205,6 @@ abstract class ilADTBasedObject
 
     /**
      * Delete record
-     * @return bool
      */
     public function delete(): bool
     {
@@ -229,7 +218,6 @@ abstract class ilADTBasedObject
 
     /**
      * Get DB errors
-     * @return array
      */
     public function getDBErrors(): array
     {
@@ -238,8 +226,6 @@ abstract class ilADTBasedObject
 
     /**
      * Translate DB error codes
-     * @param array $a_codes
-     * @return array
      */
     public function translateDBErrorCodes(array $a_codes): array
     {
@@ -257,8 +243,6 @@ abstract class ilADTBasedObject
 
     /**
      * Get translated error codes (DB, Validation)
-     * @param string $delimiter
-     * @return string
      */
     public function getAllTranslatedErrors(string $delimiter = "\n"): string
     {

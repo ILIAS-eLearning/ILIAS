@@ -42,7 +42,6 @@ class ilLuceneQueryParser
 
     /**
      * parse query string
-     * @return void
      */
     public function parse(): void
     {

@@ -405,9 +405,6 @@ class ilSoapLearningProgressAdministration extends ilSoapAdministration
 
     /**
      * Apply progress filter
-     * @param int   $obj_id
-     * @param array $usr_ids
-     * @param array $filter
      * @return array $filtered_users
      */
     protected function applyProgressFilter(int $obj_id, array $usr_ids, array $filter): array

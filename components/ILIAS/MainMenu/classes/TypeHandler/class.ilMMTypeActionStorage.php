@@ -45,26 +45,15 @@ class ilMMTypeActionStorage extends CachedActiveRecord
      * @con_length     1
      */
     protected bool $external = false;
-    /**
-     * @var string
-     */
     protected string $connector_container_name = "il_mm_actions";
 
 
-    /**
-     * @return string
-     */
     public function getIdentification(): string
     {
         return $this->identification;
     }
 
 
-    /**
-     * @param string $identification
-     *
-     * @return ilMMTypeActionStorage
-     */
     public function setIdentification(string $identification): ilMMTypeActionStorage
     {
         $this->identification = $identification;
@@ -73,20 +62,12 @@ class ilMMTypeActionStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @return string
-     */
     public function getAction(): string
     {
         return $this->action;
     }
 
 
-    /**
-     * @param string $action
-     *
-     * @return ilMMTypeActionStorage
-     */
     public function setAction(string $action): ilMMTypeActionStorage
     {
         $this->action = $action;
@@ -95,20 +76,12 @@ class ilMMTypeActionStorage extends CachedActiveRecord
     }
 
 
-    /**
-     * @return bool
-     */
     public function isExternal(): bool
     {
         return $this->external;
     }
 
 
-    /**
-     * @param bool $external
-     *
-     * @return ilMMTypeActionStorage
-     */
     public function setExternal(bool $external): ilMMTypeActionStorage
     {
         $this->external = $external;
@@ -118,9 +91,6 @@ class ilMMTypeActionStorage extends CachedActiveRecord
 
 
 
-    /**
-     * @return ilMMTypeActionStorage
-     */
     #[\Override]
     public static function find($primary_key, array $add_constructor_args = []): ilMMTypeActionStorage
     {

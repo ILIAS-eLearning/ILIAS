@@ -32,8 +32,6 @@ abstract class ilAssLacAbstractComposite implements ilAssLacCompositeInterface
 
     /**
      * Adds an ilAssLacCompositeInterface object to the node array which represents the condition tree structure
-     *
-     * @param ilAssLacCompositeInterface $node
      */
     public function addNode(ilAssLacCompositeInterface $node): void
     {
@@ -42,7 +40,6 @@ abstract class ilAssLacAbstractComposite implements ilAssLacCompositeInterface
 
     /**
      * Describes a Composite tree Structure as human readable string
-     * @return string
      */
     public function describe(): string
     {

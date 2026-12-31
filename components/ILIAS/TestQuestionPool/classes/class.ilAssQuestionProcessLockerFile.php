@@ -33,9 +33,6 @@ class ilAssQuestionProcessLockerFile extends ilAssQuestionProcessLocker
      */
     protected $lockFileHandles = [];
 
-    /**
-     * @param ilAssQuestionProcessLockFileStorage $lockFileStorage
-     */
     public function __construct(
         private ilAssQuestionProcessLockFileStorage $lockFileStorage,
         private ilLogger|TestLogger $logger
@@ -88,7 +85,6 @@ class ilAssQuestionProcessLockerFile extends ilAssQuestionProcessLocker
 
     /**
      * @param string $processName
-     * @return string
      */
     private function getLockFilePath($processName): string
     {

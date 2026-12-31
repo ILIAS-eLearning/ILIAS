@@ -56,10 +56,6 @@ interface ilBiblFieldFactoryInterface
     public function filterAllFieldsForType(ilBiblTypeInterface $type, ?ilBiblTableQueryInfoInterface $queryInfo = null): array;
 
 
-    /**
-     * @param \ilBiblTableQueryInfoInterface|null $queryInfo
-     *
-     */
     public function filterAllFieldsForTypeAsArray(ilBiblTypeInterface $type, ?ilBiblTableQueryInfoInterface $queryInfo = null): array;
 
 

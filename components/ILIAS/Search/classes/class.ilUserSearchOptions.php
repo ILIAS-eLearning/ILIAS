@@ -42,8 +42,6 @@ class ilUserSearchOptions
 
     /**
      * Get info of searchable fields for selectable columns in table gui
-     * @param bool $a_admin
-     * @return array
      */
     public static function getSelectableColumnInfo(bool $a_admin = false): array
     {

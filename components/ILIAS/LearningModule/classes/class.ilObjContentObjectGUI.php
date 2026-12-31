@@ -84,9 +84,6 @@ class ilObjContentObjectGUI extends ilObjectGUI
 
     /**
      * @param mixed $a_data
-     * @param int  $a_id
-     * @param bool $a_call_by_reference
-     * @param bool $a_prepare_output
      * @throws ilCtrlException
      */
     public function __construct(

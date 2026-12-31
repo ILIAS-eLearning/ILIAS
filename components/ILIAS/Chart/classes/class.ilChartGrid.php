@@ -66,7 +66,6 @@ class ilChartGrid extends ilChart
      * Set ticks
      * @param int|array $a_x
      * @param int|array $a_y
-     * @param bool $a_labeled
      */
     public function setTicks($a_x, $a_y, bool $a_labeled = false): void
     {

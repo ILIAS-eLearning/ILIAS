@@ -59,8 +59,6 @@ class ilTaskService
 
     /**
      * Subservice for derived tasks
-     *
-     * @return ilDerivedTaskService
      */
     public function derived(): ilDerivedTaskService
     {

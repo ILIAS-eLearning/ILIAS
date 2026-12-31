@@ -47,8 +47,6 @@ readonly class ilLTIToolPlaceholderValues implements ilCertificatePlaceholderVal
     }
 
     /**
-     * @param int $userId
-     * @param int $objId
      * @return array
      * @throws ilDatabaseException
      * @throws ilDateTimeException
@@ -86,8 +84,6 @@ readonly class ilLTIToolPlaceholderValues implements ilCertificatePlaceholderVal
     }
 
     /**
-     * @param int $userId
-     * @param int $objId
      * @return array
      * @throws ilDateTimeException
      * @throws ilException

@@ -72,17 +72,11 @@ class ilTestAccess
         return $this->ref_id;
     }
 
-    /**
-     * @return bool
-     */
     public function checkCorrectionsAccess(): bool
     {
         return $this->getAccess()->checkAccess('write', '', $this->getRefId());
     }
 
-    /**
-     * @return bool
-     */
     public function checkScoreParticipantsAccess(): bool
     {
         if (!$this->getAccess()->checkAccess('read', '', $this->getRefId())) {
@@ -99,9 +93,6 @@ class ilTestAccess
         return $this->getAccess()->checkAccess('score_anon', '', $this->getRefId());
     }
 
-    /**
-     * @return bool
-     */
     public function checkManageParticipantsAccess(): bool
     {
         if ($this->getAccess()->checkAccess('write', '', $this->getRefId())) {

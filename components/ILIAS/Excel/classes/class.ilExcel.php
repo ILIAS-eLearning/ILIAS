@@ -208,7 +208,6 @@ class ilExcel
     }
 
     /**
-     * @param ilDateTime $a_value
      * @return false|float
      */
     protected function prepareDateValue(ilDateTime $a_value)
@@ -246,7 +245,6 @@ class ilExcel
     /**
      * Set date format of cell
      *
-     * @param Cell $a_cell
      * @param mixed $a_value
      */
     protected function setDateFormat(Cell $a_cell, $a_value): void
@@ -289,8 +287,6 @@ class ilExcel
 
     /**
      * Set cell value
-     * @param int   $a_row
-     * @param int   $col
      * @param mixed $value
      * @param CellType|string|null $datatype Explicit data type; strings are deprecated, use {@see CellType}
      */
@@ -342,7 +338,6 @@ class ilExcel
      * Set cell values from array
      *
      * @param array<int, mixed|array<int, mixed>> $a_values
-     * @param string $a_top_left
      * @param mixed $a_null_value Value in source array that stands for blank cell
      */
     public function setCellArray(

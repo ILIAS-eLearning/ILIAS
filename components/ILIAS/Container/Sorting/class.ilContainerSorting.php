@@ -56,7 +56,6 @@ class ilContainerSorting
     }
 
     /**
-     * @param int $a_obj_id
      * @return array<int, int>
      */
     public static function lookupPositions(int $a_obj_id): array

@@ -29,9 +29,6 @@ use ILIAS\TestQuestionPool\Questions\QuestionLMExportable;
  */
 class ilQuestionExporter
 {
-    /**
-     * @var ilLanguage
-     */
     protected ilLanguage $lng;
 
     public static array $exported = []; //json data for all exported questions (class variable)

@@ -191,8 +191,6 @@ class ilAdvancedMDValues
     /**
      * Delete values by field_id.
      * Typically called after deleting a field
-     * @param int $a_field_id
-     * @param ilADT $a_adt
      */
     public static function _deleteByFieldId(int $a_field_id, ilADT $a_adt): void
     {
@@ -449,8 +447,6 @@ class ilAdvancedMDValues
 
     /**
      * Get xml of object values
-     * @param ilXmlWriter $a_xml_writer
-     * @param int         $a_obj_id
      */
     public static function _appendXMLByObjId(ilXmlWriter $a_xml_writer, int $a_obj_id): void
     {

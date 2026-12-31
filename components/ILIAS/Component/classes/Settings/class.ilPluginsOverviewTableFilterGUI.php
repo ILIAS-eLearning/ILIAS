@@ -30,7 +30,6 @@ class ilPluginsOverviewTableFilterGUI
 
     /**
      * ilPluginsOverviewTableFilterGUI constructor.
-     * @param ilObjComponentSettingsGUI $parent
      */
     public function __construct(ilObjComponentSettingsGUI $parent)
     {

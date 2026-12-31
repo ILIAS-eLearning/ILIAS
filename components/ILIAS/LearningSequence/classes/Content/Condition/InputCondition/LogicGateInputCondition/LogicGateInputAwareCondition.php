@@ -51,9 +51,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
     private const string SUBTYPE_NOT = 'logic_gate_not';
     private array $items = [];
 
-    /**
-     * @return void
-     */
     public function read(): void
     {
         parent::read();
@@ -76,18 +73,11 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         }
     }
 
-    /**
-     * @return array
-     */
     public function getItems(): array
     {
         return $this->items;
     }
 
-    /**
-     * @param array $items
-     * @return void
-     */
     public function setItems(array $items): void
     {
         if ($items === []) {
@@ -98,9 +88,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         $this->items = $items;
     }
 
-    /**
-     * @return string
-     */
     private function getItemsAsString(): string
     {
         return implode(', ', $this->items);
@@ -149,7 +136,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
     }
 
     /**
-     * @return bool
      * @throws ReflectionException
      * @throws ilException
      */
@@ -163,9 +149,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         };
     }
 
-    /**
-     * @return string
-     */
     public function getNavigationMode(): string
     {
         return InputConditionNavigationAwareInterface::NAVIGATION_MODE_DEPENDENCY;
@@ -304,7 +287,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
     }
 
     /**
-     * @return bool
      * @throws ReflectionException
      * @throws ilException
      */
@@ -323,7 +305,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
     }
 
     /**
-     * @return bool
      * @throws ReflectionException
      * @throws ilException
      */
@@ -336,7 +317,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
     }
 
     /**
-     * @return bool
      * @throws ReflectionException
      * @throws ilException
      */
@@ -345,10 +325,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         return !$this->isAnyItemCompleted();
     }
 
-    /**
-     * @param string $subtype
-     * @return string
-     */
     public function getSubtypeLabel(string $subtype): string
     {
         return match ($subtype) {
@@ -371,9 +347,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getSubtype(): string
     {
         if ($this->subtype !== null) {
@@ -400,9 +373,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         return (string) $this->subtype;
     }
 
-    /**
-     * @return bool
-     */
     protected function requiresConfiguration(): bool
     {
         return true;
@@ -460,18 +430,11 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         );
     }
 
-    /**
-     * @param array $data
-     */
     public function applyAdditionalFormData(array $data): void
     {
         $this->setItems(array_filter(array_map('intval', $data[0] ?? [])));
     }
 
-    /**
-     * @param int $condition_id
-     * @return void
-     */
     protected function createConditionData(int $condition_id): void
     {
         $this->getDatabase()->insert(self::SETTINGS_TABLE, [
@@ -487,10 +450,6 @@ class LogicGateInputAwareCondition extends AbstractCondition implements
         }
     }
 
-    /**
-     * @param int $condition_id
-     * @return void
-     */
     protected function editConditionData(int $condition_id): void
     {
         $this->getDatabase()->update(self::SETTINGS_TABLE, [

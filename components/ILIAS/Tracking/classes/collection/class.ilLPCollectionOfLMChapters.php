@@ -53,9 +53,6 @@ class ilLPCollectionOfLMChapters extends ilLPCollection
         return self::$possible_items[$a_ref_id];
     }
 
-    /**
-     * @return array
-     */
     public function getTableGUIData(int $a_parent_ref_id): array
     {
         $data = array();

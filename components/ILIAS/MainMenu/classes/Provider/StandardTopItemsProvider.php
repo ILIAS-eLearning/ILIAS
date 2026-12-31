@@ -53,9 +53,6 @@ class StandardTopItemsProvider extends AbstractStaticMainMenuProvider
     private IdentificationInterface $repository_identification;
 
 
-    /**
-     * @return StandardTopItemsProvider
-     */
     public static function getInstance(): StandardTopItemsProvider
     {
         global $DIC;
@@ -199,54 +196,36 @@ class StandardTopItemsProvider extends AbstractStaticMainMenuProvider
     }
 
 
-    /**
-     * @return IdentificationInterface
-     */
     public function getAdministrationIdentification(): IdentificationInterface
     {
         return $this->administration_identification;
     }
 
 
-    /**
-     * @return IdentificationInterface
-     */
     public function getOrganisationIdentification(): IdentificationInterface
     {
         return $this->organisation_identification;
     }
 
 
-    /**
-     * @return IdentificationInterface
-     */
     public function getCommunicationIdentification(): IdentificationInterface
     {
         return $this->communication_identification;
     }
 
 
-    /**
-     * @return IdentificationInterface
-     */
     public function getAchievementsIdentification(): IdentificationInterface
     {
         return $this->achievements_identification;
     }
 
 
-    /**
-     * @return IdentificationInterface
-     */
     public function getPersonalWorkspaceIdentification(): IdentificationInterface
     {
         return $this->personal_workspace_identification;
     }
 
 
-    /**
-     * @return IdentificationInterface
-     */
     public function getRepositoryIdentification(): IdentificationInterface
     {
         return $this->repository_identification;

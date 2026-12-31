@@ -40,17 +40,11 @@ class ToolServices
     }
 
 
-    /**
-     * @return ToolFactory
-     */
     public function factory(): ToolFactory
     {
         return $this->tool_factory;
     }
 
-    /**
-     * @return ContextServices
-     */
     public function context(): ContextServices
     {
         return $this->context_services;

@@ -119,7 +119,6 @@ class Group
      * Using `ILIAS\Refinery\Factory::to()` will check if the value is identical
      * to the value after the transformation.
      * @param Transformation[] $transformation
-     * @return Transformation
      */
     public function tupleOf(array $transformation): Transformation
     {
@@ -140,7 +139,6 @@ class Group
      * Using `ILIAS\Refinery\Factory::to()` will check if the value is identical
      * to the value after the transformation.
      * @param array<string, Transformation> $transformations
-     * @return Transformation
      */
     public function recordOf(array $transformations): Transformation
     {
@@ -153,7 +151,6 @@ class Group
      * an transformation object to execute a certain method with variation of
      * parameters on the objects.
      * @param string|array{0: object, 1: string} $classNameOrArray
-     * @return Transformation
      */
     public function toNew($classNameOrArray): Transformation
     {
@@ -169,7 +166,6 @@ class Group
     /**
      * @param string $dataType - Name of the data type, this value MUST much
      *                           with the methods provided by the `\ILIAS\Data\Factory`
-     * @return Transformation
      */
     public function data(string $dataType): Transformation
     {

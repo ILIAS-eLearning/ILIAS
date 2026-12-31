@@ -35,9 +35,6 @@ abstract class AbstractIdentificationProvider implements IdentificationProviderI
 
     /**
      * CoreIdentificationProvider constructor.
-     * @param Provider            $provider
-     * @param SerializerInterface $serializer
-     * @param IdentificationMap   $map
      */
     public function __construct(protected Provider $provider, protected SerializerInterface $serializer, protected IdentificationMap $map)
     {
@@ -45,7 +42,6 @@ abstract class AbstractIdentificationProvider implements IdentificationProviderI
     }
 
     /**
-     * @param string $serialized_string
      * @return IdentificationInterface
      */
     public function fromSerializedString(string $serialized_string): IdentificationInterface

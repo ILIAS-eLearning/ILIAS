@@ -128,7 +128,6 @@ class ilGroupRegistrationGUI extends ilRegistrationGUI
     /**
      * fill max member information
      * @access protected
-     * @return void
      */
     protected function fillMaxMembers(): void
     {
@@ -297,7 +296,6 @@ class ilGroupRegistrationGUI extends ilRegistrationGUI
 
     /**
      * Add group specific command buttons
-     * @return void
      */
     protected function addCommandButtons(): void
     {
@@ -324,7 +322,6 @@ class ilGroupRegistrationGUI extends ilRegistrationGUI
     /**
      * validate join request
      * @access protected
-     * @return bool
      */
     protected function validate(): bool
     {

@@ -23,7 +23,6 @@
 class ilQuestionInternalLinkSelectionTableGUI extends ilTable2GUI
 {
     /**
-     * @param        $a_parent_obj
      * @param string $a_parent_cmd
      * @param string $a_template_context
      */

@@ -110,7 +110,6 @@ class ilDatabaseEnvironmentValidObjective implements Objective
 
     /**
      * @param ilDBInterface $db
-     * @return void
      */
     protected function checkDBAvailable(?ilDBInterface $db): void
     {

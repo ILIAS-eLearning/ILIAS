@@ -38,7 +38,6 @@ class ilRepUtil
 
     /**
      * Delete objects. Move them to trash (if trash feature is enabled).
-     * @param int   $a_cur_ref_id
      * @param int[] $a_ids ref ids
      * @throws ilRepositoryException
      * @deprecated will be removed with ilias 11
@@ -55,7 +54,6 @@ class ilRepUtil
     /**
      * remove objects from trash bin and all entries therefore every object needs a specific deleteObject() method
      * @param int[] $a_ref_ids
-     * @param bool  $a_from_recovery_folder
      * @throws ilDatabaseException
      * @throws ilInvalidTreeStructureException
      * @throws ilObjectNotFoundException
@@ -243,7 +241,6 @@ class ilRepUtil
 
     /**
      * Move objects from trash back to repository
-     * @param int   $a_cur_ref_id
      * @param int[] $a_ref_ids
      * @throws ilDatabaseException
      * @throws ilObjectNotFoundException

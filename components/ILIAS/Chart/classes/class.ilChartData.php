@@ -54,7 +54,6 @@ abstract class ilChartData
     /**
      * Set data
      *
-     * @param float $a_x
      * @param float $a_y
      */
     public function addPoint(
@@ -70,8 +69,6 @@ abstract class ilChartData
 
     /**
      * Get data
-     *
-     * @return array
      */
     public function getData(): array
     {

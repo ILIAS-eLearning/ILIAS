@@ -755,8 +755,6 @@ class ilCtrl implements ilCtrlInterface
     /**
      * Returns a parameter with the given name from the current GET
      * request.
-     * @param string $parameter_name
-     * @return string|null
      */
     private function getQueryParam(string $parameter_name): ?string
     {
@@ -801,7 +799,6 @@ class ilCtrl implements ilCtrlInterface
 
     /**
      * Returns the current $_POST command.
-     * @return string|null
      */
     private function getPostCommand(): ?string
     {
@@ -835,12 +832,6 @@ class ilCtrl implements ilCtrlInterface
      * Helper function that returns a target URL string.
      * (that function is horrific, I'm sorry little one)
      * @param array|string $a_class
-     * @param string|null  $a_cmd
-     * @param string|null  $a_anchor
-     * @param bool         $is_async
-     * @param bool         $is_escaped
-     * @param bool         $is_post
-     * @return string|null
      * @throws ilCtrlException
      */
     private function getTargetUrl(
@@ -965,8 +956,6 @@ class ilCtrl implements ilCtrlInterface
     /**
      * This helper function wraps the deprecated UI functionality that
      * modifies a URL target and "hacks into" existing HTML.
-     * @param string $target_url
-     * @return string
      */
     private function modifyUrlWithPluginHooks(string $target_url): string
     {
@@ -997,10 +986,6 @@ class ilCtrl implements ilCtrlInterface
 
     /**
      * Returns whether a given command is considered safe or not.
-     * @param bool        $is_post
-     * @param string      $cmd_class
-     * @param string|null $cmd
-     * @return bool
      */
     private function isCmdSecure(bool $is_post, string $cmd_class, ?string $cmd = null): bool
     {
@@ -1038,10 +1023,6 @@ class ilCtrl implements ilCtrlInterface
 
     /**
      * Appends all parameters for a given class to the given URL.
-     * @param string $class_name
-     * @param string $target_url
-     * @param bool   $is_escaped
-     * @return string
      * @throws ilCtrlException
      */
     private function appendParameterStringsByClass(
@@ -1066,11 +1047,7 @@ class ilCtrl implements ilCtrlInterface
 
     /**
      * Appends a query parameter to the given URL and returns it.
-     * @param string $url
-     * @param string $parameter_name
      * @param mixed  $value
-     * @param bool   $is_escaped
-     * @return string
      */
     private function appendParameterString(
         string $url,
@@ -1109,8 +1086,6 @@ class ilCtrl implements ilCtrlInterface
 
     /**
      * Helper function that populates a call in the current stacktrace.
-     * @param string $class_name
-     * @param string $cmd_mode
      */
     private function populateCall(string $class_name, string $cmd_mode): void
     {
@@ -1127,7 +1102,6 @@ class ilCtrl implements ilCtrlInterface
      * Helper function that returns the class name of a mixed
      * (object or string) parameter.
      * @param object|string $object
-     * @return string
      */
     private function getClassByObject($object): string
     {

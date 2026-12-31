@@ -71,7 +71,6 @@ class ilECSCategoryMappingRule
     /**
      * set mapping id
      * @param	int	$a_mapping_id	mapping id
-     * @return void
      */
     protected function setMappingId(int $a_id): void
     {

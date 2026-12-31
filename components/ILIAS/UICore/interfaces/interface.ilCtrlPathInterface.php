@@ -36,23 +36,16 @@ interface ilCtrlPathInterface
      * current instance.
      *
      * Null is returned when there's no valid path.
-     *
-     * @return string|null
      */
     public function getCidPath(): ?string;
 
     /**
      * Returns the CID that must currently be processed.
-     *
-     * @return string|null
      */
     public function getCurrentCid(): ?string;
 
     /**
      * Returns the next CID that must be processed.
-     *
-     * @param string $current_class
-     * @return string|null
      */
     public function getNextCid(string $current_class): ?string;
 
@@ -90,16 +83,12 @@ interface ilCtrlPathInterface
 
     /**
      * Returns the baseclass of the current cid path.
-     *
-     * @return string|null
      */
     public function getBaseClass(): ?string;
 
     /**
      * Returns the exception produced during the path-finding-
      * process.
-     *
-     * @return ilCtrlException|null
      */
     public function getException(): ?ilCtrlException;
 }

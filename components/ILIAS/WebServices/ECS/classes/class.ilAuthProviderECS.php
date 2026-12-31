@@ -47,7 +47,6 @@ class ilAuthProviderECS extends ilAuthProvider
 
     /**
      * Constructor
-     * @param \ilAuthCredentials $credentials
      */
     public function __construct(\ilAuthCredentials $credentials)
     {

@@ -204,7 +204,6 @@ class TableCommandActionHandler implements Server\CommandActionHandler
 
 
     /**
-     * @return array|bool
      * @throws \ilDateTimeException
      */
     protected function updateData(

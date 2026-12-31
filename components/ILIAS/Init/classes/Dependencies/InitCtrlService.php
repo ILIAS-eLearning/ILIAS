@@ -34,7 +34,6 @@ final class InitCtrlService
      * Initializes the ilCtrl service.
      * This method EXPECTS that $GLOBALS['DIC'] is already initialized
      * with the http services and the refinery factory.
-     * @param Container $dic
      * @throws ilCtrlException if the initialization fails.
      */
     public function init(Container $dic): void
@@ -86,7 +85,6 @@ final class InitCtrlService
     /**
      * Aborts if another dependency required by the ctrl service
      * is not yet available.
-     * @param Container $dic
      * @throws ilCtrlException if a necessary dependency is not yet
      *                         initialized.
      */

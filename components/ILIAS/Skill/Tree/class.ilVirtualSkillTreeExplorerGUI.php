@@ -91,7 +91,6 @@ class ilVirtualSkillTreeExplorerGUI extends ilExplorerBaseGUI implements \ILIAS\
 
     /**
      * @param array|object $a_node
-     * @return string
      */
     public function getNodeId($a_node): string
     {
@@ -126,7 +125,6 @@ class ilVirtualSkillTreeExplorerGUI extends ilExplorerBaseGUI implements \ILIAS\
 
     /**
      * @param array|object $a_node
-     * @return string
      */
     public function getNodeContent($a_node): string
     {
@@ -154,7 +152,6 @@ class ilVirtualSkillTreeExplorerGUI extends ilExplorerBaseGUI implements \ILIAS\
 
     /**
      * @param array|object $a_node
-     * @return string
      */
     public function getNodeIcon($a_node): string
     {
@@ -183,7 +180,6 @@ class ilVirtualSkillTreeExplorerGUI extends ilExplorerBaseGUI implements \ILIAS\
 
     /**
      * @param array|object $a_node
-     * @return string
      */
     public function getNodeHref($a_node): string
     {
@@ -205,7 +201,6 @@ class ilVirtualSkillTreeExplorerGUI extends ilExplorerBaseGUI implements \ILIAS\
 
     /**
      * @param array|object $a_node
-     * @return bool
      */
     public function isNodeClickable($a_node): bool
     {
@@ -214,7 +209,6 @@ class ilVirtualSkillTreeExplorerGUI extends ilExplorerBaseGUI implements \ILIAS\
 
     /**
      * @param array|object $a_node
-     * @return string
      */
     public function getNodeIconAlt($a_node): string
     {

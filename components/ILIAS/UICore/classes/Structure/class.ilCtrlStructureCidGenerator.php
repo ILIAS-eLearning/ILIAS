@@ -25,15 +25,10 @@ declare(strict_types=1);
  */
 class ilCtrlStructureCidGenerator
 {
-    /**
-     * @var int
-     */
     private int $index;
 
     /**
      * ilCtrlStructureCidGenerator Constructor
-     *
-     * @param int $starting_index
      */
     public function __construct(int $starting_index = 0)
     {
@@ -42,9 +37,6 @@ class ilCtrlStructureCidGenerator
 
     /**
      * Returns the index of a given cid.
-     *
-     * @param string $cid
-     * @return int
      */
     public function getIndexByCid(string $cid): int
     {
@@ -60,9 +52,6 @@ class ilCtrlStructureCidGenerator
 
     /**
      * Returns the cid for a given index.
-     *
-     * @param int $index
-     * @return string
      */
     public function getCidByIndex(int $index): string
     {
@@ -75,8 +64,6 @@ class ilCtrlStructureCidGenerator
 
     /**
      * Returns the next available cid.
-     *
-     * @return string
      */
     public function getCid(): string
     {
@@ -85,9 +72,6 @@ class ilCtrlStructureCidGenerator
 
     /**
      * Helper function that inverts an integer value.
-     *
-     * @param int $index
-     * @return int
      */
     private function invertIndex(int $index): int
     {

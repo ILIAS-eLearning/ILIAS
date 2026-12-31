@@ -69,9 +69,6 @@ class ilFileSystemGUI
     protected WrapperFactory $wrapper;
     protected \ILIAS\Refinery\Factory $refinery;
 
-    /**
-     * @param string $main_absolute_directory
-     */
     public function __construct(string $main_absolute_directory)
     {
         global $DIC;
@@ -199,8 +196,6 @@ class ilFileSystemGUI
 
     /**
      * @param array|string $command
-     * @param array        $pars
-     * @return void
      */
     protected function setPerformedCommand($command, array $pars = []): void
     {

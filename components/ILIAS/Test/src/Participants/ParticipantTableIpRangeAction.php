@@ -200,9 +200,6 @@ class ParticipantTableIpRangeAction implements TableAction
         return $record->isInvitedParticipant();
     }
 
-    /**
-     * @param array $selected_participants
-     */
     private function resolveInfoMessage(
         array $selected_participants,
         bool $all_participants_selected

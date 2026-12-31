@@ -110,7 +110,6 @@ class ilPortfolioExerciseGUI
 
     /**
      * @deprecated
-     * @return string|array
      * @throws ilCtrlException
      * @throws ilDateTimeException
      * @throws ilExcUnknownAssignmentTypeException

@@ -53,13 +53,8 @@ class ilUIFilterService
     /**
      * Get standard filter instance
      *
-     * @param string $filter_id
-     * @param string $base_action
      * @param FilterInput[] $inputs
      * @param bool[] $is_input_initially_rendered
-     * @param bool $is_activated
-     * @param bool $is_expanded
-     * @return Filter\Standard
      */
     public function standard(
         string $filter_id,
@@ -144,7 +139,6 @@ class ilUIFilterService
     /**
      * Write filter status to session (filter activated/expanded, inputs being rendered or not)
      *
-     * @param string $filter_id
      * @param FilterInput[] $inputs
      */
     protected function writeFilterStatusToSession(string $filter_id, array $inputs): void
@@ -177,7 +171,6 @@ class ilUIFilterService
     /**
      * Handle rendering of inputs to session
      *
-     * @param string $filter_id
      * @param FilterInput[] $inputs
      */
     protected function handleRendering(string $filter_id, array $inputs): void

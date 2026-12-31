@@ -410,7 +410,6 @@ class ilRepositoryExplorerGUI extends ilTreeExplorerGUI
 
     /**
      * @param object|array $a_node
-     * @return bool
      */
     public function nodeHasVisibleChilds($a_node): bool
     {

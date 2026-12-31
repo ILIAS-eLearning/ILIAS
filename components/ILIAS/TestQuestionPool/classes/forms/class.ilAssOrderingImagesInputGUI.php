@@ -41,9 +41,6 @@ class ilAssOrderingImagesInputGUI extends ilMultipleImagesInputGUI
 
     public static $instanceCounter = 0;
 
-    /**
-     * @param ilAssOrderingElementList $elementList
-     */
     public function setElementList(ilAssOrderingElementList $elementList): void
     {
         $this->setIdentifiedMultiValues($elementList->getRandomIdentifierIndexedElements());
@@ -51,7 +48,6 @@ class ilAssOrderingImagesInputGUI extends ilMultipleImagesInputGUI
 
     /**
      * @param integer $questionId
-     * @return ilAssOrderingElementList
      */
     public function getElementList($questionId): ilAssOrderingElementList
     {
@@ -60,7 +56,6 @@ class ilAssOrderingImagesInputGUI extends ilMultipleImagesInputGUI
 
     /**
      * @param string $filenameInput
-     * @return bool
      */
     protected function isValidFilenameInput($filenameInput): bool
     {

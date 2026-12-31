@@ -98,9 +98,7 @@ class ilCurlConnection
 
     /**
      * Wrapper for curl_setopt
-     * @param int $a_option
      * @param mixed $a_value
-     * @return bool
      */
     final public function setOpt(int $a_option, $a_value): bool
     {
@@ -161,7 +159,6 @@ class ilCurlConnection
     /**
      * Parse respone header
      * @param mixed $handle
-     * @param string $header
      * @return int strlen of header
      */
     private function parseHeader($handle, string $header): int

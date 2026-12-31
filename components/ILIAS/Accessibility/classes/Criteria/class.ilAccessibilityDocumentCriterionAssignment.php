@@ -24,7 +24,6 @@ class ilAccessibilityDocumentCriterionAssignment extends ActiveRecord implements
     public const TABLE_NAME = 'acc_criterion_to_doc';
 
     /**
-     * @var int
      * @db_has_field        true
      * @db_fieldtype        integer
      * @db_length           4
@@ -34,7 +33,6 @@ class ilAccessibilityDocumentCriterionAssignment extends ActiveRecord implements
     protected ?int $id = null;
 
     /**
-     * @var int
      * @con_has_field   true
      * @con_fieldtype   integer
      * @con_length      4
@@ -42,7 +40,6 @@ class ilAccessibilityDocumentCriterionAssignment extends ActiveRecord implements
     protected int $assigned_ts = 0;
 
     /**
-     * @var int
      * @con_has_field   true
      * @con_fieldtype   integer
      * @con_length      4
@@ -50,7 +47,6 @@ class ilAccessibilityDocumentCriterionAssignment extends ActiveRecord implements
     protected int $modification_ts = 0;
 
     /**
-     * @var int
      * @con_has_field   true
      * @con_fieldtype   integer
      * @con_length      4
@@ -58,7 +54,6 @@ class ilAccessibilityDocumentCriterionAssignment extends ActiveRecord implements
     protected int $doc_id = 0;
 
     /**
-     * @var string
      * @db_has_field        true
      * @db_fieldtype        text
      * @db_length           255
@@ -67,7 +62,6 @@ class ilAccessibilityDocumentCriterionAssignment extends ActiveRecord implements
     protected string $criterion_id = '';
 
     /**
-     * @var string
      * @db_has_field        true
      * @db_fieldtype        text
      * @db_length           255
@@ -75,7 +69,6 @@ class ilAccessibilityDocumentCriterionAssignment extends ActiveRecord implements
     protected string $criterion_value = '';
 
     /**
-     * @var int
      * @con_has_field   true
      * @con_fieldtype   integer
      * @con_length      4
@@ -83,7 +76,6 @@ class ilAccessibilityDocumentCriterionAssignment extends ActiveRecord implements
     protected int $owner_usr_id = 0;
 
     /**
-     * @var int
      * @con_has_field   true
      * @con_fieldtype   integer
      * @con_length      4

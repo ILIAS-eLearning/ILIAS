@@ -21,19 +21,10 @@
  */
 interface ilAccessibilitySignableDocument
 {
-    /**
-     * @return string
-     */
     public function content(): string;
 
-    /**
-     * @return string
-     */
     public function title(): string;
 
-    /**
-     * @return int
-     */
     public function id(): int;
 
     /**

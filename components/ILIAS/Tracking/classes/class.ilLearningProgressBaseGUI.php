@@ -740,9 +740,6 @@ abstract class ilLearningProgressBaseGUI
     }
 
     /**
-     * @param int $a_obj_id
-     * @param string $a_type
-     * @return bool
      * @todo switch to centralized offline status
      */
     public static function isObjectOffline(

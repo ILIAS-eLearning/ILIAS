@@ -70,7 +70,6 @@ class ilLDAPResult
 
     /**
      * Returns last result
-     * @return array
      */
     public function get(): array
     {

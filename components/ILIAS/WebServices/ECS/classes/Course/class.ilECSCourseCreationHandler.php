@@ -62,7 +62,6 @@ class ilECSCourseCreationHandler
 
     /**
      * Get mapping settings
-     * @return ilECSNodeMappingSettings
      */
     public function getMapping(): \ilECSNodeMappingSettings
     {

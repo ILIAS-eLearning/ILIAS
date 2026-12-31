@@ -127,9 +127,6 @@ class ilAssQuestionSkillAssignmentImporter
         $this->importMappingRegistry = $importMappingRegistry;
     }
 
-    /**
-     * @return string
-     */
     public function getImportMappingComponent(): string
     {
         return $this->importMappingComponent;
@@ -159,17 +156,11 @@ class ilAssQuestionSkillAssignmentImporter
         $this->importAssignmentList = $importAssignmentList;
     }
 
-    /**
-     * @return ilAssQuestionSkillAssignmentImportList
-     */
     public function getFailedImportAssignmentList(): ilAssQuestionSkillAssignmentImportList
     {
         return $this->failedImportAssignmentList;
     }
 
-    /**
-     * @return ilAssQuestionSkillAssignmentList
-     */
     public function getSuccessImportAssignmentList(): ilAssQuestionSkillAssignmentList
     {
         return $this->successImportAssignmentList;

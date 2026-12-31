@@ -102,7 +102,6 @@ abstract class ilDidacticTemplateAction
     /**
      * Write action to db
      * Overwrite for filling additional db fields
-     * @return int
      */
     public function save(): int
     {
@@ -151,7 +150,6 @@ abstract class ilDidacticTemplateAction
 
     /**
      * Apply action
-     * @return bool
      */
     abstract public function apply(): bool;
 

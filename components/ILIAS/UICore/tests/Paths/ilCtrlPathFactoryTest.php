@@ -27,9 +27,6 @@ require_once __DIR__ . '/ilCtrlPathTestBase.php';
  */
 class ilCtrlPathFactoryTest extends ilCtrlPathTestBase
 {
-    /**
-     * @var ilCtrlPathFactory
-     */
     private ilCtrlPathFactory $factory;
 
     /**

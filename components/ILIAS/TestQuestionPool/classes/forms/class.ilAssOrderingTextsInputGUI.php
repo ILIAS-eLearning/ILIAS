@@ -37,9 +37,6 @@ class ilAssOrderingTextsInputGUI extends ilMultipleTextsInputGUI
         $this->addFormValuesManipulator($converter);
     }
 
-    /**
-     * @param ilAssOrderingElementList $elementList
-     */
     public function setElementList(ilAssOrderingElementList $elementList): void
     {
         $this->setIdentifiedMultiValues($elementList->getRandomIdentifierIndexedElements());
@@ -47,7 +44,6 @@ class ilAssOrderingTextsInputGUI extends ilMultipleTextsInputGUI
 
     /**
      * @param integer $questionId
-     * @return ilAssOrderingElementList
      */
     public function getElementList($questionId): ilAssOrderingElementList
     {
@@ -56,7 +52,6 @@ class ilAssOrderingTextsInputGUI extends ilMultipleTextsInputGUI
 
     /**
      * @param mixed $value
-     * @return bool
      */
     protected function valueHasContentText($value): bool
     {

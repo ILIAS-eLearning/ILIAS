@@ -43,8 +43,6 @@ class ItemState
 
     /**
      * ItemState constructor.
-     *
-     * @param IdentificationInterface $identification
      */
     public function __construct(private IdentificationInterface $identification)
     {

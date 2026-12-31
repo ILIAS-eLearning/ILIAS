@@ -45,7 +45,6 @@ class ilObjMainMenuAccess extends ilObjectAccess implements ilMainMenuAccess
     }
 
     /**
-     * @param string $permission
      * @throws ilException
      */
     public function checkAccessAndThrowException(string $permission): void
@@ -55,10 +54,6 @@ class ilObjMainMenuAccess extends ilObjectAccess implements ilMainMenuAccess
         }
     }
 
-    /**
-     * @param string $permission
-     * @return bool
-     */
     public function hasUserPermissionTo(string $permission): bool
     {
         if ($this->ref_id === null) {
@@ -67,9 +62,6 @@ class ilObjMainMenuAccess extends ilObjectAccess implements ilMainMenuAccess
         return $this->rbacsystem->checkAccess($permission, $this->ref_id);
     }
 
-    /**
-     * @return array
-     */
     public function getGlobalRoles(): array
     {
         $global_roles = $this->rbacreview->getRolesForIDs(

@@ -24,7 +24,6 @@ class SingleType implements Type, Ancestors
 
     /**
      * SingleType constructor.
-     * @param $fullyQualifiedClassName
      */
     public function __construct($fullyQualifiedClassName)
     {

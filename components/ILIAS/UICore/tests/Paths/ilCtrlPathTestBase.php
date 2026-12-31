@@ -26,9 +26,6 @@ use PHPUnit\Framework\TestCase;
  */
 class ilCtrlPathTestBase extends TestCase
 {
-    /**
-     * @var ilCtrlStructureInterface
-     */
     protected ilCtrlStructureInterface $structure;
 
     /**
@@ -46,10 +43,6 @@ class ilCtrlPathTestBase extends TestCase
         );
     }
 
-    /**
-     * @param string|null $cid_path
-     * @return ilCtrlPathInterface
-     */
     protected function getPath(?string $cid_path = null): ilCtrlPathInterface
     {
         return new class ($this->structure, $cid_path) extends ilCtrlAbstractPath {

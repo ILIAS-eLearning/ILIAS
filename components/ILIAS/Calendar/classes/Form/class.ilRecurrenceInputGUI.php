@@ -249,7 +249,6 @@ class ilRecurrenceInputGUI extends ilCustomInputGUI
     /**
      * set enabled subforms
      * @param array(IL_CAL_FREQ_DAILY,FREQ_WEEKLY...)
-     * @return void
      */
     public function setEnabledSubForms(array $a_sub_forms): void
     {

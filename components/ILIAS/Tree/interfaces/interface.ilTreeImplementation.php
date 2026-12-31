@@ -58,8 +58,6 @@ interface ilTreeImplementation
 
     /**
      * Get path ids from a startnode to a given endnode
-     * @param int $a_endnode
-     * @param int $a_startnode
      * @return int[]
      */
     public function getPathIds(int $a_endnode, int $a_startnode = 0): array;
@@ -87,7 +85,6 @@ interface ilTreeImplementation
 
     /**
      * Get subtree info lft, rgt, path, child, type
-     * @return array
      */
     public function getSubtreeInfo(int $a_endnode_id): array;
 

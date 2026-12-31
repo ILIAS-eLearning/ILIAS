@@ -110,9 +110,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
         return $this->answers;
     }
 
-    /**
-     * @return mixed
-     */
     public function getJsonStructure(): string
     {
         return $this->json_structure;
@@ -170,7 +167,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
 
     /**
      * @param ilPropertyFormGUI|null $form
-     * @return bool
      */
     public function checkQuestionCustomPart($form = null): bool
     {
@@ -209,11 +205,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
         return true;
     }
 
-    /**
-     * @param $answers
-     * @param $answer_options
-     * @return bool
-     */
     private function correctAnswerDoesNotExistInAnswerOptions($answers, $answer_options): bool
     {
         foreach ($answers[0] as $key => $answer) {
@@ -641,8 +632,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
      *
      * @param int $active_id
      * @param int $pass
-     *
-     * @return ilUserQuestionResult
      */
     public function getUserQuestionResult($active_id, $pass): ilUserQuestionResult
     {
@@ -689,9 +678,6 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
         $this->clearFolder(false);
     }
 
-    /**
-     * @param ilAssSelfAssessmentMigrator $migrator
-     */
     protected function lmMigrateQuestionTypeSpecificContent(ilAssSelfAssessmentMigrator $migrator): void
     {
         $this->setLongMenuTextValue($migrator->migrateToLmContent($this->getLongMenuTextValue()));

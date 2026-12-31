@@ -353,8 +353,6 @@ class ilECSCmsData
     }
 
     /**
-     * @param int $a_server_id
-     * @param int $a_mid
      * @return int[]
      */
     public static function lookupTreeIds(int $a_server_id, int $a_mid): array

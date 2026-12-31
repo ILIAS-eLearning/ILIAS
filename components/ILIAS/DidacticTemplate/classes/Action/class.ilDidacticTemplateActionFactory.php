@@ -59,7 +59,6 @@ class ilDidacticTemplateActionFactory
 
     /**
      * Get actions of one template
-     * @param int $a_tpl_id
      * @return ilDidacticTemplateAction[]
      */
     public static function getActionsByTemplateId(int $a_tpl_id): array

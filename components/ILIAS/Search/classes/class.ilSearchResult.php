@@ -131,7 +131,6 @@ class ilSearchResult
      * @param array  $found         value position of query parser words in query string
      * @param int    $a_child_id    child id e.g id of page or chapter
      * @param string $a_child_type  child type e.g 'pg' or 'st'
-     * @return void
      */
     public function addEntry(
         int $a_obj_id,
@@ -464,7 +463,6 @@ class ilSearchResult
     }
 
     /**
-     * @param string ...$copyright_identifiers
      * @return string[] in the format {OBJ_ID}__{SUB_ID}__{TYPE}
      */
     protected function findEntriesWithCopyright(string ...$copyright_identifiers): array
@@ -521,9 +519,7 @@ class ilSearchResult
     }
 
     /**
-     * @param int   $a_obj_id
      * @param array $a_childs array of children as ['id' => $id, 'type' => $type]. E.g 'pg', 'st'
-     * @return bool
      */
     public function __updateEntryChilds(int $a_obj_id, array $a_childs): bool
     {

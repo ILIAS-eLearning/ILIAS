@@ -36,8 +36,6 @@ class ColorSelect extends FormInput implements C\Input\Field\ColorSelect
      *
      * @param Data\Factory $data_factory
      * @param Factory $refinery
-     * @param $label
-     * @param $byline
      */
     public function __construct(
         Data\Factory $datafactory,

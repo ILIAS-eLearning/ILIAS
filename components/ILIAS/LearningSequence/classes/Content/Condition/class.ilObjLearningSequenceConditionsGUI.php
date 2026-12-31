@@ -138,7 +138,6 @@ class ilObjLearningSequenceConditionsGUI implements ilCtrlSecurityInterface
     }
 
     /**
-     * @return void
      * @throws ilCtrlException|ilException
      */
     protected function manageConditions(): void
@@ -162,9 +161,6 @@ class ilObjLearningSequenceConditionsGUI implements ilCtrlSecurityInterface
         );
     }
 
-    /**
-     * @return Drilldown
-     */
     protected function buildDrilldown(): Drilldown
     {
         $input_conditions_steps = array_map(
@@ -202,9 +198,6 @@ class ilObjLearningSequenceConditionsGUI implements ilCtrlSecurityInterface
         );
     }
 
-    /**
-     * @return Roundtrip
-     */
     protected function buildAddConditionModal(): Roundtrip
     {
         return $this->ui_factory->modal()->roundtrip(
@@ -299,7 +292,6 @@ class ilObjLearningSequenceConditionsGUI implements ilCtrlSecurityInterface
     /**
      * Creates a new condition.
      *
-     * @return void
      * @throws ilCtrlException|ilException|ReflectionException
      */
     private function createCondition(): void
@@ -410,7 +402,6 @@ class ilObjLearningSequenceConditionsGUI implements ilCtrlSecurityInterface
     /**
      * Deletes a condition
      *
-     * @return void
      * @throws ilException
      * @throws ReflectionException
      */

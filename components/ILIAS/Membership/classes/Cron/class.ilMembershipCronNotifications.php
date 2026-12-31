@@ -44,9 +44,6 @@ class ilMembershipCronNotifications extends CronJob
         $this->tree = $DIC->repositoryTree();
     }
 
-    /**
-     * @var ilMembershipCronNotificationsData
-     */
     protected ilMembershipCronNotificationsData $data;
 
     public function getId(): string

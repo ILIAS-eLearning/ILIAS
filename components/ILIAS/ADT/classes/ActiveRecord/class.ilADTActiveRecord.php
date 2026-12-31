@@ -31,7 +31,6 @@ class ilADTActiveRecord
 
     /**
      * Constructor
-     * @param ilADTGroupDBBridge $a_properties
      */
     public function __construct(ilADTGroupDBBridge $a_properties)
     {
@@ -43,7 +42,6 @@ class ilADTActiveRecord
 
     /**
      * Read record
-     * @return bool
      */
     public function read(): bool
     {

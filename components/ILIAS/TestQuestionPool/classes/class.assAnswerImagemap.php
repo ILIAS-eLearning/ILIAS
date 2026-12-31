@@ -86,7 +86,6 @@ class ASS_AnswerImagemap extends ASS_AnswerBinaryState
 
     /**
     * Sets the coordinates of an image map
-    * @param string $coords
     * @access public
     * @see $coords
     */

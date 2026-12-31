@@ -22,7 +22,6 @@ class ilDataCollectionDataSet extends ilDataSet
 {
     /**
      * Maps a given record_field ID (key) to the correct table where the value is stored (il_dcl_stloc(1|2|3)_value)
-     * @var array
      */
     protected array $record_field_ids_2_storage = [];
     /**
@@ -39,7 +38,6 @@ class ilDataCollectionDataSet extends ilDataSet
      * );
      * Get cache from a given entity:
      *  ilDataCollectionDataSet::getCache('il_dcl_table');
-     * @var array
      */
     protected array $caches
         = [
@@ -521,7 +519,6 @@ class ilDataCollectionDataSet extends ilDataSet
 
     /**
      * Called before finishing import. Fix references inside DataCollections
-     * @param ilImportMapping $a_mapping
      */
     public function beforeFinishImport(ilImportMapping $a_mapping): void
     {
@@ -695,11 +692,6 @@ class ilDataCollectionDataSet extends ilDataSet
 
     /**
      * Return dependencies form entities to other entities (in our case these are all the DB relations)
-     * @param string     $a_entity
-     * @param string     $a_version
-     * @param array|null $a_rec
-     * @param array|null $a_ids
-     * @return array
      */
     protected function getDependencies(
         string $a_entity,
@@ -876,8 +868,6 @@ class ilDataCollectionDataSet extends ilDataSet
 
     /**
      * Build data array, data is read from cache except dcl object itself
-     * @param $a_entity
-     * @param $a_ids
      */
     protected function _readData(string $a_entity, array $a_ids): void
     {

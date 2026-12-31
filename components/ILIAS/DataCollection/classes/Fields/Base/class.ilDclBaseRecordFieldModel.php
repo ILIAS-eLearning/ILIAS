@@ -34,10 +34,6 @@ class ilDclBaseRecordFieldModel
     protected ILIAS\HTTP\Services $http;
     protected ILIAS\Refinery\Factory $refinery;
 
-    /**
-     * @param ilDclBaseRecordModel $record
-     * @param ilDclBaseFieldModel  $field
-     */
     public function __construct(ilDclBaseRecordModel $record, ilDclBaseFieldModel $field)
     {
         global $DIC;
@@ -285,7 +281,6 @@ class ilDclBaseRecordFieldModel
     }
 
     /**
-     * @param bool $link
      * @return int|string
      */
     public function getSortingValue(bool $link = true)
@@ -293,9 +288,6 @@ class ilDclBaseRecordFieldModel
         return $this->parseSortingValue($this->getValue(), $link);
     }
 
-    /**
-     * @param ilConfirmationGUI $confirmation
-     */
     public function addHiddenItemsToConfirmation(ilConfirmationGUI $confirmation)
     {
         if (!is_array($this->getValue())) {
@@ -340,9 +332,6 @@ class ilDclBaseRecordFieldModel
         }
     }
 
-    /**
-     * @param ilDclBaseRecordFieldModel $old_record_field
-     */
     public function cloneStructure(ilDclBaseRecordFieldModel $old_record_field): void
     {
         $this->setValue($old_record_field->getValue(), true);

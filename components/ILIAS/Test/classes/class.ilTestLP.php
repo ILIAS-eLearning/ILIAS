@@ -71,9 +71,6 @@ class ilTestLP extends ilObjectLP
         return (bool) $this->test_object->getAnonymity();
     }
 
-    /**
-     * @param ilObjTest $test
-     */
     public function setTestObject(\ilObjTest $test)
     {
         $this->test_object = $test;

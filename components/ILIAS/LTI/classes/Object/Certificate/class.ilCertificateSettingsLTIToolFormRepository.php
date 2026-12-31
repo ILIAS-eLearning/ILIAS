@@ -71,10 +71,6 @@ readonly class ilCertificateSettingsLTIToolFormRepository implements ilCertifica
     {
     }
 
-    /**
-     * @param string $content
-     * @return array
-     */
     public function fetchFormFieldData(string $content): array
     {
         return $this->settings_form_repository->fetchFormFieldData($content);

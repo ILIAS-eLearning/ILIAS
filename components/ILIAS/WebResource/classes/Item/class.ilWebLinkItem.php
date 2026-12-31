@@ -36,14 +36,6 @@ abstract class ilWebLinkItem extends ilWebLinkBaseItem
     protected array $parameters;
 
     /**
-     * @param int                   $webr_id
-     * @param int                   $link_id
-     * @param string                $title
-     * @param string|null           $description
-     * @param string                $target
-     * @param bool                  $active
-     * @param DateTimeImmutable     $create_date
-     * @param DateTimeImmutable     $last_update
      * @param ilWebLinkParameter[]  $parameters
      */
     public function __construct(

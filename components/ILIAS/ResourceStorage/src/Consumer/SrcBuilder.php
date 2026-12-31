@@ -29,7 +29,6 @@ use ILIAS\ResourceStorage\Revision\Revision;
 interface SrcBuilder
 {
     /**
-     * @param string|null $filename
      * @throw \RuntimeException if signing is not possible or failed, but was requested with $signed = true
      */
     public function getRevisionURL(

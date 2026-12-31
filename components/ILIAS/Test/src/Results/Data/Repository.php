@@ -473,8 +473,6 @@ class Repository
 
     /**
      * @param array{max_points: float, reached_points: float} $row
-     *
-     * @return float
      */
     private function calculatePercentage(array $row): float
     {

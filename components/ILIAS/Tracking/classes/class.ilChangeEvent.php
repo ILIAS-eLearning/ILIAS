@@ -57,7 +57,6 @@ class ilChangeEvent
      *                                If this is null, then the event is recorded for all parents
      *                                of the object. If this is not null, then the event is only
      *                                recorded for the specified parent.
-     * @return void
      */
     public static function _recordWriteEvent(
         int $obj_id,

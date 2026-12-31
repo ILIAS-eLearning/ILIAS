@@ -1315,7 +1315,6 @@ class ilObjTestGUI extends ilObjectGUI implements ilCtrlBaseClassInterface, ilDe
     }
 
     /**
-     * @return int
      * @throws ilTestException
      */
     protected function fetchAuthoringQuestionIdParameter(): int

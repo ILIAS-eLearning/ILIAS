@@ -144,7 +144,6 @@ class ilFFmpeg
      * @param string $a_file source file (full path included)
      * @param string $a_target_dir target directory (no trailing "/")
      * @param string $a_target_filename target file name (no path!)
-     * @param int    $a_sec
      * @return string new file (full path)
      * @throws ilFFmpegException
      */

@@ -27,9 +27,6 @@ use ILIAS\GlobalScreen\Identification\IdentificationInterface;
  */
 interface isGlobalScreenItem
 {
-    /**
-     * @return IdentificationInterface
-     */
     public function getProviderIdentification(): IdentificationInterface;
 
 }

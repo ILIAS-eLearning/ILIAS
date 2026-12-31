@@ -132,8 +132,6 @@ class ilObjLanguage extends ilObject
      *
      * Matches only "installed", not "installed_local" (unlike ilLanguage::_getInstalledLanguages()); this affects
      * ilPluginLanguage's language selection.
-     *
-     * @return array
      */
     public static function getLangKeysOfInstalledLanguages(): array
     {

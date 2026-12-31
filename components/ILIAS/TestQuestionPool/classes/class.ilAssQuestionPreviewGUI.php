@@ -598,9 +598,6 @@ class ilAssQuestionPreviewGUI
         return $this->question_obj->persistPreviewState($this->preview_session);
     }
 
-    /**
-     * @return Transformation
-     */
     private function getQuestionAnswerShuffler(): Transformation
     {
         if (!$this->preview_session->randomizerSeedExists()) {

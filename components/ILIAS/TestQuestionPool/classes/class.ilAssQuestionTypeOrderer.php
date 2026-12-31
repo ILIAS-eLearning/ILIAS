@@ -141,7 +141,6 @@ class ilAssQuestionTypeOrderer
      * @access public
      * @param array $a
      * @param array $b
-     * @return integer
      */
     public function fixQuestionTypeOrderSortCallback($a, $b): int
     {

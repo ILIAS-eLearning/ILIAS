@@ -50,7 +50,6 @@ interface Standard extends Page, JavaScriptBindable
 
     /**
      * @param string $path relative path to the favicon being shown in the browsers tab
-     * @return Standard
      */
     public function withFaviconPath(string $path): Standard;
 

@@ -57,7 +57,6 @@ interface ilSkillUserLevelRepository
      * @param int $a_skill_id       skill id
      * @param int $a_tref_id        skill tref id
      * @param int $a_trigger_ref_id triggering repository object ref id
-     * @return string
      */
     public function hasRecentSelfEvaluation(
         int $trigger_obj_id,

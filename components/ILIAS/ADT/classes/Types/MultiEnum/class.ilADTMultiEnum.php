@@ -78,7 +78,6 @@ abstract class ilADTMultiEnum extends ilADT
 
     /**
      * @param string|int $a_value
-     * @return bool
      */
     public function isValidOption($a_value): bool
     {

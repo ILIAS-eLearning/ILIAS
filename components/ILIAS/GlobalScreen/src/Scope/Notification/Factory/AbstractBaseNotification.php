@@ -44,7 +44,6 @@ abstract class AbstractBaseNotification implements isStandardItem
 
     /**
      * StandardNotification constructor.
-     * @param IdentificationInterface $provider_identification
      */
     public function __construct(protected IdentificationInterface $provider_identification)
     {

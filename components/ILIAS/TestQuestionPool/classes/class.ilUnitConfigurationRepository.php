@@ -329,7 +329,6 @@ class ilUnitConfigurationRepository
     }
 
     /**
-     * @param int $category
      * @return assFormulaQuestionUnit[]
      */
     public function loadUnitsForCategory(int $category): array
@@ -360,10 +359,6 @@ class ilUnitConfigurationRepository
         return $units;
     }
 
-    /**
-     * @param int $id
-     * @return assFormulaQuestionUnit|null
-     */
     public function getUnit(int $id): ?assFormulaQuestionUnit
     {
         if (count($this->units) === 0) {

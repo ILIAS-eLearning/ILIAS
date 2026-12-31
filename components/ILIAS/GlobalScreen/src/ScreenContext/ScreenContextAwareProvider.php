@@ -28,8 +28,5 @@ use ILIAS\GlobalScreen\ScreenContext\Stack\ContextCollection;
  */
 interface ScreenContextAwareProvider
 {
-    /**
-     * @return ContextCollection
-     */
     public function isInterestedInContexts(): ContextCollection;
 }

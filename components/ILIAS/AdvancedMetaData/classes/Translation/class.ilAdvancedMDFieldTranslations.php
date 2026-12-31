@@ -36,22 +36,13 @@ class ilAdvancedMDFieldTranslations
      */
     private array $definitions;
 
-    /**
-     * @var array
-     */
     private array $translations = [];
 
     private ilAdvancedMDRecordTranslations $record_translations;
     private string $default_language = '';
 
-    /**
-     * @var ilDBInterface
-     */
     private ilDBInterface $db;
 
-    /**
-     * @var ilLanguage
-     */
     private ilLanguage $lng;
 
     private function __construct(int $record_id)
@@ -86,8 +77,6 @@ class ilAdvancedMDFieldTranslations
     }
 
     /**
-     * @param int  $field_id
-     * @param bool $with_default
      * @return array<int, string>
      */
     public function getActivatedLanguages(int $field_id, bool $with_default = true): array

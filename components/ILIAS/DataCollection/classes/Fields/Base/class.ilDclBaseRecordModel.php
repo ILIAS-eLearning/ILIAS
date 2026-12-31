@@ -246,7 +246,6 @@ class ilDclBaseRecordModel
     /**
      * @param int|string $field_id
      * @param int|string $value
-     * @return void
      */
     public function setRecordFieldValue($field_id, $value): void
     {
@@ -261,7 +260,6 @@ class ilDclBaseRecordModel
 
     /**
      * Set a field value
-     * @param int|string $field_id
      */
     public function setRecordFieldValueFromForm(int $field_id, ilPropertyFormGUI $form): void
     {
@@ -520,7 +518,6 @@ class ilDclBaseRecordModel
     }
 
     /**
-     * @param string $field_id
      * @return int|string
      */
     public function getStandardFieldPlainText(string $field_id)

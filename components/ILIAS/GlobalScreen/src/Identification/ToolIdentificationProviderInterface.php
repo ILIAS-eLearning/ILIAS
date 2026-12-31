@@ -37,7 +37,6 @@ interface ToolIdentificationProviderInterface extends IdentificationProviderInte
      *                                  serialized and is used e.g. to store in
      *                                  database and cache. you don't need to
      *                                  take care of storing this.
-     * @param bool   $ignore_context
      * @return IdentificationInterface use this CoreIdentification to put into your
      *                                  GlobalScreen-elements.
      */

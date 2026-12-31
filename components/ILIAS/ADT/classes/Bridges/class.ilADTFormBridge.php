@@ -76,7 +76,6 @@ abstract class ilADTFormBridge
 
     /**
      * Set element id (aka form field)
-     * @param string $a_value
      */
     public function setElementId(string $a_value): void
     {
@@ -150,8 +149,6 @@ abstract class ilADTFormBridge
 
     /**
      * Helper method to handle generic properties like setRequired(), setInfo()
-     * @param ilFormPropertyGUI $a_field
-     * @param ilADTDefinition   $a_def
      */
     protected function addBasicFieldProperties(ilFormPropertyGUI $a_field, ilADTDefinition $a_def): void
     {
@@ -222,7 +219,6 @@ abstract class ilADTFormBridge
     /**
      * Check if element is currently active for subitem(s)
      * @param mixed|null $a_parent_option
-     * @return bool
      */
     protected function isActiveForSubItems($a_parent_option = null): bool
     {
@@ -232,7 +228,6 @@ abstract class ilADTFormBridge
     /**
      * Check if incoming values should be imported at all
      * @param ilADTFormBridge $a_parent_adt
-     * @return bool
      */
     public function shouldBeImportedFromPost(?ilADTFormBridge $a_parent_adt = null): bool
     {

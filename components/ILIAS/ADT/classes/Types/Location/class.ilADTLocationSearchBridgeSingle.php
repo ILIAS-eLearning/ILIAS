@@ -137,10 +137,6 @@ class ilADTLocationSearchBridgeSingle extends ilADTSearchBridgeSingle
 
     /**
      * Get bounding box for location circum search
-     * @param float $a_latitude
-     * @param float $a_longitude
-     * @param int   $a_radius
-     * @return array
      */
     protected function getBoundingBox(float $a_latitude, float $a_longitude, int $a_radius): array
     {

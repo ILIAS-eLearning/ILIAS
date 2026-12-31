@@ -76,17 +76,11 @@ class ilAssLacMatchingResultExpression extends ilAssLacAbstractExpression implem
         $this->right_numeric_value = $matches[2][0];
     }
 
-    /**
-     * @return float
-     */
     public function getRightNumericValue(): float
     {
         return $this->right_numeric_value;
     }
 
-    /**
-     * @return float
-     */
     public function getLeftNumericValue(): float
     {
         return $this->left_numeric_value;
@@ -94,7 +88,6 @@ class ilAssLacMatchingResultExpression extends ilAssLacAbstractExpression implem
 
     /**
      * Get the value of this Expression
-     * @return string
      */
     public function getValue(): string
     {
@@ -103,7 +96,6 @@ class ilAssLacMatchingResultExpression extends ilAssLacAbstractExpression implem
 
     /**
      * Get a human readable description of the Composite element
-     * @return string
      */
     public function getDescription(): string
     {
@@ -114,8 +106,6 @@ class ilAssLacMatchingResultExpression extends ilAssLacAbstractExpression implem
      * @param ilUserQuestionResult $result
      * @param string               $comperator
      * @param null|int				$index
-     *
-     * @return bool
      */
     public function checkResult($result, $comperator, $index = null): bool
     {
@@ -131,8 +121,6 @@ class ilAssLacMatchingResultExpression extends ilAssLacAbstractExpression implem
      * @param string $comperator
      * @param int $left
      * @param int $right
-     *
-     * @return bool
      */
     private function compare($comperator, $left, $right): bool
     {

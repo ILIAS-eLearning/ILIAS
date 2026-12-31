@@ -35,9 +35,6 @@ class ilAssLacOrOperation extends ilAssLacAbstractOperation
         return "oder ";
     }
 
-    /**
-     * @return string
-     */
     public function getPattern(): string
     {
         return self::$pattern;

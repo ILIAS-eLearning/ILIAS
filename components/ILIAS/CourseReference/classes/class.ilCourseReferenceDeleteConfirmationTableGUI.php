@@ -43,7 +43,6 @@ class ilCourseReferenceDeleteConfirmationTableGUI extends ilTable2GUI
      * ilCourseReferenceDeleteConfirmationTableGUI constructor.
      * @param object $gui
      * @param object $member_obj
-     * @param string $cmd
      */
     public function __construct($gui, $member_obj, string $cmd)
     {
@@ -135,9 +134,6 @@ class ilCourseReferenceDeleteConfirmationTableGUI extends ilTable2GUI
         }
     }
 
-    /**
-     * @param $part_id
-     */
     protected function readLinkedCourseAssignments($part_id): array
     {
         $childs = $this->tree->getChildsByType($this->member_obj->getRefId(), 'crsr');

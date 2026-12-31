@@ -73,7 +73,6 @@ abstract class ilExcCriteria
     }
 
     /**
-     * @param int $a_parent_id
      * @return ilExcCriteria[]
      */
     public static function getInstancesByParentId(int $a_parent_id): array

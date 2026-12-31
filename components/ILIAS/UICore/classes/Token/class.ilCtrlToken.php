@@ -28,15 +28,11 @@ class ilCtrlToken implements ilCtrlTokenInterface
 {
     /**
      * Holds a temporarily generated token.
-     *
-     * @var string
      */
     private string $token;
 
     /**
      * ilCtrlToken Constructor
-     *
-     * @param string $token
      */
     public function __construct(string $token)
     {

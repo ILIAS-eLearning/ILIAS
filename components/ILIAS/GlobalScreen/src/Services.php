@@ -48,8 +48,6 @@ class Services
 
     /**
      * Services constructor.
-     * @param ProviderFactory $provider_factory
-     * @param string          $resource_version
      */
     public function __construct(
         private ProviderFactory $provider_factory,
@@ -78,7 +76,6 @@ class Services
     }
 
     /**
-     * @return ToolServices
      * @see ToolServices
      */
     public function tool(): ToolServices
@@ -86,17 +83,11 @@ class Services
         return $this->get(ToolServices::class);
     }
 
-    /**
-     * @return LayoutServices
-     */
     public function layout(): LayoutServices
     {
         return $this->getWithArgument(LayoutServices::class, $this->resource_version);
     }
 
-    /**
-     * @return NotificationServices
-     */
     public function notifications(): NotificationServices
     {
         return $this->get(NotificationServices::class);
@@ -107,16 +98,12 @@ class Services
         return $this->toast_services;
     }
 
-    /**
-     * @return CollectorFactory
-     */
     public function collector(): CollectorFactory
     {
         return $this->getWithArgument(CollectorFactory::class, $this->provider_factory);
     }
 
     /**
-     * @return IdentificationFactory
      * @see IdentificationFactory
      */
     public function identification(): IdentificationFactory

@@ -27,8 +27,6 @@ interface ilAssLacExpressionInterface
 {
     /**
      * Get the value of this Expression
-     *
-     * @return string
      */
     public function getValue(): string;
 

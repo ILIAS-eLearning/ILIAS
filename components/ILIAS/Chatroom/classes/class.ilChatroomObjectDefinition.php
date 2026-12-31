@@ -25,20 +25,17 @@ class ilChatroomObjectDefinition
 {
     /**
      * Module base path, set to "components/ILIAS/$this->moduleName/"
-     * @var string
      */
     private readonly string $moduleBasePath;
 
     /**
      * always set to 'classes'
-     * @var string
      */
     private readonly string $relativeClassPath;
 
     /**
      * GUIScope
      * set to '' for single instance or 'admin' for general administration
-     * @var string
      */
     private readonly string $guiScope;
 

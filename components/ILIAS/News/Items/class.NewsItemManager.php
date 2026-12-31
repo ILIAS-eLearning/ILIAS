@@ -58,7 +58,6 @@ class NewsItemManager
     /**
      * Get news of context
      *
-     * @param \ilNewsContext $context
      * @return \ilNewsItem[]
      */
     public function getNewsOfContext(\ilNewsContext $context): array
@@ -73,7 +72,6 @@ class NewsItemManager
 
     /**
      * Delete a news item
-     * @param \ilNewsItem $news_item
      */
     public function delete(\ilNewsItem $news_item): void
     {

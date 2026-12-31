@@ -43,22 +43,12 @@ class ilLTI1p1ConsumerResult
      */
     public int $usr_id;
 
-    /**
-     * @var float|null
-     */
     public ?float $result = null;
 
-    /**
-     * @var bool
-     */
     public bool $attended = false;
 
     /**
      * Get a result by object and user key
-     * @param int $a_obj_id
-     * @param int $a_usr_id
-     * @param bool|null $a_create
-     * @return ilLTI1p1ConsumerResult|null
      */
     public static function getByKeys(int $a_obj_id, int $a_usr_id, ?bool $a_create = false): ?ilLTI1p1ConsumerResult
     {
@@ -87,7 +77,6 @@ class ilLTI1p1ConsumerResult
 
     /**
      * Fill the properties with data from an array
-     * @param array $data
      */
     protected function fillData(array $data): void
     {

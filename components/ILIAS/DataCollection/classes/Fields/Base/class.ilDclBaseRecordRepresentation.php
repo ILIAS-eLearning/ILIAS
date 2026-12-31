@@ -113,7 +113,6 @@ class ilDclBaseRecordRepresentation
 
     /**
      * Fills row with record data
-     * @param ilTemplate $tpl
      */
     public function fillRow(ilTemplate $tpl): void
     {

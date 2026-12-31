@@ -2778,7 +2778,6 @@ class ilObjCourseGUI extends ilContainerGUI
 
     /**
      * Create a course mail signature
-     * @return string
      */
     public function createMailSignature(): string
     {

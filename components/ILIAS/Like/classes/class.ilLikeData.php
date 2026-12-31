@@ -199,11 +199,6 @@ class ilLikeData
     /**
      * Get expression counts for obj/subobj/news
      *
-     * @param int $obj_id
-     * @param string $obj_type
-     * @param int $sub_obj_id
-     * @param string $sub_obj_type
-     * @param int $news_id
      * @return int[] counts per expression type
      * @throws ilLikeDataException
      */
@@ -242,7 +237,6 @@ class ilLikeData
      * @param int $a_sub_obj_id subobject id (as defined by the module being responsible for main object type)
      * @param string $a_sub_obj_type subobject type (as defined by the module being responsible for main object type)
      * @param int $a_news_id news is (optional news id, if like action is dedicated to a news for the object/subobject)
-     * @return bool
      */
     public function isExpressionSet(
         int $a_user_id,
@@ -298,9 +292,7 @@ class ilLikeData
     /**
      * Get expression entries for obj/subobj/news
      *
-     * @param int $obj_id
      * @param ?string $since_ts timestamp (show only data since...)
-     * @return array
      * @throws ilLikeDataException
      */
     public function getExpressionEntriesForObject(

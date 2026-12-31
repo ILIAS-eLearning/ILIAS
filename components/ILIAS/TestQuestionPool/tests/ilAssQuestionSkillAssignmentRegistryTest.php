@@ -23,9 +23,6 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
 {
     public const TEST_KEY = 'phpunit_tst';
 
-    /**
-     * @var array
-     */
     protected array $storage = [];
 
     public function setUp(): void
@@ -35,12 +32,6 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
         $this->storage = [];
     }
 
-    /**
-     * @param          $value
-     * @param          $chunkSize
-     * @param callable $preCallback
-     * @param callable $postCallback
-     */
     #[\PHPUnit\Framework\Attributes\DataProvider('serializedData')]
     public function testSkillAssignmentsCanBetStoredAndFetchedBySerializationStrategy($value, $chunkSize, callable $preCallback, callable $postCallback): void
     {
@@ -99,11 +90,6 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
         }
     }
 
-    /**
-     * @param callable $pre
-     * @param callable $post
-     * @return array
-     */
     protected static function getTestData(callable $pre, callable $post): array
     {
         $data = [];
@@ -138,9 +124,6 @@ class ilAssQuestionSkillAssignmentRegistryTest extends assBaseTestCase
         return $data;
     }
 
-    /**
-     * @return array
-     */
     public static function serializedData(): array
     {
         $pre = function ($value) {

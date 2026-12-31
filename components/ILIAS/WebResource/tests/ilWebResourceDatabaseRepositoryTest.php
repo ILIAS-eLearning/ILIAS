@@ -55,10 +55,7 @@ class ilWebResourceDatabaseRepositoryTest extends TestCase
 
     /**
      * @param ilDBInterface&Stub         $mock_db
-     * @param int                               $webr_id
-     * @param int                               $current_time
      * @param DateTimeImmutable[]    $datetimes
-     * @return void
      */
     protected function setGlobalDBAndRepo(
         ilDBInterface $mock_db,

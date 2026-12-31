@@ -374,7 +374,6 @@ class assClozeTestImport extends assQuestionImport
 
     /**
      * @param string $ident
-     * @return ilAssSpecificFeedbackIdentifier
      */
     protected function buildFeedbackIdentifier($ident): ilAssSpecificFeedbackIdentifier
     {

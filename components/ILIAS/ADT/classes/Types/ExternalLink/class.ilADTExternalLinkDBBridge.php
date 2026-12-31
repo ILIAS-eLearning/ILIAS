@@ -27,8 +27,6 @@ class ilADTExternalLinkDBBridge extends ilADTDBBridge
 {
     /**
      * check valid type
-     * @param ilADT $a_adt
-     * @return bool
      */
     protected function isValidADT(ilADT $a_adt): bool
     {
@@ -37,7 +35,6 @@ class ilADTExternalLinkDBBridge extends ilADTDBBridge
 
     /**
      * read record
-     * @param array $a_row
      */
     public function readRecord(array $a_row): void
     {
@@ -47,7 +44,6 @@ class ilADTExternalLinkDBBridge extends ilADTDBBridge
 
     /**
      * prepare insert
-     * @param array $a_fields
      */
     public function prepareInsert(array &$a_fields): void
     {
@@ -55,9 +51,6 @@ class ilADTExternalLinkDBBridge extends ilADTDBBridge
         $a_fields[$this->getElementId() . '_title'] = ['text', $this->getADT()->getTitle()];
     }
 
-    /**
-     * @return bool
-     */
     public function supportsDefaultValueColumn(): bool
     {
         return false;

@@ -118,9 +118,6 @@ class ValueContainer extends \ActiveRecord
         $this->parent_task_id = $parent_task_id;
     }
 
-    /**
-     * @return string|null
-     */
     public function getHash(): string
     {
         return $this->hash;
@@ -164,9 +161,6 @@ class ValueContainer extends \ActiveRecord
         $this->class_name = $class_name;
     }
 
-    /**
-     * @return string|null
-     */
     public function getSerialized(): string
     {
         return $this->serialized;

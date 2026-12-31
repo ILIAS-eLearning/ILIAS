@@ -52,8 +52,6 @@ class ilBookingEntry
     /**
      * Lookup bookings of user
      * @param int[]
-     * @param int
-     * @param ?ilDateTime
      * @return int[]
      */
     public static function lookupBookingsOfUser(array $a_app_ids, int $a_usr_id, ?ilDateTime $start = null): array
@@ -231,8 +229,6 @@ class ilBookingEntry
 
     /**
      * check if current (or given) user is entry owner
-     * @param int|null $a_user_id
-     * @return    bool
      */
     public function isOwner(?int $a_user_id = null): bool
     {
@@ -276,7 +272,6 @@ class ilBookingEntry
     /**
      * Get instance by calendar entry
      * @param int $id
-     * @return ilBookingEntry|null
      */
     public static function getInstanceByCalendarEntryId(int $a_id): ?ilBookingEntry
     {
@@ -291,7 +286,6 @@ class ilBookingEntry
     /**
      * Which objects are bookable?
      * @param int[]    $a_obj_ids
-     * @param int|null $a_target_obj_id
      * @return    int[]
      */
     public static function isBookable(array $a_obj_ids, ?int $a_target_obj_id = null): array
@@ -443,7 +437,6 @@ class ilBookingEntry
 
     /**
      * get current bookings
-     * @param int $a_entry_id
      * @return    int[]
      */
     public function getCurrentBookings(int $a_entry_id): array
@@ -459,7 +452,6 @@ class ilBookingEntry
 
     /**
      * Lookup booked users for appointment
-     * @param int $a_app_id
      * @return int[]
      */
     public static function lookupBookingsForAppointment(int $a_app_id): array
@@ -479,8 +471,6 @@ class ilBookingEntry
 
     /**
      * Lookup booking for an object and user
-     * @param int $a_obj_id
-     * @param int $a_usr_id
      * @return array<int, array<{dt: int, dtend: int, owner: int}>>
      */
     public static function lookupBookingsForObject(int $a_obj_id, int $a_usr_id): array

@@ -36,9 +36,6 @@ class ilWACException extends ilException
     public const ACCESS_DENIED_NO_LOGIN = 9012;
     public const MAX_LIFETIME = 9013;
     public const NOT_FOUND = 9014;
-    /**
-     * @var array
-     */
     protected static array $messages = [
         self::CODE_NO_TYPE => 'No type for Path-Signing selected',
         self::WRONG_PATH_TYPE => 'This path-type cannot be signed',

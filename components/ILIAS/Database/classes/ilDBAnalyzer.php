@@ -113,9 +113,6 @@ class ilDBAnalyzer
     }
 
 
-    /**
-     * @return int|string
-     */
     public function getBestDefinitionAlternative(array $a_def): int|string
     {
         // determine which type to choose

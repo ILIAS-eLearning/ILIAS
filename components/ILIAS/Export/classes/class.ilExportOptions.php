@@ -126,9 +126,6 @@ class ilExportOptions
     }
 
     /**
-     * @param int        $a_keyword
-     * @param int        $a_ref_id
-     * @param int        $a_obj_id
      * @param string|int $a_value
      */
     public function addOption(int $a_keyword, int $a_ref_id, int $a_obj_id, $a_value): void
@@ -206,7 +203,6 @@ class ilExportOptions
     }
 
     /**
-     * @param $a_keyword
      * @return mixed|null
      */
     public function getOption(int $a_keyword)
@@ -216,8 +212,6 @@ class ilExportOptions
 
     /**
      * Get option by
-     * @param int $a_obj_id
-     * @param int $a_keyword
      * @return mixed|null
      */
     public function getOptionByObjId(int $a_obj_id, int $a_keyword)
@@ -228,7 +222,6 @@ class ilExportOptions
     /**
      * Get option by
      * @param int $a_obj_id
-     * @param int $a_keyword
      * @return mixed|null
      */
     public function getOptionByRefId(int $a_ref_id, int $a_keyword)

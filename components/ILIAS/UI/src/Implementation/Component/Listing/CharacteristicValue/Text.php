@@ -40,9 +40,6 @@ class Text implements C\Listing\CharacteristicValue\Text
         $this->items = $items;
     }
 
-    /**
-     * @param array $items
-     */
     private function validateItems(array $items): void
     {
         if (!count($items)) {

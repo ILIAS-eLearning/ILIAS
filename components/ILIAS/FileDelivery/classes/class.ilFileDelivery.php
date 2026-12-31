@@ -68,8 +68,6 @@ final class ilFileDelivery implements ilFileDeliveryService
 
     /**
      * ilFileDelivery constructor.
-     *
-     * @param string $file_path
      */
     public function __construct(string $file_path)
     {

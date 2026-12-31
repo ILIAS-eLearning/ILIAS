@@ -88,9 +88,6 @@ abstract class ilMMAbstractBaseTypeHandlerAction implements TypeHandler
         return [self::F_ACTION => $url, self::F_EXTERNAL => $external];
     }
 
-    /**
-     * @return string
-     */
     abstract protected function getFieldTranslation(): string;
 
     abstract protected function getFieldInfoTranslation(): string;

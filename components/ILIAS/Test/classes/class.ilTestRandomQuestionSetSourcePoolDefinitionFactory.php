@@ -36,19 +36,12 @@ class ilTestRandomQuestionSetSourcePoolDefinitionFactory
      */
     private $testOBJ = null;
 
-    /**
-     * @param ilDBInterface $db
-     * @param ilObjTest $testOBJ
-     */
     public function __construct(ilDBInterface $db, ilObjTest $testOBJ)
     {
         $this->db = $db;
         $this->testOBJ = $testOBJ;
     }
 
-    /**
-     * @return ilTestRandomQuestionSetSourcePoolDefinition
-     */
     public function getSourcePoolDefinitionByOriginalPoolData($originalPoolData): ilTestRandomQuestionSetSourcePoolDefinition
     {
         $sourcePoolDefinition = $this->buildDefinitionInstance();
@@ -62,9 +55,6 @@ class ilTestRandomQuestionSetSourcePoolDefinitionFactory
         return $sourcePoolDefinition;
     }
 
-    /**
-     * @return ilTestRandomQuestionSetSourcePoolDefinition
-     */
     public function getSourcePoolDefinitionByDefinitionId($definitionId): ilTestRandomQuestionSetSourcePoolDefinition
     {
         $sourcePoolDefinition = $this->buildDefinitionInstance();
@@ -74,17 +64,11 @@ class ilTestRandomQuestionSetSourcePoolDefinitionFactory
         return $sourcePoolDefinition;
     }
 
-    /**
-     * @return ilTestRandomQuestionSetSourcePoolDefinition
-     */
     public function getEmptySourcePoolDefinition(): ilTestRandomQuestionSetSourcePoolDefinition
     {
         return $this->buildDefinitionInstance();
     }
 
-    /**
-     * @return ilTestRandomQuestionSetSourcePoolDefinition
-     */
     private function buildDefinitionInstance(): ilTestRandomQuestionSetSourcePoolDefinition
     {
         return new ilTestRandomQuestionSetSourcePoolDefinition($this->db, $this->testOBJ);

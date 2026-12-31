@@ -129,8 +129,6 @@ abstract class ilRemoteObjectBaseGUI extends ilObject2GUI
 
     /**
      * call remote object
-     *
-     * @return bool
      */
     public function callObject(): bool
     {
@@ -213,8 +211,6 @@ abstract class ilRemoteObjectBaseGUI extends ilObject2GUI
 
     /**
      * Add custom fields to info screen
-     *
-     * @param ilInfoScreenGUI $a_info
      */
     protected function addCustomInfoFields(ilInfoScreenGUI $a_info): void
     {
@@ -284,8 +280,6 @@ abstract class ilRemoteObjectBaseGUI extends ilObject2GUI
 
     /**
      * Add custom fields to edit form
-     *
-     * @param ilPropertyFormGUI $a_form
      */
     protected function addCustomEditForm(ilPropertyFormGUI $a_form): void
     {
@@ -324,8 +318,6 @@ abstract class ilRemoteObjectBaseGUI extends ilObject2GUI
 
     /**
      * Update object custom values
-     *
-     * @param ilPropertyFormGUI $a_form
      */
     protected function updateCustomValues(ilPropertyFormGUI $a_form): void
     {

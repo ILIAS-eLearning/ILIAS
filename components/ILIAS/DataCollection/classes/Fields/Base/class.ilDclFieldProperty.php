@@ -21,7 +21,6 @@ declare(strict_types=1);
 class ilDclFieldProperty extends ActiveRecord
 {
     /**
-     * @var ?int
      * @db_has_field        true
      * @db_is_unique        true
      * @db_is_primary       true
@@ -32,7 +31,6 @@ class ilDclFieldProperty extends ActiveRecord
      */
     protected ?int $id;
     /**
-     * @var int
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        integer
@@ -40,7 +38,6 @@ class ilDclFieldProperty extends ActiveRecord
      */
     protected int $field_id = 0;
     /**
-     * @var string
      * @db_has_field        true
      * @db_is_notnull       true
      * @db_fieldtype        text

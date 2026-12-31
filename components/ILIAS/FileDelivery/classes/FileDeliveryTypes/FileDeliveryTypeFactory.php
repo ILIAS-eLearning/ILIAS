@@ -42,8 +42,6 @@ final class FileDeliveryTypeFactory
 
     /**
      * FileDeliveryTypeFactory constructor.
-     *
-     * @param Services $http
      */
     public function __construct(private Services $http)
     {

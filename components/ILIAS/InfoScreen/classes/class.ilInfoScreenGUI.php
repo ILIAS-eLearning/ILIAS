@@ -614,7 +614,6 @@ class ilInfoScreenGUI
 
 
     /**
-     * @return string
      * @throws ilCtrlException
      * @throws ilDatabaseException
      * @throws ilDateTimeException
@@ -650,7 +649,6 @@ class ilInfoScreenGUI
     }
 
     /**
-     * @return string
      * @throws ilCtrlException
      */
     public function getRightColumnHTML(): string
@@ -693,7 +691,6 @@ class ilInfoScreenGUI
     }
 
     /**
-     * @return string
      * @throws ilCtrlException
      * @throws ilDatabaseException
      * @throws ilDateTimeException
@@ -892,7 +889,6 @@ class ilInfoScreenGUI
     }
 
     /**
-     * @param ilTemplate $a_tpl
      * @throws ilDateTimeException
      */
     public function showLearningProgress(ilTemplate $a_tpl): void
@@ -957,7 +953,6 @@ class ilInfoScreenGUI
 
 
     /**
-     * @return string
      * @throws ilCtrlException
      */
     public function showNotesSection(): string

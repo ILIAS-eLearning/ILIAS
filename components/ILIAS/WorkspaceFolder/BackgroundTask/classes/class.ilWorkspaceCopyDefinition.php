@@ -158,7 +158,6 @@ class ilWorkspaceCopyDefinition extends AbstractValue
 
     /**
      * Set value
-     * @param $value
      */
     public function setValue($value): void
     {

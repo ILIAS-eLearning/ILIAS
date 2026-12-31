@@ -182,7 +182,6 @@ class ilPCParagraphGUI extends ilPageContentGUI
 
     /**
      * execute command
-     * @return mixed
      */
     public function executeCommand(): mixed
     {

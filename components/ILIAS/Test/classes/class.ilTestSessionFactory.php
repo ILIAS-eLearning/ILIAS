@@ -86,7 +86,6 @@ class ilTestSessionFactory
     /**
      * @todo: Björn, we also need to handle the anonymous user here
      * @param integer $userId
-     * @return ilTestSession
      */
     public function getSessionByUserId(int $user_id): ilTestSession
     {
@@ -109,10 +108,6 @@ class ilTestSessionFactory
         return new ilTestSession($this->db, $this->user);
     }
 
-    /**
-     * @param $userId
-     * @return string
-     */
     private function buildCacheKey(int $user_id): string
     {
         $user_id_string = (string) $user_id;

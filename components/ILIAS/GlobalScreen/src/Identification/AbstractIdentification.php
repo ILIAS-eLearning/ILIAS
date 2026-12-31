@@ -31,10 +31,6 @@ abstract class AbstractIdentification implements IdentificationInterface
 {
     /**
      * CoreIdentification constructor.
-     * @param string              $internal_identifier
-     * @param string              $classname
-     * @param SerializerInterface $serializer
-     * @param string              $provider_presentation_name
      */
     public function __construct(protected string $internal_identifier, protected string $classname, protected SerializerInterface $serializer, protected string $provider_presentation_name)
     {

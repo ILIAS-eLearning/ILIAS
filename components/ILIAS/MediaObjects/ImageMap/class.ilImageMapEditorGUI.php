@@ -67,7 +67,6 @@ class ilImageMapEditorGUI
     }
 
     /**
-     * @return mixed
      * @throws ilCtrlException
      */
     public function executeCommand(): mixed
@@ -487,8 +486,6 @@ class ilImageMapEditorGUI
      * @param bool   $a_output_new_area     output the new area
      * @param bool   $a_save_form           output save form
      * @param string $a_edit_property       "" | "link" | "shape"
-     * @param int    $a_area_nr
-     * @return string
      */
     public function editMapArea(
         bool $a_get_next_coordinate = false,

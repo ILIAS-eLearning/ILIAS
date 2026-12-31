@@ -39,7 +39,6 @@ abstract class ilADTActiveRecordBridge
 
     /**
      * Set ADT
-     * @param ilADT $a_adt
      * @throws InvalidArgumentException
      */
     protected function setADT(ilADT $a_adt): void
@@ -52,7 +51,6 @@ abstract class ilADTActiveRecordBridge
 
     /**
      * Get ADT
-     * @return ilADT
      */
     public function getADT(): ilADT
     {
@@ -71,7 +69,6 @@ abstract class ilADTActiveRecordBridge
 
     /**
      * Set element id (aka DB column[s] [prefix])
-     * @param string $a_value
      */
     public function setElementId(string $a_value): void
     {
@@ -107,20 +104,17 @@ abstract class ilADTActiveRecordBridge
 
     /**
      * Convert ADT to active record fields
-     * @return array
      */
     abstract public function getActiveRecordFields(): array;
 
     /**
      * Get field value
-     * @param string $a_field_name
      * @return
      */
     abstract public function getFieldValue(string $a_field_name);
 
     /**
      * Set field value
-     * @param string $a_field_name
      * @param string|int       $a_field_value
      */
     abstract public function setFieldValue(string $a_field_name, $a_field_value): void;

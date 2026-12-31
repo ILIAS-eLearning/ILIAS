@@ -28,7 +28,6 @@ use PHPUnit\Framework\TestCase;
  */
 class ClientIdTest extends TestCase
 {
-    /** @var Data\Factory */
     private Data\Factory $f;
 
     /**

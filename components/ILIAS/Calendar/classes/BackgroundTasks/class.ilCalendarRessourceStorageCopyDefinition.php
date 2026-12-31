@@ -31,7 +31,6 @@ class ilCalendarRessourceStorageCopyDefinition extends AbstractValue
 
     /**
      * Temporary directory using the normalized title of the bucket.
-     * @var string
      */
     private string $temp_dir;
 
@@ -55,7 +54,6 @@ class ilCalendarRessourceStorageCopyDefinition extends AbstractValue
 
     /**
      * Get directory name located in /temp/ directory.
-     * @return string
      */
     public function getTempDir(): string
     {
@@ -64,7 +62,6 @@ class ilCalendarRessourceStorageCopyDefinition extends AbstractValue
 
     /**
      * Set directory name located in /temp/ directory.
-     * @param string $temp_dir
      */
     public function setTempDir(string $temp_dir): void
     {

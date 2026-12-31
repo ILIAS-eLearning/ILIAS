@@ -37,9 +37,6 @@ class NotificationServices
     }
 
 
-    /**
-     * @return NotificationFactory
-     */
     public function factory(): NotificationFactory
     {
         return $this->notification_factory;

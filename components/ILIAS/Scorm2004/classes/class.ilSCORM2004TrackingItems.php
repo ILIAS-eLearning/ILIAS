@@ -26,14 +26,8 @@ declare(strict_types=1);
  */
 class ilSCORM2004TrackingItems extends ilSCORMTrackingItems
 {
-    /**
-     * @var ilDBInterface
-     */
     protected ilDBInterface $db;
 
-    /**
-     * @var ilLanguage
-     */
     protected ilLanguage $lng;
 
     public function __construct()

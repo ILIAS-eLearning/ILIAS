@@ -159,7 +159,6 @@ abstract class ilExplorerBaseGUI
     /**
      * Get children of node
      * @param string $a_parent_node_id
-     * @return array
      */
     abstract public function getChildsOfNode($a_parent_node_id): array;
 
@@ -197,7 +196,6 @@ abstract class ilExplorerBaseGUI
      * Please note that this standard method may not
      * be optimal depending on what a derived class does in isNodeVisible.
      * @param object|array $a_node
-     * @return bool
      */
     public function nodeHasVisibleChilds($a_node): bool
     {

@@ -29,7 +29,6 @@ interface PrintViewProvider
      * form which is featured in the modal
      * form target is modified to open in new window (not yet possible with ks forms)
      * the print/pdf message is added automatically
-     * @return ilPropertyFormGUI|null
      */
     public function getSelectionForm(): ?ilPropertyFormGUI;
 

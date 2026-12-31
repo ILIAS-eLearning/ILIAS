@@ -50,37 +50,26 @@ class ilCtrlStructureReader
 
     /**
      * Holds an instance of the cid generator.
-     *
-     * @var ilCtrlStructureCidGenerator
      */
     private ilCtrlStructureCidGenerator $cid_generator;
 
     /**
      * Holds the structure-reader's iterator or datasource.
-     *
-     * @var ilCtrlIteratorInterface
      */
     private ilCtrlIteratorInterface $iterator;
 
     /**
      * Holds whether the structure reader was already executed or not.
-     *
-     * @var bool
      */
     private bool $is_executed = false;
 
     /**
      * Holds the ILIAS absolute path (without ending '/').
-     *
-     * @var string
      */
     private string $ilias_path;
 
     /**
      * ilCtrlStructureReader Constructor
-     *
-     * @param ilCtrlIteratorInterface     $iterator
-     * @param ilCtrlStructureCidGenerator $cid_generator
      */
     public function __construct(ilCtrlIteratorInterface $iterator, ilCtrlStructureCidGenerator $cid_generator)
     {
@@ -96,8 +85,6 @@ class ilCtrlStructureReader
 
     /**
      * Returns whether this instance was already executed or not.
-     *
-     * @return bool
      */
     public function isExecuted(): bool
     {
@@ -106,8 +93,6 @@ class ilCtrlStructureReader
 
     /**
      * Processes all classes within the ILIAS installation.
-     *
-     * @return array
      */
     public function readStructure(): array
     {
@@ -161,10 +146,6 @@ class ilCtrlStructureReader
     /**
      * Returns all classes referenced by an ilCtrl_Calls or
      * ilCtrl_isCalledBy statement.
-     *
-     * @param ReflectionClass $reflection
-     * @param string          $regex
-     * @return array
      */
     private function getReferencedClassesByReflection(ReflectionClass $reflection, string $regex): array
     {
@@ -201,9 +182,6 @@ class ilCtrlStructureReader
 
     /**
      * Returns a given path relative to the ILIAS absolute path.
-     *
-     * @param string $absolute_path
-     * @return string
      */
     private function getRelativePath(string $absolute_path): string
     {
@@ -217,9 +195,6 @@ class ilCtrlStructureReader
 
     /**
      * Helper function that returns all children references.
-     *
-     * @param ReflectionClass $reflection
-     * @return array
      */
     private function getChildren(ReflectionClass $reflection): array
     {
@@ -228,9 +203,6 @@ class ilCtrlStructureReader
 
     /**
      * Helper function that returns all parent references.
-     *
-     * @param ReflectionClass $reflection
-     * @return array
      */
     private function getParents(ReflectionClass $reflection): array
     {
@@ -240,9 +212,6 @@ class ilCtrlStructureReader
     /**
      * Helper function that replaces all whitespace characters
      * from the given string.
-     *
-     * @param string $string
-     * @return string
      */
     private function stripWhitespaces(string $string): string
     {
@@ -251,9 +220,6 @@ class ilCtrlStructureReader
 
     /**
      * Returns whether the given file/path matches ILIAS conventions.
-     *
-     * @param string $path
-     * @return bool
      */
     private function isGuiClass(string $path): bool
     {
@@ -262,9 +228,6 @@ class ilCtrlStructureReader
 
     /**
      * Returns if the given classname is namespaced.
-     *
-     * @param string $class_name
-     * @return bool
      */
     private function isNamespaced(string $class_name): bool
     {

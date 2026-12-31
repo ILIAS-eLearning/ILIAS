@@ -39,7 +39,6 @@ class ilTestProcessLockerFile extends ilTestProcessLocker
 
     /**
      * ilTestProcessLockerFile constructor.
-     * @param ilTestProcessLockFileStorage $lockFileStorage
      */
     public function __construct(
         private readonly ilTestProcessLockFileStorage $lockFileStorage,

@@ -24,9 +24,6 @@ class Response
 
     protected \ILIAS\HTTP\Services $http;
 
-    /**
-     * @param array|\stdClass $data
-     */
     public function __construct(array|\stdClass $data)
     {
         global $DIC;

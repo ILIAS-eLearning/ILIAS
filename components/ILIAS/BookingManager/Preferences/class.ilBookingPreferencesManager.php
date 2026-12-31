@@ -64,7 +64,6 @@ class ilBookingPreferencesManager
     /**
      * Calculate and store bookings
      *
-     * @param ilBookingPreferences $preferences
      * @param ?int[] $booking_object_ids
      * @throws ilBookingCalculationException
      */
@@ -322,7 +321,6 @@ class ilBookingPreferencesManager
      * @param int[][] $bookings
      * @param int[] $user_preferences
      * @param int[] $availability
-     * @return int
      */
     protected function getMinimalAssignedEntryForUser(
         array $booking_object_ids,

@@ -25,10 +25,6 @@ class arObjectCache
 {
     protected static array $cache = [];
 
-    /**
-     * @param $class
-     * @param $id
-     */
     public static function isCached($class, $id): bool
     {
         new $class();
@@ -64,8 +60,6 @@ class arObjectCache
     }
 
     /**
-     * @param $class
-     * @param $id
      * @throws arException
      */
     public static function get(string $class, string $id): \ActiveRecord
@@ -83,9 +77,6 @@ class arObjectCache
         unset(self::$cache[$activeRecord::class][$activeRecord->getPrimaryFieldValue()]);
     }
 
-    /**
-     * @param $class_name
-     */
     public static function flush($class_name): void
     {
         new $class_name();

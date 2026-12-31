@@ -32,7 +32,6 @@ class ilLTIToolLP extends ilObjectLP
     ];
 
     /**
-     * @param bool $lp_active
      * @return array
      */
     public static function getDefaultModes(bool $lp_active): array

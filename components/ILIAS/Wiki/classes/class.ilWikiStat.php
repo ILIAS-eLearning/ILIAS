@@ -288,9 +288,6 @@ class ilWikiStat
 
     /**
      * Write data to wiki_stat_page
-     * @param int $a_wiki_id
-     * @param int $a_page_id
-     * @param array $a_values
      */
     protected static function writeStatPage(
         int $a_wiki_id,

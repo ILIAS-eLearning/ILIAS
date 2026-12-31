@@ -40,9 +40,6 @@ require_once './vendor/composer/vendor/autoload.php';
 #[RunTestsInSeparateProcesses]
 class EntryLockingStringMapTest extends TestCase
 {
-    /**
-     * @var EntryLockingStringMap
-     */
     private EntryLockingStringMap $subject;
 
     /**

@@ -350,10 +350,6 @@ class ilDclRecordListTableGUI extends ilTable2GUI
         }
     }
 
-    /**
-     * @param string $type
-     * @return string
-     */
     public function loadProperty(string $type): string
     {
         if ($this->getId() && $this->userId > 0) {

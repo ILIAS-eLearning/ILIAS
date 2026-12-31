@@ -217,7 +217,6 @@ class assFormulaQuestionResult implements ToNormalized, FromNormalized
      * @param      $results        array formula results containing units
      * @param      $value          string user input value
      * @param null $unit           user input unit
-     * @return bool
      */
     public function isCorrect($variables, $results, $value, $unit = null): bool
     {

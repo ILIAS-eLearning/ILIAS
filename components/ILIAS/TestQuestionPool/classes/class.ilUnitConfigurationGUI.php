@@ -119,7 +119,6 @@ abstract class ilUnitConfigurationGUI
 
     /**
      * @param int[]|null $unit_ids
-     * @return void
      * @throws ilCtrlException
      */
     protected function confirmDeleteUnits(?array $unit_ids = null): void
@@ -540,7 +539,6 @@ abstract class ilUnitConfigurationGUI
 
     /**
      * @param int[]|null $category_ids
-     * @return void
      * @throws ilCtrlException
      */
     protected function confirmDeleteCategories(?array $category_ids = null): void

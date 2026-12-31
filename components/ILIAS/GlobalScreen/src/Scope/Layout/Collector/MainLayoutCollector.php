@@ -52,7 +52,6 @@ class MainLayoutCollector extends AbstractBaseCollector
 
     /**
      * MainLayoutCollector constructor.
-     * @param array $providers
      */
     public function __construct(private array $providers)
     {
@@ -215,11 +214,6 @@ class MainLayoutCollector extends AbstractBaseCollector
         return true;
     }
 
-    /**
-     * @param LayoutModification      $current_modification
-     * @param LayoutModification|null $candicate
-     * @param string                  $type
-     */
     private function replaceModification(LayoutModification &$current_modification, ?LayoutModification $candicate, string $type): void
     {
         if (is_a($candicate, $type) && $candicate->hasValidModification()) {
@@ -232,9 +226,6 @@ class MainLayoutCollector extends AbstractBaseCollector
         }
     }
 
-    /**
-     * @return Page
-     */
     public function getFinalPage(): Page
     {
         $this->collectOnce();
@@ -242,9 +233,6 @@ class MainLayoutCollector extends AbstractBaseCollector
         return $this->modification_handler->getPageWithPagePartProviders();
     }
 
-    /**
-     * @return CalledContexts
-     */
     private function getContextStack(): CalledContexts
     {
         global $DIC;
@@ -253,9 +241,6 @@ class MainLayoutCollector extends AbstractBaseCollector
         return $called_contexts;
     }
 
-    /**
-     * @return MetaContent
-     */
     private function getMetaContent(): MetaContent
     {
         global $DIC;

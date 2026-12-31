@@ -73,9 +73,6 @@ class RequestToDataTable implements RequestToComponents, DataRetrieval
         );
     }
 
-    /**
-     * @return Data
-     */
     protected function buildTable(): Data
     {
         return $this->ui_factory->table()->data(

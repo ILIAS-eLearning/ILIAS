@@ -157,8 +157,6 @@ class QstsQuestionPage extends ilPageObject
      * 2026-06-30, sk:This is awfull, but as there are statics used in the copy
      * process this is the only way I found to do this. If somebody has a better
      * idea...
-     *
-     * @return array|null
      */
     public static function getAnswerFormMapping(): array
     {

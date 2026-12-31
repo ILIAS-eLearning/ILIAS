@@ -43,7 +43,6 @@ class OrgUnitToolProvider extends AbstractDynamicToolProvider
     }
 
     /**
-     * @param CalledContexts $called_contexts
      * @return \ILIAS\GlobalScreen\Scope\Tool\Factory\Tool[]
      */
     public function getToolsForContextStack(CalledContexts $called_contexts): array

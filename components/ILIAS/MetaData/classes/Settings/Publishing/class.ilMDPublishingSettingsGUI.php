@@ -175,10 +175,6 @@ class ilMDPublishingSettingsGUI
         return $form;
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     * @return void
-     */
     protected function addPublishingWorkflowSection(ilPropertyFormGUI $form): void
     {
         $header = new ilFormSectionHeaderGUI();

@@ -55,7 +55,6 @@ class ThunkValue extends AbstractValue
      * @param string $serialized <p>
      *                           The string representation of the object.
      *                           </p>
-     * @return void
      * @since 5.1.0
      */
     public function unserialize($serialized): void
@@ -78,9 +77,6 @@ class ThunkValue extends AbstractValue
         return false;
     }
 
-    /**
-     * @param $value
-     */
     public function setValue($value): void
     {
         // TODO: Implement setValue() method.

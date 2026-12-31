@@ -95,9 +95,6 @@ class ilICalParser
         return null;
     }
 
-    /**
-     * @param ilICalItem
-     */
     protected function setContainer(ilICalItem $a_container): void
     {
         $this->container = array($a_container);

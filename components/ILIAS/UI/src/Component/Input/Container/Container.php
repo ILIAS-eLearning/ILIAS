@@ -70,9 +70,6 @@ interface Container extends Component
      */
     public function getData();
 
-    /**
-     * @return null|string
-     */
     public function getError(): ?string;
 
     /**
@@ -85,7 +82,6 @@ interface Container extends Component
      *
      * Please see the description of withDedicatedName() on Field/Input for more details.
      *
-     * @param string $dedicated_name
      * @return $this
      */
     public function withDedicatedName(string $dedicated_name): self;

@@ -61,9 +61,6 @@ class arConnectorSession extends arConnector
         return is_array(self::getSession());
     }
 
-    /**
-     * @return mixed
-     */
     public function nextID(ActiveRecord $activeRecord): int
     {
         return count(self::getSessionForActiveRecord($activeRecord)) + 1;
@@ -183,9 +180,6 @@ class arConnectorSession extends arConnector
         return count($this->readSet($activeRecordList));
     }
 
-    /**
-     * @param $value
-     */
     public function quote($value, string $type): string
     {
         return $value;

@@ -69,7 +69,6 @@ class ilPathGUI
     /**
      * render path as text only
      * @param bool $a_text_only path as text only true/false
-     * @return void
      */
     public function enableTextOnly(bool $a_status): void
     {
@@ -101,7 +100,6 @@ class ilPathGUI
 
     /**
      * get use images
-     * @return bool
      */
     public function getUseImages(): bool
     {

@@ -36,7 +36,6 @@ class ilMStListCoursesTableGUI extends ilTable2GUI
     protected \ILIAS\UI\Renderer $ui_ren;
 
     /**
-     * @param ilMStListCoursesGUI $parent_obj
      * @param string              $parent_cmd
      */
     public function __construct(ilMStListCoursesGUI $parent_obj, $parent_cmd = ilMStListCoursesGUI::CMD_INDEX)
@@ -311,7 +310,6 @@ class ilMStListCoursesTableGUI extends ilTable2GUI
 
     /**
      * @param array<\ILIAS\MyStaff\ListCourses\ilMStListCourse> $a_set
-     * @return void
      * @throws \ilCtrlException
      * @throws \ilTemplateException
      */

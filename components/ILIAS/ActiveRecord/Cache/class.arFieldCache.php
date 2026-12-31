@@ -59,9 +59,6 @@ class arFieldCache
         return self::get($activeRecord)->getPrimaryFieldName();
     }
 
-    /**
-     * @return mixed
-     */
     public static function getPrimaryFieldType(ActiveRecord $activeRecord): string
     {
         return self::get($activeRecord)->getPrimaryFieldType();

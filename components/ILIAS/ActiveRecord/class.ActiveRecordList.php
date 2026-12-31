@@ -89,7 +89,6 @@ class ActiveRecordList
     // Statements
     //
     /**
-     * @param      $where
      * @param null $operator
      * @return $this|void
      * @throws Exception
@@ -128,7 +127,6 @@ class ActiveRecordList
     }
 
     /**
-     * @param        $order_by
      * @throws arException
      */
     public function orderBy(string $order_by, string $order_direction = 'ASC'): self
@@ -142,8 +140,6 @@ class ActiveRecordList
     }
 
     /**
-     * @param $start
-     * @param $end
      * @throws arException
      */
     public function limit(int $start, int $end): self
@@ -157,10 +153,6 @@ class ActiveRecordList
         return $this;
     }
 
-    /**
-     * @param              $on_this
-     * @param              $on_external
-     */
     public function innerjoinAR(
         ActiveRecord $activeRecord,
         $on_this,
@@ -180,9 +172,6 @@ class ActiveRecordList
     }
 
     /**
-     * @param        $tablename
-     * @param        $on_this
-     * @param        $on_external
      * @throws arException
      */
     protected function join(
@@ -227,11 +216,6 @@ class ActiveRecordList
         return $this;
     }
 
-    /**
-     * @param        $tablename
-     * @param        $on_this
-     * @param        $on_external
-     */
     public function leftjoin(
         string $tablename,
         $on_this,
@@ -243,11 +227,6 @@ class ActiveRecordList
         return $this->join(arJoin::TYPE_LEFT, $tablename, $on_this, $on_external, $fields, $operator, $both_external);
     }
 
-    /**
-     * @param        $tablename
-     * @param        $on_this
-     * @param        $on_external
-     */
     public function innerjoin(
         string $tablename,
         $on_this,
@@ -259,9 +238,6 @@ class ActiveRecordList
         return $this->join(arJoin::TYPE_INNER, $tablename, $on_this, $on_external, $fields, $operator, $both_external);
     }
 
-    /**
-     * @param       $as
-     */
     public function concat(array $fields, string $as): self
     {
         $arConcat = new arConcat();

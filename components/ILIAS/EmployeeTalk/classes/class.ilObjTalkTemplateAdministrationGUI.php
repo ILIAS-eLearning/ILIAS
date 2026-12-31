@@ -175,8 +175,6 @@ final class ilObjTalkTemplateAdministrationGUI extends ilContainerGUI
     /**
      * Filter the view by talk templates because the talk series objects are also children of the talk template administration.
      * @TODO this is super messy, and should be refactored completely...
-     *
-     * @return ilContainerContentGUI
      */
     public function getContentGUI(): ilContainerContentGUI
     {

@@ -31,9 +31,6 @@ final class TypeInformationCollection
      */
     protected array $type_informations = [];
 
-    /**
-     * @param TypeInformation $information
-     */
     public function add(TypeInformation $information): void
     {
         $this->type_informations[$information->getType()] = $information;
@@ -56,9 +53,6 @@ final class TypeInformationCollection
         return $this->type_informations;
     }
 
-    /**
-     * @param TypeInformationCollection $collection
-     */
     public function append(TypeInformationCollection $collection): void
     {
         foreach ($collection->getAll() as $type_information) {

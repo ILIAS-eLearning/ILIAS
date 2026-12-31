@@ -35,16 +35,11 @@ abstract class AbstractBaseNotificationRenderer implements NotificationRenderer
 
     /**
      * AbstractBaseNotificationRenderer constructor.
-     * @param UIFactory $ui_factory
      */
     public function __construct(protected UIFactory $ui_factory)
     {
     }
 
-    /**
-     * @param isItem $item
-     * @return string
-     */
     protected function buildCloseQuery(isItem $item): string
     {
         return http_build_query([

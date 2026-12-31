@@ -22,8 +22,6 @@ class ilSession
 {
     /**
      * Constant for reason of session destroy
-     *
-     * @var int
      */
     public const int SESSION_CLOSE_USER = 1;  // manual logout
     public const int SESSION_CLOSE_EXPIRE = 2;  // has expired
@@ -71,7 +69,6 @@ class ilSession
 
     /**
      * Lookup expire time for a specific session
-     * @param string $a_session_id
      * @return int expired unix timestamp
      */
     public static function lookupExpireTime(string $a_session_id): int

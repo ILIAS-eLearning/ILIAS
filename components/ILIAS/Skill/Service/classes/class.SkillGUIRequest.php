@@ -164,8 +164,6 @@ class SkillGUIRequest
 
     /**
      * Get passed parameter, if not data passed, get key from http request
-     *
-     * @return mixed|null
      */
     protected function get(string $key, Refinery\Transformation $t): mixed
     {

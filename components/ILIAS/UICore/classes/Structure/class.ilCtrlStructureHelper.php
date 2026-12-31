@@ -36,8 +36,6 @@ class ilCtrlStructureHelper
 
     /**
      * ilCtrlStructureHelper Constructor
-     * @param array $base_classes
-     * @param array $ctrl_structure
      */
     public function __construct(array $base_classes, array $ctrl_structure)
     {
@@ -53,7 +51,6 @@ class ilCtrlStructureHelper
      * This method doesn't necessarily need to be called, as it's
      * performance heavy, but for example when reading the ctrl
      * structure the mappings are wished to be complete.
-     * @return self
      */
     public function mapStructureReferences(): self
     {
@@ -71,7 +68,6 @@ class ilCtrlStructureHelper
      * Such structure entries can be safely removed, because if they
      * have neither children nor parents, they will never be called
      * unless they are a baseclass itself.
-     * @return self
      */
     public function filterUnnecessaryEntries(): self
     {

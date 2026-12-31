@@ -26,9 +26,6 @@ declare(strict_types=1);
  */
 class ilTestSequenceFixedQuestionSet extends ilTestSequence
 {
-    /**
-     * @param ilTestReindexedSequencePositionMap $reindexedSequencePositionMap
-     */
     public function removeQuestion(int $question_id, ilTestReindexedSequencePositionMap $reindexedSequencePositionMap): void
     {
         foreach ($this->sequencedata['sequence'] as $key => $oldSequenceElement) {

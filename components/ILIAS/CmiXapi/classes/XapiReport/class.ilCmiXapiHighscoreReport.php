@@ -156,10 +156,6 @@ class ilCmiXapiHighscoreReport
         return false;
     }
 
-    /**
-     * @param array $allDurations
-     * @return string
-     */
     protected function fetchTotalDuration(array $allDurations): string
     {
         $totalDuration = 0;

@@ -955,7 +955,6 @@ class ilTrQuery
 
     /**
      * Get participant ids for given object
-     * @param int $a_ref_id
      * @return    array|null array or null if no users can bedetermined for object.
      */
     public static function getParticipantsForObject(int $a_ref_id): ?array
@@ -1465,11 +1464,6 @@ class ilTrQuery
 
     /**
      * Get (sub)objects for given object, also handles learning objectives (course only)
-     * @param int        $a_parent_obj_id
-     * @param int        $a_parent_ref_id
-     * @param bool       $use_collection
-     * @param bool       $a_refresh_status
-     * @param array|null $a_user_ids
      * @return    array    object_ids, objectives_parent_id
      */
     public static function getObjectIds(
@@ -1587,10 +1581,6 @@ class ilTrQuery
     /**
      * Execute given queries, including count query
      * @param array  $queries fields, query, count
-     * @param string $a_order_field
-     * @param string $a_order_dir
-     * @param int    $a_offset
-     * @param int    $a_limit
      * @return    array    cnt, set
      */
     public static function executeQueries(
@@ -1664,12 +1654,6 @@ class ilTrQuery
 
     /**
      * Get status matrix for users on objects
-     * @param int         $a_parent_ref_id
-     * @param array       $a_obj_ids
-     * @param string|null $a_user_filter
-     * @param array|null  $a_additional_fields
-     * @param array|null  $a_privacy_fields
-     * @param int|null    $a_check_agreement
      * @return    array    cnt, set
      */
     public static function getUserObjectMatrix(

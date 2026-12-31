@@ -64,7 +64,6 @@ class ilRepositorySelectorInputGUI extends ilFormPropertyGUI implements ilTableF
 
     /**
      * @param int|string $a_value
-     * @return void
      */
     public function setValue($a_value): void
     {

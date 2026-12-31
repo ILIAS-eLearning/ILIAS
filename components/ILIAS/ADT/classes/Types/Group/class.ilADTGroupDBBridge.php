@@ -117,11 +117,6 @@ class ilADTGroupDBBridge extends ilADTDBBridge
         }
     }
 
-    /**
-     * @param string $field_type
-     * @param string $field_name
-     * @param int    $field_id
-     */
     public function afterUpdateElement(string $field_type, string $field_name, int $field_id)
     {
         $element = $this->getElement((string) $field_id);

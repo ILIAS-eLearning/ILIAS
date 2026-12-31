@@ -777,9 +777,6 @@ class FormAdapterGUI
         return !(is_null($this->raw_data));
     }
 
-    /**
-     * @return mixed
-     */
     public function getData(string $key): mixed
     {
         $this->_getData();

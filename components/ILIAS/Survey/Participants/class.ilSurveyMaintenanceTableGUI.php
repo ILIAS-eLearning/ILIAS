@@ -127,7 +127,6 @@ class ilSurveyMaintenanceTableGUI extends ilTable2GUI
 
     /**
      * @param mixed $timeinseconds
-     * @return string
      */
     protected function formatTime($timeinseconds): string
     {

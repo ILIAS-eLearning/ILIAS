@@ -35,16 +35,12 @@ class ilTestSkillLevelThresholdImportFails
 
     /**
      * ilTestSkillLevelThresholdImportFails constructor.
-     * @param $parentObjId
      */
     public function __construct($parentObjId)
     {
         $this->parentObjId = $parentObjId;
     }
 
-    /**
-     * @return ilSetting
-     */
     protected function getSettings(): ilSetting
     {
         if ($this->settings === null) {
@@ -54,25 +50,16 @@ class ilTestSkillLevelThresholdImportFails
         return $this->settings;
     }
 
-    /**
-     * @return int
-     */
     protected function getParentObjId(): int
     {
         return $this->parentObjId;
     }
 
-    /**
-     * @return string
-     */
     protected function buildSettingsKey(): string
     {
         return 'failed_imp_slt_parentobj_' . $this->getParentObjId();
     }
 
-    /**
-     * @return ilAssQuestionAssignedSkillList|null
-     */
     public function getFailedImports(): ?ilAssQuestionAssignedSkillList
     {
         $value = $this->getSettings()->get($this->buildSettingsKey(), null);
@@ -84,9 +71,6 @@ class ilTestSkillLevelThresholdImportFails
         return null;
     }
 
-    /**
-     * @param ilAssQuestionAssignedSkillList $skillList
-     */
     public function registerFailedImports(ilAssQuestionAssignedSkillList $skillList)
     {
         $this->getSettings()->set($this->buildSettingsKey(), serialize($skillList));
@@ -99,18 +83,11 @@ class ilTestSkillLevelThresholdImportFails
         $this->getSettings()->delete($this->buildSettingsKey());
     }
 
-    /**
-     * @return bool
-     */
     public function failedImportsRegistered(): bool
     {
         return $this->getFailedImports() !== null;
     }
 
-    /**
-     * @param ilLanguage $lng
-     * @return string
-     */
     public function getFailedImportsMessage(ilLanguage $lng): string
     {
         $msg = $lng->txt('tst_failed_imp_skl_thresholds');

@@ -282,7 +282,6 @@ class ilObjGroupAccess extends ilObjectAccess
     }
 
     /**
-     * @param int $a_obj_id
      * @return array<{property: string, value: string}> | null
      * @throws ilDateTimeException
      */

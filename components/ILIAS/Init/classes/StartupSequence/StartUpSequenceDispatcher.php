@@ -90,9 +90,6 @@ class StartUpSequenceDispatcher
         }
     }
 
-    /**
-     * @return bool
-     */
     public function dispatch(): bool
     {
         $this->dic->logger()->init()->debug('Started request interception checks ...');

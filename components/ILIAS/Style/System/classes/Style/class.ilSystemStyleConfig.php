@@ -175,17 +175,11 @@ class ilSystemStyleConfig
         $this->rel_delos_path = $rel_delos_path;
     }
 
-    /**
-     * @return string
-     */
     public function getScssSettingsFolderName(): string
     {
         return $this->scss_settings_folder_name;
     }
 
-    /**
-     * @param string $scss_settings_folder_name
-     */
     public function setScssSettingsFolderName(string $scss_settings_folder_name): void
     {
         $this->scss_settings_folder_name = $scss_settings_folder_name;

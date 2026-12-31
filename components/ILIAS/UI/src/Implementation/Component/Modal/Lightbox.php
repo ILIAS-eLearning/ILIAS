@@ -40,7 +40,6 @@ class Lightbox extends Modal implements Component\Modal\Lightbox
 
     /**
      * @param LightboxPage|LightboxPage[] $pages
-     * @param SignalGeneratorInterface $signal_generator
      */
     public function __construct($pages, SignalGeneratorInterface $signal_generator)
     {

@@ -164,9 +164,6 @@ class arConnectorCache extends arConnector implements Request
         return $this->arConnector->affectedRows($activeRecordList);
     }
 
-    /**
-     * @param        $value
-     */
     public function quote($value, string $type): string
     {
         return $this->arConnector->quote($value, $type);

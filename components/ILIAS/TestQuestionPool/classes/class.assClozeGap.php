@@ -284,7 +284,6 @@ class assClozeGap implements ToNormalized, FromNormalized
      * @param integer $a_index Item index
      * @access public
      * @see $items
-     * @return assAnswerCloze|null
      */
     public function getItem($a_index): ?assAnswerCloze
     {
@@ -375,9 +374,7 @@ class assClozeGap implements ToNormalized, FromNormalized
     }
 
     /**
-     * @param Transformation $shuffler
      * @param null | array $combinations
-     * @return string
      */
     public function getBestSolutionOutput(Transformation $shuffler, $combinations = null): string
     {
@@ -429,9 +426,6 @@ class assClozeGap implements ToNormalized, FromNormalized
         $this->gap_size = $gap_size;
     }
 
-    /**
-     * @return int
-     */
     public function getGapSize(): int
     {
         return (int) $this->gap_size;

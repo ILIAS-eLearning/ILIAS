@@ -47,9 +47,6 @@ class assQuestionExport
         $this->object = $a_object;
     }
 
-    /**
-     * @param ilXmlWriter $a_xml_writer
-     */
     protected function addAnswerSpecificFeedback(ilXmlWriter $a_xml_writer, $answers): void
     {
         foreach ($answers as $index => $answer) {
@@ -72,9 +69,6 @@ class assQuestionExport
         }
     }
 
-    /**
-     * @param ilXmlWriter $a_xml_writer
-     */
     protected function addGenericFeedback(ilXmlWriter $a_xml_writer): void
     {
         $this->exportFeedbackOnly($a_xml_writer);
@@ -185,7 +179,6 @@ class assQuestionExport
      *
      * @final
      * @access protected
-     * @param ilXmlWriter $a_xml_writer
      * @param string $fieldLabel
      * @param string $fieldValue
      */
@@ -203,7 +196,6 @@ class assQuestionExport
      *
      * @final
      * @access protected
-     * @param ilXmlWriter $a_xml_writer
      */
     final protected function addAdditionalContentEditingModeInformation(ilXmlWriter $a_xml_writer): void
     {
@@ -214,9 +206,6 @@ class assQuestionExport
         );
     }
 
-    /**
-     * @param ilXmlWriter $xmlwriter
-     */
     protected function addGeneralMetadata(ilXmlWriter $xmlwriter): void
     {
         $this->addQtiMetaDataField($xmlwriter, 'externalId', $this->object->getExternalId());

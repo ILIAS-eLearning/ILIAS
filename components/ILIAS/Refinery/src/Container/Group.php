@@ -35,7 +35,6 @@ class Group
     /**
      * Adds to any array keys for each value
      * @param string[]|int[] $labels
-     * @return Transformation
      */
     public function addLabels(array $labels): Transformation
     {

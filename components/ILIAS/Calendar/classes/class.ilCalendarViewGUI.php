@@ -223,7 +223,6 @@ class ilCalendarViewGUI
     }
 
     /**
-     * @param $item
      * @return array<{start: ilDate|ilDateTime, end: ilDate|ilDateTime}>
      * @throws ilDateTimeException
      */
@@ -275,8 +274,6 @@ class ilCalendarViewGUI
     }
 
     /**
-     * @param ilCalendarEntry $a_calendar_entry
-     * @param string          $a_dstart
      * @param string          $a_title_forced //used in plugins to rename the shy button title.
      * @return string  shy button html
      */
@@ -324,7 +321,6 @@ class ilCalendarViewGUI
     }
 
     /**
-     * @param string $a_slot_id
      * @return Iterator <ilPlugin>
      */
     public function getActivePlugins(string $a_slot_id): Iterator
@@ -344,11 +340,7 @@ class ilCalendarViewGUI
     }
 
     /**
-     * @param ilCalendarEntry $a_cal_entry
-     * @param int             $a_start_date
-     * @param string          $a_content
      * @param ilTemplate      $a_tpl needed to adding elements in the template like extra content inside the event container
-     * @return string
      */
     public function getContentByPlugins(
         ilCalendarEntry $a_cal_entry,

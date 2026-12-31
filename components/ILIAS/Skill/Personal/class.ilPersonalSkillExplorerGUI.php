@@ -191,7 +191,6 @@ class ilPersonalSkillExplorerGUI extends ilTreeExplorerGUI
 
     /**
      * @param object|array $a_node
-     * @return string
      */
     public function getNodeHref($a_node): string
     {
@@ -208,7 +207,6 @@ class ilPersonalSkillExplorerGUI extends ilTreeExplorerGUI
 
     /**
      * @param object|array $a_node
-     * @return string
      */
     public function getNodeContent($a_node): string
     {
@@ -227,7 +225,6 @@ class ilPersonalSkillExplorerGUI extends ilTreeExplorerGUI
 
     /**
      * @param object|array $a_node
-     * @return bool
      */
     public function isNodeClickable($a_node): bool
     {
@@ -240,7 +237,6 @@ class ilPersonalSkillExplorerGUI extends ilTreeExplorerGUI
     /**
      * get image path (may be overwritten by derived classes)
      * @param object|array $a_node
-     * @return string
      */
     public function getNodeIcon($a_node): string
     {
@@ -253,7 +249,6 @@ class ilPersonalSkillExplorerGUI extends ilTreeExplorerGUI
 
     /**
      * @param object|array $a_node
-     * @return string
      */
     public function getNodeIconAlt($a_node): string
     {

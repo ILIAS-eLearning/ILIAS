@@ -45,7 +45,6 @@ interface Constraint extends Transformation
      * Tells if the provided value complies.
      *
      * @param mixed $value
-     * @return bool
      */
     public function accepts($value): bool;
 
@@ -55,7 +54,6 @@ interface Constraint extends Transformation
      * Should return null if accepts($value).
      *
      * @param mixed $value
-     * @return string|null
      */
     public function problemWith($value): ?string;
 
@@ -65,9 +63,6 @@ interface Constraint extends Transformation
      * Must do nothing with the result if $result->isError().
      * Must replace the result with an error according to problemWith() if
      * !accepts($result->value()).
-     *
-     * @param Result $result
-     * @return Result
      */
     public function applyTo(Result $result): Result;
 
@@ -79,10 +74,6 @@ interface Constraint extends Transformation
      * the new constraint.
      *
      * The builder needs to be callable that takes two parameters:
-     *
-     *
-     * @param callable $builder
-     * @return self
      */
     public function withProblemBuilder(callable $builder): self;
 }

@@ -27,23 +27,11 @@ namespace ILIAS\Init\StartupSequence;
  */
 abstract class StartUpSequenceStep
 {
-    /**
-     * @return bool
-     */
     abstract public function shouldStoreRequestTarget(): bool;
 
-    /**
-     * @return bool
-     */
     abstract public function shouldInterceptRequest(): bool;
 
-    /**
-     * @return bool
-     */
     abstract public function isInFulfillment(): bool;
 
-    /**
-     * @return void
-     */
     abstract public function execute(): void;
 }

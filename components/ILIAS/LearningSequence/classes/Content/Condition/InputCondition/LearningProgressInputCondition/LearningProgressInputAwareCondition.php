@@ -249,7 +249,6 @@ final class LearningProgressInputAwareCondition extends AbstractCondition implem
     /**
      * Get the subtype of the learning progress condition.
      *
-     * @return string
      * @throws LogicException if the subtype is not set or not stored
      */
     public function getSubtype(): string
@@ -280,7 +279,6 @@ final class LearningProgressInputAwareCondition extends AbstractCondition implem
     /**
      * Get the target ref id for the learning progress condition.
      *
-     * @return int
      * @throws LogicException if the target ref id is not set or not stored
      */
     public function getConditionTargetRefId(): int
@@ -311,8 +309,6 @@ final class LearningProgressInputAwareCondition extends AbstractCondition implem
 
     /**
      * Set the target ref id for the learning progress condition.
-     *
-     * @param int $condition_target_ref_id
      */
     public function setConditionTargetRefId(int $condition_target_ref_id): void
     {
@@ -375,8 +371,6 @@ final class LearningProgressInputAwareCondition extends AbstractCondition implem
     /**
      * Get the label for a given subtype.
      *
-     * @param string $subtype
-     * @return string
      * @throws LogicException if the subtype is unknown
      */
     public function getSubtypeLabel(string $subtype): string
@@ -406,7 +400,6 @@ final class LearningProgressInputAwareCondition extends AbstractCondition implem
     /**
      * Require the subtype to be set, otherwise throw an exception.
      *
-     * @return string
      * @throws LogicException if the subtype is not set
      */
     private function requireSubtype(): string
@@ -420,9 +413,6 @@ final class LearningProgressInputAwareCondition extends AbstractCondition implem
 
     /**
      * Check if the learning progress status is "not attempted" for the current user and object.
-     *
-     * @param int $target_obj_id
-     * @return bool
      */
     private function isNotAttempted(int $target_obj_id): bool
     {
@@ -434,9 +424,6 @@ final class LearningProgressInputAwareCondition extends AbstractCondition implem
 
     /**
      * Check if the learning progress status is "in progress" for the current user and object.
-     *
-     * @param int $target_obj_id
-     * @return bool
      */
     private function isInProgress(int $target_obj_id): bool
     {
@@ -448,9 +435,6 @@ final class LearningProgressInputAwareCondition extends AbstractCondition implem
 
     /**
      * Check if the learning progress status is "completed" for the current user and object.
-     *
-     * @param int $target_obj_id
-     * @return bool
      */
     private function isCompleted(int $target_obj_id): bool
     {
@@ -462,9 +446,6 @@ final class LearningProgressInputAwareCondition extends AbstractCondition implem
 
     /**
      * Check if the learning progress status is "failed" for the current user and object.
-     *
-     * @param int $target_obj_id
-     * @return bool
      */
     private function isFailed(int $target_obj_id): bool
     {

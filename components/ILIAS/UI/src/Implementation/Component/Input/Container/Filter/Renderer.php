@@ -83,10 +83,6 @@ class Renderer extends AbstractComponentRenderer
 
     /**
      * Render expand/collapse section
-     *
-     * @param Template $tpl
-     * @param Filter\Standard $component
-     * @param RendererInterface $default_renderer
      */
     protected function renderExpandAndCollapse(
         Template $tpl,

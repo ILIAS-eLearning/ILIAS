@@ -447,10 +447,6 @@ class assKprimChoice extends assQuestion implements ilObjQuestionScoringAdjustab
         return $answerType == assKprimChoice::ANSWER_TYPE_SINGLE_LINE;
     }
 
-    /**
-     * @param ilLanguage $lng
-     * @return array
-     */
     public function getAnswerTypeSelectOptions(ilLanguage $lng): array
     {
         return [
@@ -704,9 +700,6 @@ class assKprimChoice extends assQuestion implements ilObjQuestionScoringAdjustab
         return $combinedText;
     }
 
-    /**
-     * @param ilAssSelfAssessmentMigrator $migrator
-     */
     protected function lmMigrateQuestionTypeSpecificContent(ilAssSelfAssessmentMigrator $migrator): void
     {
         foreach ($this->getAnswers() as $answer) {

@@ -27,14 +27,7 @@ namespace ILIAS\GlobalScreen\Scope\MainMenu\Factory;
  */
 interface supportsAsynchronousLoading extends isItem
 {
-    /**
-     * @param bool $supported
-     * @return supportsAsynchronousLoading
-     */
     public function withSupportsAsynchronousLoading(bool $supported): supportsAsynchronousLoading;
 
-    /**
-     * @return bool
-     */
     public function supportsAsynchronousLoading(): bool;
 }

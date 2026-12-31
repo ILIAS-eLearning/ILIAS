@@ -248,9 +248,6 @@ class ilDclBaseFieldModel
         $this->order = $tablefield_setting->getFieldOrder();
     }
 
-    /**
-     * @return bool
-     */
     public function getExportable(): bool
     {
         if (!isset($this->exportable)) {
@@ -657,7 +654,6 @@ class ilDclBaseFieldModel
 
     /**
      * Checks input of specific fields befor saving
-     * @param ilPropertyFormGUI $form
      * @return bool if checkInput was successful
      */
     public function checkFieldCreationInput(ilPropertyFormGUI $form): bool

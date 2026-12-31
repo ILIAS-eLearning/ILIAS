@@ -449,9 +449,6 @@ class assClozeTestExport extends assQuestionExport
         return $xml;
     }
 
-    /**
-     * @param ilXmlWriter $xmlWriter
-     */
     protected function exportAnswerSpecificFeedbacks(ilXmlWriter $xmlWriter): void
     {
         $feedbackIdentifierList = new ilAssSpecificFeedbackIdentifierList();
@@ -476,10 +473,6 @@ class assClozeTestExport extends assQuestionExport
         }
     }
 
-    /**
-     * @param ilAssSpecificFeedbackIdentifier $fbIdentifier
-     * @return string
-     */
     public function buildQtiExportIdent(ilAssSpecificFeedbackIdentifier $fbIdentifier): string
     {
         return "{$fbIdentifier->getQuestionIndex()}_{$fbIdentifier->getAnswerIndex()}";

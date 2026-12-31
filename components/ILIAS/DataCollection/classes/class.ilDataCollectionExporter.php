@@ -32,10 +32,6 @@ class ilDataCollectionExporter extends ilXmlExporter
         $this->db = $ilDB;
     }
 
-    /**
-     * @param string $a_entity
-     * @return array
-     */
     public function getValidSchemaVersions(string $a_entity): array
     {
         return [
@@ -67,10 +63,6 @@ class ilDataCollectionExporter extends ilXmlExporter
     /**
      * MOB/File fieldtypes objects are head dependencies
      * They must be exported and imported first, so the new DC has the new IDs of those objects available
-     * @param string $a_entity
-     * @param string $a_target_release
-     * @param array  $a_ids
-     * @return array
      */
     public function getXmlExportHeadDependencies(string $a_entity, string $a_target_release, array $a_ids): array
     {
@@ -119,12 +111,6 @@ class ilDataCollectionExporter extends ilXmlExporter
         return $return;
     }
 
-    /**
-     * @param string $a_entity
-     * @param string $a_target_release
-     * @param array  $a_ids
-     * @return array
-     */
     public function getXmlExportTailDependencies(string $a_entity, string $a_target_release, array $a_ids): array
     {
         $deps = [];

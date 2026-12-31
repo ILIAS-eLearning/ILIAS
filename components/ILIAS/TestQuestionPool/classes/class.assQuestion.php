@@ -1745,8 +1745,6 @@ abstract class assQuestion implements Question
     }
 
     /**
-     * @param int $question_id
-     * @return assQuestion
      * @throws InvalidArgumentException
      */
     public static function instantiateQuestion(int $question_id): assQuestion
@@ -1839,7 +1837,6 @@ abstract class assQuestion implements Question
      *
      * @final
      * @access public
-     * @param integer $points
      * @param integer $active_id
      * @param integer $pass
      */
@@ -2645,9 +2642,6 @@ abstract class assQuestion implements Question
         $this->step = $step;
     }
 
-    /**
-     * @return int|null
-     */
     public function getStep(): ?int
     {
         return $this->step;

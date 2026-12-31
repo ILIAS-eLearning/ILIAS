@@ -26,8 +26,6 @@ class ilIndividualAssessmentLP extends ilObjectLP
     protected ?array $members_ids = null;
 
     /**
-     * @param bool $lp_active
-     *
      * @return list<int>
      */
     public static function getDefaultModes(bool $lp_active): array

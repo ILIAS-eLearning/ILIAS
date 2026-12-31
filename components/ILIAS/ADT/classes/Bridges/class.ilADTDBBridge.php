@@ -33,7 +33,6 @@ abstract class ilADTDBBridge
 
     /**
      * Constructor
-     * @param ilADT $a_adt
      */
     public function __construct(ilADT $a_adt)
     {
@@ -70,7 +69,6 @@ abstract class ilADTDBBridge
 
     /**
      * Set element id (aka DB column[s] [prefix])
-     * @param string $a_value
      */
     public function setElementId(string $a_value): void
     {
@@ -88,7 +86,6 @@ abstract class ilADTDBBridge
 
     /**
      * Set primary fields (in MDB2 format)
-     * @param array $a_value
      */
     public function setPrimary(array $a_value): void
     {
@@ -102,7 +99,6 @@ abstract class ilADTDBBridge
 
     /**
      * Get primary fields
-     * @return array
      */
     public function getPrimary(): array
     {
@@ -111,7 +107,6 @@ abstract class ilADTDBBridge
 
     /**
      * Convert primary keys array to sql string
-     * @return string
      * @see ilADTActiveRecord (:TODO: needed for multi)
      */
     public function buildPrimaryWhere(): string
@@ -125,7 +120,6 @@ abstract class ilADTDBBridge
 
     /**
      * Import DB values to ADT
-     * @param array $a_row
      */
     abstract public function readRecord(array $a_row): void;
 
@@ -163,7 +157,6 @@ abstract class ilADTDBBridge
 
     /**
      * true if table storage relies on the default 'value' column
-     * @return bool
      */
     public function supportsDefaultValueColumn(): bool
     {

@@ -44,8 +44,6 @@ class QuestionPoolCollector
 
     /**
      * Get the ID of the question pool.
-     *
-     * @return ObjectId
      */
     #[\Override]
     public function getObjectId(): ObjectId

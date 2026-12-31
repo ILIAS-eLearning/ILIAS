@@ -322,9 +322,6 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
     /**
      * for mode 1:1 terms count must not be less than definitions count
      * for mode n:n this limitation is cancelled
-     *
-     * @param ilPropertyFormGUI $form
-     * @return bool
      */
     private function isValidTermAndDefinitionAmount(ilPropertyFormGUI $form): bool
     {
@@ -884,7 +881,6 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
     /**
      * @param array<int, int> $solution
      * @param array<assAnswerMatchingDefinition> $definitions
-     * @return array
      */
     protected function sortDefinitionsBySolution(array $solutions, array $definitions): array
     {
@@ -1125,10 +1121,6 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
     }
 
     /**
-     * @param $parentGui
-     * @param $parentCmd
-     * @param $relevantAnswers
-     * @param $questionIndex
      * @return ilMatchingQuestionAnswerFreqStatTableGUI
      */
     public function getAnswerFrequencyTableGUI($parentGui, $parentCmd, $relevantAnswers, $questionIndex): ilAnswerFrequencyStatisticTableGUI
@@ -1152,9 +1144,6 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
         $form->addItem($pairs);
     }
 
-    /**
-     * @param ilPropertyFormGUI $form
-     */
     public function saveCorrectionsFormProperties(ilPropertyFormGUI $form): void
     {
         $pairs = $this->object->getMatchingPairs();

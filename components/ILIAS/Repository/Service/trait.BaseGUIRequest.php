@@ -40,10 +40,6 @@ trait BaseGUIRequest
     /**
      * Query params and post data parameters are used for testing. If none of these is
      * provided the usual http service wrapper is used to determine the request data.
-     * @param HTTP\Services    $http
-     * @param Refinery\Factory $refinery
-     * @param array|null       $passed_query_params
-     * @param array|null       $passed_post_data
      */
     protected function initRequest(
         HTTP\Services $http,
@@ -189,9 +185,6 @@ trait BaseGUIRequest
         return false;
     }
 
-    /**
-     * @return mixed|null
-     */
     protected function raw(string $key): mixed
     {
         $no_transform = $this->refinery->identity();
@@ -202,9 +195,6 @@ trait BaseGUIRequest
 
     /**
      * Get passed parameter, if not data passed, get key from http request
-     * @param string                  $key
-     * @param Refinery\Transformation $t
-     * @return mixed|null
      */
     protected function get(string $key, Refinery\Transformation $t): mixed
     {

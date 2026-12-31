@@ -39,7 +39,6 @@ class AddLabels implements Transformation
 
     /**
      * @param string[]|int[] $labels
-     * @param Factory $factory
      */
     public function __construct(array $labels, Factory $factory)
     {

@@ -72,10 +72,6 @@ class ilAssQuestionTypeList implements Iterator
         return $this->getByTag($questionTypeTag) instanceof ilAssQuestionType;
     }
 
-    /**
-     * @param $questionTypeTag
-     * @return ilAssQuestionType|null
-     */
     public function getByTag($questionTypeTag): ?ilAssQuestionType
     {
         foreach ($this as $qstType) {
@@ -116,7 +112,6 @@ class ilAssQuestionTypeList implements Iterator
 
     /**
      * @param string $questionTypeTag
-     * @return bool
      */
     public static function isImportable($questionTypeTag): bool
     {

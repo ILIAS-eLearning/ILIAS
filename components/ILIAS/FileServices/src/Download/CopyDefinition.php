@@ -43,12 +43,10 @@ class CopyDefinition extends AbstractValue
     private array $object_ref_ids = [];
     /**
      * Number of files to be downloaded. Required to determine whether there is anything to download or not.
-     * @var int
      */
     private int $num_files = 0;
     /**
      * Sum of the size of all files. Required to determine whether the global limit has been violated or not.
-     * @var int
      */
     private ?int $sum_file_sizes = 0;
     /**
@@ -84,7 +82,6 @@ class CopyDefinition extends AbstractValue
 
     /**
      * Set directory name located in /temp/ directory.
-     * @param $temp_dir
      */
     public function setTempDir(string $temp_dir): void
     {
@@ -184,7 +181,6 @@ class CopyDefinition extends AbstractValue
 
     /**
      * Set value
-     * @param $value
      */
     public function setValue($value): void
     {

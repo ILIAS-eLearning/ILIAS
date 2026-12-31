@@ -32,16 +32,12 @@ class ilAssLacAndOperation extends ilAssLacAbstractOperation
 
     /**
      * Get a human readable description of the Composite element
-     * @return string
      */
     public function getDescription(): string
     {
         return "und ";
     }
 
-    /**
-     * @return string
-     */
     public function getPattern(): string
     {
         return self::$pattern;

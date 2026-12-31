@@ -48,9 +48,6 @@ class ilAppointmentBaseFileHandler
         return ilCalendarCategoryAssignments::_lookupCategory($a_entry_id);
     }
 
-    /**
-     * @return array
-     */
     public function getCatInfo(): array
     {
         $cat_id = $this->getCatId($this->appointment['event']->getEntryId());

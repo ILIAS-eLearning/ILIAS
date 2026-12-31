@@ -27,9 +27,6 @@ use PHPUnit\Framework\TestSuite;
  */
 class ilCtrlIteratorSuite extends TestSuite
 {
-    /**
-     * @return self
-     */
     public static function suite(): self
     {
         $suite = new self();

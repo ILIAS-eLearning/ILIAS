@@ -29,8 +29,6 @@ class ilExAssWikiTeamAR extends ActiveRecord
     }
 
     /**
-     * @var int
-     *
      * @con_is_primary true
      * @con_is_unique  true
      * @con_has_field  true
@@ -42,8 +40,6 @@ class ilExAssWikiTeamAR extends ActiveRecord
     protected ?int $id = null;
 
     /**
-     * @var int
-     *
      * @con_has_field true
      * @con_fieldtype integer
      * @con_length    4
@@ -52,8 +48,6 @@ class ilExAssWikiTeamAR extends ActiveRecord
     protected int $template_ref_id = 0;
 
     /**
-     * @var int
-     *
      * @con_has_field true
      * @con_fieldtype integer
      * @con_length    4

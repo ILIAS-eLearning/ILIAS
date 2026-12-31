@@ -24,7 +24,6 @@ interface Seed
 {
     /**
      * Seeds a random number generator.
-     * @return void
      */
     public function seedRandomGenerator(): void;
 }

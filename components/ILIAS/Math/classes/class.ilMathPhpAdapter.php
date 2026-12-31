@@ -23,7 +23,6 @@
 class ilMathPhpAdapter extends ilMathBaseAdapter
 {
     /**
-     * @param string|null $operand
      * @return float|int|string|null
      */
     private function transformToNumeric(?string $operand)

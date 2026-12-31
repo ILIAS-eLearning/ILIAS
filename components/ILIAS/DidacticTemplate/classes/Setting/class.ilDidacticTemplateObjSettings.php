@@ -91,7 +91,6 @@ class ilDidacticTemplateObjSettings
     }
 
     /**
-     * @param int $a_tpl_id
      * @return array{ref_id: int, obj_id: int}[]
      */
     public static function getAssignmentsByTemplateID(int $a_tpl_id): array
@@ -134,9 +133,6 @@ class ilDidacticTemplateObjSettings
 
     /**
      * Transfer auto generated flag if source is auto generated
-     * @param int $a_src
-     * @param int $a_dest
-     * @return bool
      */
     public static function transferAutoGenerateStatus(int $a_src, int $a_dest): bool
     {

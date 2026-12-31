@@ -30,7 +30,6 @@ class ilQuestionUsagesTableGUI extends ilTable2GUI
     /**
      * @param string                 $cmd
      * @param string                 $template_context
-     * @param assQuestion            $question
      */
     public function __construct($controller, $cmd, $template_context, assQuestion $question)
     {
@@ -93,9 +92,6 @@ class ilQuestionUsagesTableGUI extends ilTable2GUI
         $this->setData($rows);
     }
 
-    /**
-     * @param array $a_set
-     */
     public function fillRow(array $a_set): void
     {
         /**

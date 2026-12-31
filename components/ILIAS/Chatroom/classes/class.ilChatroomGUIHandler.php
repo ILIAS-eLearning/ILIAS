@@ -54,9 +54,6 @@ abstract class ilChatroomGUIHandler
     protected Refinery $refinery;
     protected ILIAS\FileDelivery\Services $file_delivery;
 
-    /**
-     * @param ilChatroomObjectGUI $gui
-     */
     public function __construct(protected ilChatroomObjectGUI $gui)
     {
         /** @var $DIC \ILIAS\DI\Container */
@@ -135,7 +132,6 @@ abstract class ilChatroomGUIHandler
     /**
      * Checks for success param in an json decoded response
      * @param string|false $response
-     * @return bool
      */
     public function isSuccessful($response): bool
     {

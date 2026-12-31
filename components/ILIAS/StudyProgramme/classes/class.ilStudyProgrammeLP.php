@@ -23,7 +23,6 @@ class ilStudyProgrammeLP extends ilObjectLP
     protected ?ilObjStudyProgramme $prg = null;
 
     /**
-     * @param bool $lp_active
      * @return int[]
      */
     public static function getDefaultModes(bool $lp_active): array
@@ -47,10 +46,6 @@ class ilStudyProgrammeLP extends ilObjectLP
         ];
     }
 
-    /**
-     * @param bool $search
-     * @return array
-     */
     public function getMembers(bool $search = true): array
     {
         if ($this->prg === null) {

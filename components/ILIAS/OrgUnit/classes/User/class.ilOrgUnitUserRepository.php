@@ -71,9 +71,6 @@ class ilOrgUnitUserRepository
         return $this->assignmentRepo;
     }
 
-    /**
-     * @return ilOrgUnitUserRepository
-     */
     public function withSuperiors(): ilOrgUnitUserRepository
     {
         $this->with_superiors = true;
@@ -81,9 +78,6 @@ class ilOrgUnitUserRepository
         return $this;
     }
 
-    /**
-     * @return ilOrgUnitUserRepository
-     */
     public function withPositions(): ilOrgUnitUserRepository
     {
         $this->with_positions = true;
@@ -91,10 +85,6 @@ class ilOrgUnitUserRepository
         return $this;
     }
 
-    /**
-     * @param array $arr_user_id
-     * @return array
-     */
     public function getOrgUnitUsers(array $arr_user_id): array
     {
         $this->orgu_users = $this->loadUsersByUserIds($arr_user_id);
@@ -110,10 +100,6 @@ class ilOrgUnitUserRepository
         return $this->orgu_users;
     }
 
-    /**
-     * @param int $user_id
-     * @return ilOrgUnitUser|null
-     */
     public function getOrgUnitUser(int $user_id): ?ilOrgUnitUser
     {
         $this->orgu_users = $this->loadUsersByUserIds([$user_id]);
@@ -129,9 +115,6 @@ class ilOrgUnitUserRepository
         return $this->orgu_users[0];
     }
 
-    /**
-     * @param array $user_ids
-     */
     public function loadSuperiors(array $user_ids): void
     {
         global $DIC;
@@ -151,10 +134,6 @@ class ilOrgUnitUserRepository
         }
     }
 
-    /**
-     * @param array $user_ids
-     * @return array
-     */
     public function getEmailAdressesOfSuperiors(array $user_ids): array
     {
         global $DIC;
@@ -169,10 +148,6 @@ class ilOrgUnitUserRepository
         return $arr_email_sup;
     }
 
-    /**
-     * @param array $user_ids
-     * @return string
-     */
     protected function getSuperiorsSql(array $user_ids): string
     {
         global $DIC;
@@ -208,10 +183,6 @@ class ilOrgUnitUserRepository
         }
     }
 
-    /**
-     * @param $user_ids
-     * @return array
-     */
     private function loadUsersByUserIds(array $user_ids): array
     {
         $users = array();

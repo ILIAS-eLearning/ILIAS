@@ -36,9 +36,6 @@ class StandardNotificationGroup extends AbstractBaseNotification implements isSt
      */
     private array $notifications = [];
 
-    /**
-     * @var string
-     */
     protected string $title = "";
 
     public function withTitle(string $title): self
@@ -49,9 +46,6 @@ class StandardNotificationGroup extends AbstractBaseNotification implements isSt
         return $clone;
     }
 
-    /**
-     * @return string
-     */
     public function getTitle(): string
     {
         return $this->title;
@@ -72,17 +66,11 @@ class StandardNotificationGroup extends AbstractBaseNotification implements isSt
         return $this->notifications;
     }
 
-    /**
-     * @return int
-     */
     public function getNotificationsCount(): int
     {
         return count($this->notifications);
     }
 
-    /**
-     * @return int
-     */
     public function getOldNotificationsCount(): int
     {
         $count = 0;
@@ -92,9 +80,6 @@ class StandardNotificationGroup extends AbstractBaseNotification implements isSt
         return $count;
     }
 
-    /**
-     * @return int
-     */
     public function getNewNotificationsCount(): int
     {
         $count = 0;

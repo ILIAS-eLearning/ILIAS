@@ -79,7 +79,6 @@ abstract class ilOrgUnitExtension extends ilObjectPlugin
 
     /**
      * Get all user ids of superiors of the underlying OrgUnit
-     * @param bool $recursively
      * @return int[]
      */
     public function getSuperiors(bool $recursively = false): array
@@ -132,7 +131,6 @@ abstract class ilOrgUnitExtension extends ilObjectPlugin
     /**
      * @param bool   $with_data if this is set to true, only the ids are delivered
      * @param string $type      what type are you looking for?
-     * @return array
      */
     public function getOrgUnitSubtree(bool $with_data = true, string $type = ""): array
     {

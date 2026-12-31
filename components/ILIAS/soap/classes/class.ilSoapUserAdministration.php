@@ -654,8 +654,6 @@ class ilSoapUserAdministration extends ilSoapAdministration
      * @param array $a_keyfields    array of user fieldname, following dtd 3.7
      * @param string $queryOperator any logical operator
      * @param array $a_keyValues  values separated by space, at least 3 chars per search term
-     * @param bool
-     * @param int
      * @return soap_fault|SoapFault|null|string
      */
     public function searchUser(

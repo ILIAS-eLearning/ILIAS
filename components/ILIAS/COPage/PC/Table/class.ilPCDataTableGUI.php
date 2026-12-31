@@ -56,7 +56,6 @@ class ilPCDataTableGUI extends ilPCTableGUI
 
     /**
      * execute command
-     * @return mixed
      */
     public function executeCommand(): mixed
     {

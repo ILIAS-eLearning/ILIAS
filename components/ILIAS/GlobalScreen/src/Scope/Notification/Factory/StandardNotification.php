@@ -52,9 +52,6 @@ class StandardNotification extends AbstractBaseNotification implements isStandar
         return $clone;
     }
 
-    /**
-     * @return NotificationItem
-     */
     public function getNotificationItem(): NotificationItem
     {
         return $this->notification_item;

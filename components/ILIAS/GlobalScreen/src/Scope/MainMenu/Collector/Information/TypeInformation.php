@@ -58,25 +58,16 @@ final class TypeInformation
         $this->type_byline_for_presentation = $type_byline ?: "";
     }
 
-    /**
-     * @return bool
-     */
     public function isCreationPrevented(): bool
     {
         return $this->creation_prevented;
     }
 
-    /**
-     * @param bool $creation_prevented
-     */
     public function setCreationPrevented(bool $creation_prevented): void
     {
         $this->creation_prevented = $creation_prevented;
     }
 
-    /**
-     * @return bool
-     */
     public function isParent(): bool
     {
         if ($this->instance instanceof Lost) {
@@ -86,9 +77,6 @@ final class TypeInformation
         return $this->instance instanceof isParent;
     }
 
-    /**
-     * @return bool
-     */
     public function isTop(): bool
     {
         if ($this->instance instanceof Lost) {
@@ -98,9 +86,6 @@ final class TypeInformation
         return $this->instance instanceof isTopItem;
     }
 
-    /**
-     * @return bool
-     */
     public function isChild(): bool
     {
         if ($this->instance instanceof Lost) {
@@ -110,81 +95,51 @@ final class TypeInformation
         return $this->instance instanceof isChild;
     }
 
-    /**
-     * @return string
-     */
     public function getType(): string
     {
         return $this->type;
     }
 
-    /**
-     * @param string $type
-     */
     public function setType(string $type): void
     {
         $this->type = $type;
     }
 
-    /**
-     * @return string
-     */
     public function getTypeNameForPresentation(): string
     {
         return $this->type_name_for_presentation;
     }
 
-    /**
-     * @param string $type_name_for_presentation
-     */
     public function setTypeNameForPresentation(string $type_name_for_presentation): void
     {
         $this->type_name_for_presentation = $type_name_for_presentation;
     }
 
-    /**
-     * @return string
-     */
     public function getTypeBylineForPresentation(): string
     {
         return $this->type_byline_for_presentation;
     }
 
-    /**
-     * @param string $type_byline_for_presentation
-     */
     public function setTypeBylineForPresentation(string $type_byline_for_presentation): void
     {
         $this->type_byline_for_presentation = $type_byline_for_presentation;
     }
 
-    /**
-     * @return TypeHandler
-     */
     public function getTypeHandler(): TypeHandler
     {
         return $this->type_handler;
     }
 
-    /**
-     * @param TypeHandler $type_handler
-     */
     public function setTypeHandler(TypeHandler $type_handler): void
     {
         $this->type_handler = $type_handler;
     }
 
-    /**
-     * @return TypeRenderer
-     */
     public function getRenderer(): TypeRenderer
     {
         return $this->renderer;
     }
 
-    /**
-     * @param TypeRenderer $renderer
-     */
     public function setRenderer(TypeRenderer $renderer): void
     {
         $this->renderer = $renderer;
