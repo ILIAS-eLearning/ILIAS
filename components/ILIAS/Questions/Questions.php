@@ -54,11 +54,11 @@ class Questions implements Component\Component
     ): void {
         $define[] = Questions\PublicInterface::class;
 
-        $internal[PersistenceFactory::class] = static fn()
+        $internal[PersistenceFactory::class] = static fn(): PersistenceFactory
             => new PersistenceFactory();
-        $internal[\EvalMath::class] = static fn() => new \EvalMath();
+        $internal[\EvalMath::class] = static fn(): \EvalMath => new \EvalMath();
 
-        $contribute[AgentInterface::class] = static fn() =>
+        $contribute[AgentInterface::class] = static fn(): Agent =>
             new Agent(
                 $internal[PersistenceFactory::class],
                 new TableNameBuilder(
@@ -68,7 +68,7 @@ class Questions implements Component\Component
                 $seek[AnswerFormMigration::class],
                 $seek[CapabilityMigration::class]
             );
-        $contribute[AnswerFormMigration::class] = static fn()
+        $contribute[AnswerFormMigration::class] = static fn(): MigrationCloze
             => new MigrationCloze(
                 new ClozeTableDefinitions(
                     $internal[PersistenceFactory::class],
@@ -79,7 +79,7 @@ class Questions implements Component\Component
                 ),
                 $internal[\EvalMath::class]
             );
-        $contribute[AnswerFormMigration::class] = static fn()
+        $contribute[AnswerFormMigration::class] = static fn(): MigrationLongMenu
             => new MigrationLongMenu(
                 new ClozeTableDefinitions(
                     $internal[PersistenceFactory::class],
@@ -89,7 +89,7 @@ class Questions implements Component\Component
                     )
                 )
             );
-        $contribute[AnswerFormMigration::class] = static fn()
+        $contribute[AnswerFormMigration::class] = static fn(): MigrationNumeric
             => new MigrationNumeric(
                 new ClozeTableDefinitions(
                     $internal[PersistenceFactory::class],
@@ -100,7 +100,7 @@ class Questions implements Component\Component
                 ),
                 $internal[\EvalMath::class]
             );
-        $contribute[AnswerFormMigration::class] = static fn()
+        $contribute[AnswerFormMigration::class] = static fn(): MigrationTextSubset
             => new MigrationTextSubset(
                 new ClozeTableDefinitions(
                     $internal[PersistenceFactory::class],
@@ -111,27 +111,27 @@ class Questions implements Component\Component
                 )
             );
 
-        $contribute[CapabilityMigration::class] = static fn()
+        $contribute[CapabilityMigration::class] = static fn(): TextFeedbackMigration
             => new TextFeedbackMigration(
                 new TextFeedbackTableDefinitions(
                     $internal[PersistenceFactory::class]
                 )
             );
-        $contribute[CapabilityMigration::class] = static fn()
+        $contribute[CapabilityMigration::class] = static fn(): SuggestedLearningContentMigration
             => new SuggestedLearningContentMigration(
                 new SuggestedLearningContentTableDefinitions(
                     $internal[PersistenceFactory::class]
                 )
             );
 
-        $contribute[Component\Resource\PublicAsset::class] = fn()
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS
             => new Component\Resource\ComponentJS(
                 $this,
                 'js/dist/questions.js'
             );
-        $contribute[User\Settings\UserSettings::class] = fn()
+        $contribute[User\Settings\UserSettings::class] = fn(): Questions\UserSettings\Settings
             => new Questions\UserSettings\Settings();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'qsts'
         );

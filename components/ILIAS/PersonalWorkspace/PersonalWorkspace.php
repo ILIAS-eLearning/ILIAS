@@ -35,13 +35,13 @@ class PersonalWorkspace implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
+        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn(): \ILIAS\PersonalWorkspace\PermanentLink\StaticUrlHandler =>
             new \ILIAS\PersonalWorkspace\PermanentLink\StaticUrlHandler();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'pwsp'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'wsp'
         );

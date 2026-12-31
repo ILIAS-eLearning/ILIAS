@@ -47,6 +47,6 @@ class ComponentA implements Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[EntryPoint::class] = fn() => new ComponentAEntryPoint();
+        $contribute[EntryPoint::class] = fn(): ComponentAEntryPoint => new ComponentAEntryPoint();
     }
 }

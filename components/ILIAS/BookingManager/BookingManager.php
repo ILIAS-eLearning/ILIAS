@@ -35,14 +35,14 @@ class BookingManager implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ILIAS\BookingManager\Setup\Agent =>
             new \ILIAS\BookingManager\Setup\Agent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "ScheduleInput.js");
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'book'
         );

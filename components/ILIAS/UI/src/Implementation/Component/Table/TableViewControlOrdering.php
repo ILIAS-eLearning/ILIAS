@@ -74,7 +74,7 @@ trait TableViewControlOrdering
             $sort_options[$labels[1]] = $order_desc;
         }
 
-        $value = $this->getOrder()->join('', fn($ret, $key, $value) => [$key, $value]);
+        $value = $this->getOrder()->join('', fn($ret, $key, $value): array => [$key, $value]);
         return $this->view_control_factory->sortation($sort_options)
             ->withValue($value);
     }

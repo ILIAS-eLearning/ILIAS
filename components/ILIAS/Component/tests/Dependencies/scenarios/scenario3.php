@@ -41,7 +41,7 @@ class ComponentA implements Component
         array | \ArrayAccess &$internal,
     ): void {
         $define[] = Service::class;
-        $implement[Service::class] = fn() => new ServiceImplementation();
+        $implement[Service::class] = fn(): ServiceImplementation => new ServiceImplementation();
     }
 }
 

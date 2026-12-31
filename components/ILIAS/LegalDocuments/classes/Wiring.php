@@ -77,10 +77,10 @@ class Wiring implements UseSlot
 
     public function hasPublicPage(callable $public_page, ?string $goto_name = null): self
     {
-        $wiring = $this->addTo('public-page', $this->slot->id(), fn(...$args) => new Ok($public_page(...$args)));
+        $wiring = $this->addTo('public-page', $this->slot->id(), fn(...$args): Ok => new Ok($public_page(...$args)));
         return null === $goto_name ?
             $wiring :
-            $wiring->addTo('goto', new ConditionalGotoLink($goto_name, fn() => new Target(ilStartUpGUI::class, 'showLegalDocuments', ['id' => $this->slot->id()])));
+            $wiring->addTo('goto', new ConditionalGotoLink($goto_name, fn(): Target => new Target(ilStartUpGUI::class, 'showLegalDocuments', ['id' => $this->slot->id()])));
     }
 
     public function hasAgreement(Agreement $on_login, ?string $goto_name = null): self
@@ -88,13 +88,13 @@ class Wiring implements UseSlot
         $public_target = new Target(ilStartUpGUI::class, 'showLegalDocuments', ['id' => $this->slot->id()]);
         $agreement_target = new Target($this->path(ilLegalDocumentsAgreementGUI::class), '', ['id' => $this->slot->id()]);
 
-        $wiring = $this->addTo('public-page', $this->slot->id(), fn(...$args) => new Ok($on_login->showAgreement(...$args)))
+        $wiring = $this->addTo('public-page', $this->slot->id(), fn(...$args): Ok => new Ok($on_login->showAgreement(...$args)))
                        ->addTo('agreement-form', $this->slot->id(), $this->protect($on_login->showAgreementForm(...), $on_login->needsToAgree(...)))
                        ->addTo('intercept', new ConditionalIntercept($on_login->needsToAgree(...), $this->slot->id(), $agreement_target));
 
         return null === $goto_name ?
                     $wiring :
-                    $wiring->addTo('goto', new ConditionalGotoLink($goto_name, fn() => $on_login->needsToAgree() ? $agreement_target : $public_target));
+                    $wiring->addTo('goto', new ConditionalGotoLink($goto_name, fn(): Target => $on_login->needsToAgree() ? $agreement_target : $public_target));
     }
 
     public function hasHistory(): self

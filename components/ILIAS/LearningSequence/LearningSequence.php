@@ -40,53 +40,53 @@ class LearningSequence implements \ILIAS\Component\Component
         $implement[\ILIAS\LearningSequence\Content\Condition\ConditionTypes::class] = static fn() =>
             $internal[\ILIAS\LearningSequence\Content\Condition\ConditionTypeRegistry::class];
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilLearningSequenceSetupAgent =>
             new \ilLearningSequenceSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class],
                 $internal[\ILIAS\LearningSequence\Content\Condition\ConditionTypeRegistry::class]
             );
 
-        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn() =>
+        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn(): \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition =>
             new \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition(
                 \ILIAS\LearningSequence\Content\Condition\InputCondition\PointsInputCondition\PointsInputCondition::class
             );
-        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn() =>
+        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn(): \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition =>
             new \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition(
                 \ILIAS\LearningSequence\Content\Condition\InputCondition\SubsetInputCondition\SubsetInputCondition::class
             );
-        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn() =>
+        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn(): \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition =>
             new \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition(
                 \ILIAS\LearningSequence\Content\Condition\InputCondition\LogicGateInputAwareCondition::class
             );
-        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn() =>
+        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn(): \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition =>
             new \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition(
                 \ILIAS\LearningSequence\Content\Condition\InputCondition\LearningProgressInputConditions\LearningProgressInputAwareCondition::class
             );
-        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn() =>
+        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn(): \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition =>
             new \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition(
                 \ILIAS\LearningSequence\Content\Condition\OutputCondition\AlwaysOutputCondition\AlwaysOutputCondition::class
             );
-        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn() =>
+        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn(): \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition =>
             new \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition(
                 \ILIAS\LearningSequence\Content\Condition\OutputCondition\PointsOutputCondition\PointsOutputCondition::class
             );
-        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn() =>
+        $contribute[\ILIAS\LearningSequence\Content\Condition\ConditionType::class] = static fn(): \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition =>
             new \ILIAS\LearningSequence\Content\Condition\ConditionTypeDefinition(
                 \ILIAS\LearningSequence\Content\Condition\OutputCondition\LearningProgressOutputConditions\LearningProgressOutputAwareCondition::class
             );
 
-        $contribute[\ILIAS\Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[\ILIAS\Component\Resource\PublicAsset::class] = fn(): \ILIAS\Component\Resource\ComponentJS =>
             new \ILIAS\Component\Resource\ComponentJS($this, "js/lso_learning_map.js");
-        $contribute[\ILIAS\Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[\ILIAS\Component\Resource\PublicAsset::class] = fn(): \ILIAS\Component\Resource\ComponentCSS =>
             new \ILIAS\Component\Resource\ComponentCSS($this, "css/lso_learning_map.css");
-        $contribute[\ILIAS\Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[\ILIAS\Component\Resource\PublicAsset::class] = fn(): \ILIAS\Component\Resource\ComponentCSS =>
             new \ILIAS\Component\Resource\ComponentCSS($this, "css/lso_player.css");
 
-        $internal[\ILIAS\LearningSequence\Content\Condition\ConditionTypeRegistry::class] = static fn() =>
+        $internal[\ILIAS\LearningSequence\Content\Condition\ConditionTypeRegistry::class] = static fn(): \ILIAS\LearningSequence\Content\Condition\ConditionTypeRegistry =>
             new \ILIAS\LearningSequence\Content\Condition\ConditionTypeRegistry(
                 $seek[\ILIAS\LearningSequence\Content\Condition\ConditionType::class]
             );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'lso'
         );

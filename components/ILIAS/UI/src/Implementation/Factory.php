@@ -210,7 +210,7 @@ class Factory implements FactoryInternal
     public function helpTopics(string ...$topics): array
     {
         return array_map(
-            fn($t) => new Help\Topic($t),
+            fn($t): Help\Topic => new Help\Topic($t),
             $topics
         );
     }

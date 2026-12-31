@@ -36,9 +36,9 @@ class EmployeeTalk implements Component\Component
         array | \ArrayAccess &$internal,
     ): void {
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ILIAS\EmployeeTalk\Setup\ilEmployeeTalkSetupAgent =>
             new \ILIAS\EmployeeTalk\Setup\ilEmployeeTalkSetupAgent();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'etal'
         );

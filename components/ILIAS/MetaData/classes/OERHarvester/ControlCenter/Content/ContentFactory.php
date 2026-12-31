@@ -125,7 +125,7 @@ class ContentFactory implements ContentFactoryInterface
             $button = $this->ui_factory->button()->standard($label, '#')->withUnavailableAction($disabled);
             if (!$disabled) {
                 $button = $button->withOnLoadCode(
-                    fn($id) => "$('#$id').on('click', (e)=> {
+                    fn($id): string => "$('#$id').on('click', (e)=> {
                         let promptId = e.target.closest('.c-prompt').id;
                         il.UI.Prompt.get(promptId).loadState('$link');
                     });"
@@ -175,7 +175,7 @@ class ContentFactory implements ContentFactoryInterface
         // This is an ugly workaround because prompts don't work correctly
         $button = $this->ui_factory->button()->standard($this->presentation_utilities->txt('confirm'), '#');
         $button = $button->withOnLoadCode(
-            fn($id) => "$('#$id').on('click', (e)=> {
+            fn($id): string => "$('#$id').on('click', (e)=> {
                         let promptId = e.target.closest('.c-prompt').id;
                         il.UI.Prompt.get(promptId).loadState('$action');
                     });"

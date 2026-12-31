@@ -270,7 +270,7 @@ class ilOrgUnitUserAssignmentGUI extends BaseCommands
 
         $lp_visible = array_filter(
             $orgu_ids,
-            fn($id) => $this->access->checkAccess("view_learning_progress", "", $id)
+            fn($id): bool => $this->access->checkAccess("view_learning_progress", "", $id)
         );
 
         return $this->ui_factory->table()

@@ -144,7 +144,7 @@ class SettingsQuestionBehaviour extends TestSettings implements Exportable
         array $environment
     ): OptionalGroup {
         $constraint = $refinery->custom()->constraint(
-            fn(?array $vs) => $vs === null
+            fn(?array $vs): bool => $vs === null
                 || $vs['enabled_feedback_types']['instant_feedback_specific'] === null
                     && $vs['enabled_feedback_types']['instant_feedback_generic'] === null
                     && $vs['enabled_feedback_types']['instant_feedback_points'] === null

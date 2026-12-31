@@ -23,6 +23,7 @@ namespace ILIAS\Test\Settings\Templates;
 use ILIAS\Language\Language;
 use ILIAS\Test\Participants\ParticipantTableActions;
 use ILIAS\Test\Scoring\Marks\MarksRepository;
+use ILIAS\UI\Component\Modal\InterruptiveItem\Standard;
 use ILIAS\UI\Component\Modal\Modal;
 use ILIAS\UI\Component\Table\Action\Action;
 use ILIAS\UI\Factory as UIFactory;
@@ -74,7 +75,7 @@ class PersonalSettingsTableDeleteAction implements TableAction
             $url_builder->buildURI()->__toString()
         )->withAffectedItems(
             array_map(
-                fn(PersonalSettingsTemplate $v) => $this->ui_factory->modal()->interruptiveItem()->standard(
+                fn(PersonalSettingsTemplate $v): Standard => $this->ui_factory->modal()->interruptiveItem()->standard(
                     (string) $v->getId(),
                     $v->getName()
                 ),

@@ -55,7 +55,7 @@ class ilChatroomAppEventListener implements ilAppEventListener
     {
         return $this->cache(function (...$args) use ($db): Closure {
             $statement = $db->prepare(...$args);
-            return fn(array $values = []) => $db->execute($statement, $values);
+            return fn(array $values = []): ilDBStatement => $db->execute($statement, $values);
         });
     }
 

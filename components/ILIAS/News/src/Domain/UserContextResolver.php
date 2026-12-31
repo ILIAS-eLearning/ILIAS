@@ -106,7 +106,7 @@ class UserContextResolver
         foreach ($memberships as $obj_id) {
             $contexts = array_merge(
                 $contexts,
-                array_map(fn($ref_id) => new NewsContext($ref_id, $obj_id), \ilObject::_getAllReferences($obj_id)),
+                array_map(fn($ref_id): NewsContext => new NewsContext($ref_id, $obj_id), \ilObject::_getAllReferences($obj_id)),
             );
         }
         return $contexts;

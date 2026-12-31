@@ -49,18 +49,18 @@ class AccessControl implements Component\Component
         $define[] = RBAC::class;
 
         // Internal proxies (concrete classes — no interfaces)
-        $internal[UserIdProviderProxy::class] = static fn() => new UserIdProviderProxy();
-        $internal[RepositoryTreeAccessProxy::class] = static fn() => new RepositoryTreeAccessProxy();
-        $internal[ObjectDataAccessProxy::class] = static fn() => new ObjectDataAccessProxy();
-        $internal[ObjectDefinitionAccessProxy::class] = static fn() => new ObjectDefinitionAccessProxy();
+        $internal[UserIdProviderProxy::class] = static fn(): UserIdProviderProxy => new UserIdProviderProxy();
+        $internal[RepositoryTreeAccessProxy::class] = static fn(): RepositoryTreeAccessProxy => new RepositoryTreeAccessProxy();
+        $internal[ObjectDataAccessProxy::class] = static fn(): ObjectDataAccessProxy => new ObjectDataAccessProxy();
+        $internal[ObjectDefinitionAccessProxy::class] = static fn(): ObjectDefinitionAccessProxy => new ObjectDefinitionAccessProxy();
 
         // Internal RBAC services (legacy concrete classes)
-        $internal[\ilRbacReview::class] = static fn() => new \ilRbacReview(
+        $internal[\ilRbacReview::class] = static fn(): \ilRbacReview => new \ilRbacReview(
             $pull[Connection::class],
             $use[\ILIAS\Logging\Logger\LoggerFactoryInterface::class]->getLazy('ac'),
         );
 
-        $internal[\ilRbacSystem::class] = static fn() => new \ilRbacSystem(
+        $internal[\ilRbacSystem::class] = static fn(): \ilRbacSystem => new \ilRbacSystem(
             $internal[UserIdProviderProxy::class],
             $pull[Connection::class],
             $internal[\ilRbacReview::class],
@@ -70,20 +70,20 @@ class AccessControl implements Component\Component
             $internal[ObjectDataAccessProxy::class],
         );
 
-        $internal[\ilRbacAdmin::class] = static fn() => new \ilRbacAdmin(
+        $internal[\ilRbacAdmin::class] = static fn(): \ilRbacAdmin => new \ilRbacAdmin(
             $pull[Connection::class],
             $internal[\ilRbacReview::class],
             $use[\ILIAS\Logging\Logger\LoggerFactoryInterface::class]->getLazy('ac'),
         );
 
         // Public implementations (in case of RBAC for legacy reasons only)
-        $implement[RBAC::class] = static fn() => new DefaultRBAC(
+        $implement[RBAC::class] = static fn(): DefaultRBAC => new DefaultRBAC(
             $internal[\ilRbacReview::class],
             $internal[\ilRbacSystem::class],
             $internal[\ilRbacAdmin::class],
         );
 
-        $implement[Access::class] = static fn() => new \ilAccess(
+        $implement[Access::class] = static fn(): \ilAccess => new \ilAccess(
             $internal[UserIdProviderProxy::class],
             $pull[Connection::class],
             $internal[\ilRbacSystem::class],
@@ -93,17 +93,17 @@ class AccessControl implements Component\Component
         );
 
         // Setup agents and assets
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilAccessControlSetupAgent =>
             new \ilAccessControlSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilAccessRBACSetupAgent =>
             new \ilAccessRBACSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "ilPermSelect.js");
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'rbac'
         );

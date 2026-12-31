@@ -41,7 +41,7 @@ final class Bundle implements SelfRegistration
 
     public function saveLegacyForm(ilPropertyFormGUI $form): bool
     {
-        $and = fn($a, $b) => $a && $b;
+        $and = fn($a, $b): bool => $a && $b;
         return array_reduce($this->callAll(__FUNCTION__, $form), $and, true);
     }
 

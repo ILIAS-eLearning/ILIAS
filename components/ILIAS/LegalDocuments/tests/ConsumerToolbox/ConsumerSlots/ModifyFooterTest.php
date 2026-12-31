@@ -54,14 +54,14 @@ class ModifyFooterTest extends TestCase
 
     public function testInvoke(): void
     {
-        $return = fn() => null;
-        $footer = fn() => $return;
+        $return = fn(): null => null;
+        $footer = fn(): \Closure => $return;
 
         $instance = new ModifyFooter(
             $this->mock(UI::class),
             $this->mockTree(User::class, ['acceptedVersion' => new Ok($this->mock(DocumentContent::class))]),
             $this->mock(Provide::class),
-            fn() => 'rendered',
+            fn(): string => 'rendered',
             fn() => $this->mock(ilTemplate::class),
             null,
         );
@@ -72,7 +72,7 @@ class ModifyFooterTest extends TestCase
     public function testInvokeWithGotoLink(): void
     {
         $dummy_uri = $this->mock(URI::class);
-        $return = fn() => null;
+        $return = fn(): null => null;
         $footer = function ($id, $title, $uri) use ($dummy_uri, $return) {
             $this->assertSame('foo', $id);
             $this->assertSame('translated', $title);
@@ -84,7 +84,7 @@ class ModifyFooterTest extends TestCase
             $this->mockTree(UI::class, ['txt' => 'translated']),
             $this->mockTree(User::class, ['acceptedVersion' => new Error('Not found.'), 'isLoggedIn' => false]),
             $this->mockTree(Provide::class, ['id' => 'foo']),
-            fn() => 'rendered',
+            fn(): string => 'rendered',
             fn() => $this->mock(ilTemplate::class),
             fn() => $dummy_uri,
         );
@@ -98,7 +98,7 @@ class ModifyFooterTest extends TestCase
             $this->mock(UI::class),
             $this->mock(User::class),
             $this->mock(Provide::class),
-            fn() => 'rendered',
+            fn(): string => 'rendered',
             fn() => $this->mock(ilTemplate::class),
             null
         );
@@ -117,7 +117,7 @@ class ModifyFooterTest extends TestCase
             $this->mock(UI::class),
             $this->mock(User::class),
             $this->mock(Provide::class),
-            fn() => 'rendered',
+            fn(): string => 'rendered',
             fn() => $template,
             null
         );

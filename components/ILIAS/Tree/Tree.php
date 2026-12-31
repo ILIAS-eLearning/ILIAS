@@ -34,10 +34,10 @@ class Tree implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $provide[\ILIAS\Tree\TreeBuilder::class] = static fn() =>
+        $provide[\ILIAS\Tree\TreeBuilder::class] = static fn(): TreeBuilder =>
             (new TreeBuilder(0))->forMainTree();
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilTreeSetupAgent =>
             new \ilTreeSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );

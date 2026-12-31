@@ -35,15 +35,15 @@ class DataCollection implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilDataCollectionSetupAgent =>
             new \ilDataCollectionSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "datacollection.js");
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "generic_multi_line_input.js");
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'dcl'
         );

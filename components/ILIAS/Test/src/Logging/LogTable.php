@@ -477,7 +477,7 @@ class LogTable implements Table\DataRetrieval
         if (!empty($filter_array[self::FILTER_FIELD_TEST_TITLE])) {
             $test_filter = array_reduce(
                 \ilObject::_getIdsForTitle($filter_array[self::FILTER_FIELD_TEST_TITLE], 'tst', true) ?? [],
-                static fn(array $ref_ids, int $obj_id) => array_merge(
+                static fn(array $ref_ids, int $obj_id): array => array_merge(
                     $ref_ids,
                     \ilObject::_getAllReferences($obj_id)
                 ),

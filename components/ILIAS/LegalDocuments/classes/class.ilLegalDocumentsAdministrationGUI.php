@@ -151,7 +151,7 @@ class ilLegalDocumentsAdministrationGUI
             $form = $this->admin->criterionForm($url, $document, $criterion->content());
             $form = $this->admin->withFormData($form, function (array $data) use ($document, $criterion) {
                 $content = new CriterionContent(...$data[0]['content']);
-                $criteria = array_filter($document->criteria(), fn(Criterion $other) => $other->id() !== $criterion->id());
+                $criteria = array_filter($document->criteria(), fn(Criterion $other): bool => $other->id() !== $criterion->id());
                 $this->returnWithResult($this->config->legalDocuments()->document()->validateCriteriaContent($criteria, $content)->map(
                     fn() => $this->config->legalDocuments()->document()->repository()->updateCriterionContent($criterion->id(), $content)
                 ), 'doc_crit_changed', 'documents');
@@ -226,7 +226,7 @@ class ilLegalDocumentsAdministrationGUI
         $this->admin->requireEditable();
         $this->container->tabs()->clearTargets();
         $this->admin->idOrHash($this, function (Closure $link, string $title, DocumentId $id, bool $may_be_new) {
-            $content = fn() => $this->config->legalDocuments()->document()->repository()->findId($id)->map(fn($d) => $d->content());
+            $content = fn(): Result => $this->config->legalDocuments()->document()->repository()->findId($id)->map(fn($d) => $d->content());
             $form = $this->admin->documentForm($link, $title, $content, $may_be_new);
             $form = $this->admin->withFormData($form, function ($data) use (/* $edit_link, */$id) {
                 $this->config->legalDocuments()->document()->repository()->updateDocumentTitle($id, $data[0]['title']);

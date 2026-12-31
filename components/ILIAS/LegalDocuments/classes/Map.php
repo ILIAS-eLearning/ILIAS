@@ -35,12 +35,12 @@ class Map
 
     public function add(string $name, $item): static
     {
-        return $this->map($name, fn($list) => [...$list, $item]);
+        return $this->map($name, fn($list): array => [...$list, $item]);
     }
 
     public function set(string $name, string $key, $item): static
     {
-        return $this->map($name, fn(array $map) => [...$map, $key => $item]);
+        return $this->map($name, fn(array $map): array => [...$map, $key => $item]);
     }
 
     public function has(string $name, string $key): bool

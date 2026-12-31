@@ -715,7 +715,7 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
             'TERMS_PRESENTATION_SOURCE',
             array_reduce(
                 $terms,
-                fn(string $c, assAnswerMatchingTerm $v) => $c . $this->buildTermHtml($v),
+                fn(string $c, assAnswerMatchingTerm $v): string => $c . $this->buildTermHtml($v),
                 ''
             )
         );
@@ -952,7 +952,7 @@ class assMatchingQuestionGUI extends assQuestionGUI implements ilGuiQuestionScor
             'TERMS_PRESENTATION_SOURCE',
             array_reduce(
                 $terms,
-                fn(string $c, assAnswerMatchingTerm $v) => $c . $this->buildTermHtml($v),
+                fn(string $c, assAnswerMatchingTerm $v): string => $c . $this->buildTermHtml($v),
                 ''
             )
         );

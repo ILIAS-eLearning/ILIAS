@@ -295,14 +295,14 @@ class ilMDCopyrightConfigurationGUI
             )
             ->withValue((string) $cp_data?->link())
             ->withAdditionalTransformation(
-                $this->refinery->custom()->transformation(fn($v) => $v instanceof URI ? $v : null)
+                $this->refinery->custom()->transformation(fn($v): ?URI => $v instanceof URI ? $v : null)
             );
 
         $image_link = $ff
             ->url($this->lng->txt('md_copyright_image_link'))
             ->withValue((string) $cp_data?->imageLink())
             ->withAdditionalTransformation($this->refinery->custom()->transformation(
-                fn($v) => $v instanceof URI ? $v : null
+                fn($v): ?URI => $v instanceof URI ? $v : null
             ));
 
         $file_id = empty($cp_data?->imageFile()) ? '' : $cp_data?->imageFile();

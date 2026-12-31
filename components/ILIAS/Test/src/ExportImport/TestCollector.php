@@ -39,6 +39,7 @@ use ILIAS\Test\TestManScoringDoneHelper;
 use ILIAS\TestQuestionPool\ExportImport\Export\CollectsQuestions;
 use ILIAS\TestQuestionPool\ExportImport\Foundation\Normalize\Envelopes\Id;
 use ILIAS\TestQuestionPool\Questions\GeneralQuestionPropertiesRepository;
+use ILIAS\TestQuestionPool\Questions\GeneralQuestionProperties;
 
 /**
  * Collector to aggregate data from the test object for export.
@@ -134,7 +135,7 @@ class TestCollector
     public function getQuestionProperties(): array
     {
         return array_map(
-            fn(Properties $property) => $property->getGeneralQuestionProperties(),
+            fn(Properties $property): GeneralQuestionProperties => $property->getGeneralQuestionProperties(),
             $this->getTestQuestionProperties()
         );
     }

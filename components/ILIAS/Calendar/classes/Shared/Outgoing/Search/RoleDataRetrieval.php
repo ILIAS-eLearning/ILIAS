@@ -87,9 +87,9 @@ class RoleDataRetrieval implements DataRetrievalInterface
         $order_field = array_keys($order->get())[0];
         $order_direction = $order->get()[$order_field];
         if ($order_field === RoleTableBuilder::ASSIGNED_COLUMN) {
-            uasort($data, fn($a, $b) => $a[$order_field] <=> $b[$order_field]);
+            uasort($data, fn($a, $b): int => $a[$order_field] <=> $b[$order_field]);
         } else {
-            uasort($data, fn($a, $b) => strtolower((string) $a[$order_field]) <=> strtolower((string) $b[$order_field]));
+            uasort($data, fn($a, $b): int => strtolower((string) $a[$order_field]) <=> strtolower((string) $b[$order_field]));
         }
         if ($order_direction === Order::DESC) {
             $data = array_reverse($data, true);

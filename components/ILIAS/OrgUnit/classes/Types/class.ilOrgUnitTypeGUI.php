@@ -290,7 +290,7 @@ class ilOrgUnitTypeGUI
         if ($this->query->has($this->row_id_token->getName())) {
             return $this->query->retrieve(
                 $this->row_id_token->getName(),
-                $this->refinery->custom()->transformation(fn($v) => (int) array_shift($v))
+                $this->refinery->custom()->transformation(fn($v): int => (int) array_shift($v))
             );
         }
         return 0;
@@ -316,7 +316,7 @@ class ilOrgUnitTypeGUI
         }
         $selected_ids = array_values(array_filter(
             $type->getAssignedAdvancedMDRecordIds(),
-            fn(int $id) => array_key_exists($id, $options)
+            fn(int $id): bool => array_key_exists($id, $options)
         ));
 
         $trafo = $this->refinery->custom()->transformation(
@@ -465,7 +465,7 @@ class ilOrgUnitTypeGUI
                 mixed $additional_parameters
             ): \Generator {
                 $records = array_map(
-                    fn($type) => [
+                    fn($type): array => [
                         'id' => $type->getId(),
                         'title' => $type->getTitle(),
                         'description' => $type->getDescription(),
@@ -476,8 +476,8 @@ class ilOrgUnitTypeGUI
                     $this->data
                 );
                 if ($order) {
-                    list($order_field, $order_direction) = $order->join([], fn($ret, $key, $value) => [$key, $value]);
-                    usort($records, fn($a, $b) => $a[$order_field] <=> $b[$order_field]);
+                    list($order_field, $order_direction) = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
+                    usort($records, fn($a, $b): int => $a[$order_field] <=> $b[$order_field]);
                     if ($order_direction === 'DESC') {
                         $records = array_reverse($records);
                     }

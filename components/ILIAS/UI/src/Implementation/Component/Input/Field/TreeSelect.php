@@ -56,7 +56,7 @@ class TreeSelect extends HasDynamicInputs implements C\Input\Field\TreeSelect
 
     public function getUpdateOnLoadCode(): \Closure
     {
-        return static fn($id) => '';
+        return static fn($id): string => '';
     }
 
     protected function getConstraintForRequirement(): ?Constraint
@@ -68,7 +68,7 @@ class TreeSelect extends HasDynamicInputs implements C\Input\Field\TreeSelect
         return $this->refinery->logical()->logicalOr([
             $this->refinery->numeric()->isNumeric(),
             $this->refinery->string()->hasMinLength(1),
-        ])->withProblemBuilder(fn($txt, $value) => sprintf($txt('not_greater_than'), 0));
+        ])->withProblemBuilder(fn($txt, $value): string => sprintf($txt('not_greater_than'), 0));
     }
 
     protected function isClientSideValueOk($value): bool

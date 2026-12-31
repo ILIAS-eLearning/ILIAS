@@ -211,7 +211,7 @@ class AuthPageLanguagesOverviewTable implements UI\Component\Table\DataRetrieval
     private function sortedRecords(Data\Order $order): array
     {
         $records = $this->records;
-        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
 
         if ($order_field === 'status_icon') {
             $order_field = 'status';

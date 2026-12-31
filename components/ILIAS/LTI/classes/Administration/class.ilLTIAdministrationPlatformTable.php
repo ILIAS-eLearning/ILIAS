@@ -159,7 +159,7 @@ class ilLTIAdministrationPlatformTable implements DataRetrieval
         mixed $filter_data,
         mixed $additional_parameters
     ): Generator {
-        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         $order_columns = [
             "active" => "c.active",
             "title" => "c.title",
@@ -210,7 +210,7 @@ class ilLTIAdministrationPlatformTable implements DataRetrieval
     private function getActions(): array
     {
         $action = $this->ui_factory->table()->action();
-        $url = fn(string $name) => $this->url_builder->withParameter($this->action_token, $name);
+        $url = fn(string $name): URLBuilder => $this->url_builder->withParameter($this->action_token, $name);
 
         return [
             self::ACTION_EDIT => $action->single($this->lng->txt("edit"), $url(self::ACTION_EDIT), $this->id_token),

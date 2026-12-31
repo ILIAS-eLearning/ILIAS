@@ -146,7 +146,7 @@ class Data extends AbstractTable implements T\Data
 
         $additional_viewcontrol_data = array_filter(
             $this->applyValuesToViewcontrols($this->getViewControls(null), $request)->getData(),
-            fn($key) => !in_array($key, [self::VIEWCONTROL_KEY_PAGINATION, self::VIEWCONTROL_KEY_ORDERING, self::VIEWCONTROL_KEY_FIELDSELECTION]),
+            fn($key): bool => !in_array($key, [self::VIEWCONTROL_KEY_PAGINATION, self::VIEWCONTROL_KEY_ORDERING, self::VIEWCONTROL_KEY_FIELDSELECTION]),
             ARRAY_FILTER_USE_KEY
         );
 

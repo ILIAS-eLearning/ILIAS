@@ -68,7 +68,7 @@ class NewsCache
         sort($context_ids, SORT_NUMERIC);
 
         if ($entry = $this->il_cache->getEntry($this->generateL1Key($context_ids))) {
-            $contexts = array_map(fn($raw) => NewsContext::denormalize($raw), unserialize($entry));
+            $contexts = array_map(fn($raw): NewsContext => NewsContext::denormalize($raw), unserialize($entry));
             return ['hit' => $contexts, 'missing' => []];
         }
 
@@ -140,7 +140,7 @@ class NewsCache
             return null;
         }
 
-        return array_map(fn($ref_id) => new NewsContext($ref_id), $payload['contexts']);
+        return array_map(fn($ref_id): NewsContext => new NewsContext($ref_id), $payload['contexts']);
     }
 
     /**

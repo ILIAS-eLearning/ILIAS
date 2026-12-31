@@ -408,7 +408,7 @@ class ilOrgUnitUserAssignmentDBRepository implements OrgUnitUserAssignmentReposi
         ?Range $range = null,
         ?Order $order = null
     ) {
-        $sql_order_part = $order ? $order->join('ORDER BY', fn(...$o) => implode(' ', $o)) : '';
+        $sql_order_part = $order ? $order->join('ORDER BY', fn(...$o): string => implode(' ', $o)) : '';
         $sql_range_part = $range ? sprintf('LIMIT %2$s OFFSET %1$s', ...$range->unpack()) : '';
 
         $query = 'SELECT usr_id, login, firstname, lastname, active, orgu_id' . PHP_EOL

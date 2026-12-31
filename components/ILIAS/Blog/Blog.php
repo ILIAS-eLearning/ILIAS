@@ -35,11 +35,11 @@ class Blog implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ILIAS\Blog\Setup\Agent =>
             new \ILIAS\Blog\Setup\Agent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/Blog/resources/blog.js";
@@ -49,9 +49,9 @@ class Blog implements Component\Component
                 return "assets/js/blog.js";
             }
         };
-        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
+        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn(): \ILIAS\Blog\PermanentLink\StaticURLHandler =>
             new \ILIAS\Blog\PermanentLink\StaticURLHandler();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'blog'
         );

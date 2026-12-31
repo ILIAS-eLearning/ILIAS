@@ -53,7 +53,7 @@ class NewsCollectionService
                 $news_collection = new NewsCollection($this->repository->findByIds($cached_news->pluck('id')));
             } else {
                 $news_collection = $cached_news->withFetchCallback(
-                    fn(...$args) => $this->repository->loadLazyItems(...$args)
+                    fn(...$args): array => $this->repository->loadLazyItems(...$args)
                 );
             }
 
@@ -186,7 +186,7 @@ class NewsCollectionService
         $this->rbac->preloadRbacPaCache(array_map(fn($context) => $context->getRefId(), $contexts), $user_id);
 
         // Order contexts by level to keep tree hierarchy
-        usort($contexts, fn($a, $b) => $a->getLevel() <=> $b->getLevel());
+        usort($contexts, fn($a, $b): int => $a->getLevel() <=> $b->getLevel());
         $filtered = [];
         $ac_result = [];
 

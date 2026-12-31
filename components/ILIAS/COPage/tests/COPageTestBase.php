@@ -239,7 +239,7 @@ class COPageTestBase extends TestCase
         $media_item->setHeight("50");
         $media_object = $this->createStub(ilObjMediaObject::class);
         $media_object->method("getMediaItem")
-                     ->willReturnCallback(fn() => $media_item);
+                     ->willReturnCallback(fn(): ilMediaItem => $media_item);
         return $media_object;
     }
 }

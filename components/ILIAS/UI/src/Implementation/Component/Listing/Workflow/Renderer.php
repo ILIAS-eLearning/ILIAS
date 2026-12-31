@@ -71,7 +71,7 @@ class Renderer extends AbstractComponentRenderer
                 $tpl->touchBlock('active');
                 $tpl->touchBlock('active_aria');
                 $component = $component->withAdditionalOnLoadCode(
-                    fn($id) => "
+                    fn($id): string => "
                         window.requestAnimationFrame(() => {
                             document.querySelectorAll('#{$id} li.il-workflow-step')
                                     .item({$index}).scrollIntoView();

@@ -48,7 +48,7 @@ class MapValuesTest extends TestCase
         $language = $this->createStub(ILIAS\Language\Language::class);
 
         $this->f = new Refinery($dataFactory, $language);
-        $this->map_values = $this->f->container()->mapValues($this->f->custom()->transformation(fn($v) => $v * 2));
+        $this->map_values = $this->f->container()->mapValues($this->f->custom()->transformation(fn($v): int|float => $v * 2));
     }
 
     public function testTransform(): void

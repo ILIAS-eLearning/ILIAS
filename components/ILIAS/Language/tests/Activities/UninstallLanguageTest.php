@@ -307,7 +307,7 @@ class UninstallLanguageTest extends ActivityWithPerformResultContractTestCase
     {
         $this->expectException(InvalidInputException::class);
 
-        $this->createActivity(static fn(): array => [], static fn(int $id) => null)->perform($parameters);
+        $this->createActivity(static fn(): array => [], static fn(int $id): null => null)->perform($parameters);
     }
 
     /** Pins InvalidInputException, not just its parent \InvalidArgumentException. */
@@ -315,7 +315,7 @@ class UninstallLanguageTest extends ActivityWithPerformResultContractTestCase
     {
         $this->expectException(InvalidInputException::class);
 
-        $this->createActivity(static fn(): array => [], static fn(int $id) => null)->perform('not-an-array');
+        $this->createActivity(static fn(): array => [], static fn(int $id): null => null)->perform('not-an-array');
     }
 
     public function testInputDescriptionUsesOnlyTheLanguageKeysFieldWithNoModeField(): void
@@ -343,7 +343,7 @@ class UninstallLanguageTest extends ActivityWithPerformResultContractTestCase
 
         $activity = $this->createActivity(
             static fn(): array => [],
-            static fn(int $id) => null
+            static fn(int $id): null => null
         );
 
         $this->assertSame($group, $activity->getInputDescription($field));

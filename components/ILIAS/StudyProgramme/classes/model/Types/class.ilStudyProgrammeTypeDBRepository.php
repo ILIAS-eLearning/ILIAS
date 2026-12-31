@@ -405,7 +405,7 @@ class ilStudyProgrammeTypeDBRepository implements ilStudyProgrammeTypeRepository
         }
 
         if ($order) {
-            list($order_field, $order_direction) = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+            list($order_field, $order_direction) = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
             usort(
                 $return,
                 static function ($a, $b) use ($order_field) {

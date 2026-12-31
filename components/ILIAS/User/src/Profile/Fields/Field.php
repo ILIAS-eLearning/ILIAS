@@ -627,7 +627,7 @@ class Field implements Property
         return $refinery->custom()->constraint(
             fn(string $label): bool => array_filter(
                 $available_custom_fields,
-                fn(self $v) => $v->getLabel($lng) === $label
+                fn(self $v): bool => $v->getLabel($lng) === $label
                     && $v->getIdentifier() !== $this->getIdentifier()
             ) === [],
             $lng->txt('udf_name_already_exists')

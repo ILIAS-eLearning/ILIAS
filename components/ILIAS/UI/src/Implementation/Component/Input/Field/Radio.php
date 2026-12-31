@@ -120,7 +120,7 @@ class Radio extends FormInput implements C\Input\Field\Radio, HasOptionFilterInt
      */
     public function getUpdateOnLoadCode(): Closure
     {
-        return fn($id) => "$('#$id').on('input', function(event) {
+        return fn($id): string => "$('#$id').on('input', function(event) {
 				il.UI.input.onFieldUpdate(event, '$id', $('#$id input:checked').val());
 			});
 			il.UI.input.onFieldUpdate(event, '$id', $('#$id input:checked').val());";

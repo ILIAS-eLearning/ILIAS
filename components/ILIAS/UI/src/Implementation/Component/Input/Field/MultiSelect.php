@@ -72,7 +72,7 @@ class MultiSelect extends FormInput implements C\Input\Field\MultiSelect, HasOpt
         }
 
         return $this->refinery->custom()->constraint(
-            fn($value) => is_array($value) && count($value) > 0,
+            fn($value): bool => is_array($value) && count($value) > 0,
             "Empty"
         );
     }
@@ -82,7 +82,7 @@ class MultiSelect extends FormInput implements C\Input\Field\MultiSelect, HasOpt
      */
     public function getUpdateOnLoadCode(): Closure
     {
-        return static fn($id) => <<<JS
+        return static fn($id): string => <<<JS
           (function () {
             function reduceMultiSelectCheckboxInputs(inputs) {
               return Array

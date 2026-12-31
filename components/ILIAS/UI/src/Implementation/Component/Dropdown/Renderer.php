@@ -77,7 +77,7 @@ class Renderer extends AbstractComponentRenderer
         }
 
         $component = $component->withAdditionalOnLoadCode(
-            fn($id) =>
+            fn($id): string =>
             "il.UI.dropdown.init(document.getElementById(\"$id\"));"
         );
 

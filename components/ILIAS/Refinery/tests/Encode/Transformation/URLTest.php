@@ -56,7 +56,7 @@ class URLTest extends TestCase
         $alpha = implode('', range(ord('A'), ord('z')));
         $numbers = implode('', range(ord('0'), ord('9')));
 
-        $data = array_map(fn($s) => [rawurlencode($s), $s], [
+        $data = array_map(fn($s): array => [rawurlencode($s), $s], [
             'Empty string' => '',
             'Alpha' => $alpha,
             'Numbers' => $numbers,

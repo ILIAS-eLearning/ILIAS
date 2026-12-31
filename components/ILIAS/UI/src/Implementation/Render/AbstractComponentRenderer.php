@@ -302,7 +302,7 @@ abstract class AbstractComponentRenderer implements ComponentRenderer, HelpTextR
         if ($this->tooltip_renderer === null) {
             $this->tooltip_renderer = new TooltipRenderer(
                 $this,
-                fn($path, $f1, $f2) => $this->getTemplateRaw($path, $f1, $f2)
+                fn($path, $f1, $f2): Template => $this->getTemplateRaw($path, $f1, $f2)
             );
         }
         return $this->tooltip_renderer;

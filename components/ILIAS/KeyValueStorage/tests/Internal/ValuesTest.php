@@ -142,7 +142,7 @@ class ValuesTest extends TestCase
         return [
             'plain object' => [new \stdClass()],
             'object in array' => [['a' => new \stdClass()]],
-            'closure' => [static fn() => null],
+            'closure' => [static fn(): null => null],
             'not a number' => [NAN],
         ];
     }

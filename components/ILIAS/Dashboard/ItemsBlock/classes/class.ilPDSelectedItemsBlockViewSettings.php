@@ -521,7 +521,7 @@ class ilPDSelectedItemsBlockViewSettings implements ilPDSelectedItemsBlockConsta
      */
     public function getSortingOptionsByView(int $view): array
     {
-        return array_merge(...array_map(fn($sorting) => [
+        return array_merge(...array_map(fn($sorting): array => [
             $sorting => json_decode(
                 $this->settings->get('pd_sort_options_' . $view . '_' . $sorting) ?: '[]',
                 true,

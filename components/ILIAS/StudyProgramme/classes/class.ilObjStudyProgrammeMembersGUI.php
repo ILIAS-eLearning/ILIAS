@@ -272,7 +272,7 @@ class ilObjStudyProgrammeMembersGUI
             $pgs_ids = $this->http_wrapper->post()->retrieve(
                 self::F_ALL_PROGRESS_IDS,
                 $this->refinery->custom()->transformation(
-                    fn($ids) => explode(',', $ids)
+                    fn($ids): array => explode(',', $ids)
                 )
             );
         } else {
@@ -430,7 +430,7 @@ class ilObjStudyProgrammeMembersGUI
                 function ($values) {
                     $values = array_merge(...array_filter(array_shift($values)));
                     return array_map(
-                        fn($entry) => explode(';', $entry),
+                        fn($entry): array => explode(';', $entry),
                         $values
                     );
                 }
@@ -688,11 +688,11 @@ class ilObjStudyProgrammeMembersGUI
     {
         $ass_ids = $this->http_wrapper->query()->retrieve(
             'ass_ids',
-            $this->refinery->custom()->transformation(fn($ids) => explode(',', $ids))
+            $this->refinery->custom()->transformation(fn($ids): array => explode(',', $ids))
         );
         $prg = $this->getStudyProgramme();
         $assignments = array_map(
-            fn($ass_id) => $this->assignment_db->get((int) $ass_id),
+            fn($ass_id): ilPRGAssignment => $this->assignment_db->get((int) $ass_id),
             $ass_ids
         );
         return $assignments;
@@ -1032,7 +1032,7 @@ class ilObjStudyProgrammeMembersGUI
 
         $assignments = array_filter(
             $this->getAssignmentsById(),
-            fn($ass) => in_array($ass->getId(), $selected_ids)
+            fn($ass): bool => in_array($ass->getId(), $selected_ids)
         );
         $gui->setAssignments($assignments);
         $this->tabs->clearTargets();

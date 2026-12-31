@@ -412,7 +412,7 @@ JS;
 
     private function getAddGapButtonClickClosure(string $gap_type): Closure
     {
-        return fn($id) => "var el = document.getElementById('{$id}').addEventListener('click', "
+        return fn($id): string => "var el = document.getElementById('{$id}').addEventListener('click', "
             . '(e) => {'
             . ' e.preventDefault();'
             . " ClozeQuestionGapBuilder.addGapClickFunction('{$gap_type}');"

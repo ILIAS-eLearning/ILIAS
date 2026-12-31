@@ -37,20 +37,20 @@ class ilOrgUnitLocalDIC
         global $DIC;
         $dic = new Container();
 
-        $dic['repo.UserAssignments'] = static fn($dic) => new ilOrgUnitUserAssignmentDBRepository($DIC['ilDB']);
-        $dic['repo.Authorities'] = static fn($dic) => new ilOrgUnitAuthorityDBRepository($DIC['ilDB']);
-        $dic['repo.Positions'] = static fn($dic) => new ilOrgUnitPositionDBRepository(
+        $dic['repo.UserAssignments'] = static fn($dic): ilOrgUnitUserAssignmentDBRepository => new ilOrgUnitUserAssignmentDBRepository($DIC['ilDB']);
+        $dic['repo.Authorities'] = static fn($dic): ilOrgUnitAuthorityDBRepository => new ilOrgUnitAuthorityDBRepository($DIC['ilDB']);
+        $dic['repo.Positions'] = static fn($dic): ilOrgUnitPositionDBRepository => new ilOrgUnitPositionDBRepository(
             $DIC['ilDB'],
             $dic['repo.Authorities'],
             $dic['repo.UserAssignments'],
             $dic['lng']
         );
-        $dic['repo.OperationContexts'] = static fn($dic) => new ilOrgUnitOperationContextDBRepository($DIC['ilDB']);
-        $dic['repo.Operations'] = static fn($dic) => new ilOrgUnitOperationDBRepository(
+        $dic['repo.OperationContexts'] = static fn($dic): ilOrgUnitOperationContextDBRepository => new ilOrgUnitOperationContextDBRepository($DIC['ilDB']);
+        $dic['repo.Operations'] = static fn($dic): ilOrgUnitOperationDBRepository => new ilOrgUnitOperationDBRepository(
             $DIC['ilDB'],
             $dic["repo.OperationContexts"]
         );
-        $dic['repo.Permissions'] = static fn($dic) => new ilOrgUnitPermissionDBRepository(
+        $dic['repo.Permissions'] = static fn($dic): ilOrgUnitPermissionDBRepository => new ilOrgUnitPermissionDBRepository(
             $DIC['ilDB'],
             $dic["repo.Operations"],
             $dic["repo.OperationContexts"]

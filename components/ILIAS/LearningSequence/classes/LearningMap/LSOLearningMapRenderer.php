@@ -298,7 +298,7 @@ class LSOLearningMapRenderer
             $buttons[] = $this->ui_factory->button()->standard((string) $label, '#')
                 ->withAriaLabel($aria_label)
                 ->withAdditionalOnLoadCode(
-                    fn($id) => $this->bindToApi((string) $id, $map_id, $call)
+                    fn($id): string => $this->bindToApi((string) $id, $map_id, $call)
                 );
         }
 

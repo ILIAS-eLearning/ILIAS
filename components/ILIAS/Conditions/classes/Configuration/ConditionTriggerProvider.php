@@ -102,8 +102,8 @@ class ConditionTriggerProvider
     public function sortData(Order $order): array
     {
         $data = $this->getData();
-        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
-        usort($data, fn($a, $b) => $a[$order_field] <=> $b[$order_field]);
+        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
+        usort($data, fn($a, $b): int => $a[$order_field] <=> $b[$order_field]);
         if ($order_direction === 'DESC') {
             $data = array_reverse($data);
         }

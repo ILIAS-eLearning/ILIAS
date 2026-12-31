@@ -56,37 +56,37 @@ class Init implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
+        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn(): \ILIAS\Init\URL\StaticUrlHandler =>
             new \ILIAS\Init\URL\StaticUrlHandler();
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "register.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "pwassist.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "login.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "index.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "ilias.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "error.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "service-worker.js");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "sso/index.php", "sso");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\OfComponent =>
             new Component\Resource\OfComponent($this, ".htaccess", ".");
 
-        $contribute[Component\EntryPoint::class] = static fn() =>
+        $contribute[Component\EntryPoint::class] = static fn(): Init\AllModernComponents =>
             new Init\AllModernComponents(
                 $pull[\ILIAS\Refinery\Factory::class],
                 $pull[\ILIAS\Data\Factory::class],
@@ -190,15 +190,15 @@ class Init implements Component\Component
                 $pull[\ILIAS\Language\Activities\SetLanguageTranslationEnabled::class],
                 $use[\ILIAS\BackgroundTasks\Registry\Registry::class]
             );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'init'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'error'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'pwassist'
         );

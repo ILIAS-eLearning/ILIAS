@@ -103,7 +103,7 @@ class RandomQuestionSetSourcePoolDefinitionListTable implements OrderingRetrieva
             $data[] = $set;
         }
 
-        usort($data, fn($a, $b) => $a['sequence_position'] <=> $b['sequence_position']);
+        usort($data, fn($a, $b): int => $a['sequence_position'] <=> $b['sequence_position']);
         return $data;
     }
 

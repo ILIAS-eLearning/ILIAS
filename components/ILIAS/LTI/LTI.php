@@ -49,44 +49,44 @@ class LTI implements Component\Component
         $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ILIAS\Setup\Agent =>
             new \ilLTISetupAgent($pull[\ILIAS\Refinery\Factory::class]);
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "ltiresult.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "lti.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "lticerts.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "ltiauth.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "ltitoken.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "lticonfig.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "ltiregistration.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "ltitoolregistration.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "ltiservices.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentCSS =>
             new Component\Resource\ComponentCSS($this, "lti_creation.css");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentCSS =>
             new Component\Resource\ComponentCSS($this, "lti_view.css");
 
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'ltiv'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'lti'
         );

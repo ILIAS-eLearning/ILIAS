@@ -20,6 +20,7 @@ declare(strict_types=1);
 
 namespace ILIAS;
 
+
 class Data implements Component\Component
 {
     public function init(
@@ -32,7 +33,7 @@ class Data implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $provide[\ILIAS\Data\Factory::class] = static fn() =>
+        $provide[\ILIAS\Data\Factory::class] = static fn(): \ILIAS\Data\Factory =>
             new \ILIAS\Data\Factory();
     }
 }

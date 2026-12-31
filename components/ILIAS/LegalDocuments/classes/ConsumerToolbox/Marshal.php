@@ -35,11 +35,11 @@ class Marshal
     public function dateTime(): Convert
     {
         $from = $this->refinery->in()->series([
-            $this->custom(fn(string $s) => '@' . ($s ?: '0')),
+            $this->custom(fn(string $s): string => '@' . ($s ?: '0')),
             $this->refinery->to()->dateTime(),
         ]);
 
-        $to = $this->custom(fn(DateTimeImmutable $x) => (string) $x->getTimeStamp());
+        $to = $this->custom(fn(DateTimeImmutable $x): string => (string) $x->getTimeStamp());
 
         return new Convert($from, $to);
     }

@@ -192,7 +192,7 @@ class ilOrgUnitPositionGUI extends BaseCommands
                     $this->refinery->custom()->transformation(
                         function ($v) use ($operations, $perm, $permission_repo) {
                             $v = array_filter($v);
-                            $nu_ops = array_filter($operations, fn($o) => array_key_exists($o->getOperationId(), $v));
+                            $nu_ops = array_filter($operations, fn($o): bool => array_key_exists($o->getOperationId(), $v));
                             $protected = $perm->isProtected();
                             //$perm = $permission_repo->update($perm);
                             $perm = $perm->withOperations($nu_ops)->withProtected(false);

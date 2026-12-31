@@ -42,7 +42,7 @@ final class OnlineStatusFilter
     {
         $did_not_agreed = array_filter(
             ($this->select_didnt_agree)($users),
-            fn(int $user) => $user !== SYSTEM_USER_ID && !$this->review->isAssigned($user, SYSTEM_ROLE_ID)
+            fn(int $user): bool => $user !== SYSTEM_USER_ID && !$this->review->isAssigned($user, SYSTEM_ROLE_ID)
         );
 
         return array_values(array_diff($users, $did_not_agreed));

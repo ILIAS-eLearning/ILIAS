@@ -69,8 +69,8 @@ class UploadHandlerTest extends TestCase
             'value' => $value,
             'type' => 'html',
         ]);
-        $content = fn() => new Ok($document_content);
-        $instance = new UploadHandler($this->fail(...), $content, fn(string $s) => 'Translated ' . $s);
+        $content = fn(): Ok => new Ok($document_content);
+        $instance = new UploadHandler($this->fail(...), $content, fn(string $s): string => 'Translated ' . $s);
         $info = $instance->getInfoResult('foo');
         $this->assertSame(strlen($value), $info->getSize());
         $this->assertSame('html', $info->getMimeType());
@@ -80,7 +80,7 @@ class UploadHandlerTest extends TestCase
 
     public function testInfoResultWithoutResult(): void
     {
-        $content = fn() => new Error('Nothing uploaded yet.');
+        $content = fn(): Error => new Error('Nothing uploaded yet.');
 
         $instance = new UploadHandler($this->fail(...), $content, $this->fail(...));
         $this->assertSame(null, $instance->getInfoResult('foo'));

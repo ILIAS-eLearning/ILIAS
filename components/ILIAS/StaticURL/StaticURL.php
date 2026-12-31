@@ -65,30 +65,30 @@ class StaticURL implements Component
         $define[] = StaticURLServices::class;
         $define[] = URIBuilder::class;
 
-        $contribute[Agent::class] = static fn() =>
+        $contribute[Agent::class] = static fn(): SetupAgent =>
             new SetupAgent(
                 $pull[Factory::class]
             );
 
-        $contribute[PublicAsset::class] = fn() =>
+        $contribute[PublicAsset::class] = fn(): Endpoint =>
             new Endpoint($this, "goto.php");
 
 
-        $internal[StaticURLConfig::class] = static fn() =>
+        $internal[StaticURLConfig::class] = static fn(): StaticURLConfig =>
             new StaticURLConfig();
 
-        $internal[StandardURIBuilder::class] = static fn() =>
+        $internal[StandardURIBuilder::class] = static fn(): StandardURIBuilder =>
             new StandardURIBuilder($internal[StaticURLConfig::class]);
 
         // Everything the legacy container still owns is named by its own proxy.
-        $internal[UserProxy::class] = static fn() => new UserProxy();
-        $internal[RepositoryTreeProxy::class] = static fn() => new RepositoryTreeProxy();
-        $internal[LanguageProxy::class] = static fn() => new LanguageProxy();
-        $internal[MainTemplateProxy::class] = static fn() => new MainTemplateProxy();
-        $internal[CtrlProxy::class] = static fn() => new CtrlProxy();
-        $internal[SettingsProxy::class] = static fn() => new SettingsProxy();
+        $internal[UserProxy::class] = static fn(): UserProxy => new UserProxy();
+        $internal[RepositoryTreeProxy::class] = static fn(): RepositoryTreeProxy => new RepositoryTreeProxy();
+        $internal[LanguageProxy::class] = static fn(): LanguageProxy => new LanguageProxy();
+        $internal[MainTemplateProxy::class] = static fn(): MainTemplateProxy => new MainTemplateProxy();
+        $internal[CtrlProxy::class] = static fn(): CtrlProxy => new CtrlProxy();
+        $internal[SettingsProxy::class] = static fn(): SettingsProxy => new SettingsProxy();
 
-        $internal[Context::class] = static fn() =>
+        $internal[Context::class] = static fn(): Context =>
             new Context(
                 $use[GlobalHttpState::class],
                 $pull[Factory::class],
@@ -102,10 +102,10 @@ class StaticURL implements Component
                 $internal[SettingsProxy::class],
             );
 
-        $contribute[Handler::class] = static fn() => new LegacyGotoHandler();
-        $contribute[Handler::class] = static fn() => new ShortlinksHandler();
+        $contribute[Handler::class] = static fn(): LegacyGotoHandler => new LegacyGotoHandler();
+        $contribute[Handler::class] = static fn(): ShortlinksHandler => new ShortlinksHandler();
 
-        $internal[HandlerService::class] = static fn() =>
+        $internal[HandlerService::class] = static fn(): HandlerService =>
             new HandlerService(
                 new BundledRequestBuilder(),
                 $internal[Context::class],
@@ -116,13 +116,13 @@ class StaticURL implements Component
         $implement[URIBuilder::class] = static fn() =>
             $internal[StandardURIBuilder::class];
 
-        $implement[StaticURLServices::class] = static fn() =>
+        $implement[StaticURLServices::class] = static fn(): Services =>
             new Services(
                 $internal[HandlerService::class],
                 $use[URIBuilder::class],
                 $internal[Context::class]
             );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'stus'
         );

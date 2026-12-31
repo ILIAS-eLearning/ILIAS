@@ -438,7 +438,7 @@ class DatabaseDataRepository implements DataRepository
         $outer_conditions[] = '(' . implode(
             ' OR ',
             array_map(
-                fn(string $v) => $this->db->like($v, \ilDBConstants::T_TEXT, "%{$available_fields[$v]}%"),
+                fn(string $v): string => $this->db->like($v, \ilDBConstants::T_TEXT, "%{$available_fields[$v]}%"),
                 array_keys($available_fields)
             )
         ) . ')';

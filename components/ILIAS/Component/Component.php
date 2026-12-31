@@ -37,26 +37,26 @@ class Component implements Component\Component
     ): void {
         $define[] = Component\Activities\Repository::class;
 
-        $implement[Component\Activities\Repository::class] = static fn() =>
+        $implement[Component\Activities\Repository::class] = static fn(): Component\Activities\StaticRepository =>
             new Component\Activities\StaticRepository(
                 $seek[Component\Activities\Activity::class]
             );
 
-        $contribute[Component\EntryPoint::class] = static fn() => new Component\EntryPoint\HelloWorld("Component/HelloWorld");
-        $contribute[Component\EntryPoint::class] = static fn() =>
+        $contribute[Component\EntryPoint::class] = static fn(): Component\EntryPoint\HelloWorld => new Component\EntryPoint\HelloWorld("Component/HelloWorld");
+        $contribute[Component\EntryPoint::class] = static fn(): Component\Activities\ListActivitiesEntryPoint =>
             new Component\Activities\ListActivitiesEntryPoint(
                 $use[Component\Activities\Repository::class]
             );
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilComponentsSetupAgent =>
             new \ilComponentsSetupAgent(
                 $internal[Component\Resource\PublicAssetManager::class],
                 $seek[Component\Resource\PublicAsset::class]
             );
 
-        $internal[Component\Resource\PublicAssetManager::class] = static fn() =>
+        $internal[Component\Resource\PublicAssetManager::class] = static fn(): Component\Resource\PublicAssetManager =>
             new Component\Resource\PublicAssetManager();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'cmps'
         );

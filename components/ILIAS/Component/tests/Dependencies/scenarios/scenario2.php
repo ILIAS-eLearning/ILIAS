@@ -40,7 +40,7 @@ class ComponentA implements Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $provide[Provides::class] = fn() => new ComponentAProvides();
+        $provide[Provides::class] = fn(): ComponentAProvides => new ComponentAProvides();
     }
 }
 

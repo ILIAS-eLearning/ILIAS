@@ -81,7 +81,7 @@ class LazyNewsCollection extends NewsCollection
         }
 
         if (empty($news_ids)) {
-            $news_ids = array_keys(array_filter($this->news_items, fn($item) => $item === null));
+            $news_ids = array_keys(array_filter($this->news_items, fn($item): bool => $item === null));
         } else {
             $news_ids = array_intersect($news_ids, array_keys($this->news_items));
         }
@@ -206,7 +206,7 @@ class LazyNewsCollection extends NewsCollection
     public function pluck(string $key, bool $wrap = false): array
     {
         if ($key === 'id') {
-            return $wrap ? array_map(fn($item) => [$item], array_keys($this->news_items)) : array_keys($this->news_items);
+            return $wrap ? array_map(fn($item): array => [$item], array_keys($this->news_items)) : array_keys($this->news_items);
         }
 
         $this->load();

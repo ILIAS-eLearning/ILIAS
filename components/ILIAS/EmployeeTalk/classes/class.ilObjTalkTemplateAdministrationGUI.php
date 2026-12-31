@@ -145,7 +145,7 @@ final class ilObjTalkTemplateAdministrationGUI extends ilContainerGUI
 
         return array_filter(
             $subtypes,
-            fn($key) => $this->access->checkAccess('create_' . $key, '', $this->ref_id, $this->type),
+            fn($key): bool => $this->access->checkAccess('create_' . $key, '', $this->ref_id, $this->type),
             ARRAY_FILTER_USE_KEY
         );
     }

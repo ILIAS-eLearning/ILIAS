@@ -54,7 +54,7 @@ trait JavaScriptBindable
         }
 
         $this->checkBinder($binder);
-        return $this->withOnLoadCode(static fn($id) => $binder($id) . "\n" . $current_binder($id));
+        return $this->withOnLoadCode(static fn($id): string => $binder($id) . "\n" . $current_binder($id));
     }
 
     /**

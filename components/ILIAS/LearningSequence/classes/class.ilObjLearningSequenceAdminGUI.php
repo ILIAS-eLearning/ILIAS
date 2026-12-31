@@ -104,7 +104,7 @@ class ilObjLearningSequenceAdminGUI extends ilObjectGUI
         )
         ->withAdditionalTransformation(
             $this->refinery->custom()->transformation(
-                fn($v) => (float) $v
+                fn($v): float => (float) $v
             )
         );
         if (!$this->_checkPermission('edit_permission')) {

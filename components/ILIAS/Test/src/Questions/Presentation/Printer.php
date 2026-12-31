@@ -225,7 +225,7 @@ class Printer
     {
         $this->toolbar->addComponent(
             $this->ui_factory->button()->standard($this->lng->txt('print'), '')
-                ->withOnLoadCode(fn($id) => "$('#$id').on('click', ()=>{window.print();})")
+                ->withOnLoadCode(fn($id): string => "$('#$id').on('click', ()=>{window.print();})")
         );
     }
 }

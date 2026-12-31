@@ -69,7 +69,7 @@ readonly class ilLTIAdministrationReleasedObjectTable implements DataRetrieval
         mixed $filter_data,
         mixed $additional_parameters
     ): Generator {
-        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         // the table sorts by one column; the rows with the same value keep the order of the others
         $order_columns = [
             "type" => ["od.type", "od.title", "c.title"],

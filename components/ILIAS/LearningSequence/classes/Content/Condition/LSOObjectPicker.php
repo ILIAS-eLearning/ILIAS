@@ -42,7 +42,7 @@ class LSOObjectPicker
         $lso_items = $lso->getLSItems();
         $filtered_lso_items = array_filter(
             $lso_items,
-            fn($item) => $item->getRefId() !== $this->current_item_ref_id
+            fn($item): bool => $item->getRefId() !== $this->current_item_ref_id
         );
 
         $retrieval = new LSOItemNodeRetrieval($filtered_lso_items);

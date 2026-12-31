@@ -71,7 +71,7 @@ class Positions
             $positions = array_values(
                 array_filter(
                     $positions,
-                    fn($set) => $set[0] !== [] && $set[1] !== []
+                    fn($set): bool => $set[0] !== [] && $set[1] !== []
                 )
             );
         }
@@ -113,7 +113,7 @@ class Positions
         }
 
         if (!$mode->isUserCentric() && !$mode->isSingle()) {
-            usort($reordered_positions, static fn($a, $b) => $a[1][0] <=> $b[1][0]);
+            usort($reordered_positions, static fn($a, $b): int => $a[1][0] <=> $b[1][0]);
         }
 
         return $reordered_positions;

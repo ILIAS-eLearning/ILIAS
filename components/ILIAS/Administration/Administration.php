@@ -35,20 +35,20 @@ class Administration implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ILIAS\Administration\Setup\ilAdministrationSetupAgent =>
             new \ILIAS\Administration\Setup\ilAdministrationSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilSystemFolderSetupAgent =>
             new \ilSystemFolderSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
 
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'administration'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'adm'
         );

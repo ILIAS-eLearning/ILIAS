@@ -67,7 +67,7 @@ class DatabaseDataRepository implements DataRepository
         $query = 'INSERT INTO ' . self::TABLE_NAME . ' VALUES ' . implode(
             ', ',
             array_map(
-                fn(string $v) => '('
+                fn(string $v): string => '('
                     . $this->db->quote($user_id, \ilDBConstants::T_INTEGER) . ', '
                     . $this->db->quote($v, \ilDBConstants::T_TEXT) . ', '
                     . $this->db->quote($settings_array[$v], \ilDBConstants::T_TEXT)

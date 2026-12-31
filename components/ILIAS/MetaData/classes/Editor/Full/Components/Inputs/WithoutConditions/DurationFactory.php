@@ -68,7 +68,7 @@ class DurationFactory extends BaseFactory
             $this->getInputLabelFromElement($this->presenter, $element, $context_element)
         )->withAdditionalTransformation(
             $this->refinery->custom()->transformation(function ($vs) use ($dh) {
-                $vs = array_map(fn($v) => is_null($v) ? $v : (int) $v, $vs);
+                $vs = array_map(fn($v): ?int => is_null($v) ? $v : (int) $v, $vs);
                 return $dh->durationFromIntegers(...$vs);
             })
         );

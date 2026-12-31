@@ -80,7 +80,7 @@ class ParticipantTableExtraTimeAction implements TableAction
     ): ?Modal {
         $has_different_extra_time = $this->resolveHasDifferentExtraTime($selected_participants);
         $participant_rows = array_map(
-            fn(Participant $participant) => sprintf(
+            fn(Participant $participant): string => sprintf(
                 '%s, %s (%s)',
                 $participant->getUser()->getLastname(),
                 $participant->getUser()->getFirstname(),
@@ -182,7 +182,7 @@ class ParticipantTableExtraTimeAction implements TableAction
     private function resolveHasDifferentExtraTime(array $participants): bool
     {
         return count(array_unique(array_map(
-            fn(Participant $participant) => $participant->getExtraTime(),
+            fn(Participant $participant): int => $participant->getExtraTime(),
             $participants
         ))) > 1;
     }
@@ -204,7 +204,7 @@ class ParticipantTableExtraTimeAction implements TableAction
                     TestAdministrationInteractionTypes::EXTRA_TIME_ADDED,
                     [
                         AdditionalInformationGenerator::KEY_USERS => array_map(
-                            fn(Participant $participant) => $participant->getUser()->getUserId(),
+                            fn(Participant $participant): int => $participant->getUser()->getUserId(),
                             $participants
                         ),
                         AdditionalInformationGenerator::KEY_TEST_ADDED_PROCESSING_TIME => $minutes

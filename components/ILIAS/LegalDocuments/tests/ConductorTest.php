@@ -83,7 +83,7 @@ class ConductorTest extends TestCase
             ],
         ]);
 
-        $internal = $this->mockMethod(Internal::class, 'get', ['show-on-login-page', 'foo'], fn() => $components);
+        $internal = $this->mockMethod(Internal::class, 'get', ['show-on-login-page', 'foo'], fn(): array => $components);
 
         $instance = new Conductor($container, $internal, $this->mock(Routing::class));
 
@@ -122,7 +122,7 @@ class ConductorTest extends TestCase
 
     public function testModifyFooter(): void
     {
-        $footer = fn() => null;
+        $footer = fn(): null => null;
 
         $modify_footer = function (Closure $f) use ($footer) {
             $this->assertSame($footer, $f);
@@ -179,8 +179,8 @@ class ConductorTest extends TestCase
     public function testUsersWithHiddenOnlineStatus(): void
     {
         $internal = $this->mockMethod(Internal::class, 'all', ['filter-online-users'], [
-            fn() => [4, 5, 6],
-            fn() => [5, 6],
+            fn(): array => [4, 5, 6],
+            fn(): array => [5, 6],
         ]);
         $instance = new Conductor($this->mock(Container::class), $internal, $this->mock(Routing::class));
 
@@ -294,8 +294,8 @@ class ConductorTest extends TestCase
     public function testUserManagementFields(): void
     {
         $internal = $this->mockMethod(Internal::class, 'all', ['user-management-fields'], [
-            fn() => ['foo' => 'bar', 'baz' => 'hej'],
-            fn() => ['hoo' => 'har'],
+            fn(): array => ['foo' => 'bar', 'baz' => 'hej'],
+            fn(): array => ['hoo' => 'har'],
         ]);
 
         $instance = new Conductor($this->mock(Container::class), $internal, $this->mock(Routing::class));

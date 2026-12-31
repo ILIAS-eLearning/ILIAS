@@ -278,11 +278,11 @@ class ResultPresenterImpl implements ResultPresenter
     protected function sortObjectItems(Sortation $sortation, array ...$items_with_sort_data): \Generator
     {
         $sort_callable = match ($sortation) {
-            Sortation::RELEVANCE_DESC => fn($a, $b) => $b['relevance'] <=> $a['relevance'],
-            Sortation::TITLE_ASC => fn($a, $b) => [$a['title'], $a['relevance']] <=> [$b['title'], $b['relevance']],
-            Sortation::TITLE_DESC => fn($a, $b) => [$b['title'], $b['relevance']] <=> [$a['title'], $a['relevance']],
-            Sortation::CREATION_DATE_ASC => fn($a, $b) => [$a['creation_date'], $a['relevance']] <=> [$b['creation_date'], $b['relevance']],
-            Sortation::CREATION_DATE_DESC => fn($a, $b) => [$b['creation_date'], $b['relevance']] <=> [$a['creation_date'], $a['relevance']]
+            Sortation::RELEVANCE_DESC => fn($a, $b): int => $b['relevance'] <=> $a['relevance'],
+            Sortation::TITLE_ASC => fn($a, $b): int => [$a['title'], $a['relevance']] <=> [$b['title'], $b['relevance']],
+            Sortation::TITLE_DESC => fn($a, $b): int => [$b['title'], $b['relevance']] <=> [$a['title'], $a['relevance']],
+            Sortation::CREATION_DATE_ASC => fn($a, $b): int => [$a['creation_date'], $a['relevance']] <=> [$b['creation_date'], $b['relevance']],
+            Sortation::CREATION_DATE_DESC => fn($a, $b): int => [$b['creation_date'], $b['relevance']] <=> [$a['creation_date'], $a['relevance']]
         };
 
         usort($items_with_sort_data, $sort_callable);

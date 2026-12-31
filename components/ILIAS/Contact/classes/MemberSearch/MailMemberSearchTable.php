@@ -176,7 +176,7 @@ class MailMemberSearchTable implements UI\Component\Table\DataRetrieval
     private function sortedRecords(Data\Order $order): array
     {
         $records = $this->records;
-        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
 
         return ilArrayUtil::stableSortArray($records, $order_field, strtolower($order_direction), false);
     }

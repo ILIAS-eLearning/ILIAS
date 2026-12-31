@@ -44,10 +44,10 @@ class ilWebResourceItemInternalTest extends TestCase
                      ->onlyMethods(['appendParameter', 'getStaticLink'])
                      ->getStub();
         $item->method('appendParameter')->willReturnCallback(
-            fn(string $link, string $key, string $value) => $link . '.' . $key . '.' . $value
+            fn(string $link, string $key, string $value): string => $link . '.' . $key . '.' . $value
         );
         $item->method('getStaticLink')->willReturnCallback(
-            fn(int $ref_id, string $type) => $type . ':' . $ref_id
+            fn(int $ref_id, string $type): string => $type . ':' . $ref_id
         );
         return $item;
     }

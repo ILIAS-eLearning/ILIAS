@@ -32,11 +32,11 @@ class SurveyQuestionPool implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "categorywizard.js");
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "matrixrowwizard.js");
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() => new \ILIAS\SurveyQuestionPool\Setup\Agent(
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ILIAS\SurveyQuestionPool\Setup\Agent => new \ILIAS\SurveyQuestionPool\Setup\Agent(
             $pull[\ILIAS\Refinery\Factory::class]
         );
     }

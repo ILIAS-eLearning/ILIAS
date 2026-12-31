@@ -35,13 +35,13 @@ class StudyProgramme implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilStudyProgrammeSetupAgent =>
         new \ilStudyProgrammeSetupAgent(
             $pull[\ILIAS\Refinery\Factory::class]
         );
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentCSS =>
             new Component\Resource\ComponentCSS($this, "css/ilStudyProgramme.css");
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'prg'
         );

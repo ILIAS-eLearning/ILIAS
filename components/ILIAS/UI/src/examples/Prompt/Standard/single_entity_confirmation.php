@@ -85,7 +85,7 @@ function single_entity_confirmation(): string
                 ->withRequired(true, $refinery->logical()->sequential([
                     $refinery->string()->hasMinLength(1),
                     $refinery->custom()->constraint(
-                        static fn(string $value) => ($value === $pseudo_data[$entity_id][3]),
+                        static fn(string $value): bool => ($value === $pseudo_data[$entity_id][3]),
                         sprintf("Input must match '%s' exactly.", $pseudo_data[$entity_id][3]),
                     )
                 ]))

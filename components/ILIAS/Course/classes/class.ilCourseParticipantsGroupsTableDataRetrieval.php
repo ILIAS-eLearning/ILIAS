@@ -131,7 +131,7 @@ class ilCourseParticipantsGroupsTableDataRetrieval implements ilTableDataRetriev
         mixed $filter_data,
         mixed $additional_parameters
     ): Generator {
-        [$column_name, $direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$column_name, $direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         $rows = $this->applyFilter($filter_data);
         $groups_rights = $this->data['groups_rights'] ?? [];
         $comparator = function (array $f1, array $f2) {

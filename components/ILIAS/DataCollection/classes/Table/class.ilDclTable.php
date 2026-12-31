@@ -1276,7 +1276,7 @@ class ilDclTable
             foreach ($total_record_ids as $id) {
                 $comments_nr[$id] = $DIC->notes()->domain()->getNrOfCommentsForContext($DIC->notes()->data()->context($this->getObjId(), $id, 'dcl'));
             }
-            uasort($comments_nr, static fn($a, $b) => ($direction === 'asc' ? 1 : -1) * ($a <=> $b));
+            uasort($comments_nr, static fn($a, $b): int => ($direction === 'asc' ? 1 : -1) * ($a <=> $b));
             $total_record_ids = array_keys($comments_nr);
         }
 

@@ -55,7 +55,7 @@ class TableRows implements DataRetrieval
     ): Generator {
         [$order_field, $order_direction] = $order->join(
             [],
-            fn($ret, $key, $value) => [$key, $value]
+            fn($ret, $key, $value): array => [$key, $value]
         );
 
         $records = $this->records;

@@ -194,7 +194,7 @@ class ResourceStorage implements Component
 
         $implement[IRSSServices::class] = static fn() => $internal[IRSSServices::class];
 
-        $internal[ServiceProvider::class] = static fn() => new ServiceProvider(
+        $internal[ServiceProvider::class] = static fn(): ServiceProvider => new ServiceProvider(
             $internal[IRSSServices::class],
         );
 
@@ -202,7 +202,7 @@ class ResourceStorage implements Component
          * Delivering a resource builds the same payload every other delivering
          * activity builds, so all of them look alike to a consumer.
          */
-        $internal[DeliverResource::class] = static fn() => new DeliverResource(
+        $internal[DeliverResource::class] = static fn(): DeliverResource => new DeliverResource(
             $internal[ServiceProvider::class],
             $pull[FilePayloadFactory::class],
             $pull[Parameter::class],
@@ -222,7 +222,7 @@ class ResourceStorage implements Component
          * it themselves.
          */
         $provide[DeliverResource::class] = static fn() => $internal[DeliverResource::class];
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'irss'
         );

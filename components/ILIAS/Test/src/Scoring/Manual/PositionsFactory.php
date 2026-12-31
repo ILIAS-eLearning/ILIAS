@@ -59,14 +59,14 @@ class PositionsFactory
 
         $question_properties = array_filter(
             $question_properties,
-            fn($qprops, $id) => !in_array($qprops->getTypeId(), $qtypes),
+            fn($qprops, $id): bool => !in_array($qprops->getTypeId(), $qtypes),
             ARRAY_FILTER_USE_BOTH
         );
 
         $user_questions = array_map(
-            fn($question_ids) => array_filter(
+            fn($question_ids): array => array_filter(
                 $question_ids,
-                fn($qid) => array_key_exists($qid, $question_properties)
+                fn($qid): bool => array_key_exists($qid, $question_properties)
             ),
             $user_questions
         );

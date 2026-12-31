@@ -186,7 +186,7 @@ class BannedUsersTable implements UI\Component\Table\DataRetrieval
      */
     private function sortedRecords(Data\Order $order): array
     {
-        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
 
         if ($order_field === 'datetime') {
             $order_field = 'timestamp';

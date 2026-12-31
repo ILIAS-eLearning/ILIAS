@@ -26,6 +26,7 @@ use ilEventParticipants;
 use ILIAS\Data\Order;
 use ILIAS\Data\Range;
 use ILIAS\DI\UIServices;
+use ILIAS\UI\Component\Symbol\Icon\Custom;
 use ILIAS\UI\Component\Table\DataRetrieval as DataRetrievalInterface;
 use ILIAS\UI\Component\Table\DataRowBuilder;
 use ilObjectFactory;
@@ -107,11 +108,11 @@ class DataRetrieval implements DataRetrievalInterface
     ): Generator {
         $this->initItems();
 
-        [$column_name, $direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$column_name, $direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         $comparator = match ($column_name) {
-            Handler::TABLE_COL_NAME => fn(array $f1, array $f2) => strcasecmp($f1[self::DATA_KEY_NAME], $f2[self::DATA_KEY_NAME]),
-            Handler::TABLE_COL_LOGIN => fn(array $f1, array $f2) => strcasecmp($f1[self::DATA_KEY_LOGIN], $f2[self::DATA_KEY_LOGIN]),
-            default => fn(array $f1, array $f2) => $f1[self::DATA_KEY_EVENTS][$column_name] <=> $f2[self::DATA_KEY_EVENTS][$column_name]
+            Handler::TABLE_COL_NAME => fn(array $f1, array $f2): int => strcasecmp($f1[self::DATA_KEY_NAME], $f2[self::DATA_KEY_NAME]),
+            Handler::TABLE_COL_LOGIN => fn(array $f1, array $f2): int => strcasecmp($f1[self::DATA_KEY_LOGIN], $f2[self::DATA_KEY_LOGIN]),
+            default => fn(array $f1, array $f2): int => $f1[self::DATA_KEY_EVENTS][$column_name] <=> $f2[self::DATA_KEY_EVENTS][$column_name]
         };
         $rows = $this->items;
         uasort($rows, $comparator);
@@ -128,7 +129,7 @@ class DataRetrieval implements DataRetrievalInterface
                 Handler::TABLE_COL_NAME => $row[self::DATA_KEY_NAME],
                 Handler::TABLE_COL_LOGIN => $row[self::DATA_KEY_LOGIN]
             ];
-            $event_row_entries = array_map(fn($col_value) => $icons[(int) $col_value], array_values($row[self::DATA_KEY_EVENTS]));
+            $event_row_entries = array_map(fn($col_value): Custom => $icons[(int) $col_value], array_values($row[self::DATA_KEY_EVENTS]));
             $event_row_entries = array_combine(array_keys($row[self::DATA_KEY_EVENTS]), $event_row_entries);
             $row_data = array_merge($row_data, $event_row_entries);
             yield $row_builder->buildDataRow(

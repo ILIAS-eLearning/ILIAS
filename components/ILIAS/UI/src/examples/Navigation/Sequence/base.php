@@ -91,7 +91,7 @@ function base()
             return array_values(
                 array_filter(
                     $this->seq_data,
-                    fn($posdata) => in_array($posdata[0], $chunks)
+                    fn($posdata): bool => in_array($posdata[0], $chunks)
                 )
             );
         }
@@ -125,7 +125,7 @@ function base()
             'apply'
         )
         ->withAdditionalTransformation($refinery->custom()->transformation(
-            fn($v) => ['chunks' => $v]
+            fn($v): array => ['chunks' => $v]
         ))
     ])
     ->withAdditionalTransformation(

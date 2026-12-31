@@ -62,7 +62,7 @@ class NewsRepository
         }
 
         $result = $this->db->query($this->buildFindQuery($news_ids));
-        return array_map(fn($row) => $this->factory->newsItem($row), $this->db->fetchAll($result));
+        return array_map(fn($row): NewsItem => $this->factory->newsItem($row), $this->db->fetchAll($result));
     }
 
     /**
@@ -91,7 +91,7 @@ class NewsRepository
         $result = $this->db->queryF($query, $types, $values);
         $needed_obj_ids = array_column($this->db->fetchAll($result), 'obj_id', 'obj_id');
 
-        return array_filter($contexts, fn($context) => isset($needed_obj_ids[$context->getObjId()]));
+        return array_filter($contexts, fn($context): bool => isset($needed_obj_ids[$context->getObjId()]));
     }
 
 
@@ -132,7 +132,7 @@ class NewsRepository
 
         return array_merge(
             $news_items,
-            array_map(fn($row) => $this->factory->newsItem($row), $this->db->fetchAll($result))
+            array_map(fn($row): NewsItem => $this->factory->newsItem($row), $this->db->fetchAll($result))
         );
     }
 
@@ -200,7 +200,7 @@ class NewsRepository
             $user_read[$row['id']] = isset($row['user_read']) && $row['user_read'] !== 0;
         }
 
-        $collection = new LazyNewsCollection($items, fn(...$args) => $this->loadLazyItems(...$args));
+        $collection = new LazyNewsCollection($items, fn(...$args): array => $this->loadLazyItems(...$args));
         if ($criteria->isIncludeReadStatus()) {
             $collection->setUserReadStatus($criteria->getReadUserId(), $user_read);
         }

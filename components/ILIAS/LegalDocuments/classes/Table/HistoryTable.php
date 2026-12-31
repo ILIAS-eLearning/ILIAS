@@ -57,7 +57,7 @@ class HistoryTable implements Table
         private readonly Closure $create,
         ?Closure $format_date = null
     ) {
-        $this->format_date = $format_date ?? fn(DateTimeImmutable $date) => ilDatePresentation::formatDate(new ilDateTime($date->getTimestamp(), IL_CAL_UNIX));
+        $this->format_date = $format_date ?? fn(DateTimeImmutable $date): string => ilDatePresentation::formatDate(new ilDateTime($date->getTimestamp(), IL_CAL_UNIX));
     }
 
     public function columns(): array

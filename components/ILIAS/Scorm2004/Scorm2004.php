@@ -36,18 +36,18 @@ class Scorm2004 implements Component\Component
         array | \ArrayAccess &$internal,
     ): void {
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilScorm2004SetupAgent =>
             new \ilScorm2004SetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "storeScorm2004.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\Endpoint =>
             new Component\Resource\Endpoint($this, "storeScorm.php");
 
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/Scorm2004/scripts";
@@ -58,7 +58,7 @@ class Scorm2004 implements Component\Component
             }
         };
 
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/Scorm2004/templates/default/images";
@@ -69,7 +69,7 @@ class Scorm2004 implements Component\Component
             }
         };
 
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/Scorm2004/templates/default/images";
@@ -80,7 +80,7 @@ class Scorm2004 implements Component\Component
             }
         };
 
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/Scorm2004/templates/default/player.css";
@@ -91,7 +91,7 @@ class Scorm2004 implements Component\Component
             }
         };
 
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/Scorm2004/templates/default/session_timeout.html";
@@ -101,7 +101,7 @@ class Scorm2004 implements Component\Component
                 return "components/ILIAS/Scorm2004/templates/default/session_timeout.html";
             }
         };
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'scormdebug'
         );

@@ -123,7 +123,7 @@ class ilHttpMetricsCollectedObjective extends Setup\Metrics\CollectedObjective
                     Setup\Metrics\Metric::STABILITY_CONFIG,
                     Setup\Metrics\Metric::TYPE_COLLECTION,
                     array_map(
-                        static fn(string $host) => new Setup\Metrics\Metric(
+                        static fn(string $host): Setup\Metrics\Metric => new Setup\Metrics\Metric(
                             Setup\Metrics\Metric::STABILITY_CONFIG,
                             Setup\Metrics\Metric::TYPE_TEXT,
                             $host

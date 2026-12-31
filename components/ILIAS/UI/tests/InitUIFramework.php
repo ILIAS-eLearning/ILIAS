@@ -120,20 +120,20 @@ class InitUIFramework
                 $c["ui.factory.input.field"],
             );
         };
-        $c["ui.factory.progress.refresh_interval"] = static fn(\ILIAS\DI\Container $c) =>
+        $c["ui.factory.progress.refresh_interval"] = static fn(\ILIAS\DI\Container $c): object =>
         new class () implements \ILIAS\UI\Component\Progress\AsyncRefreshInterval {
             public function getRefreshIntervalInMs(): int
             {
                 return 1_000;
             }
         };
-        $c["ui.factory.progress"] = static fn(\ILIAS\DI\Container $c) =>
+        $c["ui.factory.progress"] = static fn(\ILIAS\DI\Container $c): \ILIAS\UI\Implementation\Component\Progress\Factory =>
         new \ILIAS\UI\Implementation\Component\Progress\Factory(
             $c["ui.factory.progress.refresh_interval"],
             $c["ui.signal_generator"],
             $c["ui.factory.progress.state"],
         );
-        $c["ui.factory.progress.state"] = static fn(\ILIAS\DI\Container $c) =>
+        $c["ui.factory.progress.state"] = static fn(\ILIAS\DI\Container $c): \ILIAS\UI\Implementation\Component\Progress\State\Factory =>
         new \ILIAS\UI\Implementation\Component\Progress\State\Factory(
             new \ILIAS\UI\Implementation\Component\Progress\State\Bar\Factory(),
         );

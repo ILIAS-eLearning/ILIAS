@@ -40,7 +40,7 @@ class ilPageFormatsTest extends ilCertificateBaseTestCase
             'certificate_custom' => 'C',
         ];
         $languageMock->method('txt')
-            ->willReturnCallback(fn($k) => $consecutive_returns[$k]);
+            ->willReturnCallback(fn($k): string => $consecutive_returns[$k]);
 
         $pageFormats = new ilPageFormats($languageMock);
 

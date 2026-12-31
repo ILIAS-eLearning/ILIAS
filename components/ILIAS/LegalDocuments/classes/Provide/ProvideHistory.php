@@ -49,7 +49,7 @@ class ProvideHistory
         private readonly Container $container,
         ?Closure $create_table_gui = null
     ) {
-        $this->create_table_gui = $create_table_gui ?? fn($gui, $command, $t) => new Table($gui, $command, $t);
+        $this->create_table_gui = $create_table_gui ?? fn($gui, $command, $t): Table => new Table($gui, $command, $t);
     }
 
     public function table(object $gui, string $command, string $reset_command, string $auto_complete_command): Component
@@ -57,7 +57,7 @@ class ProvideHistory
         $auto_complete_link = $this->container->ctrl()->getLinkTarget($gui, $auto_complete_command, '', true);
         $ui = new UI($this->id, $this->container->ui(), $this->container->language());
         $modal = new DocumentModal($this->container->ui(), $this->document->contentAsComponent(...));
-        $create = fn(string $class, ...$args) => $class === ilObjUser::class && !ilObjUser::_lookupLogin($args[0]) ?
+        $create = fn(string $class, ...$args): ?object => $class === ilObjUser::class && !ilObjUser::_lookupLogin($args[0]) ?
                 null :
                 new $class(...$args);
 

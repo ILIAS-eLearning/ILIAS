@@ -54,16 +54,16 @@ class Language implements Component\Component
         $define[] = \ILIAS\Language\Language::class;
 
         // each entry's dependencies are declared above it
-        $internal[Language\LanguageFolder::class] = static fn() =>
+        $internal[Language\LanguageFolder::class] = static fn(): Language\LanguageFolderLegacyProxy =>
             new Language\LanguageFolderLegacyProxy();
 
-        $internal[LanguageFileDirectoryManager::class] = static fn() =>
+        $internal[LanguageFileDirectoryManager::class] = static fn(): LanguageFileDirectoryManager =>
             new LanguageFileDirectoryManager(
                 new CustomizingLanguageFileDirectory(),
                 ...$seek[LanguageFileDirectory::class]
             );
 
-        $internal[InstalledLanguageDatabaseRepository::class] = static fn() =>
+        $internal[InstalledLanguageDatabaseRepository::class] = static fn(): InstalledLanguageDatabaseRepository =>
             new InstalledLanguageDatabaseRepository(
                 $pull[\ILIAS\Database\Connection::class],
                 $internal[LanguageFileDirectoryManager::class],
@@ -71,13 +71,13 @@ class Language implements Component\Component
             );
 
         // Setup hands in its own database via setDbHandler() instead of the Connection
-        $internal[\ilSetupLanguage::class] = static fn() =>
+        $internal[\ilSetupLanguage::class] = static fn(): \ilSetupLanguage =>
             new \ilSetupLanguage(
                 "en",
                 $internal[LanguageFileDirectoryManager::class]
             );
 
-        $internal[Language\Setup\TranslationCache::class] = static fn() =>
+        $internal[Language\Setup\TranslationCache::class] = static fn(): Language\Setup\TranslationCacheLegacyProxy =>
             new Language\Setup\TranslationCacheLegacyProxy();
 
         // $use must be read inside a container closure: the bootstrap only wires what is read there
@@ -106,11 +106,11 @@ class Language implements Component\Component
                 $client_data_dir_resolver_of($use[Directories::class], $use[ClientIdProvider::class])
             );
 
-        $internal[Language\Activities\LanguageSettings::class] = static fn() =>
+        $internal[Language\Activities\LanguageSettings::class] = static fn(): Language\Activities\LanguageSettingsLegacyProxy =>
             new Language\Activities\LanguageSettingsLegacyProxy();
 
         // the runtime Activities route all legacy access through this provider
-        $internal[RepositoryProvider::class] = static fn() =>
+        $internal[RepositoryProvider::class] = static fn(): RepositoryProvider =>
             new RepositoryProvider(
                 $internal[InstalledLanguageDatabaseRepository::class],
                 $pull[\ILIAS\Database\Connection::class],
@@ -121,14 +121,14 @@ class Language implements Component\Component
                 $use[LoggerFactoryInterface::class]->getLazy('lang'),
             );
 
-        $internal[InstallLanguage::class] = static fn() =>
+        $internal[InstallLanguage::class] = static fn(): InstallLanguage =>
             new InstallLanguage(
                 $use[\ILIAS\AccessControl\PublicInterface\RBAC::class],
                 $runtime_setup_language(),
                 $internal[Language\LanguageFolder::class]
             );
 
-        $internal[UpdateLanguage::class] = static fn() =>
+        $internal[UpdateLanguage::class] = static fn(): UpdateLanguage =>
             new UpdateLanguage(
                 $use[\ILIAS\AccessControl\PublicInterface\RBAC::class],
                 $runtime_setup_language(),
@@ -136,21 +136,21 @@ class Language implements Component\Component
                 $internal[RepositoryProvider::class],
             );
 
-        $internal[UninstallLanguage::class] = static fn() =>
+        $internal[UninstallLanguage::class] = static fn(): UninstallLanguage =>
             new UninstallLanguage(
                 $use[\ILIAS\AccessControl\PublicInterface\RBAC::class],
                 $internal[Language\LanguageFolder::class],
                 $internal[RepositoryProvider::class],
             );
 
-        $internal[RemoveLocalLanguageChanges::class] = static fn() =>
+        $internal[RemoveLocalLanguageChanges::class] = static fn(): RemoveLocalLanguageChanges =>
             new RemoveLocalLanguageChanges(
                 $use[\ILIAS\AccessControl\PublicInterface\RBAC::class],
                 $internal[Language\LanguageFolder::class],
                 $internal[RepositoryProvider::class],
             );
 
-        $internal[AddLanguageEntry::class] = static fn() =>
+        $internal[AddLanguageEntry::class] = static fn(): AddLanguageEntry =>
             new AddLanguageEntry(
                 $use[\ILIAS\Language\Language::class],
                 $use[\ILIAS\AccessControl\PublicInterface\RBAC::class],
@@ -158,14 +158,14 @@ class Language implements Component\Component
                 $internal[RepositoryProvider::class],
             );
 
-        $internal[SetLanguageDetectionEnabled::class] = static fn() =>
+        $internal[SetLanguageDetectionEnabled::class] = static fn(): SetLanguageDetectionEnabled =>
             new SetLanguageDetectionEnabled(
                 $use[\ILIAS\AccessControl\PublicInterface\RBAC::class],
                 $internal[Language\LanguageFolder::class],
                 $internal[RepositoryProvider::class],
             );
 
-        $internal[SetLanguageTranslationEnabled::class] = static fn() =>
+        $internal[SetLanguageTranslationEnabled::class] = static fn(): SetLanguageTranslationEnabled =>
             new SetLanguageTranslationEnabled(
                 $use[\ILIAS\AccessControl\PublicInterface\RBAC::class],
                 $internal[Language\LanguageFolder::class],
@@ -173,7 +173,7 @@ class Language implements Component\Component
             );
 
         // only proxies to $DIC->language() at call time, hence no constructor arguments
-        $internal[Language\LanguageLegacyInitialisationAdapter::class] = static fn() =>
+        $internal[Language\LanguageLegacyInitialisationAdapter::class] = static fn(): Language\LanguageLegacyInitialisationAdapter =>
             new Language\LanguageLegacyInitialisationAdapter();
 
         // Two candidates on purpose, neither line is dead: every $implement assignment is collected,
@@ -188,9 +188,9 @@ class Language implements Component\Component
         $provide[LanguageFileDirectoryManager::class] = static fn() =>
             $internal[LanguageFileDirectoryManager::class];
 
-        $contribute[LanguageFileDirectory::class] = static fn() => new MainLanguageFileDirectory();
+        $contribute[LanguageFileDirectory::class] = static fn(): MainLanguageFileDirectory => new MainLanguageFileDirectory();
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilLanguageSetupAgent =>
             new \ilLanguageSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class],
                 $internal[\ilSetupLanguage::class],
@@ -216,13 +216,13 @@ class Language implements Component\Component
             $contribute[\ILIAS\Component\Activities\Activity::class] = static fn() => $internal[$activity];
         }
 
-        $contribute[User\Settings\UserSettings::class] = fn() =>
+        $contribute[User\Settings\UserSettings::class] = fn(): Language\UserSettings\Settings =>
             new Language\UserSettings\Settings();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'lng'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'common'
         );

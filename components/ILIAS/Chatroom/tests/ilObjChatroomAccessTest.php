@@ -69,7 +69,7 @@ class ilObjChatroomAccessTest extends ilChatroomAbstractTestBase
         $this->mockDatabase()
             ->expects($this->atLeastOnce())
             ->method('fetchAssoc')
-            ->willReturnCallback(static fn(ilDBStatement $statement) => $statement->fetchAssoc());
+            ->willReturnCallback(static fn(ilDBStatement $statement): ?array => $statement->fetchAssoc());
 
         $this->mockDatabase()
             ->expects($this->once())
@@ -128,7 +128,7 @@ class ilObjChatroomAccessTest extends ilChatroomAbstractTestBase
         $this->mockDatabase()
             ->expects($this->atLeastOnce())
             ->method('fetchAssoc')
-            ->willReturnCallback(static fn(ilDBStatement $statement) => $statement->fetchAssoc());
+            ->willReturnCallback(static fn(ilDBStatement $statement): ?array => $statement->fetchAssoc());
 
         $this->mockDatabase()
             ->expects($this->once())

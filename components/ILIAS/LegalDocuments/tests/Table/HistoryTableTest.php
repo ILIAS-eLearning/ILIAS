@@ -56,7 +56,7 @@ class HistoryTableTest extends TestCase
     public function testColumns(): void
     {
         $ui = $this->mock(UI::class);
-        $ui->expects($this->exactly(6))->method('txt')->willReturnCallback(fn($key) => 'txt: ' . $key);
+        $ui->expects($this->exactly(6))->method('txt')->willReturnCallback(fn($key): string => 'txt: ' . $key);
 
         $instance = new HistoryTable(
             $this->mock(HistoryRepository::class),
@@ -92,7 +92,7 @@ class HistoryTableTest extends TestCase
         $config->expects($this->once())->method('asFilter')->with('reset command')->willReturn($filter);
 
         $ui = $this->mock(UI::class);
-        $ui->method('txt')->willReturnCallback(fn($key) => 'txt: ' . $key);
+        $ui->method('txt')->willReturnCallback(fn($key): string => 'txt: ' . $key);
 
         $instance = new HistoryTable(
             $this->mock(HistoryRepository::class),
@@ -139,7 +139,7 @@ class HistoryTableTest extends TestCase
             $this->mock(UI::class),
             $this->mock(DocumentModal::class),
             $this->mock(...),
-            fn(DateTimeImmutable $date) => 'formated'
+            fn(DateTimeImmutable $date): string => 'formated'
         );
 
         $this->assertSame([[

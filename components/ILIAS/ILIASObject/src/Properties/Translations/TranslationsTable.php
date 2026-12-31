@@ -392,7 +392,7 @@ class TranslationsTable implements DataRetrieval
             function (array $langs, string $field, string $direction): array {
                 usort(
                     $langs,
-                    fn(Language $a, Language $b) => $a->getDisplayValueForKey($this->lng, $field)
+                    fn(Language $a, Language $b): int => $a->getDisplayValueForKey($this->lng, $field)
                         <=> $b->getDisplayValueForKey($this->lng, $field)
                 );
 

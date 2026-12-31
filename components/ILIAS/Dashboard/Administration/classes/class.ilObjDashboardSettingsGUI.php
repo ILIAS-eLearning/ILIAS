@@ -174,7 +174,7 @@ class ilObjDashboardSettingsGUI extends ilObjectGUI
         }
         $available = $this->view_settings->getAvailableSortOptionsByView($view);
         $options = array_combine($available, $available);
-        $select_options = array_map(fn($s) => $this->lng->txt(self::DASH_SORT_PREFIX . $s), $options);
+        $select_options = array_map(fn($s): string => $this->lng->txt(self::DASH_SORT_PREFIX . $s), $options);
         $available_sorting = array_map($this->sortingInputs($view), $options);
         $default_sorting = $this->ui_factory
             ->input()
@@ -182,7 +182,7 @@ class ilObjDashboardSettingsGUI extends ilObjectGUI
             ->select($this->lng->txt('dash_default_sortation'), $select_options)
             ->withValue($this->view_settings->getDefaultSortingByView($view))
             ->withAdditionalOnLoadCode(
-                static fn(string $id) => "
+                static fn(string $id): string => "
                 document.getElementById('$id').setAttribute('data-select', 'sorting$view');
                 window.addEventListener('DOMContentLoaded', () => il.Dashboard.handleUserInputForSortationsByView($view));
             "
@@ -366,7 +366,7 @@ class ilObjDashboardSettingsGUI extends ilObjectGUI
             if ($data) {
                 foreach ($data as $view => $view_data) {
                     $avail_sorting = array_keys(array_filter($view_data));
-                    $saved = array_filter($view_data, fn($x) => !is_bool($x));
+                    $saved = array_filter($view_data, fn($x): bool => !is_bool($x));
                     if (isset($view_data['default_sorting'])) {
                         $this->view_settings->storeViewSorting(
                             $view,
@@ -433,7 +433,7 @@ class ilObjDashboardSettingsGUI extends ilObjectGUI
     {
         return $this->ui_factory->input()->field()
             ->checkbox($this->lng->txt(self::DASH_SORT_PREFIX . $name))
-            ->withAdditionalOnLoadCode(fn(string $id) => "
+            ->withAdditionalOnLoadCode(fn(string $id): string => "
                 document.getElementById('$id').closest('form').addEventListener('submit', e => (
                     e.target.querySelectorAll('input[disabled]').forEach(x => {x.disabled = false;})
                 ));
@@ -444,13 +444,13 @@ class ilObjDashboardSettingsGUI extends ilObjectGUI
     private function sortingInputs(int $view): Closure
     {
         $saved = array_flip($this->view_settings->getActiveSortingsByView($view));
-        $with_js = fn($name, $check) => $check->withAdditionalOnLoadCode(fn($id) => "
+        $with_js = fn($name, $check) => $check->withAdditionalOnLoadCode(fn($id): string => "
             document.getElementById('$id').setAttribute('data-checkbox', 'activeSorting$view');
             document.querySelector('#$id input').setAttribute('data-value', '$name')
         ");
 
         $special_settings = ['manually'];
-        $method_for = fn($name) => in_array($name, $special_settings, true) ?
+        $method_for = fn($name): string => in_array($name, $special_settings, true) ?
             $name . 'SortingSettings' :
             'sortingCheckbox';
 

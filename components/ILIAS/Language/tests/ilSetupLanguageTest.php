@@ -218,7 +218,7 @@ class ilSetupLanguageTest extends ilLanguageBaseTestCase
     {
         return [
             'repository' => [static fn(ilSetupLanguage $l): array => $l->getInstalledLanguages()],
-            'manager' => [static fn(ilSetupLanguage $l) => $l->insertLanguageForInstallation('en')],
+            'manager' => [static fn(ilSetupLanguage $l): array => $l->insertLanguageForInstallation('en')],
         ];
     }
 

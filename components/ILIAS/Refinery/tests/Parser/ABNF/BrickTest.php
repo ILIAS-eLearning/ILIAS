@@ -210,7 +210,7 @@ class BrickTest extends TestCase
         $len = (int) floor(strlen($break_me) / $x);
 
         return array_map(
-            fn($i) => substr($break_me, $i * $len, $len),
+            fn($i): string => substr($break_me, $i * $len, $len),
             range(0, $x - !(strlen($break_me) % $x))
         );
     }

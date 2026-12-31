@@ -42,7 +42,7 @@ class ConfirmationTest extends TestCase
         $language = $this->mock(ilLanguage::class);
         $language->expects($this->exactly(2))->method('txt')->willReturnCallback(static fn(string $key): string => 'translated ' . $key);
 
-        $instance = new Confirmation($language, static fn() => $confirmation);
+        $instance = new Confirmation($language, static fn(): object => $confirmation);
         $this->assertSame('rendered string', $instance->render('dummy link', 'submit', 'cancel', 'Hi', [
             'foo' => 'bar',
             7 => 'baz',

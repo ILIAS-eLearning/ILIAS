@@ -44,7 +44,7 @@ function client(): string
 
     $make_progress = $factory->button()->standard('make some progress', '#');
     $make_progress = $make_progress->withAdditionalOnLoadCode(
-        static fn(string $id) => "
+        static fn(string $id): string => "
             let progress = 0;
             document.getElementById('$id')?.addEventListener('click', (event) => {
                 if (90 === progress) {

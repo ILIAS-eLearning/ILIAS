@@ -207,7 +207,7 @@ class SettingsTestBehaviour extends TestSettings implements Exportable
         }
 
         $pass_waiting_array = array_map(
-            fn(string $v) => strval((int) $v),
+            fn(string $v): string => strval((int) $v),
             explode(':', $pass_waiting)
         );
         if (count($pass_waiting_array) === 3) {

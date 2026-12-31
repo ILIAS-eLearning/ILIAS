@@ -41,8 +41,8 @@ class Table extends ilTable2GUI implements TableSelection
     public function __construct(?object $gui, string $command, TableInterface $table)
     {
         global $DIC;
-        $apply = fn($proc) => fn(array $args) => $proc(...$args);
-        $translate = fn(string $txt, ...$args) => [$txt, ...$args];
+        $apply = fn($proc): Closure => fn(array $args) => $proc(...$args);
+        $translate = fn(string $txt, ...$args): array => [$txt, ...$args];
 
         $id = substr(md5($table->name()), 0, 30);
         $this->setId($id);
@@ -82,7 +82,7 @@ class Table extends ilTable2GUI implements TableSelection
 
     public function getSelectableColumns(): array
     {
-        return array_map(fn($x) => ['txt' => $x[0]], array_intersect_key(
+        return array_map(fn($x): array => ['txt' => $x[0]], array_intersect_key(
             $this->columns,
             $this->selection()
         ));
@@ -91,7 +91,7 @@ class Table extends ilTable2GUI implements TableSelection
     public function filter(): array
     {
         return array_column(array_map(
-            fn($input) => [
+            fn($input): array => [
                 $input->getPostVar(),
                 $input->getValue()
             ],
@@ -111,7 +111,7 @@ class Table extends ilTable2GUI implements TableSelection
 
     private function visibleColumns(): array
     {
-        $restore_key_order = fn($array) => array_intersect_key($this->columns, $array);
+        $restore_key_order = fn($array): array => array_intersect_key($this->columns, $array);
         $base = array_diff_key($this->columns, $this->selection());
 
         return $restore_key_order(array_merge($base, array_intersect_key($this->columns, $this->getSelectedColumns())));
@@ -154,7 +154,7 @@ class Table extends ilTable2GUI implements TableSelection
     {
         $is_component = fn($x): bool => $x instanceof Component;
 
-        if ($is_component($x) || (is_array($x) && array_filter($x, fn($x) => !$is_component($x)) === [])) {
+        if ($is_component($x) || (is_array($x) && array_filter($x, fn($x): bool => !$is_component($x)) === [])) {
             global $DIC;
             return $DIC->ui()->renderer()->render($this->removeModals($x));
         } elseif ($x instanceof Closure) {
@@ -186,12 +186,12 @@ class Table extends ilTable2GUI implements TableSelection
 
     private function diff(array $a, array $b): array
     {
-        return array_filter($a, fn($x) => !$this->has($x, $b));
+        return array_filter($a, fn($x): bool => !$this->has($x, $b));
     }
 
     private function intersect(array $a, array $b): array
     {
-        return array_filter($a, fn($x) => $this->has($x, $b));
+        return array_filter($a, fn($x): bool => $this->has($x, $b));
     }
 
     private function has($x, array $array): bool
@@ -221,7 +221,7 @@ class Table extends ilTable2GUI implements TableSelection
         } else {
             $read = static fn(ilFormPropertyGUI $x) => $x->readFromSession();
             array_map($read, $this->getFilterItems());
-            array_map($read, array_filter($this->getFilterItems(true), fn($x) => $this->isFilterSelected($x->getPostVar())));
+            array_map($read, array_filter($this->getFilterItems(true), fn($x): bool => $this->isFilterSelected($x->getPostVar())));
         }
     }
 
@@ -230,14 +230,14 @@ class Table extends ilTable2GUI implements TableSelection
         global $DIC;
 
         return $DIC->ui()->renderer()->render($this->flatMap(
-            fn($x) => $this->flatMap(fn($x) => array_filter($this->asArray($x), $this->isModal(...)), $x),
+            fn($x): array => $this->flatMap(fn($x): array => array_filter($this->asArray($x), $this->isModal(...)), $x),
             $this->getData()
         ));
     }
 
     private function removeModals($x): array
     {
-        return array_filter($this->asArray($x), fn($x) => !$this->isModal($x));
+        return array_filter($this->asArray($x), fn($x): bool => !$this->isModal($x));
     }
 
     private function flatMap(callable $proc, array $a): array

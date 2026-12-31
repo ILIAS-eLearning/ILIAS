@@ -695,7 +695,7 @@ class Gaps implements Clonable
     ): array {
         usort(
             $gaps,
-            fn(Gap $a, Gap $b) => $a->getPosition() <=> $b->getPosition()
+            fn(Gap $a, Gap $b): int => $a->getPosition() <=> $b->getPosition()
         );
 
         return $gaps;

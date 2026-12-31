@@ -38,8 +38,8 @@ class Tracking implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[SetupAgentInterface::class] = fn() => new SetupAgent($pull[Refinery::class]);
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[SetupAgentInterface::class] = fn(): SetupAgent => new SetupAgent($pull[Refinery::class]);
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'trac'
         );

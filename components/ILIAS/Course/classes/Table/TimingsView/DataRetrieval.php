@@ -130,11 +130,11 @@ class DataRetrieval implements DataRetrievalInterface
         mixed $filter_data,
         mixed $additional_parameters
     ): Generator {
-        [$column_name, $direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$column_name, $direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         $comparator = match ($column_name) {
-            HandlerInterface::TABLE_COL_TITLE => fn(array $a, array $b) => strcmp($a[self::KEY_TITLE], $b[self::KEY_TITLE]),
-            HandlerInterface::TABLE_COL_TIMINGS_PLANNED, HandlerInterface::TABLE_COL_SUGGESTION => fn(array $a, array $b) => $a[self::KEY_PLANNED][0]->getTimestamp() <=> $b[self::KEY_PLANNED][0]->getTimestamp(),
-            default => fn(array $a, array $b) => 0
+            HandlerInterface::TABLE_COL_TITLE => fn(array $a, array $b): int => strcmp($a[self::KEY_TITLE], $b[self::KEY_TITLE]),
+            HandlerInterface::TABLE_COL_TIMINGS_PLANNED, HandlerInterface::TABLE_COL_SUGGESTION => fn(array $a, array $b): int => $a[self::KEY_PLANNED][0]->getTimestamp() <=> $b[self::KEY_PLANNED][0]->getTimestamp(),
+            default => fn(array $a, array $b): int => 0
         };
         $rows = $this->rows;
         uasort($rows, $comparator);

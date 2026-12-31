@@ -281,7 +281,7 @@ class DatabaseDocumentRepository implements DocumentRepository, DocumentReposito
         $doc_table = $this->documentTable();
         $provider = $this->database->quote($this->id, ilDBConstants::T_TEXT);
         $documents = $this->query('SELECT * FROM ' . $doc_table . ' WHERE ' . $where . ' AND provider = ' . $provider . ' ORDER BY sorting ' . $limit);
-        $doc_ids = array_map(fn($doc) => (int) $doc['id'], $documents);
+        $doc_ids = array_map(fn($doc): int => (int) $doc['id'], $documents);
         $array = $this->query(join(' ', [
             'SELECT * FROM',
             $this->criterionTable(),
@@ -300,7 +300,7 @@ class DatabaseDocumentRepository implements DocumentRepository, DocumentReposito
 
 
         return array_map(
-            fn($doc) => $this->documentFromRow($doc, $assignments[(int) $doc['id']] ?? []),
+            fn($doc): Document => $this->documentFromRow($doc, $assignments[(int) $doc['id']] ?? []),
             $documents
         );
     }

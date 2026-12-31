@@ -31,6 +31,7 @@ use ILIAS\UI\Component\Table\Action\Standard as StandardAction;
 use ILIAS\UI\URLBuilder;
 use ILIAS\UI\URLBuilderToken;
 use Psr\Http\Message\ServerRequestInterface;
+use ILIAS\UI\Component\Modal\InterruptiveItem\Standard;
 
 class ParticipantTableFinishTestAction implements TableAction
 {
@@ -88,7 +89,7 @@ class ParticipantTableFinishTestAction implements TableAction
         if (count($selected_participants) > 1) {
             $modal = $modal->withAffectedItems(
                 array_map(
-                    fn(Participant $participant) => $this->ui_factory->modal()->interruptiveItem()->standard(
+                    fn(Participant $participant): Standard => $this->ui_factory->modal()->interruptiveItem()->standard(
                         (string) $participant->getUser()->getUserId(),
                         $participant->getUser()->getDisplayName($this->lng, $this->test_obj->getAnonymity())
                     ),
@@ -153,7 +154,7 @@ class ParticipantTableFinishTestAction implements TableAction
                     TestAdministrationInteractionTypes::TEST_RUN_OF_PARTICIPANT_CLOSED,
                     [
                         AdditionalInformationGenerator::KEY_USERS => array_map(
-                            fn(Participant $participant) => $participant->getUser()->getUserId(),
+                            fn(Participant $participant): int => $participant->getUser()->getUserId(),
                             $selected_participants
                         )
                     ]

@@ -73,10 +73,10 @@ class Resolver
             throw new \LogicException(
                 "Detected Cycles in Dependency Tree: " .
                 join("\n", array_map(
-                    fn($cycle) => join(
+                    fn($cycle): string => join(
                         " <- ",
                         array_map(
-                            fn($v) => "{$v[0]->getComponentName()} ({$v[1]})",
+                            fn($v): string => "{$v[0]->getComponentName()} ({$v[1]})",
                             $cycle
                         )
                     ),

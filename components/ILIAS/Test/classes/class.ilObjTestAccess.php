@@ -78,8 +78,8 @@ class ilObjTestAccess extends ilObjectAccess implements ilConditionHandling
 
     private function findMatch(string $path, array $array): Result
     {
-        return array_reduce($array, fn(Result $result, SimpleAccess $access) => $result->except(
-            fn() => $access->isPermitted($path)
+        return array_reduce($array, fn(Result $result, SimpleAccess $access): Result => $result->except(
+            fn(): Result => $access->isPermitted($path)
         ), new Error('Not a known path.'));
     }
 

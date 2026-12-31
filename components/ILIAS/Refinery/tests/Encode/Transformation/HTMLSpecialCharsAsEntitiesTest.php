@@ -56,7 +56,7 @@ class HTMLSpecialCharsAsEntitiesTest extends TestCase
         $alpha = implode('', range(ord('A'), ord('z')));
         $numbers = implode('', range(ord('0'), ord('9')));
 
-        return array_map(fn($s) => [htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'utf-8'), $s], [
+        return array_map(fn($s): array => [htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'utf-8'), $s], [
             'Empty string' => '',
             'Single quotes' => '\'',
             'Different quotes' => '"Hey, y' . "'" . 'all"',

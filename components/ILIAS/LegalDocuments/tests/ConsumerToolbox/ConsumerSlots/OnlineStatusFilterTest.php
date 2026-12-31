@@ -54,7 +54,7 @@ class OnlineStatusFilterTest extends TestCase
         });
 
         $instance = new OnlineStatusFilter(
-            fn($ids) => array_intersect($ids, [3, 4, 7]),
+            fn($ids): array => array_intersect($ids, [3, 4, 7]),
             $rbac
         );
 

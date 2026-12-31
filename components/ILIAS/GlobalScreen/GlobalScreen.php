@@ -57,7 +57,7 @@ class GlobalScreen implements Component
 
         $contribute[PublicAsset::class] = fn(): ComponentJS =>
             new ComponentJS($this, "GS.js");
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'gsfo'
         );

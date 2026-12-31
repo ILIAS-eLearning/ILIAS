@@ -40,7 +40,7 @@ class COPage implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ILIAS\COPage\Setup\Agent =>
             new \ILIAS\COPage\Setup\Agent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
@@ -48,7 +48,7 @@ class COPage implements Component\Component
         // This is included via anonymous classes as a testament to the fact, that
         // the js and css of the COPage should be restructured according to the target
         // structure in the component directory and the public directory.
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/COPage/PC/InteractiveImage/js";
@@ -59,7 +59,7 @@ class COPage implements Component\Component
                 return "components/ILIAS/COPage/" . $asset_version . "/PC/InteractiveImage/js";
             }
         };
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/COPage/PC/Tabs/js";
@@ -69,7 +69,7 @@ class COPage implements Component\Component
                 return "components/ILIAS/COPage/PC/Tabs/js";
             }
         };
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/COPage/Editor/js";
@@ -80,7 +80,7 @@ class COPage implements Component\Component
                 return "components/ILIAS/COPage/" . $asset_version . "/Editor/js";
             }
         };
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/COPage/js";
@@ -90,7 +90,7 @@ class COPage implements Component\Component
                 return "components/ILIAS/COPage/js";
             }
         };
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/COPage/css";
@@ -100,7 +100,7 @@ class COPage implements Component\Component
                 return "components/ILIAS/COPage/css";
             }
         };
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "vendor/ilias/Style/basic_style";
@@ -110,7 +110,7 @@ class COPage implements Component\Component
                 return "components/ILIAS/COPage/basic_style";
             }
         };
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/COPage/IntLink/resources/ilIntLink.js";
@@ -122,7 +122,7 @@ class COPage implements Component\Component
         };
         // this is just a dummy to make the html export to the same
         // target assets/content_style/style.css work
-        $contribute[Component\Resource\PublicAsset::class] = static fn() => new class () implements Component\Resource\PublicAsset {
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): object => new class () implements Component\Resource\PublicAsset {
             public function getSource(): string
             {
                 return "components/ILIAS/COPage/css/content_base.css";
@@ -133,19 +133,19 @@ class COPage implements Component\Component
             }
         };
 
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'adve'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'link'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'copg'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'content'
         );

@@ -36,11 +36,11 @@ class Table implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "ServiceTable.js");
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() => new LegacyTableSetupAgent();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): LegacyTableSetupAgent => new LegacyTableSetupAgent();
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'tbl'
         );

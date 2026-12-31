@@ -34,10 +34,10 @@ class UICore implements Component\Component
     ): void {
         $define[] = UICore\GlobalTemplate::class;
 
-        $implement[UICore\GlobalTemplate::class] = static fn() =>
+        $implement[UICore\GlobalTemplate::class] = static fn(): UICore\GlobalTemplateLegacyInitialisationAdapter =>
             new UICore\GlobalTemplateLegacyInitialisationAdapter();
 
-        $contribute[\ILIAS\Setup\Agent::class] = fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = fn(): \ilUICoreSetupAgent =>
             new \ilUICoreSetupAgent();
 
         /* This library was missing after discussing dependencies for ILIAS 10

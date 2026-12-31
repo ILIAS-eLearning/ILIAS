@@ -96,7 +96,7 @@ class TileViewTest extends TestCase
         $tile = $this->getMockBuilder(Tile::class)->disableOriginalConstructor()->getMock();
         $head = $this->getMockBuilder(PresentationHeader::class)->disableOriginalConstructor()->getMock();
 
-        $assignments_of_user = static fn() => [];
+        $assignments_of_user = static fn(): array => [];
         $tile = new TileView($container, 'Some class.', $tile, $head, $assignments_of_user);
 
         $this->assertEquals('', $tile->show());

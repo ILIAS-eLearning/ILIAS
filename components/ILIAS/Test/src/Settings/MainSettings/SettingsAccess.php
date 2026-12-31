@@ -76,7 +76,7 @@ class SettingsAccess extends TestSettings implements Exportable
         ?array $environment = null
     ): Group {
         $constraint = $refinery->custom()->constraint(
-            static fn(array $vs) =>
+            static fn(array $vs): bool =>
                 $vs['start_time'] === null || $vs['end_time'] === null || $vs['start_time'] < $vs['end_time'],
             $lng->txt('duration_end_must_not_be_earlier_than_start')
         );

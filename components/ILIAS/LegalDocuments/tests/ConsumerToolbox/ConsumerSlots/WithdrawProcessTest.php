@@ -58,7 +58,7 @@ class WithdrawProcessTest extends TestCase
             $this->mock(UI::class),
             $this->mock(Routing::class),
             $this->mock(Settings::class),
-            fn() => 'internal',
+            fn(): string => 'internal',
             $this->mock(Provide::class),
             $this->fail(...)
         );
@@ -132,7 +132,7 @@ class WithdrawProcessTest extends TestCase
             $this->mockTree(UI::class, ['mainTemplate' => $main_template]),
             $this->mock(Routing::class),
             $this->mock(Settings::class),
-            fn() => null,
+            fn(): null => null,
             $this->mock(Provide::class),
             $this->fail(...)
         );

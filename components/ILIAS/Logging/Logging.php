@@ -39,60 +39,60 @@ class Logging implements Component\Component
         $define[] = Logging\Logger\DefaultConfigLoggerFactoryInterface::class;
         $define[] = Logging\Config\ConfigInterface::class;
 
-        $internal[Logging\Config\Basic\ConfigInterface::class] = static fn() =>
+        $internal[Logging\Config\Basic\ConfigInterface::class] = static fn(): Logging\Config\Basic\Config =>
             new Logging\Config\Basic\Config(
                 new Logging\Config\Basic\IniReader(
                     $use[Environment\Configuration\Installation\IliasIni::class]
                 )
             );
-        $internal[Logging\Config\ByComponent\ConfigInterface::class] = static fn() =>
+        $internal[Logging\Config\ByComponent\ConfigInterface::class] = static fn(): Logging\Config\ByComponent\Config =>
             new Logging\Config\ByComponent\Config(
                 new Logging\Config\ByComponent\DBRepository(
                     $pull[Database\Connection::class]
                 ),
                 $internal[Logging\Config\Basic\ConfigInterface::class]
             );
-        $internal[Logging\Logger\LevelFetcher\LevelFetcherFactory::class] = static fn() =>
+        $internal[Logging\Logger\LevelFetcher\LevelFetcherFactory::class] = static fn(): Logging\Logger\LevelFetcher\LevelFetcherFactory =>
             new Logging\Logger\LevelFetcher\LevelFetcherFactory();
-        $internal[Logging\Logger\LazyInternalFactoryInterface::class] = static fn() =>
+        $internal[Logging\Logger\LazyInternalFactoryInterface::class] = static fn(): Logging\Logger\LazyInternalFactory =>
             new Logging\Logger\LazyInternalFactory(
                 new Logging\Logger\Monolog\Factory(),
                 $internal[Logging\Config\Basic\ConfigInterface::class],
                 $seek[Logging\Logger\Monolog\Handler\ProviderInterface::class]
             );
 
-        $implement[Logging\Logger\LoggerFactoryInterface::class] = static fn() =>
+        $implement[Logging\Logger\LoggerFactoryInterface::class] = static fn(): Logging\Logger\LoggerFactory =>
             new Logging\Logger\LoggerFactory(
                 $internal[Logging\Logger\LazyInternalFactoryInterface::class],
                 $internal[Logging\Config\ByComponent\ConfigInterface::class],
                 $internal[Logging\Logger\LevelFetcher\LevelFetcherFactory::class]
             );
-        $implement[Logging\Logger\DefaultConfigLoggerFactoryInterface::class] = static fn() =>
+        $implement[Logging\Logger\DefaultConfigLoggerFactoryInterface::class] = static fn(): Logging\Logger\DefaultConfigLoggerFactory =>
             new Logging\Logger\DefaultConfigLoggerFactory(
                 $internal[Logging\Logger\LazyInternalFactoryInterface::class],
                 $internal[Logging\Config\Basic\ConfigInterface::class],
                 $internal[Logging\Logger\LevelFetcher\LevelFetcherFactory::class]
             );
-        $implement[Logging\Config\ConfigInterface::class] = static fn() =>
+        $implement[Logging\Config\ConfigInterface::class] = static fn(): Logging\Config\Config =>
             new Logging\Config\Config(
                 $internal[Logging\Config\Basic\ConfigInterface::class],
                 $internal[Logging\Config\ByComponent\ConfigInterface::class]
             );
 
-        $contribute[Logging\Logger\Monolog\Handler\ProviderInterface::class] = static fn() =>
+        $contribute[Logging\Logger\Monolog\Handler\ProviderInterface::class] = static fn(): Logging\Logger\Monolog\Handler\StandardFileHandlerProvider =>
         new Logging\Logger\Monolog\Handler\StandardFileHandlerProvider(
             $internal[Logging\Config\Basic\ConfigInterface::class]
         );
 
-        $contribute[Setup\Agent::class] = static fn() =>
+        $contribute[Setup\Agent::class] = static fn(): Logging\Setup\Agent =>
             new Logging\Setup\Agent(
                 $pull[Refinery\Factory::class]
             );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'logging'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'log'
         );

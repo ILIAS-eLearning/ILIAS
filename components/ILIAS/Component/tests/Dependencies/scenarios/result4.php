@@ -58,7 +58,7 @@ function entry_point(string $name): int
     $use = new Pimple\Container();
     $contribute[2] = new ILIAS\Component\Dependencies\RenamingDIC(new Pimple\Container());
     $seek = new Pimple\Container();
-    $seek[ILIAS\Component\Tests\Dependencies\Scenario4\Contribution::class] = fn() => [
+    $seek[ILIAS\Component\Tests\Dependencies\Scenario4\Contribution::class] = fn(): array => [
         $contribute[0][ILIAS\Component\Tests\Dependencies\Scenario4\Contribution::class . "_0"],
         $contribute[1][ILIAS\Component\Tests\Dependencies\Scenario4\Contribution::class . "_0"],
         $contribute[1][ILIAS\Component\Tests\Dependencies\Scenario4\Contribution::class . "_1"],

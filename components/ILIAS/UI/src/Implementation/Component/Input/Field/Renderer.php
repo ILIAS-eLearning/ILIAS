@@ -592,7 +592,7 @@ class Renderer extends AbstractComponentRenderer
 
         /** @var $component F\Textarea */
         $component = $component->withAdditionalOnLoadCode(
-            static fn($id) => "il.UI.Input.textarea.init(document.querySelector('#$id .c-input__field textarea')?.id);",
+            static fn($id): string => "il.UI.Input.textarea.init(document.querySelector('#$id .c-input__field textarea')?.id);",
         );
 
         $label_id = $this->createId();
@@ -655,7 +655,7 @@ class Renderer extends AbstractComponentRenderer
         }
 
         // @todo: this feature is currently highly coupled to textareas
-        $enriched_component = $component->withAdditionalOnLoadCode(static fn($id) => "
+        $enriched_component = $component->withAdditionalOnLoadCode(static fn($id): string => "
             il.UI.Input.mustacheVariables.init(
                 il.UI.Input.textarea.get(document.querySelector('#$id .c-input__field textarea')?.id) ??
                 il.UI.Input.markdown.get(document.querySelector('#$id .c-input__field textarea')?.id),
@@ -1176,7 +1176,7 @@ class Renderer extends AbstractComponentRenderer
         }
 
         $enriched_component = $component->withAdditionalOnLoadCode(
-            static fn($id) => "il.UI.Input.treeSelect.initTreeMultiSelect('$id', $select_child_nodes);"
+            static fn($id): string => "il.UI.Input.treeSelect.initTreeMultiSelect('$id', $select_child_nodes);"
         );
 
         $id = $this->bindJSandApplyId($enriched_component, $template);
@@ -1189,7 +1189,7 @@ class Renderer extends AbstractComponentRenderer
         $template = $this->prepareTreeSelectTemplate($component, $default_renderer);
 
         $enriched_component = $component->withAdditionalOnLoadCode(
-            static fn($id) => "il.UI.Input.treeSelect.initTreeSelect('$id');"
+            static fn($id): string => "il.UI.Input.treeSelect.initTreeSelect('$id');"
         );
 
         $id = $this->bindJSandApplyId($enriched_component, $template);

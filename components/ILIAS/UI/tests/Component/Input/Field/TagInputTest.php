@@ -277,7 +277,7 @@ class TagInputTest extends ILIAS_UI_TestBase
             $encoded_tags,
             array_map(
                 fn($o) => $o['value'],
-                $tag->getConfiguration(fn(string $txt) => $txt)->options
+                $tag->getConfiguration(fn(string $txt): string => $txt)->options
             )
         );
 

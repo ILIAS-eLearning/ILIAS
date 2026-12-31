@@ -99,7 +99,7 @@ class ilStudyProgrammeRepositorySearchGUI extends ilRepositorySearchGUI
 
         $button = $ui_factory->button()->standard($a_options['submit_name'], '#')
         ->withOnLoadCode(
-            fn($id) => "
+            fn($id): string => "
                 document.getElementById('$id').addEventListener('click',
                 function() {
                     let frm = this.closest('form');

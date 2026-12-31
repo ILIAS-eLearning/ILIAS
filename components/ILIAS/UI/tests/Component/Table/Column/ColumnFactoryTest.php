@@ -56,17 +56,17 @@ class ColumnFactoryTest extends AbstractFactoryTestCase
         $date_format = (new Data\Factory())->dateFormat()->germanShort();
 
         return [
-            [static fn($f) => [Column\Text::class, $f->text("")]],
-            [static fn($f) => [Column\Text::class, $f->text("")]],
-            [static fn($f) => [Column\Date::class, $f->date("", $date_format)]],
-            [static fn($f) => [Column\TimeSpan::class, $f->timespan("", $date_format)]],
-            [static fn($f) => [Column\Number::class, $f->number("")]],
-            [static fn($f) => [Column\Boolean::class, $f->boolean("", '1', '0')]],
-            [static fn($f) => [Column\Status::class, $f->status("")]],
-            [static fn($f) => [Column\StatusIcon::class, $f->statusIcon("")]],
-            [static fn($f) => [Column\Link::class, $f->link("")]],
-            [static fn($f) => [Column\EMail::class, $f->eMail("")]],
-            [static fn($f) => [Column\Listing::class, $f->listing("")]]
+            [static fn($f): array => [Column\Text::class, $f->text("")]],
+            [static fn($f): array => [Column\Text::class, $f->text("")]],
+            [static fn($f): array => [Column\Date::class, $f->date("", $date_format)]],
+            [static fn($f): array => [Column\TimeSpan::class, $f->timespan("", $date_format)]],
+            [static fn($f): array => [Column\Number::class, $f->number("")]],
+            [static fn($f): array => [Column\Boolean::class, $f->boolean("", '1', '0')]],
+            [static fn($f): array => [Column\Status::class, $f->status("")]],
+            [static fn($f): array => [Column\StatusIcon::class, $f->statusIcon("")]],
+            [static fn($f): array => [Column\Link::class, $f->link("")]],
+            [static fn($f): array => [Column\EMail::class, $f->eMail("")]],
+            [static fn($f): array => [Column\Listing::class, $f->listing("")]]
         ];
     }
 

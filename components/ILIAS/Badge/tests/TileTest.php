@@ -65,7 +65,7 @@ class TileTest extends TestCase
         $language = $this->getMockBuilder(ilLanguage::class)->disableOriginalConstructor()->getMock();
         $resource_storage = $this->getMockBuilder(Services::class)->disableOriginalConstructor()->getMock();
         $language->method('txt')->willReturnCallback(
-            static fn(string $lang_key) => 'Translated: ' . $lang_key
+            static fn(string $lang_key): string => 'Translated: ' . $lang_key
         );
         $container->method('ui')->willReturn($ui);
         $container->method('ctrl')->willReturn($ctrl);

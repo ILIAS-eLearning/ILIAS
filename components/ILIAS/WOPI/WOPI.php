@@ -51,7 +51,7 @@ class WOPI implements Component
 
         $contribute[PublicAsset::class] = fn(): ComponentJS =>
             new ComponentJS($this, "js/dist/wopi.min.js");
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'wopi'
         );

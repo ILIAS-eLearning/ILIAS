@@ -80,7 +80,7 @@ class Renderer extends AbstractComponentRenderer
                 ->standard($this->txt('presentation_table_collapse'), '')
                 ->withOnClick($sig_ta_collapse);
             $component = $component->withAdditionalOnLoadCode(
-                static fn($id) => "
+                static fn($id): string => "
                     il.UI.table.presentation.init('{$id}');
                     $(document).on('$sig_ta', function(event, signal_data) { il.UI.table.presentation.get('$id').expandAll(signal_data); return false; });
                     "
@@ -706,7 +706,7 @@ class Renderer extends AbstractComponentRenderer
 
         if (!$component->isOrderingDisabled()) {
             $submit = $this->getUIFactory()->button()->standard($this->txt('sorting_save'), "")
-                ->withOnLoadCode(static fn($id) => "document.getElementById('$id').addEventListener('click',
+                ->withOnLoadCode(static fn($id): string => "document.getElementById('$id').addEventListener('click',
                     function() {document.querySelector('#$tableid form.c-table-ordering__form').submit();return false;});");
 
             $tpl->setVariable('FORM_BUTTONS', $default_renderer->render($submit));

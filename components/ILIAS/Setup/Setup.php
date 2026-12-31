@@ -34,7 +34,7 @@ class Setup implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[EntryPoint::class] = static fn() =>
+        $contribute[EntryPoint::class] = static fn(): \ILIAS\Setup\CLI\App =>
             new \ILIAS\Setup\CLI\App(
                 $internal["command.install"],
                 $internal["command.update"],
@@ -44,7 +44,7 @@ class Setup implements Component\Component
                 $internal["command.migrate"]
             );
 
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): \ilCommonSetupAgent =>
             new \ilCommonSetupAgent(
                 $pull[\ILIAS\Refinery\Factory::class],
                 $pull[\ILIAS\Data\Factory::class]
@@ -54,49 +54,49 @@ class Setup implements Component\Component
         $implement[\ILIAS\Setup\AgentFinder::class] = static fn(): \ILIAS\Setup\ImplementationOfAgentFinder =>
                 $internal["agent_finder"];
 
-        $contribute[\ILIAS\Component\Activities\Activity::class] = static fn() =>
+        $contribute[\ILIAS\Component\Activities\Activity::class] = static fn(): \ILIAS\Setup\Activities\GetStatus =>
             new \ILIAS\Setup\Activities\GetStatus();
 
-        $internal["command.install"] = static fn() =>
+        $internal["command.install"] = static fn(): \ILIAS\Setup\CLI\InstallCommand =>
             new \ILIAS\Setup\CLI\InstallCommand(
                 $internal["agent_finder"],
                 $internal["config_reader"],
                 $internal["common_preconditions"]
             );
-        $internal["command.update"] = static fn() =>
+        $internal["command.update"] = static fn(): \ILIAS\Setup\CLI\UpdateCommand =>
             new \ILIAS\Setup\CLI\UpdateCommand(
                 $internal["agent_finder"],
                 $internal["config_reader"],
                 $internal["common_preconditions"]
             );
-        $internal["command.build"] = static fn() =>
+        $internal["command.build"] = static fn(): \ILIAS\Setup\CLI\BuildCommand =>
             new \ILIAS\Setup\CLI\BuildCommand(
                 $internal["agent_finder"]
             );
-        $internal["command.achieve"] = static fn() =>
+        $internal["command.achieve"] = static fn(): \ILIAS\Setup\CLI\AchieveCommand =>
             new \ILIAS\Setup\CLI\AchieveCommand(
                 $internal["agent_finder"],
                 $internal["config_reader"],
                 $internal["common_preconditions"],
                 $pull[\ILIAS\Refinery\Factory::class],
             );
-        $internal["command.status"] = static fn() =>
+        $internal["command.status"] = static fn(): \ILIAS\Setup\CLI\StatusCommand =>
             new \ILIAS\Setup\CLI\StatusCommand(
                 $internal["agent_finder"]
             );
-        $internal["command.migrate"] = static fn() =>
+        $internal["command.migrate"] = static fn(): \ILIAS\Setup\CLI\MigrateCommand =>
             new \ILIAS\Setup\CLI\MigrateCommand(
                 $internal["agent_finder"],
                 $internal["common_preconditions"]
             );
 
-        $internal["common_preconditions"] = static fn() =>
+        $internal["common_preconditions"] = static fn(): array =>
             [
                 new \ilOwnRiskConfirmedObjective(),
                 new \ilUseRootConfirmed()
             ];
 
-        $internal["agent_finder"] = static fn() =>
+        $internal["agent_finder"] = static fn(): \ILIAS\Setup\ImplementationOfAgentFinder =>
             new \ILIAS\Setup\ImplementationOfAgentFinder(
                 $pull[\ILIAS\Refinery\Factory::class],
                 $pull[\ILIAS\Data\Factory::class],
@@ -105,10 +105,10 @@ class Setup implements Component\Component
                 $seek[\ILIAS\Setup\Agent::class]
             );
 
-        $internal["config_reader"] = static fn() =>
+        $internal["config_reader"] = static fn(): \ILIAS\Setup\CLI\ConfigReader =>
             new \ILIAS\Setup\CLI\ConfigReader();
 
-        $internal["interface_finder"] = static fn() =>
+        $internal["interface_finder"] = static fn(): \ILIAS\Setup\ImplementationOfInterfaceFinder =>
             new \ILIAS\Setup\ImplementationOfInterfaceFinder();
     }
 }

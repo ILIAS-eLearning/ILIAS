@@ -1067,23 +1067,23 @@ class ilLanguagesInstalledAndUpdatedObjectiveTest extends TestCase
     {
         return [
             'default vs. with contributed directory' => [
-                static fn() => null,
-                static fn() => self::manager(self::directory('tos', 'components/ILIAS/TermsOfService/lang/')),
+                static fn(): null => null,
+                static fn(): LanguageFileDirectoryManager => self::manager(self::directory('tos', 'components/ILIAS/TermsOfService/lang/')),
             ],
             'prefix differs' => [
-                static fn() => self::manager(self::directory('tos', 'components/x/lang/')),
-                static fn() => self::manager(self::directory('file', 'components/x/lang/')),
+                static fn(): LanguageFileDirectoryManager => self::manager(self::directory('tos', 'components/x/lang/')),
+                static fn(): LanguageFileDirectoryManager => self::manager(self::directory('file', 'components/x/lang/')),
             ],
             'path differs' => [
-                static fn() => self::manager(self::directory('tos', 'components/x/lang/')),
-                static fn() => self::manager(self::directory('tos', 'components/y/lang/')),
+                static fn(): LanguageFileDirectoryManager => self::manager(self::directory('tos', 'components/x/lang/')),
+                static fn(): LanguageFileDirectoryManager => self::manager(self::directory('tos', 'components/y/lang/')),
             ],
             'suffix differs' => [
-                static fn() => self::manager(self::directory('tos', 'components/x/lang/')),
-                static fn() => self::manager(self::directory('tos', 'components/x/lang/', true)),
+                static fn(): LanguageFileDirectoryManager => self::manager(self::directory('tos', 'components/x/lang/')),
+                static fn(): LanguageFileDirectoryManager => self::manager(self::directory('tos', 'components/x/lang/', true)),
             ],
             'only the class differs' => [
-                static fn() => self::manager(new \ILIAS\Language\ComponentTranslation\ComponentLanguageFileDirectory(new \ILIAS\Language(), 'tos')),
+                static fn(): LanguageFileDirectoryManager => self::manager(new \ILIAS\Language\ComponentTranslation\ComponentLanguageFileDirectory(new \ILIAS\Language(), 'tos')),
                 static function (): LanguageFileDirectoryManager {
                     $component = new \ILIAS\Language\ComponentTranslation\ComponentLanguageFileDirectory(new \ILIAS\Language(), 'tos');
                     return self::manager(self::directory('tos', $component->getPath()));

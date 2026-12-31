@@ -20,6 +20,7 @@ declare(strict_types=1);
 
 namespace ILIAS\UI\examples\Table\Presentation;
 
+use ILIAS\UI\Component\Button\Tag;
 use ILIAS\UI\Component\Table\PresentationRow;
 use ILIAS\UI\Factory;
 
@@ -53,7 +54,7 @@ function with_tags(): string
         ->withSubheadline($record['type'])
         ->withTags(
             ...array_map(
-                static fn(string $tag) => $ui_factory->button()->tag($tag, '#'),
+                static fn(string $tag): Tag => $ui_factory->button()->tag($tag, '#'),
                 $record['tags']
             )
         )

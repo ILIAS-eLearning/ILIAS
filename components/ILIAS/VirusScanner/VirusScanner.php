@@ -38,14 +38,14 @@ class VirusScanner implements Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[Agent::class] = static fn() =>
+        $contribute[Agent::class] = static fn(): \ilVirusScannerSetupAgent =>
             new \ilVirusScannerSetupAgent(
                 $pull[Factory::class]
             );
 
-        $contribute[PreProcessor::class] = static fn() =>
+        $contribute[PreProcessor::class] = static fn(): VirusScannerPreProcessor =>
             new VirusScannerPreProcessor(
-                static fn() => \ilVirusScannerFactory::_getInstance()
+                static fn(): ?\ilVirusScanner => \ilVirusScannerFactory::_getInstance()
             );
     }
 }

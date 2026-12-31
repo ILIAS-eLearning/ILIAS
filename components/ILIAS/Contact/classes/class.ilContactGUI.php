@@ -484,9 +484,9 @@ class ilContactGUI implements ilCtrlSecurityInterface
         try {
             $usr_ids = $this->http->wrapper()->post()->retrieve('usr_ids', $this->refinery->in()->series([
                 $this->refinery->kindlyTo()->string(),
-                $this->refinery->custom()->transformation(fn(string $s) => explode(',', $s)),
+                $this->refinery->custom()->transformation(fn(string $s): array => explode(',', $s)),
                 $this->refinery->kindlyTo()->listOf($this->refinery->kindlyTo()->int()),
-                $this->refinery->custom()->constraint(fn(array $a) => $a !== [], fn() => 'Empty array.'),
+                $this->refinery->custom()->constraint(fn(array $a): bool => $a !== [], fn(): string => 'Empty array.'),
             ]));
         } catch (Exception) {
             $this->tpl->setOnScreenMessage('info', $this->lng->txt('select_one'), true);
@@ -562,7 +562,7 @@ class ilContactGUI implements ilCtrlSecurityInterface
 
         $options = array_filter(
             $chat_rooms,
-            fn(int $room_id) => !(ilChatroom::byRoomId($room_id))->isUserBanned($this->user->getId()),
+            fn(int $room_id): bool => !(ilChatroom::byRoomId($room_id))->isUserBanned($this->user->getId()),
             ARRAY_FILTER_USE_KEY
         );
 
@@ -583,7 +583,7 @@ class ilContactGUI implements ilCtrlSecurityInterface
         }
 
         $items = array_map(
-            fn($s) => '<li>' . htmlspecialchars((string) $s) . '</li>',
+            fn($s): string => '<li>' . htmlspecialchars((string) $s) . '</li>',
             $array
         );
 

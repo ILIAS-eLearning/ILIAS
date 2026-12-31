@@ -75,7 +75,7 @@ class Renderer extends AbstractComponentRenderer
             $is_primary_transfer_mechanism = false;
         }
 
-        $enriched_component = $component->withAdditionalOnLoadCode(static fn($id) => "
+        $enriched_component = $component->withAdditionalOnLoadCode(static fn($id): string => "
             il.UI.Transfer.createLinkTransfer('$id');
         ");
 

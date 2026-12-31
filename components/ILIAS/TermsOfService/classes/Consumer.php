@@ -30,6 +30,7 @@ use ILIAS\LegalDocuments\LazyProvide;
 use ILIAS\LegalDocuments\ConsumerToolbox\Blocks;
 use Closure;
 use ILIAS\LegalDocuments\ConsumerToolbox\ConsumerSlots\PublicApi;
+use ILIAS\LegalDocuments\ConsumerToolbox\User;
 
 class Consumer implements ConsumerInterface
 {
@@ -54,7 +55,7 @@ class Consumer implements ConsumerInterface
         $default = $blocks->defaultMappings();
         $global_settings = new Settings($blocks->selectSettingsFrom($blocks->readOnlyStore($blocks->globalStore())));
         $is_active = $global_settings->enabled()->value();
-        $build_user = fn(ilObjUser $user) => $blocks->user($global_settings, new UserSettings($user, $blocks->selectSettingsFrom(
+        $build_user = fn(ilObjUser $user): User => $blocks->user($global_settings, new UserSettings($user, $blocks->selectSettingsFrom(
             $blocks->userStore($user)
         ), $this->container->refinery()), $user);
         $public_api = new PublicApi($is_active, $build_user);
@@ -78,7 +79,7 @@ class Consumer implements ConsumerInterface
                     ->hasOnlineStatusFilter($blocks->slot()->onlineStatusFilter($this->usersWhoDidntAgree($this->container->database())))
                     ->hasUserManagementFields($blocks->userManagementAgreeDateField($build_user, 'tos_agree_date', 'tos'))
                     ->canReadInternalMails($blocks->slot()->canReadInternalMails($build_user))
-                    ->canUseSoapApi($constraint(fn($u) => !$public_api->needsToAgree($u), 'TOS not accepted.'));
+                    ->canUseSoapApi($constraint(fn($u): bool => !$public_api->needsToAgree($u), 'TOS not accepted.'));
     }
 
     private function userHasWithdrawn(): void

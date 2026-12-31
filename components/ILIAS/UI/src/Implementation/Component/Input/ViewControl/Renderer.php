@@ -88,7 +88,7 @@ class Renderer extends AbstractComponentRenderer
         $param_name = $component->getName();
         if ($container_submit_signal = $component->getOnChangeSignal()) {
             $component = $component->withAdditionalOnLoadCode(
-                fn($id) => "il.UI.Input.Viewcontrols.FieldSelection.init(
+                fn($id): string => "il.UI.Input.Viewcontrols.FieldSelection.init(
                     document.getElementById('{$id}'),
                     '{$internal_signal}',
                     '{$container_submit_signal}',
@@ -99,10 +99,10 @@ class Renderer extends AbstractComponentRenderer
 
         $component = $component
             ->withAdditionalOnLoadCode(
-                fn($id) =>
+                fn($id): string =>
                 "$('#{$id} > .dropdown-menu').on('click', (event) =>  event.stopPropagation());"
             )->withAdditionalOnLoadCode(
-                fn($id) =>
+                fn($id): string =>
                 "il.UI.dropdown.init(document.getElementById('{$id}'));"
             );
 
@@ -127,7 +127,7 @@ class Renderer extends AbstractComponentRenderer
         $ui_factory = $this->getUIFactory();
 
         foreach ($component->getOptions() as $opt_label => $order) {
-            $opt_value = $order->join(':', fn($ret, $key, $value) => [$key, $value]);
+            $opt_value = $order->join(':', fn($ret, $key, $value): array => [$key, $value]);
             $internal_signal = $component->getInternalSignal();
             $internal_signal->addOption('value', $opt_value);
             $item = $ui_factory->button()->shy((string) $opt_label, '#')
@@ -144,7 +144,7 @@ class Renderer extends AbstractComponentRenderer
 
         if ($container_submit_signal = $component->getOnChangeSignal()) {
             $component = $component->withAdditionalOnLoadCode(
-                fn($id) => "il.UI.Input.Viewcontrols.Sortation.init(
+                fn($id): string => "il.UI.Input.Viewcontrols.Sortation.init(
                     document.getElementById('{$id}'),
                     '{$internal_signal}',
                     '{$container_submit_signal}',
@@ -153,7 +153,7 @@ class Renderer extends AbstractComponentRenderer
         }
 
         $component = $component->withAdditionalOnLoadCode(
-            fn($id) => "il.UI.dropdown.init(document.getElementById('{$id}'));"
+            fn($id): string => "il.UI.dropdown.init(document.getElementById('{$id}'));"
         );
 
         $id = $this->bindJavaScript($component);
@@ -317,7 +317,7 @@ class Renderer extends AbstractComponentRenderer
 
         if ($container_submit_signal = $component->getOnChangeSignal()) {
             $component = $component->withAdditionalOnLoadCode(
-                fn($id) => "il.UI.Input.Viewcontrols.Pagination.init(
+                fn($id): string => "il.UI.Input.Viewcontrols.Pagination.init(
                     document.getElementById('{$id}'),
                     '{$internal_signal}',
                     '{$container_submit_signal}',
@@ -326,7 +326,7 @@ class Renderer extends AbstractComponentRenderer
         }
 
         $component = $component->withAdditionalOnLoadCode(
-            fn($id) => "
+            fn($id): string => "
                 il.UI.dropdown.init(
                     document.getElementById('{$id}').querySelector(
                         '.dropdown.il-viewcontrol-pagination__num-of-items'

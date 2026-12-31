@@ -84,14 +84,14 @@ class Rating extends FormInput implements C\Input\Field\Rating
             return $this->requirement_constraint;
         }
         return $this->refinery->custom()->constraint(
-            static fn($v) => $v instanceof FiveStarRatingScale && $v->value > 0,
+            static fn($v): bool => $v instanceof FiveStarRatingScale && $v->value > 0,
             'no rating given'
         );
     }
 
     public function getUpdateOnLoadCode(): \Closure
     {
-        return fn($id) => "$('#$id').on('input', function(event) {
+        return fn($id): string => "$('#$id').on('input', function(event) {
                 il.UI.input.onFieldUpdate(event, '$id', $('#$id').val());
             });
             il.UI.input.onFieldUpdate(event, '$id', $('#$id').val());";

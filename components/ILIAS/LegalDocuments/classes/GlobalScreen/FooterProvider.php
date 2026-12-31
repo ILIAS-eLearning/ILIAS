@@ -52,7 +52,7 @@ class FooterProvider extends AbstractStaticFooterProvider
     public function getEntries(): array
     {
         return array_map(
-            fn(array $args) => $this->item(...$args),
+            fn(array $args): isItem => $this->item(...$args),
             $this->ldoc->modifyFooter($this->collect([]))()
         );
     }
@@ -69,7 +69,7 @@ class FooterProvider extends AbstractStaticFooterProvider
 
     private function item(string $id, string $title, ?object $obj): isItem
     {
-        $false = fn() => false;
+        $false = fn(): false => false;
         $id = $this->id_factory->identifier($id);
 
         $item = match (true) {

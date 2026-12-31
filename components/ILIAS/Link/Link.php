@@ -34,16 +34,16 @@ class Link implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[\ILIAS\Setup\Agent::class] = static fn() =>
+        $contribute[\ILIAS\Setup\Agent::class] = static fn(): COPage\IntLink\Setup\Agent =>
             new COPage\IntLink\Setup\Agent(
                 $pull[\ILIAS\Refinery\Factory::class]
             );
 
-        $contribute[Component\Resource\PublicAsset::class] = fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = fn(): Component\Resource\ComponentJS =>
             new Component\Resource\ComponentJS($this, "ilExtLink.js");
-        $contribute[Component\Resource\PublicAsset::class] = static fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): Component\Resource\NodeModule =>
             new Component\Resource\NodeModule("linkifyjs/dist/linkify.min.js");
-        $contribute[Component\Resource\PublicAsset::class] = static fn() =>
+        $contribute[Component\Resource\PublicAsset::class] = static fn(): Component\Resource\NodeModule =>
             new Component\Resource\NodeModule("linkify-element/dist/linkify-element.min.js");
     }
 }

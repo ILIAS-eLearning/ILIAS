@@ -94,7 +94,7 @@ class MigrationLongMenu implements Migration
                 );
 
                 $answer_options_to_insert[$answer_input_id->toString()] = array_map(
-                    fn(int $v) => [
+                    fn(int $v): array => [
                         'answer_option_id' => $migration_insert->getUuid(),
                         'answer_input_id' => $answer_input_id,
                         'position' => $v,

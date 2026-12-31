@@ -106,7 +106,7 @@ class CertificateOverviewTable implements DataRetrieval
         /**
          * @var array{certificate_id: null|string, issue_date: null|DateTimeImmutable, object: null|string, owner: null|string} $filter_data
          */
-        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$order_field, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
 
         $ui_filter_data = $this->mapUiFilterData($this->ui_service->filter()->getData($this->filter) ?? []);
 

@@ -106,7 +106,7 @@ class Text extends FormInput implements C\Input\Field\Text
      */
     public function getUpdateOnLoadCode(): Closure
     {
-        return fn($id) => "$('#$id').on('input', function(event) {
+        return fn($id): string => "$('#$id').on('input', function(event) {
 				il.UI.input.onFieldUpdate(event, '$id', $('#$id').val());
 			});
 			il.UI.input.onFieldUpdate(event, '$id', $('#$id').val());";
@@ -126,7 +126,7 @@ class Text extends FormInput implements C\Input\Field\Text
     public function getOperations(): Generator
     {
         if ($this->strip_tags_from_input) {
-            yield $this->refinery->custom()->transformation(fn($v) => strip_tags($v));
+            yield $this->refinery->custom()->transformation(fn($v): string => strip_tags($v));
         }
         yield from parent::getOperations();
     }

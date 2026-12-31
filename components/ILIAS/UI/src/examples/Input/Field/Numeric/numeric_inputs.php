@@ -76,7 +76,7 @@ function numeric_inputs()
 
     //Step 3, implement some form data processing.
     if ($query->has($example_name->getName())
-        && $query->retrieve($example_name->getName(), $refinery->custom()->transformation(fn($v) => $v === 'numeric'))
+        && $query->retrieve($example_name->getName(), $refinery->custom()->transformation(fn($v): bool => $v === 'numeric'))
     ) {
         $form = $form->withRequest($request);
         $result = $form->getData();

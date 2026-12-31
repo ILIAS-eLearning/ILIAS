@@ -110,7 +110,7 @@ class ilPRGAssignmentDBRepository implements PRGAssignmentRepository
 
         $user_data_fields = array_filter(
             $this->user_data_fields,
-            static fn($field) => !str_starts_with($field, 'udf_') && $field !== 'org_units'
+            static fn($field): bool => !str_starts_with($field, 'udf_') && $field !== 'org_units'
         );
         $query = 'SELECT ' . implode(',', $user_data_fields) . PHP_EOL
             . 'FROM usr_data WHERE usr_id = ' . $this->db->quote($usr_id, 'integer');
@@ -393,7 +393,7 @@ class ilPRGAssignmentDBRepository implements PRGAssignmentRepository
     {
         $user_fields_without_udf = array_filter(
             $this->user_data_fields,
-            static fn($field) => !str_starts_with($field, 'udf_') && $field !== 'org_units'
+            static fn($field): bool => !str_starts_with($field, 'udf_') && $field !== 'org_units'
         );
 
         $q = 'SELECT'
@@ -520,10 +520,10 @@ class ilPRGAssignmentDBRepository implements PRGAssignmentRepository
     {
         $children = array_filter(
             $this->tree->getChilds($this->getRefIdFor($node_obj_id)),
-            fn($c) => in_array($c['type'], ['prg', 'prgr']),
+            fn($c): bool => in_array($c['type'], ['prg', 'prgr']),
         );
         $children = array_map(
-            fn($c) => $c['type'] === 'prg' ? (int) $c['obj_id'] : ilContainerReference::_lookupTargetId((int) $c['obj_id']),
+            fn($c): int => $c['type'] === 'prg' ? (int) $c['obj_id'] : ilContainerReference::_lookupTargetId((int) $c['obj_id']),
             $children
         );
 
@@ -610,7 +610,7 @@ class ilPRGAssignmentDBRepository implements PRGAssignmentRepository
                 $orgus[0]
             );
             $orgus = array_map(
-                fn($orgu_ref_id) => ilObject::_lookupTitle(ilObject::_lookupObjId($orgu_ref_id)),
+                fn($orgu_ref_id): string => ilObject::_lookupTitle(ilObject::_lookupObjId($orgu_ref_id)),
                 $orgu_ref_ids
             );
         }
@@ -810,7 +810,7 @@ class ilPRGAssignmentDBRepository implements PRGAssignmentRepository
         }
         usort(
             $assignments,
-            fn(ilPRGAssignment $a, ilPRGAssignment $b)
+            fn(ilPRGAssignment $a, ilPRGAssignment $b): int
             => $a->getProgressTree()->getAssignmentDate() <=> $b->getProgressTree()->getAssignmentDate()
         );
         $assignments = array_reverse($assignments);
@@ -830,11 +830,11 @@ class ilPRGAssignmentDBRepository implements PRGAssignmentRepository
             return null;
         }
 
-        $unlimited = array_filter($valid, fn($ass) => $ass->getProgressTree()->getValidityOfQualification() === null);
+        $unlimited = array_filter($valid, fn($ass): bool => $ass->getProgressTree()->getValidityOfQualification() === null);
         if ($unlimited !== []) {
             usort(
                 $unlimited,
-                fn(ilPRGAssignment $a, ilPRGAssignment $b)
+                fn(ilPRGAssignment $a, ilPRGAssignment $b): int
                 => $a->getProgressTree()->getAssignmentDate() <=> $b->getProgressTree()->getAssignmentDate()
             );
             $unlimited = array_reverse($unlimited);
@@ -843,7 +843,7 @@ class ilPRGAssignmentDBRepository implements PRGAssignmentRepository
 
         usort(
             $valid,
-            fn(ilPRGAssignment $a, ilPRGAssignment $b)
+            fn(ilPRGAssignment $a, ilPRGAssignment $b): int
             => $a->getProgressTree()->getValidityOfQualification() <=> $b->getProgressTree()->getValidityOfQualification()
         );
         $valid = array_reverse($valid);

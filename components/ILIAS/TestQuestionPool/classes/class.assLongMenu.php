@@ -609,7 +609,7 @@ class assLongMenu extends assQuestion implements ilObjQuestionScoringAdjustable,
     protected function savePreviewData(ilAssQuestionPreviewSession $preview_session): void
     {
         $answer = $this->questionpool_request->strArray('answer');
-        $preview_session->setParticipantsSolution(array_map(static fn($value) => trim($value), $answer));
+        $preview_session->setParticipantsSolution(array_map(static fn($value): string => trim($value), $answer));
     }
 
     /**

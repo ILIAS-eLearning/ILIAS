@@ -218,7 +218,7 @@ class ilMailTemplateTable implements DataRetrieval
     {
         [$order_field, $order_direction] = $order->join(
             [],
-            fn($ret, $key, $value) => [$key, $value]
+            fn($ret, $key, $value): array => [$key, $value]
         );
         usort($records, static fn(array $left, array $right): int => ilStr::strCmp(
             $left[$order_field] ?? '',

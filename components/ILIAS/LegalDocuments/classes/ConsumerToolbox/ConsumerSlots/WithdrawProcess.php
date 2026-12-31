@@ -33,6 +33,7 @@ use Closure;
 use ILIAS\Refinery\Factory as Refinery;
 use ILIAS\LegalDocuments\ConsumerToolbox\Settings;
 use ILIAS\Refinery\Transformation;
+use ILIAS\Refinery\ByTrying;
 
 final class WithdrawProcess implements WithdrawProcessInterface
 {
@@ -172,7 +173,7 @@ final class WithdrawProcess implements WithdrawProcessInterface
 
     private function query(string $query_parameter): ?string
     {
-        return ($this->query_parameter)($query_parameter, fn(Refinery $r) => $r->byTrying([
+        return ($this->query_parameter)($query_parameter, fn(Refinery $r): ByTrying => $r->byTrying([
             $r->null(),
             $r->to()->string(),
         ]));

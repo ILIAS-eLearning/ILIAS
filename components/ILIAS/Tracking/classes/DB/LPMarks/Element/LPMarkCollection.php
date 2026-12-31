@@ -69,7 +69,7 @@ class LPMarkCollection implements LPMarkCollectionInterface
         int ...$user_ids
     ): LPMarkCollectionInterface {
         $clone = clone $this;
-        $clone->elements = array_filter($clone->elements, fn(LPMarkInterface $element) => in_array($element->getUserId(), $user_ids));
+        $clone->elements = array_filter($clone->elements, fn(LPMarkInterface $element): bool => in_array($element->getUserId(), $user_ids));
         return $clone;
     }
 
@@ -77,7 +77,7 @@ class LPMarkCollection implements LPMarkCollectionInterface
         bool $completed
     ): LPMarkCollectionInterface {
         $clone = clone $this;
-        $clone->elements = array_filter($clone->elements, fn(LPMarkInterface $element) => $element->isCompleted() === $completed);
+        $clone->elements = array_filter($clone->elements, fn(LPMarkInterface $element): bool => $element->isCompleted() === $completed);
         return $clone;
     }
 
@@ -85,7 +85,7 @@ class LPMarkCollection implements LPMarkCollectionInterface
         int $status
     ): LPMarkCollectionInterface {
         $clone = clone $this;
-        $clone->elements = array_filter($clone->elements, fn(LPMarkInterface $element) => $element->getStatus() === $status);
+        $clone->elements = array_filter($clone->elements, fn(LPMarkInterface $element): bool => $element->getStatus() === $status);
         return $clone;
     }
 
@@ -93,7 +93,7 @@ class LPMarkCollection implements LPMarkCollectionInterface
         int $status_dirty
     ): LPMarkCollectionInterface {
         $clone = clone $this;
-        $clone->elements = array_filter($clone->elements, fn(LPMarkInterface $element) => $element->getStatusDirty() === $status_dirty);
+        $clone->elements = array_filter($clone->elements, fn(LPMarkInterface $element): bool => $element->getStatusDirty() === $status_dirty);
         return $clone;
     }
 

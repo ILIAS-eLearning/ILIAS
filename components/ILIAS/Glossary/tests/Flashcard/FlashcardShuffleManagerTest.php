@@ -110,7 +110,7 @@ class FlashcardShuffleManagerTest extends TestCase
 
             protected function shuffle(array $entries): array
             {
-                usort($entries, fn($a, $b) => strcmp($b->getLastAccess(), $a->getLastAccess()));
+                usort($entries, fn($a, $b): int => strcmp($b->getLastAccess(), $a->getLastAccess()));
 
                 return $entries;
             }

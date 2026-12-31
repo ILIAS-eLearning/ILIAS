@@ -97,7 +97,7 @@ class SkillsByQuestionOverviewTable
         return $row->withImportantFields([
             $this->lng->txt('tst_competence') => implode(
                 ', ',
-                array_map(static fn(\ilAssQuestionSkillAssignment $a) => $a->getSkillTitle(), $assignments)
+                array_map(static fn(\ilAssQuestionSkillAssignment $a): ?string => $a->getSkillTitle(), $assignments)
             ),
         ]);
     }

@@ -51,7 +51,7 @@ class DatabaseHistoryRepository implements HistoryRepository
     public function acceptDocument(ilObjUser $user, Document $document): void
     {
         $this->trackUser($user->getId(), $document, $this->documentVersion($document)->except(
-            fn() => new Ok($this->addDocumentVersion($document))
+            fn(): Ok => new Ok($this->addDocumentVersion($document))
         )->value());
     }
 
@@ -115,7 +115,7 @@ class DatabaseHistoryRepository implements HistoryRepository
 
         [$filter, $join] = $this->filterAndJoin($filter, $order_by);
 
-        $order_by = $this->mapKeys(fn($field) => match ($field) {
+        $order_by = $this->mapKeys(fn($field): string => match ($field) {
             'created' => "$tracking.ts",
             'document' => "$version.text",
             'login' => "usr_data.login",
@@ -158,7 +158,7 @@ class DatabaseHistoryRepository implements HistoryRepository
         return new History(
             isset($row['id']) ? $this->document_meta->documentFromRow($row, []) : null,
             new Edit((int) $row['usr_id'], new DateTimeImmutable('@' . $row['ts'])),
-            array_map(fn(array $criterion) => new CriterionContent($criterion['id'], $criterion['value']), json_decode($row['criteria'], true) ?: []),
+            array_map(fn(array $criterion): CriterionContent => new CriterionContent($criterion['id'], $criterion['value']), json_decode($row['criteria'], true) ?: []),
             new DocumentContent($row['old_type'], $row['old_title'] ?? '', $row['old_text'] ?? '')
         );
     }
@@ -190,7 +190,7 @@ class DatabaseHistoryRepository implements HistoryRepository
             'tosv_id' => $version_id,
             'usr_id' => $user,
             'ts' => $this->action->modifiedNow()->time(),
-            'criteria' => json_encode(array_map(fn($x) => [
+            'criteria' => json_encode(array_map(fn($x): array => [
                 'id' => $x->content()->type(),
                 'value' => $x->content()->arguments(),
             ], $document->criteria())),
@@ -233,11 +233,11 @@ class DatabaseHistoryRepository implements HistoryRepository
      */
     private function orderSqlFromArray(array $order_by): string
     {
-        $valid_field = fn(string $field) => (
+        $valid_field = fn(string $field): bool => (
             preg_match('/^([[:alnum:]_]+\.)?[[:alnum:]_]+$/i', $field) !== 1 &&
             $this->error('Invalid field name given: ' . print_r($field, true))
         );
-        $valid_direction = fn(string $direction) => (
+        $valid_direction = fn(string $direction): bool => (
             !in_array(strtolower($direction), ['asc', 'desc'], true) &&
             $this->error('Invalid order direction given, only asc and desc allowed, given: ' . print_r($direction, true))
         );
@@ -246,7 +246,7 @@ class DatabaseHistoryRepository implements HistoryRepository
         array_map($valid_field, array_keys($order_by));
 
         $order_by = join(', ', array_map(
-            fn(string $field, string $direction) => join(' ', [$field, $direction]),
+            fn(string $field, string $direction): string => join(' ', [$field, $direction]),
             array_keys($order_by),
             $order_by,
         ));
@@ -300,11 +300,11 @@ class DatabaseHistoryRepository implements HistoryRepository
               " LEFT JOIN usr_data ON $tracking.usr_id = usr_data.usr_id " :
               '';
 
-        $filter = $this->filterQuery($filter, fn($name, $value) => match ($name) {
+        $filter = $this->filterQuery($filter, fn($name, $value): string => match ($name) {
             'start' => "$tracking.ts >= " . $this->database->quote($value, ilDBConstants::T_DATETIME),
             'end' => "$tracking.ts <= " . $this->database->quote($value, ilDBConstants::T_DATETIME),
             'query' => '(' . join(' OR ', array_map(
-                fn($s, $v) => 'usr_data.' . $s . ' LIKE ' . $v,
+                fn($s, $v): string => 'usr_data.' . $s . ' LIKE ' . $v,
                 ['login', 'email', 'firstname', 'lastname'],
                 array_fill(0, 4, $this->database->quote('%' . $value . '%', ilDBConstants::T_TEXT))
             )) . ')',

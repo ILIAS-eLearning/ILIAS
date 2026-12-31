@@ -136,7 +136,7 @@ class Roles implements FieldDefinition
         return substr(
             array_reduce(
                 $this->rbac_review->getGlobalRolesArray(),
-                fn(string $c, array $v) => in_array($v['obj_id'], $assigned_roles)
+                fn(string $c, array $v): string => in_array($v['obj_id'], $assigned_roles)
                     ? $c . $this->object_cache->lookupTitle($v['obj_id']) . ', '
                     : $c,
                 ''

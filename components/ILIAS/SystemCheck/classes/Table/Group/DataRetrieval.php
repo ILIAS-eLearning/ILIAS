@@ -63,7 +63,7 @@ class DataRetrieval implements DataRetrievalInterface
         mixed $filter_data,
         mixed $additional_parameters
     ): Generator {
-        [$column_name, $direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$column_name, $direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
         $titles = $descriptions = $last_updates = $complete = $failed = [];
         foreach ($this->getSCGroups() as $group) {
             $task_gui = ilSCComponentTaskFactory::getComponentTaskGUIForGroup($group->getId());
@@ -92,7 +92,7 @@ class DataRetrieval implements DataRetrievalInterface
             Handler::TABLE_COL_UNSOLVED_TASKS => function (ilSCGroup $f1, ilSCGroup $f2) use ($failed) {
                 return $failed[$f1->getId()] - $failed[$f2->getId()];
             },
-            default => fn(ilSCGroup $f1, ilSCGroup $f2) => 0
+            default => fn(ilSCGroup $f1, ilSCGroup $f2): int => 0
         };
         $sc_groups = $this->getSCGroups();
         uasort($sc_groups, $comparator);

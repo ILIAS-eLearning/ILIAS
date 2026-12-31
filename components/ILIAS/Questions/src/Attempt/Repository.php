@@ -229,7 +229,7 @@ class Repository
 
         return array_reduce(
             $questions,
-            fn(Attempt $c, Question $v) => $v->initializeAttemptData($c),
+            fn(Attempt $c, Question $v): Attempt => $v->initializeAttemptData($c),
             $attempt
         );
     }

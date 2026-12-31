@@ -102,7 +102,7 @@ class ilObjLearningSequenceSettingsGUI
         ilObjLearningSequence $lso,
         ILIAS\UI\Component\Input\Factory $if
     ): array {
-        $txt = fn($id) => $this->lng->txt($id);
+        $txt = fn($id): string => $this->lng->txt($id);
         $date_format = $this->data_factory->dateFormat()->withTime24(
             $this->user->getDateFormat()
         );

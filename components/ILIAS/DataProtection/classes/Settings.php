@@ -62,7 +62,7 @@ final class Settings implements SettingsInterface
      */
     public function adminEmail(): Setting
     {
-        return $this->select->typed('admin_email', fn(Marshal $m) => $m->string());
+        return $this->select->typed('admin_email', fn(Marshal $m): Convert => $m->string());
     }
 
     /**
@@ -70,7 +70,7 @@ final class Settings implements SettingsInterface
      */
     public function authMode(): Setting
     {
-        return $this->select->typed('auth_mode', fn(Marshal $m) => $m->string());
+        return $this->select->typed('auth_mode', fn(Marshal $m): Convert => $m->string());
     }
 
     /**
@@ -78,7 +78,7 @@ final class Settings implements SettingsInterface
      */
     public function lastResetDate(): Setting
     {
-        return $this->select->typed('dpro_last_reset_date', fn(Marshal $m) => $m->dateTime());
+        return $this->select->typed('dpro_last_reset_date', fn(Marshal $m): Convert => $m->dateTime());
     }
 
     /**

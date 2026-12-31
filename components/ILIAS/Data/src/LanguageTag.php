@@ -104,7 +104,7 @@ abstract class LanguageTag
             $brick->repeat(1, null, $brick->sequence(['-', $brick->repeat(1, 8, $alphanum)]))
         ]);
 
-        $new = static fn(string $class) => new Custom(static fn(string $arg) => new $class($arg));
+        $new = static fn(string $class): Custom => new Custom(static fn(string $arg): object => new $class($arg));
 
         $privateuse = $brick->transformation($new(PrivateUse::class), $privateuse);
 

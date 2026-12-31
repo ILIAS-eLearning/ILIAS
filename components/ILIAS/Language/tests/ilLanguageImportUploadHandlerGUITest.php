@@ -18,6 +18,7 @@
 
 declare(strict_types=1);
 
+use ILIAS\Data\DataSize;
 use ILIAS\Filesystem\Exception\IOException;
 use ILIAS\Filesystem\Filesystem;
 use ILIAS\Filesystem\Provider\Configuration\LocalConfig;
@@ -386,7 +387,7 @@ class ilLanguageImportUploadHandlerGUITest extends TestCase
             $fs = $this->createStub(Filesystem::class);
             $fs->method('hasDir')->willReturnCallback(static fn(string $d): bool => $real->hasDir($d));
             $fs->method('listContents')->willReturnCallback(static fn(string $d): array => $real->listContents($d));
-            $fs->method('getSize')->willReturnCallback(static fn(string $p, $unit) => $real->getSize($p, $unit));
+            $fs->method('getSize')->willReturnCallback(static fn(string $p, $unit): DataSize => $real->getSize($p, $unit));
             $detected instanceof IOException
                 ? $fs->method('getMimeType')->willThrowException($detected)
                 : $fs->method('getMimeType')->willReturn($detected);

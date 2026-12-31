@@ -68,7 +68,7 @@ class Renderer extends AbstractComponentRenderer
 
         $submission_signal = $component->getSubmissionSignal();
         $component = $component->withAdditionalOnLoadCode(
-            fn($id) => "$(document).on('{$submission_signal}',
+            fn($id): string => "$(document).on('{$submission_signal}',
                 function(event, signalData) { 
                     document.getElementById('{$id}').submit();
                     return false;
@@ -80,7 +80,7 @@ class Renderer extends AbstractComponentRenderer
 
         $query_params = array_filter(
             $component->getRequest()?->getQueryParams(),
-            fn($k) => ! in_array($k, $input_names),
+            fn($k): bool => ! in_array($k, $input_names),
             ARRAY_FILTER_USE_KEY
         );
         // The remaining parameters for the view controls need to be stuffed into

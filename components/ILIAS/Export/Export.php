@@ -39,15 +39,15 @@ class Export implements Component\Component
         array | \ArrayAccess &$pull,
         array | \ArrayAccess &$internal,
     ): void {
-        $contribute[SetupAgent::class] = fn() => new ilExportSetupAgent($pull[RefineryFactory::class]);
-        $contribute[SetupAgent::class] = fn() => new HTML\Setup\Agent($pull[RefineryFactory::class]);
-        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn() =>
+        $contribute[SetupAgent::class] = fn(): ilExportSetupAgent => new ilExportSetupAgent($pull[RefineryFactory::class]);
+        $contribute[SetupAgent::class] = fn(): HTML\Setup\Agent => new HTML\Setup\Agent($pull[RefineryFactory::class]);
+        $contribute[\ILIAS\StaticURL\Handler\Handler::class] = static fn(): \ILIAS\Export\ExportHandler\PublicAccess\Link\Handler =>
             new \ILIAS\Export\ExportHandler\PublicAccess\Link\Handler();
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'export'
         );
-        $contribute[LanguageFileDirectory::class] = fn() => new ComponentLanguageFileDirectory(
+        $contribute[LanguageFileDirectory::class] = fn(): ComponentLanguageFileDirectory => new ComponentLanguageFileDirectory(
             $this,
             'exp'
         );

@@ -219,7 +219,7 @@ class WeekGridGUI
         $all_day_cell = ($end_ts - $start_ts) === 86400;
         return array_filter(
             $this->entries,
-            static fn(WeekGridEntry $e) =>
+            static fn(WeekGridEntry $e): bool =>
                 ($all_day_cell && $e->isAllDay() && $e->getStart() === $start_ts && $e->getEnd() === $end_ts)
                 || (!$all_day_cell && !$e->isAllDay() && $e->getStart() < $end_ts && $e->getEnd() > $start_ts)
         );

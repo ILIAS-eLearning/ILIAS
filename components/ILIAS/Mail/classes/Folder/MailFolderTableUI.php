@@ -282,7 +282,7 @@ class MailFolderTableUI implements \ILIAS\UI\Component\Table\DataRetrieval
             'attachments' => MailBoxOrderColumn::ATTACHMENTS
         ];
 
-        [$order_column, $order_direction] = $order->join([], fn($ret, $key, $value) => [$key, $value]);
+        [$order_column, $order_direction] = $order->join([], fn($ret, $key, $value): array => [$key, $value]);
 
         $records = $this->search->getPagedRecords(
             $range->getLength(),

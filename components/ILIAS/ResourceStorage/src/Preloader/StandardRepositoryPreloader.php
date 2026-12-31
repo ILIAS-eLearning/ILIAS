@@ -71,7 +71,7 @@ class StandardRepositoryPreloader implements RepositoryPreloader
         }
         $resource_ids = $this->collection_repository->getResourceIdsForCollections($collection_identification_strings);
         $resource_ids = array_values(array_unique(
-            array_map(static fn(ResourceIdentification $id) => $id->serialize(), $resource_ids)
+            array_map(static fn(ResourceIdentification $id): string => $id->serialize(), $resource_ids)
         ));
 
         if ($resource_ids === []) {

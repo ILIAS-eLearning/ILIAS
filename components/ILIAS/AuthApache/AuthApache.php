@@ -37,6 +37,6 @@ class AuthApache implements Component\Component
         array | \ArrayAccess &$internal,
     ): void {
         $contribute[SetupAgent::class] =
-            static fn() => new ApacheAuthAgent($seek[UsernameProvider::class]);
+            static fn(): ApacheAuthAgent => new ApacheAuthAgent($seek[UsernameProvider::class]);
     }
 }
